@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রাসায়নিক বিক্রিয়া - ShikboLab</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.rxlist{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.rxlist button{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.rxstage{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;min-height:150px;background:#f6f9fb;border:2px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;transition:box-shadow .6s,border-color .6s}
+.rxstage.exo{border-color:#e76f51;box-shadow:0 0 28px rgba(231,111,81,.7)}
+.rxstage.endo{border-color:#2b6cb0;box-shadow:0 0 28px rgba(43,108,176,.6)}
+.rxrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.tok{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:20px;padding:10px 16px;border-radius:30px;background:#dff1ec;border:2px solid #2a9d8f;transition:all .7s}
+.tok.p{background:#fdebd8;border-color:#e9a23b}
+.tok.dim{opacity:.25;transform:scale(.8)}
+.tok.pulse{animation:pls .7s ease-in-out infinite alternate}
+@keyframes pls{from{transform:scale(1)}to{transform:scale(1.12)}}
+.rxprod{opacity:0;transition:opacity .8s}
+.rxprod.show{opacity:1}
+.rxarr{font-size:34px;font-weight:800;color:var(--navy);min-width:48px;text-align:center;font-family:system-ui,Arial,sans-serif}
+.rxarr.flip{animation:flp 1.2s ease-in-out infinite}
+@keyframes flp{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.edot{position:absolute;width:14px;height:14px;border-radius:50%;background:#ffd23f;border:2px solid #b8860b;left:0;top:0;opacity:0;transition:transform 1.1s ease-in-out,opacity .3s;z-index:3}
+.ppt{animation:fall 1.4s ease-in forwards}
+@keyframes fall{from{transform:translateY(-6px)}to{transform:translateY(34px);background:#fff;border-color:#9aa5b1}}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+.qcard p{margin:0 0 6px;font-weight:700}
+.qcard .opt{display:inline-block;width:auto;margin:3px 6px 3px 0}
+.qcard .why{display:none;background:#f0f6fa;border-radius:8px;padding:6px 10px;margin-top:6px;font-size:15px}
+.atoms{max-width:640px;width:100%}
+.half{font-family:system-ui,'Segoe UI',Arial,sans-serif;font-size:22px;font-weight:700;text-align:center;background:#eaf7f5;border-radius:10px;padding:12px;margin:8px 0}
+.coin{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.calc{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.num{width:90px;padding:8px;border-radius:8px;border:2px solid #cfd9e1;font-size:16px;font-family:inherit}
+.lab2g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:8px 0 2px}
+.soon{background:#f0f6fa;border:2px dashed #9aa5b1;border-radius:12px;padding:12px 16px;color:#46586a}
+.steps li{opacity:0;transform:translateY(8px);transition:all .5s;list-style:none;margin:8px 0;background:#eaf7f5;border-radius:8px;padding:8px 12px}
+.steps li.show{opacity:1;transform:none}
+.steps{padding-left:0}
+.fb{font-weight:700;margin-top:4px}
+.ptscroll{overflow-x:auto;padding-bottom:6px}
+
+.gcv{max-width:600px;margin:6px 0}
+.shiftbar{font-size:18px;font-weight:800;text-align:center;border-radius:10px;padding:8px;margin:8px 0;background:#eaf7f5;color:var(--navy);transition:background .4s}
+.shiftbar.r{background:#fde0da}.shiftbar.l{background:#dbe8fb}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ctl .btn{padding:6px 10px;font-size:14px}
+.lvl{font-size:14px;color:#46586a;margin:4px 0}
+.nailctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.nailctl label{background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:4px 12px;cursor:pointer}
+.nailctl select{width:auto}
+.l3g{display:grid;grid-template-columns:330px 1fr;gap:18px;margin:8px 0}
+.leg2{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin:6px 0;font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.leg2 i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.rtbl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0;min-width:560px}
+.rtbl div{background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:14px}
+.rtbl b{display:block;font-size:20px;color:var(--navy)}
+.chk{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.chk label{background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:4px 12px;cursor:pointer}
+@media(max-width:900px){.l3g{grid-template-columns:1fr}}
+
+@media(max-width:900px){.lab2g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html">&larr; সব অধ্যায়</a>
+</header>
+
+<div class="wrap">
+  <div class="crumb">🧪 রসায়ন &rsaquo; নবম-দশম শ্রেণি &rsaquo; অধ্যায় ৭</div>
+  <h1 class="title">রাসায়নিক বিক্রিয়া (Chemical Reactions)</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧭 ল্যাব ১</a><a href="#lab2">⚡ ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">⏱️ ল্যাব ৪</a><a href="#lab5">⚖️ ল্যাব ৫</a><a href="#lab6">🔩 ল্যাব ৬</a><a href="#quiz">❓ কুইজ</a><a href="#qa">📖 প্রশ্ন-উত্তর</a></nav>
+
+  <!-- ================= নোট ================= -->
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> ভৌত ও রাসায়নিক পরিবর্তনের পার্থক্য, বিক্রিয়ার শ্রেণিবিভাগ (একমুখী/উভমুখী, তাপোৎপাদী/তাপহারী, রেডক্স/নন-রেডক্স), জারণ সংখ্যা, প্রশমন ও অধঃক্ষেপণ, বাস্তব জীবনের বিক্রিয়া, বিক্রিয়ার হার ও লা-শাতেলিয়ার নীতি।</div>
+
+    <h3>৭.১ পদার্থের পরিবর্তন</h3>
+    <ul>
+      <li><b>ভৌত পরিবর্তন:</b> শুধু বাইরের অবস্থা বদলায়, ভেতরের রাসায়নিক গঠন একই থাকে। যেমন: বরফ &#8652; পানি &#8652; জলীয় বাষ্প (তিন অবস্থাতেই H<sub>2</sub>O)।</li>
+      <li><b>রাসায়নিক পরিবর্তন:</b> সম্পূর্ণ আলাদা ধর্মের নতুন পদার্থ তৈরি হয়। পুরনো বন্ধন ভাঙে, নতুন বন্ধন গঠিত হয়। এটাই <b>রাসায়নিক বিক্রিয়া</b>। যেমন: CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O + তাপ, CaCO<sub>3</sub> + 2HCl &rarr; CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>।</li>
+    </ul>
+
+    <h3>৭.২ রাসায়নিক বিক্রিয়ার শ্রেণিবিভাগ ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>ভিত্তি</th><th>প্রকার</th><th>চেনার উপায় ও উদাহরণ</th></tr>
+      <tr><td rowspan="2">দিক</td><td>একমুখী</td><td>উৎপাদ আবার বিক্রিয়ক হয় না। একটি ডানমুখী তীর (&rarr;)। যেমন: CaCO<sub>3</sub> &rarr;(তাপ) CaO + CO<sub>2</sub></td></tr>
+      <tr><td>উভমুখী</td><td>বিক্রিয়ক থেকে উৎপাদ, আবার উৎপাদ থেকে বিক্রিয়ক। দুটি বিপরীতমুখী তীর (&#8652;)। যেমন: H<sub>2</sub> + I<sub>2</sub> &#8652; 2HI</td></tr>
+      <tr><td rowspan="2">তাপ</td><td>তাপোৎপাদী</td><td>তাপ উৎপন্ন হয়, ΔH <b>ঋণাত্মক</b>। যেমন: N<sub>2</sub> + 3H<sub>2</sub> &#8652; 2NH<sub>3</sub>; ΔH = &minus;92 kJ</td></tr>
+      <tr><td>তাপহারী</td><td>তাপ শোষিত হয়, ΔH <b>ধনাত্মক</b>। যেমন: N<sub>2</sub> + O<sub>2</sub> &#8652; 2NO; ΔH = +180 kJ</td></tr>
+      <tr><td rowspan="2">ইলেকট্রন স্থানান্তর</td><td>রেডক্স</td><td>ইলেকট্রনের আদান-প্রদান ঘটে, জারণ সংখ্যা বদলায়</td></tr>
+      <tr><td>নন-রেডক্স</td><td>ইলেকট্রনের আদান-প্রদান ঘটে না, জারণ সংখ্যা বদলায় না</td></tr>
+    </table>
+    <div class="key">🧠 <b>মনে রাখার কৌশল:</b> তাপ উৎপন্ন &rarr; তাপোৎপাদী &rarr; ΔH মাইনাস (&minus;)। তাপ শোষণ &rarr; তাপহারী &rarr; ΔH প্লাস (+)।</div>
+
+    <h3>রেডক্স (জারণ-বিজারণ) বিক্রিয়া ⭐⭐⭐</h3>
+    <ul>
+      <li>Red (বিজারণ) + Ox (জারণ) = <b>Redox</b>। এক অংশে ইলেকট্রন ত্যাগ, অন্য অংশে সেটা গ্রহণ।</li>
+      <li><b>জারণ</b> = ইলেকট্রন ত্যাগ (ধনাত্মক চার্জ বাড়ে বা ঋণাত্মক চার্জ কমে)। যেমন: Na &rarr; Na<sup>+</sup> + e<sup>&minus;</sup>, Fe<sup>2+</sup> &rarr; Fe<sup>3+</sup> + e<sup>&minus;</sup></li>
+      <li><b>বিজারণ</b> = ইলেকট্রন গ্রহণ (ধনাত্মক চার্জ কমে বা ঋণাত্মক চার্জ বাড়ে)। যেমন: Cl + e<sup>&minus;</sup> &rarr; Cl<sup>&minus;</sup>, Cu<sup>2+</sup> + e<sup>&minus;</sup> &rarr; Cu<sup>+</sup></li>
+      <li><b>বিজারক</b> পদার্থ ইলেকট্রন <b>ত্যাগ</b> করে (নিজে জারিত হয়)। <b>জারক</b> পদার্থ ইলেকট্রন <b>গ্রহণ</b> করে (নিজে বিজারিত হয়)। Na + &frac12;Cl<sub>2</sub> &rarr; NaCl এ Na বিজারক, Cl জারক।</li>
+      <li>জারণ ও বিজারণ <b>একসাথে (যুগপৎ)</b> ঘটে। কেউ ইলেকট্রন দিলে অন্য কেউ সেটা নেবেই, তাই রেডক্স মানে ইলেকট্রন স্থানান্তর।</li>
+    </ul>
+    <div class="key">🧠 <b>মনে রাখার কৌশল:</b> জারণ = ত্যাগ (জারণ সংখ্যা বাড়ে), বিজারণ = গ্রহণ (জারণ সংখ্যা কমে)।</div>
+
+    <h4 style="margin:12px 0 4px;color:var(--navy)">জারণ সংখ্যা</h4>
+    <p>অণু বা যৌগমূলকে কোনো পরমাণুর ইলেকট্রন ছাড়ার বা নেওয়ার প্রবণতা দেখায় চিহ্নসহ একটি সংখ্যা। একে <b>জারণ সংখ্যা</b> বলে।</p>
+    <table class="t">
+      <tr><th>নিয়ম</th><th>উদাহরণ</th></tr>
+      <tr><td>মুক্ত মৌল বা নিরপেক্ষ পরমাণুর জারণ সংখ্যা <b>০</b></td><td>Fe = 0, H<sub>2</sub> এর H = 0, Cl<sub>2</sub> এর Cl = 0</td></tr>
+      <tr><td>ধাতুর জারণ সংখ্যা ধনাত্মক, অধাতুর ঋণাত্মক</td><td>NaCl এ Na = +1, Cl = &minus;1</td></tr>
+      <tr><td>নিরপেক্ষ যৌগে সব পরমাণুর জারণ সংখ্যার যোগফল <b>০</b></td><td>H<sub>2</sub>O: (+1)&times;2 + (&minus;2) = 0</td></tr>
+      <tr><td>আয়নে যোগফল = আয়নের চার্জ</td><td>SO<sub>4</sub><sup>2&minus;</sup> = &minus;2, NH<sub>4</sub><sup>+</sup> = +1</td></tr>
+      <tr><td>ক্ষার ধাতু (K, Na) = +1, মৃৎক্ষার ধাতু (Ca, Mg) = +2</td><td>KCl এ K = +1, CaO এ Ca = +2</td></tr>
+      <tr><td>ধাতব হ্যালাইডে হ্যালোজেন = &minus;1</td><td>MgCl<sub>2</sub> এ Cl = &minus;1</td></tr>
+      <tr><td>H সাধারণত +1 (ধাতব হাইড্রাইডে &minus;1)</td><td>NH<sub>3</sub> এ H = +1</td></tr>
+      <tr><td>O সাধারণত &minus;2। পার-অক্সাইডে &minus;1। সুপার-অক্সাইডে &minus;&frac12;</td><td>CaO এ O = &minus;2, H<sub>2</sub>O<sub>2</sub> এ O = &minus;1</td></tr>
+    </table>
+    <div class="key"><b>জারণ সংখ্যা নির্ণয়ের পদ্ধতি (বই অনুযায়ী):</b> অজানা পরমাণুর জারণ সংখ্যা ধরো x। সব পরমাণুর জারণ সংখ্যাকে পরমাণু সংখ্যা দিয়ে গুণ করে যোগ করো। যোগফল অণুতে ০, আয়নে চার্জের সমান। তারপর x বের করো।<br>
+      <b>উদাহরণ:</b> KMnO<sub>4</sub>: (+1)&times;1 + x&times;1 + (&minus;2)&times;4 = 0 &rArr; x = <b>+7</b>। H<sub>2</sub>SO<sub>4</sub>: (+1)&times;2 + x + (&minus;2)&times;4 = 0 &rArr; x = <b>+6</b>।</div>
+
+    <h4 style="margin:12px 0 4px;color:var(--navy)">রেডক্স বিক্রিয়ার চার ধরন</h4>
+    <table class="t">
+      <tr><th>ধরন</th><th>অর্থ</th><th>উদাহরণ</th></tr>
+      <tr><td>সংযোজন</td><td>দুই বা বেশি পদার্থ যুক্ত হয়ে একটিমাত্র উৎপাদ</td><td>2FeCl<sub>2</sub> + Cl<sub>2</sub> &rarr; 2FeCl<sub>3</sub>; N<sub>2</sub> + 3H<sub>2</sub> &rarr; 2NH<sub>3</sub></td></tr>
+      <tr><td>বিয়োজন</td><td>একটি যৌগ ভেঙে একাধিক যৌগ বা মৌল</td><td>PCl<sub>5</sub> &rarr;(তাপ) PCl<sub>3</sub> + Cl<sub>2</sub>; 2H<sub>2</sub>O &rarr;(তড়িৎবিশ্লেষণ) 2H<sub>2</sub> + O<sub>2</sub></td></tr>
+      <tr><td>প্রতিস্থাপন</td><td>অধিক সক্রিয় মৌল কম সক্রিয় মৌলকে সরিয়ে নতুন যৌগ তৈরি করে</td><td>Zn + H<sub>2</sub>SO<sub>4</sub> &rarr; ZnSO<sub>4</sub> + H<sub>2</sub></td></tr>
+      <tr><td>দহন</td><td>বাতাসের অক্সিজেনে পুড়ে অক্সাইড তৈরি। সবসময় তাপ উৎপন্ন হয়</td><td>CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O + তাপ; 2Mg + O<sub>2</sub> &rarr; 2MgO</td></tr>
+    </table>
+
+    <h3>নন-রেডক্স বিক্রিয়া ⭐⭐⭐</h3>
+    <ul>
+      <li><b>প্রশমন বিক্রিয়া:</b> এসিড + ক্ষার &rarr; লবণ + পানি। এর অন্য নাম এসিড-ক্ষার বিক্রিয়া। HCl + NaOH &rarr; NaCl + H<sub>2</sub>O</li>
+      <li>প্রশমন বিক্রিয়া সবসময় <b>তাপোৎপাদী</b>। তীব্র এসিড ও ক্ষারে ΔH = &minus;57.34 kJ।</li>
+      <li>আসল ঘটনা: <b>H<sup>+</sup> + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O + 57.34 kJ</b>। Na<sup>+</sup> ও Cl<sup>&minus;</sup> বিক্রিয়ায় অংশ নেয় না, এদের <b>দর্শক আয়ন</b> বলে।</li>
+      <li><b>প্রশমন তাপ:</b> ১ মোল পানি উৎপন্ন হতে যে পরিমাণ তাপ উৎপন্ন হয় (57.34 kJ)।</li>
+      <li><b>অধঃক্ষেপণ বিক্রিয়া:</b> দ্রবণীয় বিক্রিয়ক মিশে অদ্রবণীয় কঠিন উৎপাদ (অধঃক্ষেপ) তৈরি হয়ে পাত্রের তলায় জমে। সমীকরণে অধঃক্ষেপের পাশে নিচমুখী তীর (&darr;) দেওয়া হয়।<br>
+        NaCl + AgNO<sub>3</sub> &rarr; AgCl&darr; (সাদা) + NaNO<sub>3</sub><br>
+        Na<sub>2</sub>SO<sub>4</sub> + BaCl<sub>2</sub> &rarr; BaSO<sub>4</sub>&darr; + 2NaCl<br>
+        FeSO<sub>4</sub> + 2NaOH &rarr; Fe(OH)<sub>2</sub>&darr; (সবুজ) + Na<sub>2</sub>SO<sub>4</sub></li>
+    </ul>
+
+    <h3>৭.৩ বিশেষ ধরনের বিক্রিয়া</h3>
+    <ul>
+      <li><b>আর্দ্র বিশ্লেষণ:</b> পানি বিক্রিয়ক হিসেবে অন্য যৌগের সাথে বিক্রিয়া করে। SiCl<sub>4</sub> + 4H<sub>2</sub>O &rarr; Si(OH)<sub>4</sub> + 4HCl</li>
+      <li><b>পানিযোজন:</b> যৌগের সাথে পানি যুক্ত হয়। ZnSO<sub>4</sub> + 7H<sub>2</sub>O &rarr; ZnSO<sub>4</sub>&middot;7H<sub>2</sub>O। এতে ইলেকট্রনের আদান-প্রদান হয় না।</li>
+      <li><b>সমাণুকরণ:</b> দুটি যৌগের আণবিক সংকেত একই কিন্তু গাঠনিক সংকেত আলাদা (সমাণু)। একটি থেকে অন্যটি তৈরিই সমাণুকরণ। NH<sub>4</sub>CNO &rarr;(তাপ) H<sub>2</sub>N-CO-NH<sub>2</sub> (ইউরিয়া)</li>
+      <li><b>পলিমারকরণ:</b> প্রভাবক, উচ্চ চাপ ও তাপে অসংখ্য ছোট অণু (মনোমার) যুক্ত হয়ে বিশাল অণু (পলিমার) তৈরি। n CH<sub>2</sub>=CH<sub>2</sub> &rarr; (&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;)<sub>n</sub> (পলিথিন)</li>
+    </ul>
+
+    <h3>৭.৪ বাস্তব জীবনের বিক্রিয়া ⭐⭐</h3>
+    <ul>
+      <li><b>লোহায় মরিচা:</b> বাতাসের অক্সিজেন ও জলীয় বাষ্পের সাথে বিক্রিয়ায় আর্দ্র ফেরিক অক্সাইড (Fe<sub>2</sub>O<sub>3</sub>&middot;nH<sub>2</sub>O) বা মরিচা তৈরি হয়।<br>2Fe + 1.5O<sub>2</sub> + 3H<sub>2</sub>O &rarr; 2Fe(OH)<sub>3</sub> &rarr; Fe<sub>2</sub>O<sub>3</sub>&middot;nH<sub>2</sub>O</li>
+      <li><b>Cu ও Al এর ক্ষয়রোধ:</b> এদের উপর CuO ও Al<sub>2</sub>O<sub>3</sub> এর পাতলা আস্তরণ পড়ে, যা ভেতরের ধাতুকে বাঁচায়।</li>
+      <li><b>পিঁপড়া/মৌমাছির কামড়:</b> এদের হুলে এসিড থাকে। ক্ষতস্থানে চুন (ক্ষার) লাগালে প্রশমন বিক্রিয়ায় জ্বালা কমে।</li>
+      <li><b>শ্বসন:</b> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> &rarr; 6CO<sub>2</sub> + 6H<sub>2</sub>O + শক্তি</li>
+      <li><b>অ্যান্টাসিড:</b> Mg(OH)<sub>2</sub> ও Al(OH)<sub>3</sub> পাকস্থলীর বাড়তি HCl কে প্রশমিত করে। 2HCl + Mg(OH)<sub>2</sub> &rarr; MgCl<sub>2</sub> + 2H<sub>2</sub>O</li>
+      <li><b>জ্বালানি:</b> প্রাকৃতিক গ্যাসের (মিথেন) দহন: CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O + শক্তি</li>
+      <li><b>ক্ষতিকর বিক্রিয়া রোধ:</b> মরিচা ঠেকাতে লোহার উপর রং দেওয়া, ইলেকট্রোপ্লেটিং, জিংকের প্রলেপ (গ্যালভানাইজিং) বা টিনের প্রলেপ (টিন প্লেটিং)। সেলাইয়ের সুচ নারিকেল তেলে ডুবিয়ে রাখলে বাতাস ও জলীয় বাষ্প থেকে বাঁচে। বর্ষায় পিচ্ছিল আঙিনায় বালু (SiO<sub>2</sub>, অম্লধর্মী) দিলে ক্ষারকে প্রশমিত করে পিচ্ছিলতা কমে।</li>
+    </ul>
+
+    <h3>৭.৫ বিক্রিয়ার হার ও লা-শাতেলিয়ার নীতি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>বিক্রিয়ার হার:</b> একক সময়ে যে পরিমাণ বিক্রিয়ক উৎপাদে পরিণত হয়। যেমন: NaCl এ AgNO<sub>3</sub> দিলে ১ সেকেন্ডের কম সময়ে AgCl জমে (হার বেশি), আর লোহায় মরিচা পড়তে অনেক দিন লাগে (হার কম)।</li>
+      <li>বইয়ের পরীক্ষায় Na<sub>2</sub>CO<sub>3</sub> এ ভিনেগার বা লেবুর রস দিলে গ্যাসের বুদবুদ ওঠে। <b>গরম পানিতে বুদবুদ বেশি</b>, অর্থাৎ বিক্রিয়ার হার বেশি।</li>
+      <li><b>সাম্যাবস্থা:</b> উভমুখী বিক্রিয়ায় সম্মুখবর্তী ও পশ্চাৎমুখী বিক্রিয়ার হার সমান হয়ে গেলে সাম্যাবস্থা। তখন বিক্রিয়ক ও উৎপাদের ঘনমাত্রা বদলায় না, কিন্তু বিক্রিয়া থেমে যায় না, দুই দিকেই চলতে থাকে।</li>
+      <li><b>লা-শাতেলিয়ার নীতি:</b> সাম্যাবস্থায় তাপ, চাপ বা ঘনমাত্রা বদলালে সাম্য এমন দিকে সরে যায় যাতে ওই পরিবর্তনের ফল কমে যায় (প্রশমিত হয়)।</li>
+    </ul>
+    <table class="t">
+      <tr><th>কী বদলালে</th><th>সাম্য কোন দিকে সরে (N<sub>2</sub> + 3H<sub>2</sub> &#8652; 2NH<sub>3</sub> + 92 kJ)</th></tr>
+      <tr><td>তাপ বাড়ালে</td><td>বামে (তাপহারী দিকে, NH<sub>3</sub> ভাঙে)</td></tr>
+      <tr><td>তাপ কমালে</td><td>ডানে (তাপোৎপাদী দিকে, NH<sub>3</sub> বাড়ে)</td></tr>
+      <tr><td>চাপ বাড়ালে</td><td>ডানে (গ্যাসীয় মোল কম দিকে: ১+৩ = ৪ থেকে ২)</td></tr>
+      <tr><td>চাপ কমালে</td><td>বামে (মোল বেশি দিকে)</td></tr>
+      <tr><td>বিক্রিয়ক বাড়ালে</td><td>ডানে (উৎপাদ বাড়ে)</td></tr>
+      <tr><td>উৎপাদ বাড়ালে</td><td>বামে (বিক্রিয়ক বাড়ে)</td></tr>
+    </table>
+    <div class="key">N<sub>2</sub> + O<sub>2</sub> &#8652; 2NO তে বিক্রিয়কের মোল ১+১ = ২, উৎপাদের মোলও ২। মোল সংখ্যা বদলায় না, তাই এই সাম্যাবস্থায় <b>চাপের কোনো প্রভাব নেই</b>। আবার এটা তাপহারী, তাই তাপ বাড়ালে সাম্য ডানে সরে।</div>
+    <div class="star">⭐ <b>পরীক্ষার জন্য গুরুত্বপূর্ণ:</b> বিক্রিয়ার ধরন চেনা, জারণ সংখ্যা নির্ণয়, জারণ-বিজারণের সংজ্ঞা ও জারক-বিজারক চেনা, প্রশমন ও অধঃক্ষেপণ, প্রশমন তাপ, বাস্তব জীবনের উদাহরণ, লা-শাতেলিয়ার নীতি।</div>
+  </section>
+
+  <!-- ================= ল্যাব ১ ================= -->
+  <section class="panel" id="lab1">
+    <h2>🧭 ল্যাব ১: বিক্রিয়ার ধরন চেনো</h2>
+    <p>একটা বিক্রিয়া বেছে নাও। দিক, তাপ আর ইলেকট্রন স্থানান্তর, এই প্রশ্নগুলোর উত্তর দাও। তারপর "বিক্রিয়া ঘটাও" চাপলে বিক্রিয়াটা চোখের সামনে ঘটবে: তাপ ছড়াবে, ইলেকট্রন লাফাবে, অধঃক্ষেপ নিচে জমবে।</p>
+    <div class="rxlist" id="rxlist"></div>
+    <div class="rxstage" id="rxstage">
+      <div class="rxrow" id="rxreac"></div>
+      <div class="rxarr" id="rxarr">?</div>
+      <div class="rxrow rxprod" id="rxprod"></div>
+      <div class="edot" id="edot"></div>
+    </div>
+    <div id="rxq"></div>
+    <div class="btnrow"><button class="btn" id="rxgo" disabled>▶ বিক্রিয়া ঘটাও</button></div>
+    <div class="eqb" id="rxfull" style="display:none"></div>
+    <div class="say" id="rxsay" style="min-height:0;display:none"></div>
+  </section>
+
+  <!-- ================= ল্যাব ২ ================= -->
+  <section class="panel" id="lab2">
+    <h2>⚡ ল্যাব ২: ইলেকট্রন স্থানান্তর ও জারণ সংখ্যা</h2>
+
+    <h3>ক) ইলেকট্রন কীভাবে স্থানান্তরিত হয়: Na + &frac12;Cl<sub>2</sub> &rarr; NaCl</h3>
+    <div style="text-align:center">
+      <svg id="atoms" class="atoms" viewBox="0 0 560 270">
+        <text x="140" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">সোডিয়াম পরমাণু</text>
+        <text x="420" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">ক্লোরিন পরমাণু</text>
+        <circle cx="140" cy="140" r="58" fill="none" stroke="#b9c3cc" stroke-dasharray="4 4" id="nring"/>
+        <circle cx="140" cy="140" r="34" fill="#e8eef4" stroke="#1f3a5f" stroke-width="2.5"/>
+        <text id="nsym" x="140" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" font-family="Arial">Na</text>
+        <circle cx="420" cy="140" r="58" fill="none" stroke="#b9c3cc" stroke-dasharray="4 4"/>
+        <circle cx="420" cy="140" r="34" fill="#e8eef4" stroke="#1f3a5f" stroke-width="2.5"/>
+        <text id="csym" x="420" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#1f3a5f" font-family="Arial">Cl</text>
+        <circle id="slot" cx="362" cy="140" r="6" fill="none" stroke="#e63946" stroke-dasharray="2 2"/>
+        <g id="clel"></g>
+        <circle id="nel" cx="198" cy="140" r="6" fill="#e63946"/>
+        <text id="nox" x="140" y="224" text-anchor="middle" font-size="14" fill="#44505c" font-family="Arial">জারণ সংখ্যা: ০</text>
+        <text id="cox" x="420" y="224" text-anchor="middle" font-size="14" fill="#44505c" font-family="Arial">জারণ সংখ্যা: ০</text>
+        <text id="nlbl" x="140" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#e76f51"></text>
+        <text id="clbl" x="420" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0"></text>
+      </svg>
+    </div>
+    <div class="btnrow" style="justify-content:center"><button class="btn" id="etrans">▶ ইলেকট্রন স্থানান্তর করো</button><button class="btn alt" id="ereset">↺ আবার</button></div>
+    <div class="say" id="esay" style="min-height:0">লাল ইলেকট্রনটা Na-এর বাইরের স্তরে একা আছে। বাটন চাপলে সেটা Cl-এর খালি জায়গায় যাবে।</div>
+    <div class="eqb" id="halfeq" style="display:none"></div>
+
+    <div class="lab2g">
+      <div>
+        <h3>খ) এটা জারণ নাকি বিজারণ?</h3>
+        <div class="half" id="hq"></div>
+        <div class="coin"><button class="btn" id="hox">জারণ</button><button class="btn" id="hred">বিজারণ</button><button class="btn alt" id="hnext">পরেরটা</button></div>
+        <div class="fb" id="hfb"></div>
+      </div>
+      <div>
+        <h3>গ) জারণ সংখ্যা ক্যালকুলেটর</h3>
+        <div class="coin" id="cchips"></div>
+        <div class="calc half" id="cfor" style="font-size:20px"></div>
+        <div class="guess" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0">
+          <span id="cq"></span> = <input class="num" id="cin" type="number" step="1" placeholder="যেমন +5">
+          <button class="btn" id="cchk">মেলাও</button>
+        </div>
+        <div class="fb" id="cfb"></div>
+        <button class="btn alt" id="cshow">▶ ধাপে ধাপে দেখাও</button>
+        <ol class="steps" id="csteps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ল্যাব ৩ ================= -->
+  <section class="panel" id="lab3">
+    <h2>🧪 ল্যাব ৩: অধঃক্ষেপণ ও প্রশমন</h2>
+    <h3>ক) অধঃক্ষেপণ বিক্রিয়া: টেস্টটিউবে ফোঁটা ফোঁটা মেশাও</h3>
+    <p>একটা বিক্রিয়া বেছে নাও। ড্রপার দিয়ে ফোঁটা ফোঁটা যোগ করো। আয়নগুলো ঘুরছে, যেগুলো মিলে <b>অদ্রবণীয় কঠিন</b> তৈরি করে, সেগুলো জোড়া লেগে তলায় জমবে। যারা বিক্রিয়ায় অংশ নেয় না (দর্শক আয়ন), তারা দ্রবণেই থেকে যাবে।</p>
+    <div class="rxlist" id="pplist"></div>
+    <div class="l3g">
+      <div class="box" style="text-align:center">
+        <canvas id="ppcv" width="300" height="330" style="margin:0 auto;max-width:100%"></canvas>
+        <div class="btnrow" style="justify-content:center"><button class="btn" id="ppdrop">💧 ফোঁটা যোগ করো</button><button class="btn alt" id="ppall">সব মিশিয়ে দাও</button><button class="btn alt" id="ppreset">↺ আবার</button></div>
+        <div class="chk"><label><input type="checkbox" id="ppion" checked> আয়ন দেখাও</label><label><input type="checkbox" id="ppspec"> দর্শক আয়ন চিহ্নিত করো</label></div>
+      </div>
+      <div>
+        <div class="eqb" id="ppeq"></div>
+        <div class="leg2" id="pplegend"></div>
+        <div class="say" id="ppsay"></div>
+      </div>
+    </div>
+
+    <h3>খ) প্রশমন বিক্রিয়া: লিটমাস কাগজ দিয়ে (বইয়ের পরীক্ষণ)</h3>
+    <p>বিকারে NaOH দ্রবণ আর একটা <b>নীল লিটমাস কাগজ</b> আছে। ড্রপার দিয়ে ধীরে ধীরে HCl ঢালো (বইয়ে একই সাথে কাচদণ্ড দিয়ে নেড়ে মেশানো হয়)। লিটমাস কাগজ নীল থেকে <b>লাল</b> হলে ধরে নেওয়া হয় NaOH প্রশমিত হয়ে গেছে।</p>
+    <div class="l3g">
+      <div class="box" style="text-align:center">
+        <svg id="nbk" viewBox="0 0 300 300" width="100%" style="max-width:300px">
+          <rect x="140" y="6" width="22" height="34" rx="8" fill="#e76f51"/>
+          <rect x="146" y="40" width="10" height="34" fill="#eaf6fb" stroke="#1f3a5f"/>
+          <circle id="ndrp" cx="151" cy="82" r="5" fill="#bfe3f7" stroke="#1f3a5f" style="display:none"/>
+          <path d="M80 110 L80 262 Q80 274 92 274 L208 274 Q220 274 220 262 L220 110" fill="#f7fbfd" stroke="#1f3a5f" stroke-width="3"/>
+          <rect id="nliq" x="83" y="176" width="134" height="96" fill="#d9eef8"/>
+          <rect id="nlit" x="168" y="96" width="16" height="118" fill="#2f5fd0" stroke="#1f3a5f"/>
+          <text x="176" y="88" font-size="11" text-anchor="middle" fill="#1f3a5f" font-weight="700">লিটমাস</text>
+          <text x="125" y="244" font-size="12" fill="#1f3a5f" font-weight="700" text-anchor="middle">NaOH</text>
+          <rect x="250" y="70" width="12" height="180" rx="6" fill="#fff" stroke="#1f3a5f" stroke-width="2"/>
+          <rect id="nthm" x="253" y="190" width="6" height="58" fill="#e63946"/>
+          <text id="ntemp" x="256" y="270" text-anchor="middle" font-size="12" fill="#1f3a5f" font-weight="700" font-family="Arial">২৫°C</text>
+          <text x="256" y="58" text-anchor="middle" font-size="11" fill="#5b6770">তাপমাত্রা</text>
+        </svg>
+        <div id="ncount" style="font-weight:700">HCl এর ফোঁটা: ০</div>
+        <div class="btnrow" style="justify-content:center"><button class="btn" id="ndrop">💧 HCl এর ফোঁটা ঢালো</button><button class="btn alt" id="nreset">↺ আবার</button></div>
+      </div>
+      <div>
+        <div class="eqb">HCl + NaOH &rarr; NaCl + H<sub>2</sub>O + তাপ<br><small>আসল বিক্রিয়া: H<sup>+</sup> + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O + 57.34 kJ</small></div>
+        <div class="say" id="nsay">ফোঁটা ঢালো আর লিটমাসের রং দেখো।</div>
+        <p style="font-size:14px;color:#5b6770">থার্মোমিটারের তাপমাত্রা বাড়া বোঝানোর জন্য আঁকা (সংখ্যাগুলো আসল পরিমাপ নয়)। প্রশমন বিক্রিয়া সবসময় তাপোৎপাদী।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ল্যাব ৪ ================= -->
+  <section class="panel" id="lab4">
+    <h2>⏱️ ল্যাব ৪: বিক্রিয়ার হার পরীক্ষা (বইয়ের অনুসন্ধান)</h2>
+    <p>চারটি টেস্টটিউবে সামান্য Na<sub>2</sub>CO<sub>3</sub> (কাপড় কাচা সোডা) আছে। ১ ও ২ নম্বরে স্বাভাবিক (ঠান্ডা) পানি, ৩ ও ৪ নম্বরে গরম পানি। এবার ২ ও ৪ নম্বরে ভিনেগার বা লেবুর রস ঢালো আর বুদবুদ গুনে তুলনা করো। ৫ নম্বর টেস্টটিউবটা তোমার নিজের, তাপমাত্রা বদলে দেখো।</p>
+    <div class="ptscroll"><canvas id="ratecv" width="720" height="290" style="max-width:none"></canvas></div>
+    <div class="ptscroll"><div class="rtbl" id="rcnt"></div></div>
+    <div class="btnrow"><button class="btn" id="racid">🍋 ভিনেগার/লেবুর রস ঢালো (২, ৪ ও ৫ নম্বরে)</button><button class="btn alt" id="rreset">↺ আবার</button></div>
+    <div style="margin:8px 0">৫ নম্বর টেস্টটিউবের পানির তাপমাত্রা: <b id="tval">২৫°C</b>
+      <input type="range" id="tslide" min="20" max="80" step="5" value="25" style="max-width:320px;display:block"></div>
+    <div class="eqb">Na<sub>2</sub>CO<sub>3</sub> + 2CH<sub>3</sub>COOH &rarr; 2CH<sub>3</sub>COONa + H<sub>2</sub>O + CO<sub>2</sub><br><small>বুদবুদ হলো CO<sub>2</sub> গ্যাস</small></div>
+    <p style="font-size:14px;color:#5b6770">বইয়ে সংখ্যাগত মান দেওয়া নেই। বুদবুদের সংখ্যা তুলনা বোঝানোর জন্য, আসল পরিমাপ নয়।</p>
+
+    <h3>🤔 বইয়ের প্রশ্নগুলো</h3>
+    <div id="rqs"></div>
+    <div class="key">📌 <b>সিদ্ধান্ত:</b> বিভিন্ন বিক্রিয়া সম্পন্ন হতে বিভিন্ন সময় নেয়। যে বিক্রিয়া অল্প সময়ে ঘটে তার হার বেশি, আর যে বিক্রিয়ায় অনেক সময় লাগে তার হার কম। এই পরীক্ষায় গরম পানিতে বিক্রিয়ার হার বেশি দেখা গেল।</div>
+  </section>
+
+  <!-- ================= ল্যাব ৫ ================= -->
+  <section class="panel" id="lab5">
+    <h2>⚖️ ল্যাব ৫: লা-শাতেলিয়ার নীতি</h2>
+    <p>একটা উভমুখী বিক্রিয়া বেছে নাও। শুরুতে শুধু বিক্রিয়ক আছে, দেখো কীভাবে <b>সাম্যাবস্থা</b> আসে (সম্মুখবর্তী ও পশ্চাৎমুখী হার সমান হয়ে যায়, বইয়ের চিত্র ৭.০৫-এর মতো)। সাম্য এলে তাপ, চাপ বা ঘনমাত্রা বদলে দাও। সাম্য কোন দিকে সরে যায় সেটা দেখো।</p>
+    <div class="rxlist" id="lclist"></div>
+    <div class="eqb" id="lceq"></div>
+    <div class="l3g">
+      <div class="box" style="text-align:center">
+        <canvas id="lccyl" width="300" height="200" style="margin:0 auto;max-width:300px"></canvas>
+        <div class="lvl" id="lclvl"></div>
+        <div class="ctl" style="justify-content:center">
+          <button class="btn" id="lcth">🔥 তাপ বাড়াও</button><button class="btn" id="lctc">❄️ তাপ কমাও</button>
+          <button class="btn" id="lcpu">⬇️ চাপ বাড়াও</button><button class="btn" id="lcpd">⬆️ চাপ কমাও</button>
+        </div>
+        <div class="ctl" style="justify-content:center">
+          <button class="btn alt" id="lcaa"></button><button class="btn alt" id="lcab"></button>
+          <button class="btn alt" id="lcac"></button><button class="btn alt" id="lcrc"></button>
+        </div>
+        <button class="btn alt" id="lcreset">↺ শুরু থেকে দেখাও</button>
+      </div>
+      <div>
+        <div class="shiftbar" id="lcshift">⚖️</div>
+        <canvas id="lcg1" class="gcv" width="600" height="170"></canvas>
+        <canvas id="lcg2" class="gcv" width="600" height="170"></canvas>
+      </div>
+    </div>
+    <div class="say" id="lcsay">সাম্যাবস্থা আসার জন্য কয়েক সেকেন্ড অপেক্ষা করো।</div>
+    <div class="key">🧠 <b>নীতি:</b> সাম্যাবস্থায় তাপ, চাপ বা ঘনমাত্রা বদলালে সাম্য এমন দিকে সরে যায় যাতে ওই পরিবর্তনের ফল কমে যায় (প্রশমিত হয়)। ছবির গ্রাফ সরল মডেল, সংখ্যাগুলো আসল পরিমাপ নয়।</div>
+  </section>
+
+  <!-- ================= ল্যাব ৬ ================= -->
+  <section class="panel" id="lab6">
+    <h2>🔩 ল্যাব ৬: মরিচা ও সুরক্ষা</h2>
+    <h3>ক) লোহায় মরিচা কখন পড়ে?</h3>
+    <p>অবস্থা বদলে "সময় এগোও" চাপো। দেখো কোন অবস্থায় মরিচা পড়ে, আর কোন সুরক্ষায় লোহা বাঁচে।</p>
+    <div class="nailctl">
+      <label><input type="checkbox" id="rair" checked> বাতাসের অক্সিজেন (O₂)</label>
+      <label><input type="checkbox" id="rwat" checked> পানি/জলীয় বাষ্প (H₂O)</label>
+      <select id="rcoat"><option value="none">কোনো সুরক্ষা নেই</option><option value="paint">রং করা</option><option value="zinc">জিংকের প্রলেপ (গ্যালভানাইজিং)</option><option value="tin">টিনের প্রলেপ (টিন প্লেটিং)</option><option value="oil">নারিকেল তেলে ডোবানো (সুচের জন্য)</option></select>
+    </div>
+    <div class="l3g">
+      <div class="box" style="text-align:center">
+        <canvas id="nailcv" width="320" height="220" style="margin:0 auto;max-width:320px"></canvas>
+        <div style="font-weight:700;margin:4px 0">দিন: <span id="nday">০</span></div>
+        <div class="btnrow" style="justify-content:center"><button class="btn" id="nrun">▶ সময় এগোও</button><button class="btn alt" id="nrst">↺ আবার</button></div>
+      </div>
+      <div>
+        <div class="say" id="nailsay">অবস্থা ঠিক করে "সময় এগোও" চাপো।</div>
+        <div class="eqb" id="nsteps" style="display:none"></div>
+      </div>
+    </div>
+
+    <h3>খ) কপার ও অ্যালুমিনিয়াম ক্ষয় হয় না কেন?</h3>
+    <p>একটা ধাতু বেছে নাও আর সময় এগিয়ে দাও। বাতাসের অক্সিজেন (নীল বিন্দু) ধাতুর উপর আসছে।</p>
+    <div class="rxlist" id="mlist"></div>
+    <div class="l3g">
+      <div class="box" style="text-align:center">
+        <canvas id="metcv" width="320" height="220" style="margin:0 auto;max-width:320px"></canvas>
+        <div style="font-weight:700;margin:4px 0">দিন: <span id="mday">০</span></div>
+        <div class="btnrow" style="justify-content:center"><button class="btn" id="mrun">▶ সময় এগোও</button><button class="btn alt" id="mrst">↺ আবার</button></div>
+      </div>
+      <div><div class="say" id="metsay"></div>
+        <div class="key">🛡️ <b>ক্ষয়রোধের উপায় (বই অনুযায়ী):</b> লোহার উপর রং দেওয়া, ইলেকট্রোপ্লেটিংয়ে অন্য ধাতুর প্রলেপ (জিংকের হলে গ্যালভানাইজিং, টিনের হলে টিন প্লেটিং), আর সেলাইয়ের সুচ নারিকেল তেলে ডুবিয়ে রাখা।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= কুইজ ================= -->
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <!-- ================= প্রশ্ন-উত্তর ================= -->
+  <section class="panel" id="qa">
+    <h2>📖 প্রশ্ন-উত্তর</h2>
+    <h3>সংক্ষিপ্ত প্রশ্ন (জ্ঞানমূলক ও অনুধাবনমূলক)</h3>
+    <details><summary>১. ভৌত পরিবর্তন কী? (জ্ঞানমূলক)</summary><p>যে পরিবর্তনে পদার্থের শুধু বাইরের অবস্থা বদলায় কিন্তু ভেতরের রাসায়নিক গঠন বদলায় না, তাকে ভৌত পরিবর্তন বলে। যেমন: বরফ গলে পানি হওয়া।</p></details>
+    <details><summary>২. রাসায়নিক পরিবর্তন কী? (জ্ঞানমূলক)</summary><p>যে পরিবর্তনে সম্পূর্ণ আলাদা ধর্মের নতুন পদার্থ তৈরি হয়, তাকে রাসায়নিক পরিবর্তন বা রাসায়নিক বিক্রিয়া বলে। যেমন: মিথেন পোড়ানো।</p></details>
+    <details><summary>৩. একমুখী বিক্রিয়া কাকে বলে? (জ্ঞানমূলক)</summary><p>যে বিক্রিয়ায় বিক্রিয়ক পদার্থ উৎপাদে পরিণত হয়, কিন্তু উৎপাদ আবার বিক্রিয়কে পরিণত হয় না, তাকে একমুখী বিক্রিয়া বলে। এর সমীকরণে একটি ডানমুখী তীর (&rarr;) ব্যবহার করা হয়।</p></details>
+    <details><summary>৪. উভমুখী বিক্রিয়া বলতে কী বোঝ? (অনুধাবনমূলক)</summary><p>যে বিক্রিয়ায় বিক্রিয়ক বিক্রিয়া করে উৎপাদ তৈরি করে, আবার সেই উৎপাদ বিক্রিয়া করে বিক্রিয়ক ফিরিয়ে দেয়, তাকে উভমুখী বিক্রিয়া বলে। এতে দুটি বিপরীতমুখী তীর (&#8652;) ব্যবহার করা হয়। যেমন: H<sub>2</sub> + I<sub>2</sub> &#8652; 2HI।</p></details>
+    <details><summary>৫. তাপোৎপাদী বিক্রিয়া কাকে বলে? (জ্ঞানমূলক)</summary><p>যে রাসায়নিক বিক্রিয়ায় তাপ উৎপন্ন হয়, তাকে তাপোৎপাদী বিক্রিয়া বলে। এতে ΔH এর মান ঋণাত্মক হয়। যেমন: N<sub>2</sub> + 3H<sub>2</sub> &#8652; 2NH<sub>3</sub>; ΔH = &minus;92 kJ।</p></details>
+    <details><summary>৬. জারণ সংখ্যা কী? (জ্ঞানমূলক)</summary><p>অণু বা যৌগমূলকের মধ্যে থাকা কোনো পরমাণুর ইলেকট্রন ছাড়ার বা গ্রহণ করার প্রবণতা যে ধনাত্মক বা ঋণাত্মক চিহ্নযুক্ত সংখ্যা দিয়ে প্রকাশ করা হয়, তাকে ওই পরমাণুর জারণ সংখ্যা বলে।</p></details>
+    <details><summary>৭. জারণ-বিজারণকে যুগপৎ ক্রিয়া বলা হয় কেন? (অনুধাবনমূলক)</summary><p>জারণে ইলেকট্রন ত্যাগ হয়, বিজারণে সেই ইলেকট্রন গ্রহণ হয়। একটি পদার্থ ইলেকট্রন ত্যাগ করলে অন্য পদার্থ না নিলে ত্যাগ সম্ভব নয়। তাই যেখানে জারণ ঘটে, ঠিক সেই সময় সেখানে বিজারণও ঘটে। এজন্য একে যুগপৎ ক্রিয়া বলে।</p></details>
+    <details><summary>৮. প্রশমন বিক্রিয়া কী? (জ্ঞানমূলক)</summary><p>এসিড ও ক্ষার পরস্পরের সাথে বিক্রিয়া করে প্রশমিত হয়ে লবণ ও পানি উৎপন্ন করলে তাকে প্রশমন বিক্রিয়া বলে। যেমন: HCl + NaOH &rarr; NaCl + H<sub>2</sub>O।</p></details>
+    <details><summary>৯. প্রশমন তাপ কী? (জ্ঞানমূলক)</summary><p>১ মোল পানি উৎপন্ন করতে যে পরিমাণ তাপ উৎপন্ন হয়, তাকে প্রশমন তাপ বলে। এর মান 57.34 kJ।</p></details>
+    <details><summary>১০. দর্শক আয়ন কী? (অনুধাবনমূলক)</summary><p>HCl ও NaOH এর বিক্রিয়ায় Na<sup>+</sup> ও Cl<sup>&minus;</sup> আয়ন দ্রবণে থাকে কিন্তু বিক্রিয়ায় অংশ নেয় না। এদের দর্শক আয়ন বলে। আসল বিক্রিয়া হলো H<sup>+</sup> + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O।</p></details>
+    <details><summary>১১. অধঃক্ষেপণ বিক্রিয়া কাকে বলে? (জ্ঞানমূলক)</summary><p>যে বিক্রিয়ায় দ্রবণীয় বিক্রিয়ক বিক্রিয়া করে অদ্রবণীয় কঠিন উৎপাদে পরিণত হয়, তাকে অধঃক্ষেপণ বিক্রিয়া বলে। কঠিন উৎপাদটি অধঃক্ষেপ হিসেবে পাত্রের তলায় জমে। যেমন: NaCl + AgNO<sub>3</sub> &rarr; AgCl&darr; + NaNO<sub>3</sub>।</p></details>
+    <details><summary>১২. মৌমাছির কামড়ে ক্ষতস্থানে চুন লাগানো হয় কেন? (অনুধাবনমূলক)</summary><p>মৌমাছির হুলে এক ধরনের এসিড থাকে, যা জ্বালা-যন্ত্রণা সৃষ্টি করে। চুন একটি ক্ষার। চুন লাগালে এসিডের সাথে বিক্রিয়ায় (প্রশমন) এসিড প্রশমিত হয়ে যায় এবং জ্বালা বন্ধ হয়।</p></details>
+    <details><summary>১৩. রাসায়নিক সাম্যাবস্থা বলতে কী বোঝায়? (জ্ঞানমূলক)</summary><p>উভমুখী বিক্রিয়ায় যখন সম্মুখবর্তী বিক্রিয়ার হার এবং পশ্চাৎমুখী বিক্রিয়ার হার সমান হয়ে যায়, সেই অবস্থাকে রাসায়নিক সাম্যাবস্থা বলে। তখন বিক্রিয়ক ও উৎপাদের ঘনমাত্রা অপরিবর্তিত থাকে।</p></details>
+    <details><summary>১৪. লা-শাতেলিয়ার নীতিটি লেখো। (জ্ঞানমূলক)</summary><p>কোনো বিক্রিয়ার সাম্যাবস্থায় তাপ, চাপ, ঘনমাত্রা ইত্যাদি পরিবর্তন করলে সাম্যের অবস্থান এমনভাবে বদলায় যেন ওই পরিবর্তনের ফল প্রশমিত হয়।</p></details>
+    <details><summary>১৫. বিক্রিয়ার হার কী? (জ্ঞানমূলক)</summary><p>একক সময়ে যে পরিমাণ বিক্রিয়ক উৎপাদে পরিণত হয়, তাকে বিক্রিয়ার হার বলে।</p></details>
+
+    <h3>সৃজনশীল প্রশ্ন (উত্তরসহ)</h3>
+    <details><summary>সৃজনশীল ১: অপু ও সেতুর রান্নার গ্যাস</summary>
+      <p><b>উদ্দীপক:</b> অপু ও সেতু দুজনের বাসায় রান্নায় প্রাকৃতিক গ্যাস ব্যবহার হয়। অপুর বাসায় পাত্রের নিচে কালো দাগ পড়লেও সেতুর বাসায় পাত্রের নিচে কোনো দাগ নেই।</p>
+      <p><b>(ক) একমুখী বিক্রিয়া কাকে বলে? (জ্ঞান)</b><br>যে বিক্রিয়ায় বিক্রিয়ক উৎপাদে পরিণত হয় কিন্তু উৎপাদ আবার বিক্রিয়কে পরিণত হয় না, তাকে একমুখী বিক্রিয়া বলে।</p>
+      <p><b>(খ) রাসায়নিক সাম্যাবস্থা বলতে কী বোঝায়? (অনুধাবন)</b><br>উভমুখী বিক্রিয়ায় সম্মুখবর্তী ও পশ্চাৎমুখী বিক্রিয়ার হার সমান হয়ে গেলে সেই অবস্থাকে রাসায়নিক সাম্যাবস্থা বলে। এই অবস্থায় বিক্রিয়ক ও উৎপাদের ঘনমাত্রা বদলায় না।</p>
+      <p><b>(গ) রান্নার সময় তাদের বাসায় সম্পন্ন বিক্রিয়াটি কোন ধরনের? ব্যাখ্যা করো। (প্রয়োগ)</b><br>প্রাকৃতিক গ্যাসের মূল উপাদান মিথেন (CH<sub>4</sub>)। রান্নার সময় মিথেন বাতাসের অক্সিজেনের সাথে পুড়ে কার্বন ডাই-অক্সাইড ও পানি উৎপন্ন করে এবং তাপ দেয়: CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O + তাপ। এটি একটি <b>দহন বিক্রিয়া</b>। এতে অক্সিজেন ইলেকট্রন গ্রহণ করে আর অন্য মৌল ইলেকট্রন ত্যাগ করে, তাই এটি জারণ-বিজারণ (রেডক্স) বিক্রিয়ার অন্তর্ভুক্ত।</p>
+      <p><b>(ঘ) কোন বাসায় গ্যাসের অপচয় হচ্ছে? যুক্তি দাও। (উচ্চতর দক্ষতা)</b><br>অপুর বাসায়। পাত্রের নিচে কালো দাগ মানে গ্যাস পুরোপুরি পোড়ে না। পর্যাপ্ত অক্সিজেন না পেলে অসম্পূর্ণ দহনে কার্বনের কালো কণা (কালি) তৈরি হয়। ফলে গ্যাস থেকে পুরো তাপ পাওয়া যায় না এবং গ্যাসের অপচয় হয়। সেতুর বাসায় সম্পূর্ণ দহন হচ্ছে, তাই দাগ নেই। <small>(অসম্পূর্ণ দহনের ধারণাটি তুমি যে পাতাগুলো দিয়েছো সেখানে আলাদা করে নেই, এটা সাধারণ ধারণা। শিক্ষকের সাথে মিলিয়ে নিও।)</small></p>
+    </details>
+    <details><summary>সৃজনশীল ২: Pb(NO<sub>3</sub>)<sub>2</sub> + 2KI</summary>
+      <p><b>উদ্দীপক:</b> Pb(NO<sub>3</sub>)<sub>2</sub> + 2KI &rarr; (বিক্রিয়া)। চারটি পাত্রে ০.২ M Pb(NO<sub>3</sub>)<sub>2</sub> এর আয়তন ১, ২, ৩, ৪ mL এবং পানি যথাক্রমে ৪, ৩, ২, ১ mL। প্রতিটিতে ০.৫ M KI এর ১ mL। প্রতি পাত্রের মোট আয়তন ৬ mL। অধঃক্ষেপ হলুদ। [K = 39, I = 127]</p>
+      <p><b>(ক) তাপোৎপাদী বিক্রিয়া কাকে বলে? (জ্ঞান)</b><br>যে রাসায়নিক বিক্রিয়ায় তাপ উৎপন্ন হয়, তাকে তাপোৎপাদী বিক্রিয়া বলে।</p>
+      <p><b>(খ) যোজনী ও জারণ সংখ্যা এক নয় কেন? ব্যাখ্যা করো। (অনুধাবন)</b><br>যোজনী হলো কোনো মৌলের অন্য পরমাণুর সাথে যুক্ত হওয়ার ক্ষমতা। এটা একটি সংখ্যা মাত্র, কোনো চিহ্ন নেই এবং ভগ্নাংশ হয় না। জারণ সংখ্যা হলো ইলেকট্রন ছাড়ার বা নেওয়ার প্রবণতা, এর সাথে ধনাত্মক বা ঋণাত্মক চিহ্ন থাকে, আর এটি শূন্য বা ভগ্নাংশও হতে পারে (যেমন সুপার-অক্সাইডে O এর জারণ সংখ্যা &minus;&frac12;)। উদাহরণ: H<sub>2</sub>O<sub>2</sub> এ অক্সিজেনের যোজনী ২, কিন্তু জারণ সংখ্যা &minus;১।</p>
+      <p><b>(গ) সারণিতে ব্যবহৃত মোট KI এর পরিমাণ কত গ্রাম? (প্রয়োগ)</b><br>KI এর আয়তন ৪ mL = ০.০০৪ L, ঘনমাত্রা ০.৫ M।<br>মোল = ০.৫ &times; ০.০০৪ = ০.০০২ মোল।<br>KI এর মোলার ভর = ৩৯ + ১২৭ = ১৬৬ g/mol।<br>ভর = ০.০০২ &times; ১৬৬ = <b>০.৩৩২ গ্রাম</b>।</p>
+      <p><b>(ঘ) কোন পাত্রের দ্রবণটি অধিক হলুদ হবে? যুক্তিসহ ব্যাখ্যা করো। (উচ্চতর দক্ষতা)</b><br>বিক্রিয়া: Pb(NO<sub>3</sub>)<sub>2</sub> + 2KI &rarr; PbI<sub>2</sub>&darr; (হলুদ) + 2KNO<sub>3</sub>। ১ মোল PbI<sub>2</sub> তৈরিতে ২ মোল KI লাগে।<br>প্রতি পাত্রে KI = ০.৫ &times; ১ = ০.৫ মিলিমোল।<br>১ম পাত্রে Pb(NO<sub>3</sub>)<sub>2</sub> = ০.২ &times; ১ = ০.২ মিলিমোল (এটাই সীমিত), তাই PbI<sub>2</sub> = ০.২ মিলিমোল।<br>২য়, ৩য়, ৪র্থ পাত্রে Pb(NO<sub>3</sub>)<sub>2</sub> = ০.৪, ০.৬, ০.৮ মিলিমোল, যা বেশি। কিন্তু KI মাত্র ০.৫ মিলিমোল, তাই KI সীমিত। এখানে PbI<sub>2</sub> = ০.৫ &divide; ২ = ০.২৫ মিলিমোল, তিন পাত্রেই সমান।<br>মোট আয়তন সব পাত্রে সমান (৬ mL)। অতএব ২য়, ৩য় ও ৪র্থ পাত্রের দ্রবণ সমান হলুদ, এবং ১ম পাত্রের চেয়ে বেশি হলুদ।<br><small>(বইয়ের উত্তরমালায় ভিন্ন উত্তর থাকতে পারে, তাই শিক্ষকের সাথে মিলিয়ে নিও।)</small></p>
+    </details>
+    <details><summary>সৃজনশীল ৩: Na + &frac12;Cl<sub>2</sub> ও Zn + H<sub>2</sub>SO<sub>4</sub></summary>
+      <p><b>উদ্দীপক:</b> Na + &frac12;Cl<sub>2</sub> &rarr; NaCl এবং Zn + H<sub>2</sub>SO<sub>4</sub> &rarr; ZnSO<sub>4</sub> + H<sub>2</sub></p>
+      <p><b>(ক) সমাণুকরণ বিক্রিয়া কাকে বলে? (জ্ঞান)</b><br>দুটি যৌগের আণবিক সংকেত একই কিন্তু গাঠনিক সংকেত আলাদা হলে তাদের সমাণু বলে। একটি যৌগ থেকে তার সমাণু তৈরির প্রক্রিয়াকে সমাণুকরণ বিক্রিয়া বলে।</p>
+      <p><b>(খ) উভমুখী বিক্রিয়া বলতে কী বোঝ? (অনুধাবন)</b><br>যে বিক্রিয়ায় বিক্রিয়ক থেকে উৎপাদ তৈরি হয় এবং উৎপাদ আবার বিক্রিয়কে পরিণত হয়, তাকে উভমুখী বিক্রিয়া বলে। এর সমীকরণে &#8652; চিহ্ন দেওয়া হয়।</p>
+      <p><b>(গ) দ্বিতীয় বিক্রিয়ার উৎপাদ যৌগটিতে সালফারের জারণ সংখ্যা নির্ণয় করো। (প্রয়োগ)</b><br>উৎপাদ যৌগ ZnSO<sub>4</sub>। ধরি S এর জারণ সংখ্যা x। Zn এর জারণ সংখ্যা +২, O এর &minus;২। নিরপেক্ষ যৌগে যোগফল ০:<br>(+২) &times; ১ + x &times; ১ + (&minus;২) &times; ৪ = ০<br>বা ২ + x &minus; ৮ = ০, অর্থাৎ x = <b>+৬</b>।</p>
+      <p><b>(ঘ) উদ্দীপকের প্রথম বিক্রিয়ায় জারণ-বিজারণ যুগপৎ ঘটে, বিশ্লেষণ করো। (উচ্চতর দক্ষতা)</b><br>Na + &frac12;Cl<sub>2</sub> &rarr; NaCl এ Na তার বাইরের স্তরের ১টি ইলেকট্রন ত্যাগ করে Na<sup>+</sup> হয়। এটি জারণ অর্ধবিক্রিয়া: Na &rarr; Na<sup>+</sup> + e<sup>&minus;</sup> (জারণ সংখ্যা ০ থেকে +১)। Cl সেই ইলেকট্রনটি গ্রহণ করে Cl<sup>&minus;</sup> হয়। এটি বিজারণ অর্ধবিক্রিয়া: Cl + e<sup>&minus;</sup> &rarr; Cl<sup>&minus;</sup> (জারণ সংখ্যা ০ থেকে &minus;১)। Cl ইলেকট্রন গ্রহণ না করলে Na ইলেকট্রন ত্যাগ করতে পারত না। অর্থাৎ জারণ ঘটলে সাথে সাথে বিজারণ ঘটে। তাই এই বিক্রিয়ায় জারণ-বিজারণ যুগপৎ ঘটে।</p>
+    </details>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab</footer>
+
+<script>
+var BN='০১২৩৪৫৬৭৮৯';
+function bn(s){return String(s).replace(/[0-9]/g,function(d){return BN[d];});}
+function $(id){return document.getElementById(id);}
+
+/* =============== ল্যাব ১: বিক্রিয়ার ধরন =============== */
+var GEN_ONE='বইয়ে এই বিক্রিয়াটি একমুখী তীর (&rarr;) দিয়ে দেখানো হয়েছে। উৎপাদ আবার বিক্রিয়ক হয়ে ফিরে আসে না।';
+var RX=[
+ {n:'CH₄ দহন',r:['CH₄','2O₂'],p:['CO₂','2H₂O'],full:'CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O + তাপ',dir:'one',heat:'exo',redox:true,type:'দহন বিক্রিয়া (রেডক্স)',e:[0,1],ppt:-1,
+  wDir:'উৎপাদ CO₂ ও H₂O আবার CH₄ ও O₂ হয়ে ফিরে আসে না, তাই একমুখী।',wHeat:'দহন বিক্রিয়ায় সবসময় তাপ উৎপন্ন হয়, তাই এটি তাপোৎপাদী।',wRedox:'C এর জারণ সংখ্যা −৪ থেকে +৪ (জারণ), O এর ০ থেকে −২ (বিজারণ)। জারণ সংখ্যা বদলেছে, তাই রেডক্স।'},
+ {n:'HCl + NaOH',r:['HCl','NaOH'],p:['NaCl','H₂O'],full:'HCl + NaOH &rarr; NaCl + H<sub>2</sub>O + তাপ (ΔH = &minus;57.34 kJ)',dir:'one',heat:'exo',redox:false,type:'প্রশমন বিক্রিয়া (নন-রেডক্স)',e:null,ppt:-1,
+  wDir:GEN_ONE,wHeat:'প্রশমন বিক্রিয়া সবসময় তাপোৎপাদী। তীব্র এসিড ও ক্ষারের ক্ষেত্রে ΔH = −৫৭.৩৪ kJ (ঋণাত্মক)।',wRedox:'H +১, Cl −১, Na +১, O −২। বিক্রিয়ার আগে ও পরে কারো জারণ সংখ্যা বদলায়নি, তাই নন-রেডক্স।'},
+ {n:'NaCl + AgNO₃',r:['NaCl','AgNO₃'],p:['AgCl ↓','NaNO₃'],full:'NaCl + AgNO<sub>3</sub> &rarr; AgCl&darr; + NaNO<sub>3</sub>',dir:'one',heat:null,redox:false,type:'অধঃক্ষেপণ বিক্রিয়া (নন-রেডক্স)',e:null,ppt:0,
+  wDir:'AgCl অদ্রবণীয়, কঠিন হয়ে তলায় জমে যায়। বইয়ে একমুখী তীর (→) আছে।',wRedox:'Na +১, Cl −১, Ag +১, N +৫, O −২। কারো জারণ সংখ্যা বদলায়নি, তাই নন-রেডক্স।'},
+ {n:'Zn + H₂SO₄',r:['Zn','H₂SO₄'],p:['ZnSO₄','H₂ ↑'],full:'Zn + H<sub>2</sub>SO<sub>4</sub> &rarr; ZnSO<sub>4</sub> + H<sub>2</sub>',dir:'one',heat:null,redox:true,type:'প্রতিস্থাপন বিক্রিয়া (রেডক্স)',e:[0,1],ppt:-1,
+  wDir:GEN_ONE,wRedox:'Zn এর জারণ সংখ্যা ০ থেকে +২ (জারণ), H এর +১ থেকে ০ (বিজারণ)। তাই রেডক্স।'},
+ {n:'N₂ + 3H₂ (হেবার)',r:['N₂','3H₂'],p:['2NH₃'],full:'N<sub>2</sub> + 3H<sub>2</sub> &#8652; 2NH<sub>3</sub> + 92 kJ (ΔH = &minus;92 kJ)',dir:'rev',heat:'exo',redox:true,type:'সংযোজন (সংশ্লেষণ) বিক্রিয়া (রেডক্স)',e:[1,0],ppt:-1,
+  wDir:'NH₃ ভেঙে আবার N₂ ও H₂ তৈরি হয়, তাই উভমুখী (⇌)।',wHeat:'বইয়ে ΔH = −৯২ kJ দেওয়া আছে। ঋণাত্মক মান মানে তাপ উৎপন্ন হয়, তাই তাপোৎপাদী।',wRedox:'N এর জারণ সংখ্যা ০ থেকে −৩, H এর ০ থেকে +১। জারণ সংখ্যা বদলেছে, তাই রেডক্স।'},
+ {n:'N₂ + O₂',r:['N₂','O₂'],p:['2NO'],full:'N<sub>2</sub> + O<sub>2</sub> + 180 kJ &#8652; 2NO (ΔH = +180 kJ)',dir:'rev',heat:'endo',redox:true,type:'সংযোজন বিক্রিয়া (রেডক্স)',e:[0,1],ppt:-1,
+  wDir:'NO ভেঙে আবার N₂ ও O₂ হতে পারে। বইয়ে ⇌ দেখানো হয়েছে, তাই উভমুখী।',wHeat:'বিক্রিয়ায় ১৮০ kJ তাপ শোষিত হয় (ΔH = +১৮০ kJ), তাই তাপহারী।',wRedox:'N এর জারণ সংখ্যা ০ থেকে +২, O এর ০ থেকে −২। তাই রেডক্স।'},
+ {n:'2FeCl₂ + Cl₂',r:['2FeCl₂','Cl₂'],p:['2FeCl₃'],full:'2FeCl<sub>2</sub> + Cl<sub>2</sub> &rarr; 2FeCl<sub>3</sub>',dir:'one',heat:null,redox:true,type:'সংযোজন বিক্রিয়া (রেডক্স)',e:[0,1],ppt:-1,
+  wDir:GEN_ONE,wRedox:'Fe এর জারণ সংখ্যা +২ থেকে +৩ (জারণ), Cl এর ০ থেকে −১ (বিজারণ)। তাই রেডক্স।'},
+ {n:'Na + ½Cl₂',r:['Na','½Cl₂'],p:['NaCl'],full:'Na + &frac12;Cl<sub>2</sub> &rarr; NaCl',dir:'one',heat:null,redox:true,type:'সংযোজন বিক্রিয়া (রেডক্স)',e:[0,1],ppt:-1,
+  wDir:GEN_ONE,wRedox:'Na এর জারণ সংখ্যা ০ থেকে +১ (জারণ), Cl এর ০ থেকে −১ (বিজারণ)। তাই রেডক্স।'},
+ {n:'পানির তড়িৎবিশ্লেষণ',r:['2H₂O'],p:['2H₂','O₂'],full:'2H<sub>2</sub>O &rarr; 2H<sub>2</sub> + O<sub>2</sub> (তড়িৎবিশ্লেষণে)',dir:'one',heat:null,redox:true,type:'বিয়োজন বিক্রিয়া (রেডক্স)',e:null,ppt:-1,
+  wDir:GEN_ONE,wRedox:'H এর জারণ সংখ্যা +১ থেকে ০ (বিজারণ), O এর −২ থেকে ০ (জারণ)। তাই রেডক্স।'},
+ {n:'Na₂SO₄ + BaCl₂',r:['Na₂SO₄','BaCl₂'],p:['BaSO₄ ↓','2NaCl'],full:'Na<sub>2</sub>SO<sub>4</sub> + BaCl<sub>2</sub> &rarr; BaSO<sub>4</sub>&darr; + 2NaCl',dir:'one',heat:null,redox:false,type:'অধঃক্ষেপণ বিক্রিয়া (নন-রেডক্স)',e:null,ppt:0,
+  wDir:'BaSO₄ অদ্রবণীয়, অধঃক্ষেপ হয়ে জমে যায়। বইয়ে একমুখী তীর (→) আছে।',wRedox:'Na +১, S +৬, O −২, Ba +২, Cl −১। কারো জারণ সংখ্যা বদলায়নি, তাই নন-রেডক্স।'},
+ {n:'PCl₅ (তাপে)',r:['PCl₅'],p:['PCl₃','Cl₂'],full:'PCl<sub>5</sub> &rarr; PCl<sub>3</sub> + Cl<sub>2</sub> (তাপে)',dir:'one',heat:null,redox:true,type:'বিয়োজন বিক্রিয়া (রেডক্স)',e:null,ppt:-1,
+  wDir:GEN_ONE,wRedox:'P এর জারণ সংখ্যা +৫ থেকে +৩ (বিজারণ), Cl এর −১ থেকে ০ (জারণ)। তাই রেডক্স।'}
+];
+var curRX=null, ansCount=0, needQ=0, rightFirst=0;
+function buildList(){
+  var box=$('rxlist');
+  RX.forEach(function(R,i){ var b=document.createElement('button'); b.className='btn alt'; b.textContent=R.n; b.onclick=function(){ pickRX(i); }; box.appendChild(b); });
+}
+function renderEq(R, arrowTxt){
+  var rr=$('rxreac'); rr.innerHTML='';
+  R.r.forEach(function(t,k){ var s=document.createElement('span'); s.className='tok'; s.id='rt'+k; s.textContent=t; rr.appendChild(s); if(k<R.r.length-1){ var pl=document.createElement('span'); pl.textContent='+'; pl.style.fontWeight='700'; rr.appendChild(pl); } });
+  var pp=$('rxprod'); pp.innerHTML=''; pp.classList.remove('show');
+  R.p.forEach(function(t,k){ var s=document.createElement('span'); s.className='tok p'; s.id='pt'+k; s.textContent=t; pp.appendChild(s); if(k<R.p.length-1){ var pl=document.createElement('span'); pl.textContent='+'; pl.style.fontWeight='700'; pp.appendChild(pl); } });
+  var ar=$('rxarr'); ar.className='rxarr'; ar.innerHTML=arrowTxt;
+}
+function pickRX(i){
+  var R=RX[i]; curRX=R; ansCount=0; rightFirst=0;
+  var st=$('rxstage'); st.className='rxstage'; $('edot').style.opacity=0;
+  renderEq(R,'?');
+  $('rxfull').style.display='none'; $('rxsay').style.display='none'; $('rxgo').disabled=true;
+  document.querySelectorAll('#rxlist button').forEach(function(b,k){ b.className='btn'+(k===i?'':' alt'); });
+  var Q=[{k:'dir',q:'১. দিক: এই বিক্রিয়াটি একমুখী নাকি উভমুখী?',o:[['one','একমুখী (→)'],['rev','উভমুখী (⇌)']],right:R.dir,why:R.wDir}];
+  if(R.heat) Q.push({k:'heat',q:'২. তাপ: এটি তাপোৎপাদী নাকি তাপহারী?',o:[['exo','তাপোৎপাদী'],['endo','তাপহারী']],right:R.heat,why:R.wHeat});
+  Q.push({k:'redox',q:(R.heat?'৩':'২')+'. ইলেকট্রন স্থানান্তর: রেডক্স নাকি নন-রেডক্স?',o:[['y','রেডক্স'],['n','নন-রেডক্স']],right:R.redox?'y':'n',why:R.wRedox});
+  needQ=Q.length;
+  var qb=$('rxq'); qb.innerHTML='';
+  Q.forEach(function(item,qi){
+    var d=document.createElement('div'); d.className='qcard';
+    var h='<p>'+item.q+'</p>';
+    item.o.forEach(function(op){ h+='<button class="opt" data-q="'+qi+'" data-v="'+op[0]+'">'+op[1]+'</button>'; });
+    h+='<div class="why" id="why'+qi+'"></div>';
+    d.innerHTML=h; qb.appendChild(d);
+    d.addEventListener('click',function(ev){
+      var b=ev.target.closest('.opt'); if(!b||d.getAttribute('data-done')) return;
+      d.setAttribute('data-done','1');
+      var ok=(b.getAttribute('data-v')===item.right);
+      d.querySelectorAll('.opt').forEach(function(x){ if(x.getAttribute('data-v')===item.right) x.classList.add('ok'); });
+      if(!ok) b.classList.add('no'); else rightFirst++;
+      var w=$('why'+qi); w.style.display='block'; w.innerHTML=(ok?'✅ ঠিক! ':'❌ সঠিক উত্তর আলাদা। ')+item.why;
+      ansCount++;
+      if(ansCount===needQ){ $('rxgo').disabled=false; }
+    });
+  });
+}
+$('rxgo').onclick=function(){
+  var R=curRX; if(!R) return; this.disabled=true;
+  var st=$('rxstage'); var reacs=document.querySelectorAll('#rxreac .tok'); reacs.forEach(function(t){ t.classList.add('pulse'); });
+  var delay=900;
+  if(R.e){
+    var a=$('rt'+R.e[0]).getBoundingClientRect(), b=$('rt'+R.e[1]).getBoundingClientRect(), s=st.getBoundingClientRect(), dot=$('edot');
+    dot.style.transition='none'; dot.style.transform='translate('+(a.left-s.left+a.width/2-7)+'px,'+(a.top-s.top+a.height/2-7)+'px)'; dot.style.opacity=1;
+    setTimeout(function(){ dot.style.transition='transform 1.1s ease-in-out,opacity .3s'; dot.style.transform='translate('+(b.left-s.left+b.width/2-7)+'px,'+(b.top-s.top+b.height/2-7)+'px)'; },60);
+    delay=1500;
+  }
+  setTimeout(function(){
+    reacs.forEach(function(t){ t.classList.remove('pulse'); t.classList.add('dim'); });
+    $('edot').style.opacity=0;
+    $('rxprod').classList.add('show');
+    var ar=$('rxarr'); ar.innerHTML=(R.dir==='rev')?'&#8652;':'&rarr;'; if(R.dir==='rev') ar.classList.add('flip');
+    if(R.heat==='exo') st.classList.add('exo'); if(R.heat==='endo') st.classList.add('endo');
+    if(R.ppt>=0) $('pt'+R.ppt).classList.add('ppt');
+    var f=$('rxfull'); f.style.display='block'; f.innerHTML=R.full;
+    var say=$('rxsay'); say.style.display='block';
+    var msg='<b>ধরন:</b> '+R.type+'। ';
+    msg+= (R.dir==='rev'?'উভমুখী':'একমুখী');
+    if(R.heat) msg+=', '+(R.heat==='exo'?'তাপোৎপাদী (তাপ ছড়াচ্ছে 🔥)':'তাপহারী (তাপ শোষিত হচ্ছে ❄️)');
+    msg+=', '+(R.redox?'রেডক্স (ইলেকট্রনের আদান-প্রদান ঘটেছে ⚡)':'নন-রেডক্স (ইলেকট্রনের আদান-প্রদান নেই)')+'।';
+    if(R.ppt>=0) msg+=' সাদা/কঠিন অধঃক্ষেপ নিচে জমছে।';
+    msg+='<br>প্রথমবারেই ঠিক উত্তর: <b>'+bn(rightFirst)+' / '+bn(needQ)+'</b>';
+    say.innerHTML=msg;
+  }, delay);
+};
+buildList(); pickRX(0);
+
+/* =============== ল্যাব ২ক: ইলেকট্রন স্থানান্তর =============== */
+var clEl=[];
+function drawCl(full){
+  var g=$('clel'); g.innerHTML=''; var NS='http://www.w3.org/2000/svg';
+  for(var k=0;k<8;k++){
+    if(k===4 && !full) continue;
+    var ang=k*Math.PI/4, c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',420+58*Math.cos(ang)); c.setAttribute('cy',140+58*Math.sin(ang)); c.setAttribute('r',6); c.setAttribute('fill','#2b6cb0'); g.appendChild(c);
+  }
+}
+var etRun=false;
+function resetE(){
+  etRun=false; drawCl(false);
+  $('nel').setAttribute('cx',198); $('nel').setAttribute('cy',140); $('nel').style.display=''; $('nring').style.display='';
+  $('slot').style.display=''; $('nsym').textContent='Na'; $('csym').textContent='Cl';
+  $('nox').textContent='জারণ সংখ্যা: ০'; $('cox').textContent='জারণ সংখ্যা: ০'; $('nlbl').textContent=''; $('clbl').textContent='';
+  $('esay').innerHTML='লাল ইলেকট্রনটা Na-এর বাইরের স্তরে একা আছে। বাটন চাপলে সেটা Cl-এর খালি জায়গায় যাবে।';
+  $('halfeq').style.display='none'; $('etrans').disabled=false;
+}
+$('etrans').onclick=function(){
+  if(etRun) return; etRun=true; this.disabled=true;
+  var t0=null, x0=198, x1=362;
+  function step(ts){
+    if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1800), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    $('nel').setAttribute('cx',x0+(x1-x0)*e);
+    if(k<1) requestAnimationFrame(step); else done();
+  }
+  requestAnimationFrame(step);
+  function done(){
+    $('nel').style.display='none'; $('slot').style.display='none'; drawCl(true); $('nring').style.display='none';
+    $('nsym').innerHTML='Na'; $('csym').textContent='Cl';
+    $('nox').textContent='জারণ সংখ্যা: ০ → +১'; $('cox').textContent='জারণ সংখ্যা: ০ → −১';
+    $('nlbl').textContent='Na⁺ (জারিত, বিজারক)'; $('clbl').textContent='Cl⁻ (বিজারিত, জারক)';
+    $('esay').innerHTML='Na ইলেকট্রন <b>ত্যাগ</b> করলো, তাই Na <b>জারিত</b> হলো (জারণ সংখ্যা বাড়লো, সে <b>বিজারক</b>)। Cl ইলেকট্রন <b>গ্রহণ</b> করলো, তাই Cl <b>বিজারিত</b> হলো (জারণ সংখ্যা কমলো, সে <b>জারক</b>)। দুটো একসাথে ঘটলো, তাই এটা <b>জারণ-বিজারণ (রেডক্স)</b>।';
+    var h=$('halfeq'); h.style.display='block'; h.innerHTML='জারণ অর্ধবিক্রিয়া: Na &rarr; Na<sup>+</sup> + e<sup>&minus;</sup><br>বিজারণ অর্ধবিক্রিয়া: Cl + e<sup>&minus;</sup> &rarr; Cl<sup>&minus;</sup><br>মোট: Na + Cl &rarr; Na<sup>+</sup> + Cl<sup>&minus;</sup> &equiv; NaCl';
+    etRun=false;
+  }
+};
+$('ereset').onclick=resetE; resetE();
+
+/* =============== ল্যাব ২খ: জারণ নাকি বিজারণ =============== */
+var HALF=[
+ {h:'Na &rarr; Na<sup>+</sup> + e<sup>&minus;</sup>',a:'ox',w:'Na: ০ থেকে +১। ইলেকট্রন ত্যাগ, ধনাত্মক চার্জ বাড়লো, তাই জারণ।'},
+ {h:'Fe<sup>2+</sup> &rarr; Fe<sup>3+</sup> + e<sup>&minus;</sup>',a:'ox',w:'Fe: +২ থেকে +৩। ইলেকট্রন ত্যাগ, ধনাত্মক চার্জ বাড়লো, তাই জারণ।'},
+ {h:'Cl + e<sup>&minus;</sup> &rarr; Cl<sup>&minus;</sup>',a:'red',w:'Cl: ০ থেকে −১। ইলেকট্রন গ্রহণ, ঋণাত্মক চার্জ বাড়লো, তাই বিজারণ।'},
+ {h:'Cu<sup>2+</sup> + e<sup>&minus;</sup> &rarr; Cu<sup>+</sup>',a:'red',w:'Cu: +২ থেকে +১। ইলেকট্রন গ্রহণ, ধনাত্মক চার্জ কমলো, তাই বিজারণ।'},
+ {h:'Mg &rarr; Mg<sup>2+</sup> + 2e<sup>&minus;</sup>',a:'ox',w:'Mg: ০ থেকে +২। দুটি ইলেকট্রন ত্যাগ, তাই জারণ।'},
+ {h:'Fe<sup>3+</sup> + e<sup>&minus;</sup> &rarr; Fe<sup>2+</sup>',a:'red',w:'Fe: +৩ থেকে +২। ইলেকট্রন গ্রহণ, ধনাত্মক চার্জ কমলো, তাই বিজারণ।'},
+ {h:'O + 2e<sup>&minus;</sup> &rarr; O<sup>2&minus;</sup>',a:'red',w:'O: ০ থেকে −২। দুটি ইলেকট্রন গ্রহণ, তাই বিজারণ।'},
+ {h:'Al &rarr; Al<sup>3+</sup> + 3e<sup>&minus;</sup>',a:'ox',w:'Al: ০ থেকে +৩। তিনটি ইলেকট্রন ত্যাগ, তাই জারণ।'}
+];
+var hcur=0, hdone=false;
+function newHalf(){ var n; do{ n=Math.floor(Math.random()*HALF.length); }while(n===hcur&&HALF.length>1); hcur=n; hdone=false; $('hq').innerHTML=HALF[n].h; $('hfb').textContent=''; }
+function ansHalf(v){ if(hdone) return; hdone=true; var H=HALF[hcur], f=$('hfb'); if(v===H.a){ f.style.color='#1d7a6f'; f.textContent='✅ ঠিক! '+H.w; } else { f.style.color='#b23a22'; f.textContent='❌ ভুল। '+H.w; } }
+$('hox').onclick=function(){ ansHalf('ox'); }; $('hred').onclick=function(){ ansHalf('red'); }; $('hnext').onclick=newHalf; newHalf();
+
+/* =============== ল্যাব ২গ: জারণ সংখ্যা ক্যালকুলেটর =============== */
+var CALC=[
+ {f:'KMnO<sub>4</sub>',el:'Mn',n:1,charge:0,known:[['K',1,1,'ক্ষার ধাতু, +১'],['O',-2,4,'অক্সিজেন সাধারণত −২']]},
+ {f:'H<sub>2</sub>SO<sub>4</sub>',el:'S',n:1,charge:0,known:[['H',1,2,'হাইড্রোজেন সাধারণত +১'],['O',-2,4,'অক্সিজেন সাধারণত −২']]},
+ {f:'CaCO<sub>3</sub>',el:'C',n:1,charge:0,known:[['Ca',2,1,'মৃৎক্ষার ধাতু, +২'],['O',-2,3,'অক্সিজেন সাধারণত −২']]},
+ {f:'FeCl<sub>3</sub>',el:'Fe',n:1,charge:0,known:[['Cl',-1,3,'ধাতব হ্যালাইডে হ্যালোজেন −১']]},
+ {f:'HNO<sub>3</sub>',el:'N',n:1,charge:0,known:[['H',1,1,'হাইড্রোজেন সাধারণত +১'],['O',-2,3,'অক্সিজেন সাধারণত −২']]},
+ {f:'SO<sub>4</sub><sup>2&minus;</sup>',el:'S',n:1,charge:-2,known:[['O',-2,4,'অক্সিজেন সাধারণত −২']]},
+ {f:'NH<sub>4</sub><sup>+</sup>',el:'N',n:1,charge:1,known:[['H',1,4,'হাইড্রোজেন সাধারণত +১']]},
+ {f:'H<sub>2</sub>O<sub>2</sub>',el:'O',n:2,charge:0,known:[['H',1,2,'হাইড্রোজেন সাধারণত +১']],note:'এটি পার-অক্সাইড, তাই O এর জারণ সংখ্যা −১ হওয়ার কথা'}
+];
+var ccur=0;
+function sgn(v){ return (v>0?'+':(v<0?'−':''))+bn(Math.abs(v)); }
+function ansOf(C){ var s=0; C.known.forEach(function(k){ s+=k[1]*k[2]; }); return (C.charge-s)/C.n; }
+function pickCalc(i){
+  ccur=i; var C=CALC[i];
+  $('cfor').innerHTML=C.f+' &nbsp;&rarr;&nbsp; <b>'+C.el+'</b> এর জারণ সংখ্যা কত?';
+  $('cq').innerHTML=C.el+' এর জারণ সংখ্যা'; $('cin').value=''; $('cfb').textContent=''; $('csteps').innerHTML='';
+  document.querySelectorAll('#cchips button').forEach(function(b,k){ b.className='btn'+(k===i?'':' alt'); b.style.padding='5px 10px'; });
+}
+CALC.forEach(function(C,i){ var b=document.createElement('button'); b.className='btn alt'; b.style.padding='5px 10px'; b.innerHTML=C.f; b.onclick=function(){ pickCalc(i); }; $('cchips').appendChild(b); });
+$('cchk').onclick=function(){
+  var C=CALC[ccur], v=parseFloat($('cin').value), f=$('cfb');
+  if(isNaN(v)){ f.style.color='#5b6770'; f.textContent='আগে একটা সংখ্যা লেখো (যেমন +5 বা -2)।'; return; }
+  if(v===ansOf(C)){ f.style.color='#1d7a6f'; f.textContent='🎉 একদম ঠিক! '+C.el+' এর জারণ সংখ্যা '+sgn(ansOf(C))+'।'; }
+  else { f.style.color='#b23a22'; f.textContent='এখনো মেলেনি। "ধাপে ধাপে দেখাও" চেপে নিয়মটা দেখে নাও, তারপর আবার চেষ্টা করো।'; }
+};
+$('cshow').onclick=function(){
+  var C=CALC[ccur], ol=$('csteps'); ol.innerHTML='';
+  var terms=C.known.map(function(k){ return '('+sgn(k[1])+') × '+bn(k[2]); });
+  terms.push('x × '+bn(C.n));
+  var lhs=terms.join(' + ');
+  var rhs=(C.charge===0)?'০':sgn(C.charge);
+  var kn=C.known.reduce(function(a,k){ return a+k[1]*k[2]; },0);
+  var items=[
+    '<b>ধাপ ১:</b> ধরি, '+C.el+' এর জারণ সংখ্যা <b>x</b>।',
+    '<b>ধাপ ২:</b> জানা মান: '+C.known.map(function(k){ return k[0]+' = '+sgn(k[1])+' ('+k[3]+')'; }).join('; ')+'।'+(C.note?' ('+C.note+')':''),
+    '<b>ধাপ ৩:</b> সব জারণ সংখ্যা পরমাণু সংখ্যা দিয়ে গুণ করে যোগ করি। '+(C.charge===0?'যোগফল ০ (নিরপেক্ষ অণু):':'যোগফল = আয়নের চার্জ ('+sgn(C.charge)+'):')+'<br>'+lhs+' = '+rhs,
+    '<b>ধাপ ৪:</b> '+(C.n>1?bn(C.n)+'x ':'x ')+'= '+rhs+' − ('+sgn(kn)+') = '+sgn(C.charge-kn)+(C.n>1?'<br>অতএব x = '+sgn(ansOf(C))+'।':'<br>অতএব x = <b>'+sgn(ansOf(C))+'</b>।')
+  ];
+  items.forEach(function(h,i){ var li=document.createElement('li'); li.innerHTML=h; ol.appendChild(li); setTimeout(function(){ li.classList.add('show'); },200+i*800); });
+};
+pickCalc(0);
+
+
+/* =============== ল্যাব ৩ক: অধঃক্ষেপণ =============== */
+var PPR=[
+ {n:'NaCl + AgNO₃',eq:'NaCl(aq) + AgNO<sub>3</sub>(aq) &rarr; AgCl(s)&darr; + NaNO<sub>3</sub>(aq)',liq:'#e3f1f8',ppcol:'#ffffff',ppn:'AgCl (সাদা)',
+  tube:[{k:'Na',l:'Na⁺',c:'#e9a23b',spec:true,n:12},{k:'Cl',l:'Cl⁻',c:'#2a9d8f',n:12,role:'a'}],
+  drop:[{k:'Ag',l:'Ag⁺',c:'#6c7a89',n:3,role:'b'},{k:'NO3',l:'NO₃',c:'#8e44ad',spec:true,n:3}],kb:1,
+  done:'AgCl পানিতে অদ্রবণীয়, তাই Ag<sup>+</sup> আর Cl<sup>&minus;</sup> জোড়া লেগে কঠিন <b>সাদা AgCl অধঃক্ষেপ</b> হয়ে তলায় জমলো। Na<sup>+</sup> ও NO<sub>3</sub><sup>&minus;</sup> দ্রবণেই রইলো, কারণ NaNO<sub>3</sub> পানিতে দ্রবণীয়।'},
+ {n:'Na₂SO₄ + BaCl₂',eq:'Na<sub>2</sub>SO<sub>4</sub>(aq) + BaCl<sub>2</sub>(aq) &rarr; BaSO<sub>4</sub>(s)&darr; + 2NaCl(aq)',liq:'#e3f1f8',ppcol:'#ffffff',ppn:'BaSO₄ (সাদা)',
+  tube:[{k:'Na',l:'Na⁺',c:'#e9a23b',spec:true,n:16},{k:'SO4',l:'SO₄',c:'#c0392b',n:8,role:'a'}],
+  drop:[{k:'Ba',l:'Ba²⁺',c:'#34495e',n:2,role:'b'},{k:'Cl',l:'Cl⁻',c:'#2a9d8f',spec:true,n:4}],kb:1,
+  done:'BaSO<sub>4</sub> অদ্রবণীয়, তাই Ba<sup>2+</sup> আর SO<sub>4</sub><sup>2&minus;</sup> মিলে <b>সাদা BaSO<sub>4</sub> অধঃক্ষেপ</b> হয়ে তলায় জমলো। Na<sup>+</sup> ও Cl<sup>&minus;</sup> দ্রবণেই রইলো (NaCl দ্রবণীয়)।'},
+ {n:'FeSO₄ + NaOH',eq:'FeSO<sub>4</sub>(aq) + 2NaOH(aq) &rarr; Fe(OH)<sub>2</sub>(s)&darr; + Na<sub>2</sub>SO<sub>4</sub>(aq)',liq:'#e6efc4',ppcol:'#5aa84a',ppn:'Fe(OH)₂ (সবুজ)',
+  tube:[{k:'SO4',l:'SO₄',c:'#c0392b',spec:true,n:6},{k:'Fe',l:'Fe²⁺',c:'#2e8b57',n:6,role:'a'}],
+  drop:[{k:'OH',l:'OH⁻',c:'#2b6cb0',n:3,role:'b'},{k:'Na',l:'Na⁺',c:'#e9a23b',spec:true,n:3}],kb:2,
+  done:'Fe<sup>2+</sup> আর OH<sup>&minus;</sup> মিলে অদ্রবণীয় <b>সবুজ Fe(OH)<sub>2</sub> অধঃক্ষেপ</b> তৈরি হলো এবং ধীরে ধীরে নিচে জমলো। Na<sup>+</sup> ও SO<sub>4</sub><sup>2&minus;</sup> দ্রবণেই রইলো (Na<sub>2</sub>SO<sub>4</sub> দ্রবণীয়)।'}
+];
+var ppc=$('ppcv'), ppx=ppc.getContext('2d');
+var PP={cur:0,ions:[],ppts:[],drops:[],heights:{},dropN:0,fin:false,timer:null};
+var TB={x1:100,x2:200,top:36,liq:118,cy:262,r:50};
+function tubePath(c){ c.beginPath(); c.moveTo(TB.x1,TB.top); c.lineTo(TB.x1,TB.cy); c.arc(150,TB.cy,TB.r,Math.PI,0,true); c.lineTo(TB.x2,TB.top); }
+function botY(x){ var d=Math.abs(x-150); return TB.cy+Math.sqrt(Math.max(0,TB.r*TB.r-d*d)); }
+function mkIon(def,x,y){ return {k:def.k,l:def.l,c:def.c,spec:!!def.spec,role:def.role||'s',x:x,y:y,vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5}; }
+function ppReset(i){
+  if(PP.timer){ clearTimeout(PP.timer); PP.timer=null; }
+  PP.cur=i; var R=PPR[i]; PP.ions=[]; PP.ppts=[]; PP.drops=[]; PP.heights={}; PP.dropN=0; PP.fin=false;
+  R.tube.forEach(function(d){ for(var k=0;k<d.n;k++){ PP.ions.push(mkIon(d,110+Math.random()*80,TB.liq+14+Math.random()*130)); } });
+  $('ppeq').innerHTML=R.eq; $('ppdrop').disabled=false; $('ppall').disabled=false;
+  $('ppsay').innerHTML='<b>টেস্টটিউবে আছে:</b> '+R.tube.map(function(d){return d.l;}).join(', ')+' আয়ন। ড্রপারে আছে: '+R.drop.map(function(d){return d.l;}).join(', ')+'। ফোঁটা যোগ করো (মোট ৪ ফোঁটা লাগবে)।';
+  var lg=''; R.tube.concat(R.drop).forEach(function(d){ lg+='<span><i style="background:'+d.c+'"></i>'+d.l+(d.spec?' (দর্শক)':'')+'</span>'; });
+  lg+='<span><i style="background:'+R.ppcol+';border:1px solid #8a96a3;border-radius:2px"></i>'+R.ppn+' অধঃক্ষেপ</span>';
+  $('pplegend').innerHTML=lg;
+  document.querySelectorAll('#pplist button').forEach(function(b,k){ b.className='btn'+(k===i?'':' alt'); });
+}
+function ppAddDrop(){
+  if(PP.dropN>=4) return; PP.dropN++;
+  PP.drops.push({y:20,col:'#c9d6df'});
+  if(PP.dropN>=4){ $('ppdrop').disabled=true; $('ppall').disabled=true; }
+}
+function spawnDropIons(){
+  var R=PPR[PP.cur];
+  R.drop.forEach(function(d){ for(var k=0;k<d.n;k++){ PP.ions.push(mkIon(d,125+Math.random()*50,TB.liq+8+Math.random()*10)); } });
+}
+function ppStep(){
+  var R=PPR[PP.cur], i,j;
+  // ফোঁটা পড়া
+  for(i=PP.drops.length-1;i>=0;i--){ var d=PP.drops[i]; d.y+=6; if(d.y>=TB.liq){ PP.drops.splice(i,1); spawnDropIons(); } }
+  // আয়নের চলাচল
+  var aIons=PP.ions.filter(function(q){return q.role==='a';});
+  PP.ions.forEach(function(q){
+    q.vx+=(Math.random()-.5)*0.35; q.vy+=(Math.random()-.5)*0.35;
+    if(q.role==='b' && aIons.length){
+      var best=null,bd=1e9; aIons.forEach(function(a){ var dd=Math.hypot(a.x-q.x,a.y-q.y); if(dd<bd){bd=dd;best=a;} });
+      if(best && bd>0){ q.vx+=(best.x-q.x)/bd*0.12; q.vy+=(best.y-q.y)/bd*0.12; }
+    }
+    var sp=Math.hypot(q.vx,q.vy); if(sp>1.6){ q.vx*=1.6/sp; q.vy*=1.6/sp; }
+    q.x+=q.vx; q.y+=q.vy;
+    var minY=TB.liq+10, maxY=TB.cy+TB.r-12, hw=44;
+    if(q.y>TB.cy){ hw=Math.sqrt(Math.max(1,TB.r*TB.r-(q.y-TB.cy)*(q.y-TB.cy)))-10; }
+    if(q.y<minY){ q.y=minY; q.vy=Math.abs(q.vy); } if(q.y>maxY){ q.y=maxY; q.vy=-Math.abs(q.vy); }
+    if(q.x<150-hw){ q.x=150-hw; q.vx=Math.abs(q.vx); } if(q.x>150+hw){ q.x=150+hw; q.vx=-Math.abs(q.vx); }
+  });
+  // বিক্রিয়া: b আয়ন a আয়নের কাছে এলে
+  for(i=0;i<PP.ions.length;i++){
+    var b=PP.ions[i]; if(b.role!=='b') continue;
+    for(j=0;j<PP.ions.length;j++){
+      var a=PP.ions[j]; if(a.role!=='a') continue;
+      if(Math.hypot(a.x-b.x,a.y-b.y)<13){
+        var need=R.kb, bs=[b];
+        if(need>1){ PP.ions.forEach(function(o){ if(o!==b && o.role==='b' && bs.length<need && Math.hypot(o.x-a.x,o.y-a.y)<60) bs.push(o); }); }
+        if(bs.length>=need){
+          PP.ppts.push({x:a.x,y:a.y,vy:0,set:false});
+          PP.ions=PP.ions.filter(function(o){ return o!==a && bs.indexOf(o)<0; });
+          i=-1; break;
+        }
+      }
+    }
+  }
+  // অধঃক্ষেপ পড়া
+  PP.ppts.forEach(function(p){
+    if(p.set) return; p.vy=Math.min(1.8,p.vy+0.08); p.y+=p.vy;
+    var bin=Math.floor((p.x-TB.x1)/8), fl=botY(p.x)-6-(PP.heights[bin]||0);
+    if(p.y>=fl){ p.y=fl; p.set=true; PP.heights[bin]=(PP.heights[bin]||0)+6; }
+  });
+  // শেষ
+  if(!PP.fin && PP.dropN>=4 && PP.drops.length===0){
+    var left=PP.ions.filter(function(q){return q.role==='a';}).length, mov=PP.ppts.filter(function(p){return !p.set;}).length;
+    if(left===0 && mov===0){ PP.fin=true; $('ppsay').innerHTML='✅ '+R.done; }
+  }
+}
+function ppDraw(){
+  var c=ppx, R=PPR[PP.cur]; c.clearRect(0,0,300,330);
+  c.save(); tubePath(c); c.clip(); c.fillStyle=R.liq; c.fillRect(0,TB.liq,300,260);
+  PP.ppts.forEach(function(p){ c.fillStyle=R.ppcol; c.strokeStyle='#8a96a3'; c.lineWidth=1; c.fillRect(p.x-3,p.y-3,7,7); c.strokeRect(p.x-3,p.y-3,7,7); });
+  if($('ppion').checked){
+    var sp=$('ppspec').checked;
+    PP.ions.forEach(function(q){
+      c.beginPath(); c.arc(q.x,q.y,8,0,6.283); c.fillStyle=q.c; c.fill();
+      if(sp && q.spec){ c.beginPath(); c.arc(q.x,q.y,11,0,6.283); c.strokeStyle='#e9a23b'; c.lineWidth=2; c.setLineDash([3,3]); c.stroke(); c.setLineDash([]); }
+      c.fillStyle='#fff'; c.font='bold 7px Arial'; c.textAlign='center'; c.fillText(q.l.replace('²⁺','').replace('⁺','').replace('⁻',''),q.x,q.y+2.5);
+    });
+  }
+  c.restore();
+  tubePath(c); c.strokeStyle='#1f3a5f'; c.lineWidth=4; c.stroke();
+  c.fillStyle='#eaf6fb'; c.fillRect(TB.x1-6,TB.top-6,TB.x2-TB.x1+12,6); c.strokeStyle='#1f3a5f'; c.lineWidth=2; c.strokeRect(TB.x1-6,TB.top-6,TB.x2-TB.x1+12,6);
+  PP.drops.forEach(function(d){ c.beginPath(); c.arc(150,d.y,5,0,6.283); c.fillStyle='#bfe3f7'; c.strokeStyle='#1f3a5f'; c.lineWidth=1; c.fill(); c.stroke(); });
+  c.fillStyle='#e76f51'; c.fillRect(140,0,20,12); c.fillStyle='#eaf6fb'; c.fillRect(145,12,10,14); c.strokeStyle='#1f3a5f'; c.strokeRect(145,12,10,14);
+}
+function ppLoop(){ ppStep(); ppDraw(); requestAnimationFrame(ppLoop); }
+PPR.forEach(function(R,i){ var b=document.createElement('button'); b.className='btn alt'; b.textContent=R.n; b.onclick=function(){ ppReset(i); }; $('pplist').appendChild(b); });
+$('ppdrop').onclick=ppAddDrop;
+$('ppall').onclick=function(){
+  $('ppall').disabled=true; $('ppdrop').disabled=true;
+  (function go(){ if(PP.dropN<4){ ppAddDrop(); PP.timer=setTimeout(go,1100); } })();
+};
+$('ppreset').onclick=function(){ ppReset(PP.cur); };
+ppReset(0); ppLoop();
+
+/* =============== ল্যাব ৩খ: প্রশমন (লিটমাস) =============== */
+var NB={d:0,busy:false};
+function nUpdate(){
+  var d=NB.d, col='#2f5fd0', msg;
+  if(d>=10) col='#d62828'; else if(d>=8) col='#6a5acd';
+  $('nlit').setAttribute('fill',col);
+  var t=25+0.4*Math.min(d,10); $('ntemp').textContent=bn(t.toFixed(1))+'°C';
+  var h=58+Math.min(d,10)*9; $('nthm').setAttribute('height',h); $('nthm').setAttribute('y',248-h);
+  $('nliq').setAttribute('y',176-Math.min(d,14)*1.2); $('nliq').setAttribute('height',96+Math.min(d,14)*1.2);
+  $('ncount').textContent='HCl এর ফোঁটা: '+bn(d);
+  if(d===0) msg='ফোঁটা ঢালো আর লিটমাসের রং দেখো।';
+  else if(d<8) msg='লিটমাস এখনো <b>নীল</b>। NaOH (ক্ষার) এখনো বেশি আছে।';
+  else if(d<10) msg='লিটমাসের নীল রং ফিকে হচ্ছে, প্রায় শেষের দিকে। আরও ধীরে ঢালো।';
+  else if(d===10) msg='✅ লিটমাস নীল থেকে <b>লাল</b> হয়ে গেল! বইয়ের নিয়ম অনুযায়ী এই মুহূর্তে NaOH, HCl দ্বারা <b>প্রশমিত</b> হয়েছে। লক্ষ করো, থার্মোমিটারের তাপমাত্রা বেড়েছে, কারণ প্রশমন বিক্রিয়া তাপোৎপাদী।<br>HCl + NaOH &rarr; NaCl + H<sub>2</sub>O। এখানে Na<sup>+</sup> ও Cl<sup>&minus;</sup> দর্শক আয়ন।';
+  else msg='এখন অতিরিক্ত HCl (এসিড) আছে, তাই লিটমাস লাল থাকছে।';
+  $('nsay').innerHTML=msg;
+}
+$('ndrop').onclick=function(){
+  if(NB.busy||NB.d>=13) return; NB.busy=true; var dr=$('ndrp'); dr.style.display=''; var y=82, t0=null;
+  function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/450); dr.setAttribute('cy',82+(176-82)*k*k); if(k<1) requestAnimationFrame(step); else { dr.style.display='none'; NB.d++; NB.busy=false; nUpdate(); } }
+  requestAnimationFrame(step);
+};
+$('nreset').onclick=function(){ NB.d=0; NB.busy=false; nUpdate(); };
+nUpdate();
+
+/* =============== ল্যাব ৪: বিক্রিয়ার হার =============== */
+var RC=$('ratecv'), rx=RC.getContext('2d');
+var RT=[{x:70,name:'১',sub:'ঠান্ডা পানি',hot:0,acid:false,fixed:true},{x:210,name:'২',sub:'ঠান্ডা পানি + ভিনেগার',hot:0,acid:false,rate:0.03,fixed:true},{x:350,name:'৩',sub:'গরম পানি',hot:1,acid:false,fixed:true},{x:490,name:'৪',sub:'গরম পানি + ভিনেগার',hot:1,acid:false,rate:0.12,fixed:true},{x:630,name:'৫',sub:'তোমার টেস্টটিউব',hot:0,acid:false,rate:0.03,fixed:false}];
+var RB=[[],[],[],[],[]], POP=[[],[],[],[],[]], acidOn=false, RTemp=25;
+function rate5(){ return 0.03+(RTemp-20)*0.00225; }
+function tcolor(h){ var t=Math.max(0,Math.min(1,h)); var a=[223,240,250], b=[253,229,207]; return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'; }
+function rReset(){ acidOn=false; RT.forEach(function(t){ t.acid=false; }); RB=[[],[],[],[],[]]; POP=[[],[],[],[],[]]; $('racid').disabled=false; }
+var rlast=0;
+function rLoop(ts){
+  var dt=Math.min(40,ts-rlast||16); rlast=ts; var c=rx; c.clearRect(0,0,720,290);
+  RT.forEach(function(T,ti){
+    var hot=(ti===4)?(RTemp-20)/60:T.hot, liqY=90, bot=210;
+    c.save(); c.beginPath(); c.moveTo(T.x-32,30); c.lineTo(T.x-32,bot); c.arc(T.x,bot,32,Math.PI,0,true); c.lineTo(T.x+32,30); c.clip();
+    c.fillStyle=tcolor(hot); c.fillRect(T.x-40,liqY,80,200);
+    c.fillStyle='#fff'; for(var k=0;k<9;k++){ c.beginPath(); c.arc(T.x-18+k*4.5,bot+22-(k%3)*3,2.4,0,6.283); c.fill(); }
+    var r=(ti===4)?rate5():T.rate;
+    if(T.acid && r){ if(Math.random()<r*dt/16.7){ RB[ti].push({x:T.x-20+Math.random()*40,y:bot+14,v:0.7+Math.random()*0.8,r:2+Math.random()*2.5}); } }
+    RB[ti].forEach(function(b,bi){ b.y-=b.v; b.x+=(Math.random()-.5)*0.6; c.beginPath(); c.arc(b.x,b.y,b.r,0,6.283); c.fillStyle='rgba(255,255,255,.9)'; c.strokeStyle='#7fb4cc'; c.lineWidth=1; c.fill(); c.stroke(); });
+    RB[ti]=RB[ti].filter(function(b){ if(b.y<=liqY+4){ POP[ti].push(ts); return false; } return true; });
+    c.restore();
+    c.beginPath(); c.moveTo(T.x-32,30); c.lineTo(T.x-32,bot); c.arc(T.x,bot,32,Math.PI,0,true); c.lineTo(T.x+32,30); c.strokeStyle='#1f3a5f'; c.lineWidth=3; c.stroke();
+    c.fillStyle='#1f3a5f'; c.font='bold 16px "Hind Siliguri","Nirmala UI",sans-serif'; c.textAlign='center'; c.fillText(T.name,T.x,262);
+    c.font='12px "Hind Siliguri","Nirmala UI",sans-serif'; c.fillStyle='#46586a'; c.fillText(T.sub,T.x,280);
+  });
+  requestAnimationFrame(rLoop);
+}
+function rCounts(){
+  var now=performance.now(), html='';
+  RT.forEach(function(T,ti){
+    POP[ti]=POP[ti].filter(function(t){ return now-t<10000; });
+    html+='<div>টেস্টটিউব '+T.name+'<b>'+bn(POP[ti].length)+'</b>বুদবুদ (গত ১০ সে.)</div>';
+  });
+  $('rcnt').innerHTML=html;
+}
+$('racid').onclick=function(){ acidOn=true; [1,3,4].forEach(function(i){ RT[i].acid=true; }); this.disabled=true; };
+$('rreset').onclick=rReset;
+$('tslide').oninput=function(){ RTemp=+this.value; $('tval').textContent=bn(RTemp)+'°C'; };
+setInterval(rCounts,500); rCounts(); requestAnimationFrame(rLoop);
+
+/* বইয়ের প্রশ্ন */
+var RQ=[
+ {q:'১. কোন কোন টেস্টটিউবে গ্যাসের বুদবুদ উৎপন্ন হয়?',type:'multi',ans:[2,4],why:'২ ও ৪ নম্বরে ভিনেগার (এসিড) আছে, তাই Na₂CO₃ এর সাথে বিক্রিয়া করে CO₂ গ্যাসের বুদবুদ তৈরি হয়।'},
+ {q:'২. কোন কোন টেস্টটিউবে গ্যাসের বুদবুদ উৎপন্ন হয় না?',type:'multi',ans:[1,3],why:'১ ও ৩ নম্বরে শুধু Na₂CO₃ আর পানি, এসিড নেই, তাই বিক্রিয়া হয়নি।'},
+ {q:'৩. কোন টেস্টটিউবে সবচেয়ে বেশি পরিমাণে গ্যাসের বুদবুদ উৎপন্ন হয়?',type:'single',opts:['১','২','৩','৪'],ans:3,why:'৪ নম্বরে গরম পানি ও ভিনেগার দুটোই আছে, তাই বিক্রিয়ার হার সবচেয়ে বেশি।'},
+ {q:'৪. বুদবুদ ওঠে এমন টেস্টটিউবগুলোর মধ্যে কোনটিতে সবচেয়ে কম বুদবুদ ওঠে?',type:'single',opts:['২','৪'],ans:0,why:'২ নম্বরে ঠান্ডা পানি, তাই হার কম। (বইয়ের প্রশ্নে "সবচেয়ে কম" লেখা আছে। ১ ও ৩ নম্বরে বুদবুদই ওঠে না, তাই এখানে বুদবুদ ওঠে এমনগুলোর মধ্যে ধরা হলো।)'},
+ {q:'৫. চিন্তা করো: ২ ও ৪ নম্বরের মধ্যে ৪ নম্বরে বেশি গ্যাস নির্গত হয় কেন?',type:'single',opts:['৪ নম্বরে গরম পানি, তাই তাপমাত্রা বেশি','৪ নম্বরের টেস্টটিউব বড়','৪ নম্বরে Na₂CO₃ বেশি','৪ নম্বরে ভিনেগারের রং ভিন্ন'],ans:0,why:'দুটোতেই ভিনেগার আছে। পার্থক্য শুধু পানির তাপমাত্রা। তাপমাত্রা বেশি হলে বিক্রিয়ার হার বেশি হয়, তাই বেশি গ্যাস ওঠে।'}
+];
+(function(){
+  var box=$('rqs');
+  RQ.forEach(function(Q,qi){
+    var d=document.createElement('div'); d.className='qcard';
+    var h='<p>'+Q.q+'</p>';
+    if(Q.type==='multi'){ h+='<div class="chk">'; [1,2,3,4].forEach(function(n){ h+='<label><input type="checkbox" value="'+n+'"> '+bn(n)+' নম্বর</label>'; }); h+='</div><button class="btn" data-m="1">মেলাও</button>'; }
+    else { Q.opts.forEach(function(o,oi){ h+='<button class="opt" data-o="'+oi+'">'+o+'</button>'; }); }
+    h+='<div class="why"></div>';
+    d.innerHTML=h; box.appendChild(d);
+    var w=d.querySelector('.why');
+    function show(ok){ w.style.display='block'; w.innerHTML=(ok?'✅ ঠিক! ':'❌ আবার ভাবো। ')+Q.why; }
+    if(Q.type==='multi'){
+      d.querySelector('button[data-m]').onclick=function(){
+        var sel=[].slice.call(d.querySelectorAll('input:checked')).map(function(x){return +x.value;}).sort().join(',');
+        show(sel===Q.ans.slice().sort().join(','));
+      };
+    } else {
+      d.addEventListener('click',function(ev){ var b=ev.target.closest('.opt'); if(!b||d.getAttribute('data-done')) return; d.setAttribute('data-done','1'); var oi=+b.getAttribute('data-o'); d.querySelectorAll('.opt')[Q.ans].classList.add('ok'); if(oi!==Q.ans) b.classList.add('no'); show(oi===Q.ans); });
+    }
+  });
+})();
+
+
+/* =============== ল্যাব ৫: লা-শাতেলিয়ার নীতি =============== */
+var LCR={
+ haber:{n:'N₂ + 3H₂ ⇌ 2NH₃ (তাপোৎপাদী)',eq:'N<sub>2</sub> + 3H<sub>2</sub> &#8652; 2NH<sub>3</sub> + 92 kJ',b:3,K0:0.5926,a:6,exo:true,kf0:0.07,A:'N₂',B:'H₂',C:'NH₃',nB0:3,
+  ex:{
+   th:'তাপ বাড়ানো হলো। সাম্য <b>বামে</b> সরে (NH₃ ভাঙে), কারণ বামমুখী বিক্রিয়াটি তাপ শোষণ করে এবং বাড়তি তাপ কমিয়ে দেয়।',
+   tc:'তাপ কমানো হলো। সাম্য <b>ডানে</b> সরে (NH₃ বাড়ে), কারণ ডানমুখী বিক্রিয়াটি তাপ উৎপন্ন করে এবং হারানো তাপ পূরণ করে।',
+   pu:'চাপ বাড়ানো হলো (আয়তন কমলো)। সাম্য <b>ডানে</b> সরে, কারণ ডানে গ্যাসীয় মোল কম (বামে ১+৩ = ৪, ডানে ২) এবং চাপ বাড়ার ফল কমে যায়।',
+   pd:'চাপ কমানো হলো। সাম্য <b>বামে</b> সরে, কারণ বামে গ্যাসীয় মোল বেশি এবং চাপ কমার ফল পূরণ হয়।',
+   aa:'N₂ এর ঘনমাত্রা বাড়ানো হলো। সাম্য <b>ডানে</b> সরে, কারণ বাড়তি N₂ খরচ করে NH₃ তৈরি হয়।',
+   ab:'H₂ এর ঘনমাত্রা বাড়ানো হলো। সাম্য <b>ডানে</b> সরে, কারণ বাড়তি H₂ খরচ করে NH₃ তৈরি হয়।',
+   ac:'NH₃ (উৎপাদ) এর ঘনমাত্রা বাড়ানো হলো। সাম্য <b>বামে</b> সরে, কারণ বাড়তি NH₃ ভেঙে N₂ ও H₂ তৈরি হয়।',
+   rc:'NH₃ (উৎপাদ) সরানো হলো। সাম্য <b>ডানে</b> সরে, কারণ হারানো NH₃ পূরণ করতে আরও NH₃ তৈরি হয়।'}},
+ no:{n:'N₂ + O₂ ⇌ 2NO (তাপহারী)',eq:'N<sub>2</sub> + O<sub>2</sub> + 180 kJ &#8652; 2NO',b:1,K0:0.5,a:6,exo:false,kf0:0.2,A:'N₂',B:'O₂',C:'NO',nB0:1,
+  ex:{
+   th:'তাপ বাড়ানো হলো। সাম্য <b>ডানে</b> সরে (NO বাড়ে), কারণ ডানমুখী বিক্রিয়াটি তাপ শোষণ করে এবং বাড়তি তাপ কমিয়ে দেয়।',
+   tc:'তাপ কমানো হলো। সাম্য <b>বামে</b> সরে (NO ভাঙে), কারণ বামমুখী বিক্রিয়াটি তাপ উৎপন্ন করে।',
+   pu:'চাপ বাড়ানো হলো। বিক্রিয়কের মোল ১+১ = ২, উৎপাদের মোলও ২। মোল সংখ্যা সমান, তাই সাম্যে <b>চাপের কোনো প্রভাব নেই</b>। (ঘনমাত্রা বাড়লেও সাম্য সরে না।)',
+   pd:'চাপ কমানো হলো। মোল সংখ্যা সমান (২ = ২), তাই সাম্যে <b>চাপের কোনো প্রভাব নেই</b>।',
+   aa:'N₂ এর ঘনমাত্রা বাড়ানো হলো। সাম্য <b>ডানে</b> সরে (NO বাড়ে)।',
+   ab:'O₂ এর ঘনমাত্রা বাড়ানো হলো। সাম্য <b>ডানে</b> সরে (NO বাড়ে)।',
+   ac:'NO (উৎপাদ) এর ঘনমাত্রা বাড়ানো হলো। সাম্য <b>বামে</b> সরে, কারণ বাড়তি NO ভেঙে N₂ ও O₂ তৈরি হয়।',
+   rc:'NO (উৎপাদ) সরানো হলো। সাম্য <b>ডানে</b> সরে, কারণ হারানো NO পূরণ করতে আরও NO তৈরি হয়।'}}
+};
+var LC={kind:'haber',S:null,t:0,hist:[],events:[],eqT:0,last:0,parts:{A:[],B:[],C:[]}};
+var VL=[0.5,0.7,1,1.4,2], LCnames={A:'#2b6cb0',B:'#2e8b57',C:'#e76f51'};
+function lcT(L){ return 1+0.1*L; }
+function lcK(R,L){ return R.K0*Math.exp((R.exo?1:-1)*R.a*(1/lcT(L)-1)); }
+function lcKf(R,L){ return R.kf0*Math.exp(3*(1-1/lcT(L))); }
+function lcStep(R,S,dt){
+  var cA=S.nA/S.V, cB=S.nB/S.V, cC=S.nC/S.V, f=lcKf(R,S.L), kb=f/lcK(R,S.L);
+  var rf=f*cA*Math.pow(cB,R.b), rb=kb*cC*cC, xi=S.V*(rf-rb)*dt;
+  xi=Math.max(-S.nC/2,Math.min(xi,Math.min(S.nA,S.nB/R.b)));
+  S.nA-=xi; S.nB-=R.b*xi; S.nC+=2*xi;
+  return {rf:rf,rb:rb,cA:S.nA/S.V,cB:S.nB/S.V,cC:S.nC/S.V};
+}
+function lcFresh(){
+  var R=LCR[LC.kind]; LC.S={nA:1,nB:R.nB0,nC:0,V:1,vi:2,L:0}; LC.t=0; LC.hist=[]; LC.events=[]; LC.eqT=0;
+  $('lceq').innerHTML=R.eq;
+  $('lcaa').textContent='➕ '+R.A+' যোগ'; $('lcab').textContent='➕ '+R.B+' যোগ'; $('lcac').textContent='➕ '+R.C+' (উৎপাদ) যোগ'; $('lcrc').textContent='➖ '+R.C+' (উৎপাদ) সরাও';
+  $('lcsay').innerHTML='শুরুতে শুধু '+R.A+' ও '+R.B+' আছে। সাম্যাবস্থা আসা পর্যন্ত অপেক্ষা করো।';
+  document.querySelectorAll('#lclist button').forEach(function(b,i){ b.className='btn'+((i===(LC.kind==='haber'?0:1))?'':' alt'); });
+  lcLvl();
+}
+function lcLvl(){
+  var L=LC.S.L, txt=(L===0?'স্বাভাবিক':(L>0?'স্বাভাবিকের চেয়ে '+bn(L)+' ধাপ বেশি':'স্বাভাবিকের চেয়ে '+bn(-L)+' ধাপ কম'));
+  var pv=LC.S.vi, ptxt=(pv===2?'স্বাভাবিক':(pv<2?'স্বাভাবিকের চেয়ে '+bn(2-pv)+' ধাপ বেশি':'স্বাভাবিকের চেয়ে '+bn(pv-2)+' ধাপ কম'));
+  $('lclvl').innerHTML='🌡️ তাপমাত্রা: <b>'+txt+'</b> &nbsp;|&nbsp; ⬇️ চাপ: <b>'+ptxt+'</b>';
+}
+function lcEvent(key,label,mod){
+  var R=LCR[LC.kind], S=LC.S; mod(R,S);
+  LC.events.push({t:LC.t,label:label}); LC.eqT=0;
+  $('lcsay').innerHTML=R.ex[key]; lcLvl();
+}
+$('lcth').onclick=function(){ if(LC.S.L<2) lcEvent('th','তাপ↑',function(R,S){ S.L++; }); };
+$('lctc').onclick=function(){ if(LC.S.L>-2) lcEvent('tc','তাপ↓',function(R,S){ S.L--; }); };
+$('lcpu').onclick=function(){ if(LC.S.vi>0) lcEvent('pu','চাপ↑',function(R,S){ S.vi--; S.V=VL[S.vi]; }); };
+$('lcpd').onclick=function(){ if(LC.S.vi<4) lcEvent('pd','চাপ↓',function(R,S){ S.vi++; S.V=VL[S.vi]; }); };
+$('lcaa').onclick=function(){ lcEvent('aa','+'+LCR[LC.kind].A,function(R,S){ S.nA+=0.5; }); };
+$('lcab').onclick=function(){ lcEvent('ab','+'+LCR[LC.kind].B,function(R,S){ S.nB+=0.5*R.b; }); };
+$('lcac').onclick=function(){ lcEvent('ac','+'+LCR[LC.kind].C,function(R,S){ S.nC+=0.5; }); };
+$('lcrc').onclick=function(){ lcEvent('rc','−'+LCR[LC.kind].C,function(R,S){ S.nC=Math.max(0,S.nC-0.5); }); };
+$('lcreset').onclick=lcFresh;
+[['haber'],['no']].forEach(function(k,i){ var b=document.createElement('button'); b.className='btn alt'; b.textContent=LCR[k[0]].n; b.onclick=function(){ LC.kind=k[0]; lcFresh(); }; $('lclist').appendChild(b); });
+function lcParts(){
+  var S=LC.S, want={A:Math.min(30,Math.round(S.nA*5)),B:Math.min(40,Math.round(S.nB*5)),C:Math.min(30,Math.round(S.nC*5))};
+  ['A','B','C'].forEach(function(k){ var a=LC.parts[k]; while(a.length<want[k]) a.push({u:Math.random(),v:Math.random(),du:(Math.random()-.5)*0.02,dv:(Math.random()-.5)*0.02}); while(a.length>want[k]) a.splice(Math.floor(Math.random()*a.length),1); });
+}
+function lcCyl(){
+  var c=$('lccyl').getContext('2d'), S=LC.S, W=140*S.V, x0=14, y0=24, H=150;
+  c.clearRect(0,0,300,200);
+  var tint=S.L>0?'rgba(231,111,81,'+(0.08*S.L)+')':'rgba(43,108,176,'+(0.08*-S.L)+')';
+  c.fillStyle='#f7fbfd'; c.fillRect(x0,y0,W,H); c.fillStyle=tint; c.fillRect(x0,y0,W,H);
+  c.strokeStyle='#1f3a5f'; c.lineWidth=3; c.strokeRect(x0,y0,W,H);
+  c.fillStyle='#8b95a1'; c.fillRect(x0+W,y0+10,12,H-20); c.fillRect(x0+W+12,y0+H/2-3,24,6);
+  var sp=1+0.25*S.L; var R=LCR[LC.kind];
+  ['A','B','C'].forEach(function(k){
+    LC.parts[k].forEach(function(p){
+      p.u+=p.du*sp; p.v+=p.dv*sp; if(p.u<0.04||p.u>0.96) p.du*=-1; if(p.v<0.04||p.v>0.96) p.dv*=-1;
+      p.du+=(Math.random()-.5)*0.004; p.dv+=(Math.random()-.5)*0.004;
+      c.beginPath(); c.arc(x0+p.u*W,y0+p.v*H,5,0,6.283); c.fillStyle=LCnames[k]; c.fill();
+    });
+  });
+  c.fillStyle='#1f3a5f'; c.font='12px "Hind Siliguri","Nirmala UI",sans-serif'; c.textAlign='left';
+  var lx=x0; [['A',R.A],['B',R.B],['C',R.C]].forEach(function(q,i){ c.fillStyle=LCnames[q[0]]; c.beginPath(); c.arc(lx+6,190,5,0,6.283); c.fill(); c.fillStyle='#1f3a5f'; c.fillText(q[1],lx+14,194); lx+=70; });
+}
+function lcGraph(id,series,title,events){
+  var cv=$(id), c=cv.getContext('2d'), W=600, H=170, L=40, B=26, T=18, win=20;
+  c.clearRect(0,0,W,H); c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+  var t1=LC.t, t0=Math.max(0,t1-win), mx=0.0001;
+  LC.hist.forEach(function(h){ if(h.t>=t0) series.forEach(function(s){ mx=Math.max(mx,h[s.k]); }); });
+  mx*=1.15;
+  c.strokeStyle='#9aa5b1'; c.lineWidth=1.5; c.beginPath(); c.moveTo(L,T); c.lineTo(L,H-B); c.lineTo(W-10,H-B); c.stroke();
+  c.fillStyle='#46586a'; c.font='11px "Hind Siliguri","Nirmala UI",sans-serif'; c.textAlign='left'; c.fillText(title,L+4,12); c.textAlign='right'; c.fillText('সময় →',W-12,H-8);
+  function X(t){ return L+(t-t0)/(t1-t0||1)*(W-L-12); } function Y(v){ return H-B-(v/mx)*(H-B-T); }
+  (events||[]).forEach(function(e){ if(e.t>=t0){ c.strokeStyle='#b9c3cc'; c.setLineDash([4,3]); c.beginPath(); c.moveTo(X(e.t),T); c.lineTo(X(e.t),H-B); c.stroke(); c.setLineDash([]); c.fillStyle='#1f3a5f'; c.textAlign='left'; c.fillText(e.label,X(e.t)+3,T+10); } });
+  series.forEach(function(s){
+    c.beginPath(); var first=true;
+    LC.hist.forEach(function(h){ if(h.t<t0) return; var x=X(h.t), y=Y(h[s.k]); if(first){ c.moveTo(x,y); first=false; } else c.lineTo(x,y); });
+    c.strokeStyle=s.col; c.lineWidth=2.2; c.stroke();
+  });
+  var lx=L+60; series.forEach(function(s){ c.fillStyle=s.col; c.fillRect(lx,H-18,10,10); c.fillStyle='#46586a'; c.textAlign='left'; c.fillText(s.name,lx+14,H-9); lx+=110; });
+}
+function lcLoop(ts){
+  var dt=Math.min(0.05,(ts-LC.last)/1000||0.016); LC.last=ts;
+  var R=LCR[LC.kind], S=LC.S, steps=Math.max(1,Math.round(dt*120)), o, i;
+  for(i=0;i<steps;i++){ o=lcStep(R,S,1/120); LC.t+=1/120; }
+  LC.hist.push({t:LC.t,rf:o.rf,rb:o.rb,cA:o.cA,cB:o.cB,cC:o.cC});
+  if(LC.hist.length>3000) LC.hist.shift();
+  var rel=(o.rf-o.rb)/(o.rf||1), bar=$('lcshift');
+  if(Math.abs(rel)<0.03){ LC.eqT+=dt; bar.className='shiftbar'; bar.innerHTML='⚖️ সাম্যাবস্থা: সম্মুখবর্তী ও পশ্চাৎমুখী হার সমান'; }
+  else if(rel>0){ LC.eqT=0; bar.className='shiftbar r'; bar.innerHTML='⟶ সাম্য ডানে সরছে ('+R.C+' বাড়ছে)'; }
+  else { LC.eqT=0; bar.className='shiftbar l'; bar.innerHTML='⟵ সাম্য বামে সরছে ('+R.A+', '+R.B+' বাড়ছে)'; }
+  lcParts(); lcCyl();
+  lcGraph('lcg1',[{k:'rf',col:'#2b6cb0',name:'সম্মুখবর্তী হার'},{k:'rb',col:'#e76f51',name:'বিপরীতমুখী হার'}],'বিক্রিয়ার হার',LC.events);
+  lcGraph('lcg2',[{k:'cA',col:LCnames.A,name:R.A},{k:'cB',col:LCnames.B,name:R.B},{k:'cC',col:LCnames.C,name:R.C}],'ঘনমাত্রা',LC.events);
+  requestAnimationFrame(lcLoop);
+}
+lcFresh(); requestAnimationFrame(lcLoop);
+
+/* =============== ল্যাব ৬ক: লোহায় মরিচা =============== */
+var NL={day:0,run:false,rust:0,spots:[]};
+(function(){ for(var i=0;i<46;i++){ NL.spots.push({x:70+Math.random()*190,y:100+Math.random()*20,r:2+Math.random()*5}); } })();
+var nparts=[]; for(var q=0;q<22;q++) nparts.push({x:Math.random()*320,y:Math.random()*220,vx:(Math.random()-.5)*0.8,vy:(Math.random()-.5)*0.8,t:q%2});
+function nailRate(){ return ($('rair').checked && $('rwat').checked && $('rcoat').value==='none')?1/45:0; }
+function nailDraw(){
+  var c=$('nailcv').getContext('2d'); c.clearRect(0,0,320,220);
+  var coat=$('rcoat').value, air=$('rair').checked, wat=$('rwat').checked;
+  nparts.forEach(function(p){
+    p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>320) p.vx*=-1; if(p.y<0||p.y>220) p.vy*=-1;
+    var onShaft=(p.x>55&&p.x<275&&p.y>82&&p.y<138);
+    if(onShaft && coat!=='none'){ p.vy=(p.y<110?-1:1)*Math.abs(p.vy||0.4); }
+    if(p.t===0 && !air) return; if(p.t===1 && !wat) return;
+    c.beginPath(); c.arc(p.x,p.y,p.t===0?5:4,0,6.283); c.fillStyle=p.t===0?'rgba(43,108,176,.75)':'rgba(120,200,235,.8)'; c.fill();
+    c.fillStyle='#fff'; c.font='bold 6px Arial'; c.textAlign='center'; c.fillText(p.t===0?'O₂':'H₂O',p.x,p.y+2);
+  });
+  var colors={paint:'#2b6cb0',zinc:'#b9c3cc',tin:'#dfe7ee',oil:'rgba(240,200,60,.55)'};
+  if(coat!=='none'){ c.fillStyle=colors[coat]; c.fillRect(48,76,236,70); c.beginPath(); c.arc(50,111,34,Math.PI*0.5,Math.PI*1.5); c.fill(); }
+  c.fillStyle='#8b95a1'; c.fillRect(60,92,210,38);
+  c.beginPath(); c.moveTo(270,92); c.lineTo(305,111); c.lineTo(270,130); c.closePath(); c.fillStyle='#8b95a1'; c.fill();
+  c.fillStyle='#6f7a86'; c.fillRect(46,84,16,54);
+  var n=Math.floor(NL.rust*NL.spots.length);
+  for(var i=0;i<n;i++){ var s=NL.spots[i]; c.beginPath(); c.arc(s.x,s.y,s.r*(0.5+NL.rust),0,6.283); c.fillStyle='rgba(176,86,32,'+(0.5+0.4*NL.rust)+')'; c.fill(); }
+  c.fillStyle='#1f3a5f'; c.font='12px "Hind Siliguri","Nirmala UI",sans-serif'; c.textAlign='left'; c.fillText('লোহার পেরেক'+(coat!=='none'?' (সুরক্ষিত)':''),10,16);
+}
+function nailLoop(){
+  if(NL.run){ NL.day=Math.min(60,NL.day+0.3); NL.rust=Math.min(1,NL.rust+nailRate()*0.3); if(NL.day>=60){ NL.run=false; nailFinish(); } $('nday').textContent=bn(Math.round(NL.day)); updateSteps(); }
+  nailDraw(); requestAnimationFrame(nailLoop);
+}
+function updateSteps(){
+  var b=$('nsteps');
+  if(NL.rust>0.15){ b.style.display='block'; b.innerHTML='2Fe + 1.5O<sub>2</sub> + 3H<sub>2</sub>O &rarr; 2Fe(OH)<sub>3</sub>'+(NL.rust>0.6?'<br>2Fe(OH)<sub>3</sub> &rarr; Fe<sub>2</sub>O<sub>3</sub>&middot;nH<sub>2</sub>O (মরিচা)':''); }
+}
+function nailFinish(){
+  var air=$('rair').checked, wat=$('rwat').checked, coat=$('rcoat').value, m;
+  if(!air && !wat) m='বাতাস আর পানি, দুটোর কোনোটাই নেই। তাই লোহা অক্ষত আছে।';
+  else if(!air) m='বাতাসের অক্সিজেন নেই। অক্সিজেন ছাড়া মরিচা তৈরি হয় না, লোহা অক্ষত আছে।';
+  else if(!wat) m='পানি বা জলীয় বাষ্প নেই। মরিচা পড়তে বাতাসের অক্সিজেন ও জলীয় বাষ্প দুটোই লাগে, তাই লোহা অক্ষত আছে।';
+  else if(coat==='paint') m='রং বাতাস ও জলীয় বাষ্পকে লোহার সংস্পর্শে আসতে দেয় না, তাই মরিচা পড়েনি।';
+  else if(coat==='zinc') m='লোহার উপর জিংকের প্রলেপ (গ্যালভানাইজিং) আছে। লোহা বাতাস ও জলীয় বাষ্পের সংস্পর্শে আসেনি, তাই মরিচা পড়েনি।';
+  else if(coat==='tin') m='লোহার উপর টিনের প্রলেপ (টিন প্লেটিং) আছে। লোহা বাতাস ও জলীয় বাষ্পের সংস্পর্শে আসেনি, তাই মরিচা পড়েনি।';
+  else if(coat==='oil') m='নারিকেল তেলের আবরণ বাতাসের অক্সিজেন ও জলীয় বাষ্পকে সুচের কাছে আসতে দেয় না, তাই মরিচা পড়েনি।';
+  else m='বাতাসের অক্সিজেন ও জলীয় বাষ্প দুটোই আছে আর কোনো সুরক্ষা নেই। লোহার সাথে বিক্রিয়ায় মরিচা (Fe<sub>2</sub>O<sub>3</sub>&middot;nH<sub>2</sub>O) তৈরি হলো, আর লোহার পৃষ্ঠ ক্ষয় হচ্ছে।';
+  $('nailsay').innerHTML=(NL.rust>0.2?'🟤 ':'✅ ')+m;
+}
+$('nrun').onclick=function(){ if(NL.day>=60) return; NL.run=true; $('nailsay').innerHTML='সময় এগোচ্ছে...'; };
+$('nrst').onclick=function(){ NL.run=false; NL.day=0; NL.rust=0; $('nday').textContent='০'; $('nsteps').style.display='none'; $('nailsay').innerHTML='অবস্থা ঠিক করে "সময় এগোও" চাপো।'; };
+['rair','rwat','rcoat'].forEach(function(id){ $(id).onchange=function(){ $('nrst').onclick(); }; });
+nailLoop();
+
+/* =============== ল্যাব ৬খ: Fe, Cu, Al =============== */
+var MET={fe:{n:'লোহা (Fe)',col:'#8b95a1',oxcol:'#b05620',porous:true,say:'<b>লোহা:</b> মরিচা ঝাঁঝরি (ছিদ্রযুক্ত) জাতীয় পদার্থ। এর ভেতর দিয়ে বাতাসের অক্সিজেন ও জলীয় বাষ্প ঢুকে ভেতরের লোহাকে ক্রমাগত ক্ষয় করতে থাকে। ফলে একসময় পুরো লোহার জিনিসটাই নষ্ট হয়ে যায়।'},
+ cu:{n:'কপার (Cu)',col:'#c97a4a',oxcol:'#3b2f2a',porous:false,say:'<b>কপার:</b> বাতাসের অক্সিজেনের সংস্পর্শে প্রথমে এর উপর CuO এর পাতলা আস্তরণ পড়ে। এই আস্তরণ ভেদ করে অক্সিজেন ভেতরে ঢুকতে পারে না, তাই ভেতরের Cu আর ক্ষয় হয় না। CuO কপারকে রক্ষা করে।'},
+ al:{n:'অ্যালুমিনিয়াম (Al)',col:'#c9d1d9',oxcol:'#9aa5b1',porous:false,say:'<b>অ্যালুমিনিয়াম:</b> প্রথমে এর উপর Al₂O₃ এর পাতলা আস্তরণ পড়ে। এটি অক্সিজেনকে ভেতরে ঢুকতে দেয় না, তাই ভেতরের Al আর ক্ষয় হয় না। Al₂O₃ অ্যালুমিনিয়ামকে রক্ষা করে।'}};
+var MT={k:'fe',day:0,run:false}, mparts=[];
+for(var z=0;z<14;z++) mparts.push({x:60+Math.random()*240,y:Math.random()*100,v:0.5+Math.random()*0.7});
+function metDraw(){
+  var M=MET[MT.k], c=$('metcv').getContext('2d'); c.clearRect(0,0,320,220);
+  var d=MT.day, th, rec=0;
+  if(M.porous){ th=Math.min(38,d*0.7); rec=Math.min(26,d*0.4); } else { th=Math.min(5,d*1.2); rec=0; }
+  var top=110+rec;
+  c.fillStyle=M.col; c.fillRect(50,top+th,230,200-(top+th)); c.strokeStyle='#1f3a5f'; c.lineWidth=2; c.strokeRect(50,top+th,230,200-(top+th));
+  if(th>0.5){
+    c.fillStyle=M.oxcol; c.fillRect(50,top,230,th);
+    if(M.porous){ c.fillStyle='rgba(255,255,255,.55)'; for(var i=0;i<16;i++){ c.fillRect(56+i*14,top+3+(i*7)%Math.max(4,th-6),6,Math.min(8,th)); } }
+  }
+  var surf=top-1;
+  mparts.forEach(function(p){
+    p.y+=p.v; var limit=M.porous?(top+th+rec*0+0):(top-2);
+    if(!M.porous && th>=4 && p.y>=surf-3){ p.v=-Math.abs(p.v); }
+    if(p.y<0) p.v=Math.abs(p.v);
+    if(M.porous && p.y>=top+th-2){ p.y=Math.random()*20; p.v=0.5+Math.random()*0.7; p.x=60+Math.random()*240; }
+    if(!M.porous && th<4 && p.y>=top+th-2){ p.y=Math.random()*20; p.v=0.5+Math.random()*0.7; }
+    c.beginPath(); c.arc(p.x,p.y,4.5,0,6.283); c.fillStyle='rgba(43,108,176,.8)'; c.fill();
+    c.fillStyle='#fff'; c.font='bold 6px Arial'; c.textAlign='center'; c.fillText('O₂',p.x,p.y+2);
+  });
+  c.fillStyle='#1f3a5f'; c.font='12px "Hind Siliguri","Nirmala UI",sans-serif'; c.textAlign='left';
+  c.fillText(M.n+(th>0.5?(M.porous?'  (মরিচার ছিদ্রযুক্ত স্তর)':'  (পাতলা অক্সাইড আস্তরণ)'):''),8,16);
+}
+function metLoop(){
+  if(MT.run){ MT.day=Math.min(60,MT.day+0.3); if(MT.day>=60) MT.run=false; $('mday').textContent=bn(Math.round(MT.day)); }
+  metDraw(); requestAnimationFrame(metLoop);
+}
+Object.keys(MET).forEach(function(k){ var b=document.createElement('button'); b.className='btn alt'; b.textContent=MET[k].n; b.onclick=function(){ MT.k=k; MT.day=0; MT.run=false; $('mday').textContent='০'; $('metsay').innerHTML=MET[k].say; document.querySelectorAll('#mlist button').forEach(function(x){ x.className='btn alt'; }); b.className='btn'; }; $('mlist').appendChild(b); });
+$('mlist').firstChild.className='btn'; $('metsay').innerHTML=MET.fe.say;
+$('mrun').onclick=function(){ if(MT.day<60) MT.run=true; };
+$('mrst').onclick=function(){ MT.day=0; MT.run=false; $('mday').textContent='০'; };
+metLoop();
+
+/* =============== কুইজ =============== */
+var QUIZ=[
+ {q:'কোনটি রাসায়নিক পরিবর্তন?',o:['বরফ গলে পানি হওয়া','মিথেন গ্যাস পোড়ানো','পানি বাষ্প হওয়া','পানি জমে বরফ হওয়া'],a:1,e:'মিথেন পুড়ে CO₂ ও পানি তৈরি হয়, অর্থাৎ নতুন পদার্থ তৈরি হয়। বাকিগুলোতে শুধু অবস্থা বদলায় (ভৌত পরিবর্তন)।'},
+ {q:'একমুখী বিক্রিয়ার সমীকরণে কোন চিহ্ন ব্যবহার করা হয়?',o:['একটি ডানমুখী তীর (→)','দুটি বিপরীতমুখী তীর (⇌)','ঊর্ধ্বমুখী তীর (↑)','সমান চিহ্ন (=)'],a:0,e:'একমুখী বিক্রিয়ায় একটি ডানমুখী তীর, উভমুখীতে দুটি বিপরীতমুখী তীর (⇌)।'},
+ {q:'তাপোৎপাদী বিক্রিয়ায় ΔH এর মান কেমন হয়?',o:['ধনাত্মক','ঋণাত্মক','শূন্য','নির্ণয় করা যায় না'],a:1,e:'তাপ উৎপন্ন হলে ΔH ঋণাত্মক হয় (যেমন −৯২ kJ)।'},
+ {q:'N₂ + O₂ + 180 kJ ⇌ 2NO বিক্রিয়াটি কোন ধরনের?',o:['তাপোৎপাদী','তাপহারী','প্রশমন','দহন'],a:1,e:'বিক্রিয়ায় ১৮০ kJ তাপ শোষিত হয় (ΔH = +১৮০ kJ), তাই এটি তাপহারী।'},
+ {q:'জারণ বিক্রিয়ায় কী ঘটে?',o:['ইলেকট্রন ত্যাগ','ইলেকট্রন গ্রহণ','প্রোটন ত্যাগ','নিউট্রন গ্রহণ'],a:0,e:'জারণ মানে ইলেকট্রন ত্যাগ, আর বিজারণ মানে ইলেকট্রন গ্রহণ।'},
+ {q:'Na + ½Cl₂ → NaCl বিক্রিয়ায় বিজারক পদার্থ কোনটি?',o:['Cl₂','NaCl','Na','কোনোটিই নয়'],a:2,e:'Na ইলেকট্রন ত্যাগ করে, তাই Na বিজারক। যে ইলেকট্রন গ্রহণ করে (Cl) সে জারক।'},
+ {q:'মুক্ত মৌলের (যেমন Fe, H₂) জারণ সংখ্যা কত?',o:['+১','−১','০','+২'],a:2,e:'মুক্ত মৌল ও নিরপেক্ষ পরমাণুর জারণ সংখ্যা শূন্য।'},
+ {q:'H₂SO₄ এ সালফারের (S) জারণ সংখ্যা কত?',o:['+২','+৪','+৬','+৮'],a:2,e:'(+১)×২ + x + (−২)×৪ = ০, অর্থাৎ x = +৬।'},
+ {q:'KMnO₄ এ Mn এর জারণ সংখ্যা কত?',o:['+৩','+৫','+৬','+৭'],a:3,e:'(+১)×১ + x + (−২)×৪ = ০, অর্থাৎ x = +৭।'},
+ {q:'Zn + H₂SO₄ → ZnSO₄ + H₂ কোন ধরনের বিক্রিয়া?',o:['সংযোজন','বিয়োজন','প্রতিস্থাপন','প্রশমন'],a:2,e:'অধিক সক্রিয় Zn, H কে প্রতিস্থাপন করেছে, তাই প্রতিস্থাপন বিক্রিয়া।'},
+ {q:'HCl + NaOH → NaCl + H₂O কোন ধরনের বিক্রিয়া?',o:['প্রশমন (নন-রেডক্স)','দহন','প্রতিস্থাপন','বিয়োজন'],a:0,e:'এসিড ও ক্ষার মিলে লবণ ও পানি হয়েছে। এটি প্রশমন বিক্রিয়া, জারণ সংখ্যা বদলায়নি।'},
+ {q:'NaCl দ্রবণে AgNO₃ যোগ করলে কোনটি সাদা অধঃক্ষেপ হিসেবে জমে?',o:['NaNO₃','AgCl','Na₂SO₄','AgNO₃'],a:1,e:'AgCl পানিতে প্রায় অদ্রবণীয়, তাই সাদা অধঃক্ষেপ হয়ে জমে। NaNO₃ দ্রবণীয়।'},
+ {q:'HCl ও NaOH এর বিক্রিয়ায় দর্শক আয়ন কোনগুলো?',o:['H⁺ ও OH⁻','Na⁺ ও Cl⁻','H⁺ ও Cl⁻','Na⁺ ও OH⁻'],a:1,e:'Na⁺ ও Cl⁻ বিক্রিয়ায় অংশ নেয় না, তাই এরা দর্শক আয়ন। আসল বিক্রিয়া H⁺ + OH⁻ → H₂O।'},
+ {q:'মৌমাছির কামড়ে ক্ষতস্থানে চুন লাগালে জ্বালা কমে কেন?',o:['চুন ঠান্ডা বলে','চুন (ক্ষার) এসিডকে প্রশমিত করে','চুন রক্ত জমাট করে','চুন ব্যথা ভুলিয়ে দেয়'],a:1,e:'হুলের এসিডকে ক্ষার (চুন) প্রশমিত করে, তাই জ্বালা কমে।'},
+ {q:'এন্টাসিড জাতীয় ওষুধ সেবনে কোন ধরনের বিক্রিয়া সম্পন্ন হয়?',o:['প্রশমন','দহন','সংযোজন','প্রতিস্থাপন'],a:0,e:'এন্টাসিড (Mg(OH)₂, Al(OH)₃) ক্ষার। এরা পাকস্থলীর বাড়তি HCl এসিডের সাথে বিক্রিয়া করে প্রশমিত করে, তাই এটি প্রশমন বিক্রিয়া।'},
+ {q:'অধঃক্ষেপণ বিক্রিয়ায় তলায় যা জমে তাকে কী বলে?',o:['দর্শক আয়ন','অধঃক্ষেপ','প্রভাবক','দ্রাবক'],a:1,e:'অদ্রবণীয় কঠিন উৎপাদটি তলানি হিসেবে জমে, একে অধঃক্ষেপ (precipitate) বলে।'},
+ {q:'লোহার মরিচার রাসায়নিক সংকেত কোনটি?',o:['Fe₂O₃·nH₂O','FeO','Fe(OH)₂ শুধু','FeSO₄'],a:0,e:'লোহা বাতাসের অক্সিজেন ও জলীয় বাষ্পের সাথে বিক্রিয়ায় আর্দ্র ফেরিক অক্সাইড Fe₂O₃·nH₂O (মরিচা) তৈরি করে।'},
+ {q:'কপার ও অ্যালুমিনিয়াম সহজে ক্ষয় হয় না কেন?',o:['এরা বাতাসের সাথে বিক্রিয়াই করে না','এদের উপর CuO ও Al₂O₃ এর রক্ষাকারী আস্তরণ পড়ে','এরা পানিতে অদ্রবণীয়','এরা খুব ভারী'],a:1,e:'প্রথমে বাতাসের অক্সিজেনের সাথে বিক্রিয়ায় CuO ও Al₂O₃ এর পাতলা আস্তরণ পড়ে, যা ভেতরের ধাতুকে বাতাস থেকে আলাদা করে রাখে।'},
+ {q:'লোহার উপর জিংকের প্রলেপ দেওয়াকে কী বলে?',o:['টিন প্লেটিং','গ্যালভানাইজিং','অ্যানোডাইজিং','পলিমারকরণ'],a:1,e:'জিংকের প্রলেপ দিলে গ্যালভানাইজিং, টিনের প্রলেপ দিলে টিন প্লেটিং বলে।'},
+ {q:'ভিনেগারে কোন এসিড থাকে?',o:['সাইট্রিক এসিড','এসিটিক এসিড','টারটারিক এসিড','এসকরবিক এসিড'],a:1,e:'ভিনেগারে এসিটিক এসিড (৪-১০%) থাকে। সাইট্রিক এসিড থাকে লেবুর রসে।'},
+ {q:'2FeCl₂ + Cl₂ → 2FeCl₃ বিক্রিয়াটি কোনটি?',o:['শুধু সংযোজন, রেডক্স নয়','জারণ-বিজারণ ও সংযোজন','প্রশমন','অধঃক্ষেপণ'],a:1,e:'Fe এর জারণ সংখ্যা +২ থেকে +৩ এবং Cl এর ০ থেকে −১ হয়েছে, তাই রেডক্স। আবার দুটি যুক্ত হয়ে একটি উৎপাদ, তাই সংযোজনও।'},
+ {q:'H₂SO₄ + MgO → MgSO₄ + H₂O বিক্রিয়ায় কোনটি ঘটে?',o:['তাপ উৎপন্ন হয়','ইলেকট্রন স্থানান্তর ঘটে','অধঃক্ষেপ পড়ে','জারণ সংখ্যা বদলে যায়'],a:0,e:'এসিড ও ক্ষারধর্মী অক্সাইডের বিক্রিয়া একটি প্রশমন। এতে তাপ উৎপন্ন হয়। ইলেকট্রন স্থানান্তর হয় না, আর MgSO₄ দ্রবণীয়, তাই অধঃক্ষেপও পড়ে না।'},
+ {q:'গরম পানিতে Na₂CO₃ এর সাথে ভিনেগারের বিক্রিয়ার হার ঠান্ডা পানির তুলনায় কেমন?',o:['বেশি','কম','সমান','বিক্রিয়াই হয় না'],a:0,e:'বইয়ের পরীক্ষায় গরম পানির টেস্টটিউবে সবচেয়ে বেশি গ্যাসের বুদবুদ ওঠে, অর্থাৎ হার বেশি।'},
+ {q:'N₂ + 3H₂ ⇌ 2NH₃ + 92 kJ বিক্রিয়ায় চাপ বাড়ালে সাম্য কোন দিকে সরে?',o:['ডানদিকে (NH₃ বাড়ে)','বামদিকে','কোনোদিকে না','প্রথমে বামে পরে ডানে'],a:0,e:'চাপ বাড়ালে সাম্য গ্যাসীয় মোল কম দিকে সরে। বামে ৪ মোল (১+৩), ডানে ২ মোল, তাই ডানে সরে।'},
+ {q:'একই বিক্রিয়ায় (N₂ + 3H₂ ⇌ 2NH₃ + 92 kJ) তাপমাত্রা বাড়ালে সাম্য কোন দিকে সরে?',o:['ডানদিকে','বামদিকে (NH₃ ভাঙে)','কোনোদিকে না','জানা যায় না'],a:1,e:'তাপ বাড়ালে সাম্য সেই দিকে সরে যেদিকে তাপ শোষিত হয়, অর্থাৎ তাপহারী (বাম) দিকে। তাই NH₃ ভেঙে N₂ ও H₂ হয়।'},
+ {q:'N₂ + O₂ ⇌ 2NO সাম্যাবস্থায় চাপের প্রভাব কেমন?',o:['ডানে সরায়','বামে সরায়','কোনো প্রভাব নেই','বিক্রিয়া থামিয়ে দেয়'],a:2,e:'বিক্রিয়কের মোল ১+১ = ২, উৎপাদের মোলও ২। মোল সংখ্যা বদলায় না, তাই চাপের কোনো প্রভাব নেই।'}
+];
+var answered=0, correct=0;
+(function(){
+  var box=$('quizbox');
+  QUIZ.forEach(function(item,qi){
+    var div=document.createElement('div'); div.className='q';
+    var html='<p>'+bn(qi+1)+'. '+item.q+'</p>';
+    item.o.forEach(function(opt,oi){ html+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+opt+'</button>'; });
+    html+='<div class="exp" id="exp'+qi+'">💡 '+item.e+'</div>';
+    div.innerHTML=html; box.appendChild(div);
+  });
+  box.addEventListener('click',function(ev){
+    var b=ev.target.closest('.opt'); if(!b||b.parentNode.getAttribute('data-done')) return;
+    var qi=+b.getAttribute('data-q'), oi=+b.getAttribute('data-o');
+    b.parentNode.setAttribute('data-done','1');
+    var btns=b.parentNode.querySelectorAll('.opt');
+    btns[QUIZ[qi].a].classList.add('ok');
+    if(oi===QUIZ[qi].a) correct++; else b.classList.add('no');
+    $('exp'+qi).style.display='block'; answered++;
+    if(answered===QUIZ.length) $('score').textContent='🎉 তোমার স্কোর: '+bn(correct)+' / '+bn(QUIZ.length);
+  });
+})();
+</script>
+</body>
+</html>
