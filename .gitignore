@@ -1,0 +1,22 @@
+# গোপন তথ্য — কখনো GitHub এ যাবে না
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+backend/*.secret.*
+
+# ব্যাকআপ ফাইল (শিক্ষার্থী/পেমেন্টের তথ্য থাকে) — পাবলিক রিপোতে নয়
+backups/
+*.backup.json
+shikbolab-backup*
+shikbolab-before-restore*
+*.sql.gz
+*.dump
+
+# লোকাল টুল
+node_modules/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

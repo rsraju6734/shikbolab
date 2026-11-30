@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jJ4gb3JDoxBTsMw53KZ0eyfcEoQ9CZrJM3wrqlNEmJI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন - ShikboLab</title>
+<meta name="description" content="⚗️ একাদশ-দ্বাদশ শ্রেণি রসায়ন ১ম পত্র অধ্যায় ৩ — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:160px;max-width:100%}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.rng{width:100%;max-width:440px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}
+.qcard{background:#1f3a5f;color:#fff;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:700;text-align:center;margin:8px 0;font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+/* পর্যায় সারণি */
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;margin:10px 0;font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.pt button{border:0;border-radius:4px;padding:3px 0 2px;font-size:clamp(8px,1.5vw,13px);font-weight:700;cursor:pointer;line-height:1.1;color:#1c2b39;font-family:inherit;min-width:0}
+.pt button small{display:block;font-size:.7em;font-weight:600;opacity:.75}
+.pt .s{background:#ffb4a2}.pt .p{background:#ffe08a}.pt .d{background:#9ed8f0}.pt .f{background:#c6b6f2}
+.pt button.sel{outline:3px solid #1f3a5f;transform:scale(1.18);z-index:2;position:relative}
+.pt .gap{grid-column:1/-1;height:8px}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+/* বাক্স */
+.obox{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0;align-items:flex-end}
+.sub{text-align:center}.sub small{display:block;font-weight:700;color:var(--navy);font-size:13px}
+.sub .bx{display:flex}.sub .bx i{display:inline-flex;align-items:center;justify-content:center;width:28px;height:32px;border:2px solid #1f3a5f;margin-left:-2px;background:#fff;font-style:normal;font-size:16px;font-weight:800;color:#1f3a5f}
+.sub .bx i.h{background:#fff4dc}.sub .bx i.lp{background:#fde2e4}
+.hyrow{margin:8px 0;padding:8px 10px;border-radius:10px;background:#f6f9fb;border:1px solid var(--line)}
+.hyrow b.lab{display:block;color:var(--teal);margin-bottom:4px}
+.sw{display:inline-block;width:46px;height:46px;border-radius:50%;border:3px solid #cfd9e1;vertical-align:middle;margin-right:10px;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12)}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#chemistry">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚗️ রসায়ন ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৩</div>
+  <h1 class="title">🔗 মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧱 ল্যাব ১</a><a href="#lab2">📈 ল্যাব ২</a><a href="#lab3">⚡ ল্যাব ৩</a><a href="#lab4">🧲 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🔀 ল্যাব ৬</a><a href="#lab7">🧬 ল্যাব ৭</a><a href="#lab8">📐 ল্যাব ৮</a><a href="#lab9">🤝 ল্যাব ৯</a><a href="#lab10">⚖️ ল্যাব ১০</a><a href="#lab11">💧 ল্যাব ১১</a><a href="#lab12">🌡️ ল্যাব ১২</a><a href="#lab13">🧊 ল্যাব ১৩</a><a href="#lab14">🌈 ল্যাব ১৪</a><a href="#lab15">💥 ল্যাব ১৫</a><a href="#lab16">🌫️ ল্যাব ১৬</a><a href="#lab17">🏷️ ল্যাব ১৭</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> ইলেকট্রন বিন্যাস অনুযায়ী s, p, d, f ব্লক, অবস্থান্তর মৌল, পরমাণুর আকার, আয়নিকরণ শক্তি, ইলেকট্রন আসক্তি ও তড়িৎ ঋণাত্মকতার পর্যায়বৃত্ততা, অক্সাইডের অম্ল-ক্ষার ধর্ম, σ ও π বন্ধন, সংকরণ, অণুর আকৃতি, সন্নিবেশ বন্ধন, ফাজানের নীতি, পোলারিটি, ভ্যান্ডার ওয়ালস বল, হাইড্রোজেন বন্ধন এবং অজৈব যৌগের নামকরণ।</div>
+
+    <h3>১. ইলেকট্রন বিন্যাস অনুযায়ী ব্লক ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>ব্লক</th><th>শেষ ইলেকট্রন যায়</th><th>যোজ্যতা স্তরের বিন্যাস</th><th>অবস্থান</th></tr>
+      <tr><td>s</td><td>s অরবিটালে</td><td>ns¹⁻²</td><td>গ্রুপ ১, ২ ও He</td></tr>
+      <tr><td>p</td><td>p অরবিটালে</td><td>ns² np¹⁻⁶</td><td>গ্রুপ ১৩–১৮</td></tr>
+      <tr><td>d</td><td>d অরবিটালে</td><td>(n−1)d¹⁻¹⁰ ns¹⁻²</td><td>গ্রুপ ৩–১২ (মাঝখানে)</td></tr>
+      <tr><td>f</td><td>f অরবিটালে</td><td>(n−2)f¹⁻¹⁴ (n−1)d⁰⁻¹ ns²</td><td>ল্যান্থানাইড ও অ্যাক্টিনাইড (নিচে আলাদা)</td></tr>
+    </table>
+    <ul>
+      <li><b>পর্যায় নির্ণয়:</b> সর্বোচ্চ প্রধান কোয়ান্টাম সংখ্যা (n)-ই পর্যায়। <b>গ্রুপ নির্ণয়:</b> s ব্লকে যোজ্যতা ইলেকট্রন সংখ্যা, p ব্লকে ১০ + (ns + np ইলেকট্রন), d ব্লকে ns + (n−1)d ইলেকট্রন।</li>
+      <li><b>অবস্থান্তর মৌল:</b> যে d-ব্লক মৌল অন্তত একটি এমন আয়ন গঠন করে, যার d অরবিটাল আংশিক পূর্ণ (d¹–d⁹)। Sc³⁺ (d⁰) আর Zn²⁺ (d¹⁰) এ শর্ত পূরণ করে না, তাই Sc ও Zn অবস্থান্তর মৌল নয়।</li>
+      <li>অবস্থান্তর মৌলের বৈশিষ্ট্য: পরিবর্তনশীল যোজ্যতা, রঙিন যৌগ (d–d স্থানান্তর), জটিল যৌগ গঠন, প্রভাবক হিসেবে কাজ (Fe হেবার পদ্ধতিতে, V₂O₅ স্পর্শ পদ্ধতিতে, Ni হাইড্রোজেনেশনে) এবং অযুগ্ম ইলেকট্রনের জন্য প্যারাম্যাগনেটিজম (μ = √(n(n+2)) BM)।</li>
+    </ul>
+
+    <h3>২. পর্যায়বৃত্ত ধর্ম ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>ধর্ম</th><th>পর্যায়ে বাম → ডান</th><th>গ্রুপে ওপর → নিচ</th></tr>
+      <tr><td>পরমাণুর আকার</td><td>কমে (নিউক্লিয়াসের আকর্ষণ বাড়ে)</td><td>বাড়ে (নতুন শক্তিস্তর যোগ হয়)</td></tr>
+      <tr><td>আয়নিকরণ শক্তি</td><td>সাধারণভাবে বাড়ে</td><td>কমে</td></tr>
+      <tr><td>ইলেকট্রন আসক্তি</td><td>সাধারণভাবে বাড়ে</td><td>সাধারণভাবে কমে (F &lt; Cl ব্যতিক্রম)</td></tr>
+      <tr><td>তড়িৎ ঋণাত্মকতা</td><td>বাড়ে (F সর্বোচ্চ ৪.০)</td><td>কমে</td></tr>
+      <tr><td>ধাতব ধর্ম</td><td>কমে</td><td>বাড়ে</td></tr>
+    </table>
+    <ul>
+      <li><b>আয়নিকরণ শক্তি:</b> গ্যাসীয় অবস্থায় এক মোল বিচ্ছিন্ন পরমাণু থেকে একটি করে ইলেকট্রন সরিয়ে এক মোল একক ধনাত্মক আয়ন তৈরি করতে যে শক্তি লাগে। এর ওপর প্রভাব ফেলে পরমাণুর আকার, নিউক্লিয়াসের চার্জ, ভেতরের ইলেকট্রনের আবরণী প্রভাব (screening) আর পূর্ণ বা অর্ধপূর্ণ উপস্তরের স্থিতিশীলতা।</li>
+      <li><b>ব্যতিক্রম:</b> Be (2s²) &gt; B (2p¹) আর N (2p³, অর্ধপূর্ণ) &gt; O (2p⁴)। একই কারণে Mg &gt; Al আর P &gt; S।</li>
+      <li><b>ইলেকট্রন আসক্তি:</b> গ্যাসীয় এক মোল পরমাণুতে একটি করে ইলেকট্রন যোগ হয়ে ঋণাত্মক আয়ন তৈরি হলে যে শক্তি নির্গত হয়। Cl-এর মান F-এর চেয়ে বেশি, কারণ F খুব ছোট বলে আগত ইলেকট্রন বেশি বিকর্ষণ পায়।</li>
+      <li><b>তড়িৎ ঋণাত্মকতা:</b> সমযোজী বন্ধনে আবদ্ধ পরমাণু বন্ধনের ইলেকট্রন জোড়াকে নিজের দিকে কতটা টানে। ΔEN &gt; ১.৭ হলে আয়নিক, ০.৪–১.৭ হলে পোলার সমযোজী, আর &lt; ০.৪ হলে প্রায় অপোলার সমযোজী বন্ধন হয়।</li>
+    </ul>
+
+    <h3>৩. অক্সাইডের অম্ল-ক্ষার ধর্ম ⭐⭐⭐</h3>
+    <ul>
+      <li>পর্যায়ে বাম থেকে ডানে অক্সাইড <b>ক্ষারীয় → উভধর্মী → অম্লীয়</b> হয়। তৃতীয় পর্যায়ে Na₂O ও MgO ক্ষারীয়, Al₂O₃ উভধর্মী, আর SiO₂, P₄O₁₀, SO₃ ও Cl₂O₇ অম্লীয়।</li>
+      <li>দ্বিতীয় পর্যায়ে Li₂O ক্ষারীয়, BeO উভধর্মী, আর B₂O₃, CO₂ ও N₂O₅ অম্লীয়। CO, NO ও N₂O নিরপেক্ষ অক্সাইড।</li>
+      <li>গ্রুপে ওপর থেকে নিচে ধাতব ধর্ম বাড়ে, তাই অক্সাইডের ক্ষারধর্মও বাড়ে।</li>
+    </ul>
+
+    <h3>৪. σ ও π বন্ধন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সিগমা (σ):</b> দুটি অরবিটাল বন্ধন-অক্ষ বরাবর মুখোমুখি অধিক্রমণ (overlap) করে তৈরি হয় (s–s, s–p, p–p মুখোমুখি, সংকর অরবিটাল)। এটা শক্তিশালী, আর এর চারদিকে ঘূর্ণন সম্ভব।</li>
+      <li><b>পাই (π):</b> দুটি সমান্তরাল p অরবিটাল পাশাপাশি অধিক্রমণ করে তৈরি হয়। এটা দুর্বল, আর ঘূর্ণন বাধা দেয়। দ্বিবন্ধনে থাকে ১টি σ ও ১টি π, আর ত্রিবন্ধনে ১টি σ ও ২টি π।</li>
+    </ul>
+
+    <h3>৫. সংকরণ ও অণুর আকৃতি ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>সংকরণ</th><th>সংকর অরবিটাল</th><th>আকৃতি ও কোণ</th><th>উদাহরণ</th></tr>
+      <tr><td>sp</td><td>২টি</td><td>রৈখিক, ১৮০°</td><td>BeCl₂, C₂H₂, CO₂</td></tr>
+      <tr><td>sp²</td><td>৩টি</td><td>ত্রিকোণীয় সমতলীয়, ১২০°</td><td>BF₃, C₂H₄</td></tr>
+      <tr><td>sp³</td><td>৪টি</td><td>চতুস্তলকীয়, ১০৯.৫°</td><td>CH₄, NH₃, H₂O</td></tr>
+      <tr><td>sp³d</td><td>৫টি</td><td>ত্রিকোণীয় দ্বিপিরামিড, ৯০° ও ১২০°</td><td>PCl₅</td></tr>
+      <tr><td>sp³d²</td><td>৬টি</td><td>অষ্টতলকীয়, ৯০°</td><td>SF₆</td></tr>
+    </table>
+    <ul>
+      <li><b>সংকরণ:</b> একই পরমাণুর কাছাকাছি শক্তির ভিন্ন অরবিটাল মিশে সমশক্তির ও সমআকৃতির নতুন অরবিটাল তৈরি হওয়া।</li>
+      <li><b>VSEPR তত্ত্ব:</b> কেন্দ্রীয় পরমাণুর ইলেকট্রন জোড়াগুলো পরস্পর থেকে যত দূরে সম্ভব থাকে। বিকর্ষণের ক্রম হলো <b>নিঃসঙ্গ জোড়া–নিঃসঙ্গ জোড়া &gt; নিঃসঙ্গ–বন্ধন জোড়া &gt; বন্ধন–বন্ধন জোড়া</b>। তাই CH₄-এ কোণ ১০৯.৫°, NH₃-এ (১টি নিঃসঙ্গ জোড়া) ১০৭°, আর H₂O-তে (২টি নিঃসঙ্গ জোড়া) ১০৪.৫°।</li>
+    </ul>
+
+    <h3>৬. সন্নিবেশ বন্ধন ও ফাজানের নীতি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সন্নিবেশ (দাতা-গ্রহীতা) বন্ধন:</b> বন্ধনের দুটি ইলেকট্রনই একটি পরমাণু (দাতা) দেয়, আর অন্যটি (গ্রহীতা) খালি অরবিটালে সেগুলো গ্রহণ করে। যেমন NH₃ + H⁺ → NH₄⁺, H₂O + H⁺ → H₃O⁺, H₃N → BF₃। NH₄⁺-এ চারটি N–H বন্ধন একই রকম হয়ে যায়, তাই তৈরি হওয়ার পর সন্নিবেশ বন্ধনকে আলাদা করে চেনা যায় না। এটা আসলে সমযোজী বন্ধনেরই একটি রূপ।</li>
+      <li><b>ফাজানের নীতি:</b> আয়নিক যৌগে ধনাত্মক আয়ন ঋণাত্মক আয়নের ইলেকট্রন মেঘকে নিজের দিকে টেনে বিকৃত করে (পোলারায়ন)। এতে যৌগে সমযোজী বৈশিষ্ট্য আসে। সমযোজী বৈশিষ্ট্য বাড়ে যখন (ক) ধনাত্মক আয়ন ছোট হয়, (খ) ধনাত্মক আয়নের চার্জ বেশি হয়, (গ) ঋণাত্মক আয়ন বড় হয়, (ঘ) ঋণাত্মক আয়নের চার্জ বেশি হয়, আর (ঙ) ধনাত্মক আয়নের বিন্যাস নিষ্ক্রিয় গ্যাসের মতো না হয়ে ১৮-ইলেকট্রন (যেমন Cu⁺) হয়। তাই LiCl &gt; NaCl আর AlCl₃ &gt; MgCl₂ &gt; NaCl সমযোজী বৈশিষ্ট্যে।</li>
+    </ul>
+
+    <h3>৭. পোলারিটি, আন্তঃআণবিক বল ও হাইড্রোজেন বন্ধন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ডাইপোল মোমেন্ট:</b> μ = q × d (একক ডিবাই, D)। এটা একটি ভেক্টর রাশি। CO₂, BF₃ ও CCl₄-এ বন্ধন পোলার হলেও অণু প্রতিসম, তাই μ = ০। H₂O (১.৮৫ D) আর NH₃ (১.৪৭ D) পোলার অণু।</li>
+      <li><b>ভ্যান্ডার ওয়ালস বল:</b> অণুগুলোর মধ্যে দুর্বল আকর্ষণ, যেমন লন্ডন বিচ্ছুরণ বল আর ডাইপোল-ডাইপোল আকর্ষণ। অণু যত বড় (ইলেকট্রন বেশি), বল তত বেশি, তাই স্ফুটনাঙ্কও তত বেশি। যেমন He &lt; Ne &lt; Ar আর F₂ &lt; Cl₂ &lt; Br₂ &lt; I₂।</li>
+      <li><b>হাইড্রোজেন বন্ধন:</b> F, O বা N-এর মতো ছোট ও উচ্চ তড়িৎ ঋণাত্মক পরমাণুর সাথে যুক্ত H অন্য অণুর F, O বা N-এর নিঃসঙ্গ জোড়ার সাথে যে দুর্বল আকর্ষণ তৈরি করে।</li>
+      <li><b>H₂O তরল কিন্তু H₂S গ্যাস কেন:</b> O ছোট ও খুব তড়িৎ ঋণাত্মক (৩.৫), তাই পানির অণুগুলো হাইড্রোজেন বন্ধনে যুক্ত থাকে। S বড় আর কম তড়িৎ ঋণাত্মক (২.৫), তাই H₂S-এ হাইড্রোজেন বন্ধন হয় না।</li>
+      <li><b>জীবনে হাইড্রোজেন বন্ধন:</b> DNA-র দুই সূত্র A=T (২টি) ও G≡C (৩টি) হাইড্রোজেন বন্ধনে জোড়া থাকে। প্রোটিনের গঠনও এতে স্থির থাকে। বরফের খোলা কাঠামো পানির চেয়ে হালকা, তাই বরফ ভাসে আর নিচের পানিতে জলজ প্রাণী বাঁচে। পানির উচ্চ স্ফুটনাঙ্ক ও উচ্চ তাপধারণ ক্ষমতাও এরই ফল।</li>
+    </ul>
+
+    <h3>৮. হ্যালাইডের আর্দ্র বিশ্লেষণ, NH₃ বনাম PH₃ ⭐⭐</h3>
+    <ul>
+      <li>NCl₃, SiCl₄, PCl₃ ও BCl₃ পানিতে আর্দ্র বিশ্লেষিত হয়। Si, P, Cl-এর খালি d অরবিটাল আর B-এর খালি p অরবিটাল পানির O-এর নিঃসঙ্গ জোড়া গ্রহণ করতে পারে। কিন্তু CCl₄ আর NF₃-এ C ও N-এর খালি d অরবিটাল নেই (আর F-এরও নেই), তাই এরা আর্দ্র বিশ্লেষিত হয় না।</li>
+      <li>NH₃ PH₃-এর চেয়ে বেশি ক্ষারীয়, কারণ N বেশি তড়িৎ ঋণাত্মক আর ছোট। ফলে এর নিঃসঙ্গ জোড়ার ইলেকট্রন ঘনত্ব বেশি থাকে আর সহজে প্রোটন গ্রহণ করতে পারে।</li>
+    </ul>
+
+    <h3>৯. অজৈব যৌগের IUPAC নামকরণ ⭐⭐</h3>
+    <ul>
+      <li>আগে ধনাত্মক অংশের নাম, পরে ঋণাত্মক অংশের নাম (-আইড)। পরিবর্তনশীল যোজ্যতার ধাতুর জারণ সংখ্যা রোমান সংখ্যায় লেখা হয় (স্টক পদ্ধতি): FeCl₂ = আয়রন(II) ক্লোরাইড, FeCl₃ = আয়রন(III) ক্লোরাইড।</li>
+      <li>দুই অধাতুর যৌগে সংখ্যাবাচক উপসর্গ বসে: N₂O₅ = ডাইনাইট্রোজেন পেন্টাঅক্সাইড, SF₆ = সালফার হেক্সাফ্লুরাইড।</li>
+      <li>অক্সো-অ্যানায়নে O বেশি থাকলে "-এট", কম থাকলে "-আইট" হয়। আরও কম হলে "হাইপো-…-আইট", আর আরও বেশি হলে "পার-…-এট": ClO⁻ হাইপোক্লোরাইট, ClO₂⁻ ক্লোরাইট, ClO₃⁻ ক্লোরেট, ClO₄⁻ পারক্লোরেট।</li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: পর্যায় সারণিতে <b>ডানে ও ওপরে</b> গেলে আয়নিকরণ শক্তি আর তড়িৎ ঋণাত্মকতা বাড়ে, আকার কমে। VSEPR-এ <b>নিঃসঙ্গ জোড়া বেশি জায়গা নেয়</b>, তাই কোণ চাপা পড়ে।</div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির রসায়ন ১ম পত্রের ৩য় অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। পরীক্ষার আগে পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🧱 ল্যাব ১: পর্যায় সারণির ব্লক</h2>
+    <p>যেকোনো মৌলে ক্লিক করো। তার ইলেকট্রন বিন্যাস, ব্লক, পর্যায় আর গ্রুপ কীভাবে বের হলো দেখো।</p>
+    <div class="lg"><span><i style="background:#ffb4a2"></i>s ব্লক</span><span><i style="background:#ffe08a"></i>p ব্লক</span><span><i style="background:#9ed8f0"></i>d ব্লক</span><span><i style="background:#c6b6f2"></i>f ব্লক</span></div>
+    <div class="pt" id="pt1"></div>
+    <div class="pcard" id="o1"></div>
+    <h3>🎯 খেলা: বিন্যাস দেখে ঠিকানা বলো</h3>
+    <div class="qcard" id="g1q"></div>
+    <div class="ctl2">
+      <label>ব্লক<br><select id="g1b"><option>s</option><option>p</option><option>d</option><option>f</option></select></label>
+      <label>পর্যায়<br><select id="g1p"></select></label>
+      <label>গ্রুপ<br><select id="g1g"></select></label>
+      <button class="btn" id="g1c">✔️ যাচাই</button><button class="btn alt" id="g1n">🎲 নতুন</button>
+    </div>
+    <div class="fb" id="g1f"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>📈 ল্যাব ২: পর্যায়বৃত্ত ধর্মের লেখচিত্র (Z = ১–৩৬)</h2>
+    <p>ধর্ম বেছে নাও। লেখচিত্রের যেকোনো বিন্দুতে ক্লিক বা স্পর্শ করলে মান আর তার ব্যাখ্যা দেখাবে। চূড়া আর খাদগুলো কোথায় কোথায় পড়ছে, লক্ষ করো।</p>
+    <div class="pr"><button class="btn on" data-p="ie">আয়নিকরণ শক্তি</button><button class="btn" data-p="r">পরমাণুর ব্যাসার্ধ</button><button class="btn" data-p="en">তড়িৎ ঋণাত্মকতা</button><button class="btn" data-p="ea">ইলেকট্রন আসক্তি</button></div>
+    <canvas class="cv" id="c2" width="540" height="320"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>⚡ ল্যাব ৩: ধারাবাহিক আয়নিকরণ শক্তি</h2>
+    <p>একটির পর একটি ইলেকট্রন সরাতে কত শক্তি লাগে দেখো। হঠাৎ বড় লাফ যেখানে, সেখানে পূর্ণ অষ্টক (নিষ্ক্রিয় গ্যাসের বিন্যাস) ভাঙছে। লাফের আগে যতটি ইলেকট্রন, সেটাই যোজ্যতা ইলেকট্রন।</p>
+    <div class="ctl2"><label>মৌল<br><select id="s3"></select></label></div>
+    <canvas class="cv" id="c3" width="540" height="300"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🧲 ল্যাব ৪: তড়িৎ ঋণাত্মকতা ও বন্ধনের ধরন</h2>
+    <p>দুটি পরমাণু বেছে নাও। তড়িৎ ঋণাত্মকতার পার্থক্য (ΔEN) থেকে বন্ধন আয়নিক, পোলার নাকি অপোলার হবে আর কত শতাংশ আয়নিক বৈশিষ্ট্য থাকবে দেখো।</p>
+    <div class="ctl2"><label>পরমাণু A<br><select id="a4"></select></label><label>পরমাণু B<br><select id="b4"></select></label></div>
+    <canvas class="cv" id="c4" width="540" height="220"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧪 ল্যাব ৫: অক্সাইডের অম্ল-ক্ষার প্রকৃতি</h2>
+    <p>অক্সাইডটি সর্বজনীন নির্দেশকযুক্ত পানিতে দাও। রং থেকে pH বোঝো, তারপর এসিড ও ক্ষারের সাথে বিক্রিয়া পরীক্ষা করো।</p>
+    <div class="pr" id="ox5"></div>
+    <div class="two">
+      <canvas class="cv" id="c5" width="320" height="300" style="max-width:320px"></canvas>
+      <div>
+        <div class="pr"><button class="btn alt" id="w5">💧 পানিতে দাও</button><button class="btn alt" id="h5">+ HCl দাও</button><button class="btn alt" id="n5">+ NaOH দাও</button></div>
+        <div class="pcard" id="o5"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🔀 ল্যাব ৬: σ ও π বন্ধন — অরবিটালের অধিক্রমণ</h2>
+    <div class="pr"><button class="btn on" data-o="ss">s–s (σ)</button><button class="btn" data-o="sp">s–p (σ)</button><button class="btn" data-o="pp">p–p মুখোমুখি (σ)</button><button class="btn" data-o="pi">p–p পাশাপাশি (π)</button></div>
+    <canvas class="cv" id="c6" width="540" height="240"></canvas>
+    <div class="pcard" id="o6"></div>
+    <h3>🎯 অণুতে কয়টি σ আর কয়টি π?</h3>
+    <div class="qcard" id="g6q"></div>
+    <div class="ctl2"><label>σ বন্ধন<br><input type="number" id="g6s" min="0" max="20"></label><label>π বন্ধন<br><input type="number" id="g6p" min="0" max="10"></label><button class="btn" id="g6c">✔️ যাচাই</button><button class="btn alt" id="g6n">🎲 নতুন অণু</button></div>
+    <div class="fb" id="g6f"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🧬 ল্যাব ৭: সংকরণ ধাপে ধাপে</h2>
+    <p>অণু বেছে নাও। কেন্দ্রীয় পরমাণুর ইলেকট্রন কীভাবে ভূমি অবস্থা থেকে উত্তেজিত অবস্থায় যায়, তারপর অরবিটালগুলো মিশে কীভাবে সংকর অরবিটাল তৈরি করে দেখো।</p>
+    <div class="ctl2"><label>অণু<br><select id="s7"></select></label><button class="btn" id="p7">▶️ পরের ধাপ</button><button class="btn alt" id="r7">🔄 আবার</button></div>
+    <div id="hy7"></div>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>📐 ল্যাব ৮: অণুর ত্রিমাত্রিক আকৃতি (VSEPR)</h2>
+    <p>অণু বেছে নাও, অথবা নিজে বন্ধন জোড়া আর নিঃসঙ্গ জোড়া বসাও। মডেলটি টেনে ঘোরাও। গোলাপি মেঘগুলো নিঃসঙ্গ জোড়া। এগুলো বেশি জায়গা নেয় বলে বন্ধন কোণ চেপে যায়।</p>
+    <div class="ctl2">
+      <label>অণু<br><select id="s8"></select></label>
+      <label>বন্ধন জোড়া: <span id="bp8v"></span><br><input type="range" id="bp8" min="2" max="6" value="4"></label>
+      <label>নিঃসঙ্গ জোড়া: <span id="lp8v"></span><br><input type="range" id="lp8" min="0" max="3" value="0"></label>
+    </div>
+    <canvas class="cv" id="c8" width="480" height="360" style="touch-action:none;cursor:grab"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🤝 ল্যাব ৯: সন্নিবেশ বন্ধন</h2>
+    <p>দাতার নিঃসঙ্গ ইলেকট্রন জোড়া গ্রহীতার খালি অরবিটালে যায়। বিক্রিয়া বেছে "যুক্ত করো" চাপো।</p>
+    <div class="pr" id="rx9"></div>
+    <canvas class="cv" id="c9" width="540" height="260"></canvas>
+    <div class="pr"><button class="btn" id="go9">🔗 যুক্ত করো</button></div>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>⚖️ ল্যাব ১০: ফাজানের নীতি ও পোলারায়ন</h2>
+    <p>ধনাত্মক আয়ন ছোট আর বেশি চার্জযুক্ত হলে, আর ঋণাত্মক আয়ন বড় হলে, ঋণাত্মক আয়নের ইলেকট্রন মেঘ বেশি বেঁকে যায়। তখন যৌগে সমযোজী বৈশিষ্ট্য বাড়ে। নমুনা যৌগ বেছে নাও অথবা নিজে মান বদলাও।</p>
+    <div class="pr" id="ps10"></div>
+    <div class="ctl2">
+      <label>ধনাত্মক আয়নের চার্জ: <span id="qc10v"></span><br><input type="range" id="qc10" min="1" max="3" value="1"></label>
+      <label>ধনাত্মক আয়নের ব্যাসার্ধ: <span id="rc10v"></span> pm<br><input type="range" id="rc10" min="40" max="170" value="102"></label>
+      <label>ঋণাত্মক আয়নের ব্যাসার্ধ: <span id="ra10v"></span> pm<br><input type="range" id="ra10" min="120" max="230" value="181"></label>
+    </div>
+    <canvas class="cv" id="c10" width="540" height="240"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>💧 ল্যাব ১১: পানির ডাইপোল ও ডাইপোল মোমেন্ট</h2>
+    <h3>ক) চার্জিত দণ্ডের কাছে তরলের ধারা (ব্যবহারিক)</h3>
+    <div class="ctl2">
+      <label>তরল<br><select id="lq11"><option value="w">পানি (H₂O)</option><option value="c">কার্বন টেট্রাক্লোরাইড (CCl₄)</option><option value="h">হেক্সেন (C₆H₁₄)</option></select></label>
+      <label>দণ্ডের চার্জ<br><select id="ch11"><option value="+">+ (কাচদণ্ড, সিল্কে ঘষা)</option><option value="-">− (প্লাস্টিক, উলে ঘষা)</option></select></label>
+      <label>দণ্ডের দূরত্ব<br><input type="range" id="d11" min="0" max="100" value="40"></label>
+    </div>
+    <canvas class="cv" id="c11" width="540" height="280"></canvas>
+    <div class="pcard" id="o11"></div>
+    <h3>খ) বন্ধন ডাইপোল যোগ করে অণুর ডাইপোল</h3>
+    <div class="pr" id="mo11"></div>
+    <canvas class="cv" id="d11c" width="540" height="240"></canvas>
+    <div class="pcard" id="p11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🌡️ ল্যাব ১২: আন্তঃআণবিক বল ও স্ফুটনাঙ্ক</h2>
+    <div class="pr"><button class="btn on" data-g="hyd">গ্রুপ ১৪–১৭-এর হাইড্রাইড</button><button class="btn" data-g="vdw">নিষ্ক্রিয় গ্যাস ও হ্যালোজেন</button></div>
+    <canvas class="cv" id="c12" width="540" height="320" style="background:#fff"></canvas>
+    <div class="pcard" id="o12"></div>
+    <h3>🎯 কোন পদার্থে কোন আন্তঃআণবিক বল?</h3>
+    <div id="imf12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🧊 ল্যাব ১৩: হাইড্রোজেন বন্ধন — পানি, বরফ ও DNA</h2>
+    <label style="display:block;font-weight:700">তাপমাত্রা: <span id="t13v"></span>°C<br><input class="rng" type="range" id="t13" min="-10" max="100" value="25"></label>
+    <canvas class="cv" id="c13" width="540" height="300"></canvas>
+    <div class="pcard" id="o13"></div>
+    <h3>🧬 DNA-র ক্ষারক জোড়া মেলাও</h3>
+    <div class="qcard" id="g13q"></div>
+    <div class="pr" id="g13b"></div>
+    <div class="fb" id="g13f"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🌈 ল্যাব ১৪: অবস্থান্তর মৌলের আয়ন — রং ও চুম্বকত্ব</h2>
+    <p>আয়ন বেছে নাও। d ইলেকট্রন বিন্যাস, অযুগ্ম ইলেকট্রন, চৌম্বক মোমেন্ট আর জলীয় দ্রবণের রং দেখো।</p>
+    <div class="pr" id="io14"></div>
+    <div class="pcard" id="o14"></div>
+    <h3>Mn-এর পরিবর্তনশীল জারণ অবস্থা</h3>
+    <div class="pr" id="mn14"></div>
+    <div class="pcard" id="m14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>💥 ল্যাব ১৫: ক্ষার ধাতু ও পানি</h2>
+    <p>ফেনলফথ্যালিনযুক্ত পানিতে ধাতুর ছোট টুকরা দাও। গ্রুপে নিচে গেলে বিক্রিয়া কতটা তীব্র হয় দেখো। 2M + 2H₂O → 2MOH + H₂↑</p>
+    <div class="pr" id="m15"></div>
+    <canvas class="cv" id="c15" width="540" height="280"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🌫️ ল্যাব ১৬: হ্যালাইডের আর্দ্র বিশ্লেষণ</h2>
+    <p>হ্যালাইডে পানি দাও। কোনটি বিক্রিয়া করে আর কোনটি করে না, আর কেন, দেখো।</p>
+    <div class="pr" id="h16"></div>
+    <canvas class="cv" id="c16" width="540" height="240"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>🏷️ ল্যাব ১৭: IUPAC নামকরণ ও জারণ সংখ্যা</h2>
+    <div class="pr"><button class="btn on" id="m17a">সংকেত → নাম</button><button class="btn" id="m17b">নাম → সংকেত</button></div>
+    <div class="qcard" id="q17"></div>
+    <div class="grid2" id="b17"></div>
+    <div class="pcard" id="o17">একটি উত্তর বেছে নাও।</div>
+    <div class="pr"><button class="btn alt" id="n17">➡️ পরের প্রশ্ন</button></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন (রসায়ন ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৩)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var v=parseFloat(en($(id).value));return isNaN(v)?def:v;}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a){var v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+t+'</option>';}).join('');}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+
+/* ---------- মৌলের তথ্য ---------- */
+var SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+var ORD=[['1s',1,0],['2s',2,0],['2p',2,1],['3s',3,0],['3p',3,1],['4s',4,0],['3d',3,2],['4p',4,1],['5s',5,0],['4d',4,2],['5p',5,1],['6s',6,0],['4f',4,3],['5d',5,2],['6p',6,1],['7s',7,0],['5f',5,3],['6d',6,2],['7p',7,1]];
+var EXC={24:['4s','3d',1],29:['4s','3d',1],41:['5s','4d',1],42:['5s','4d',1],44:['5s','4d',1],45:['5s','4d',1],46:['5s','4d',2],47:['5s','4d',1],57:['4f','5d',1],64:['4f','5d',1],78:['6s','5d',1],79:['6s','5d',1],89:['5f','6d',1],90:['5f','6d',2]};
+function conf(Z){var r={},left=Z;ORD.forEach(function(o){var c=2*(2*o[2]+1),k=Math.min(c,left);r[o[0]]=k;left-=k;});var e=EXC[Z];if(e){r[e[0]]-=e[2];r[e[1]]+=e[2];}return r;}
+var BYN=ORD.slice().sort(function(a,b){return a[1]-b[1]||a[2]-b[2];});
+function confStr(Z,short){var c=conf(Z),core=null,C=[[86,'[Rn]'],[54,'[Xe]'],[36,'[Kr]'],[18,'[Ar]'],[10,'[Ne]'],[2,'[He]']];
+  if(short)for(var i=0;i<C.length;i++)if(Z>C[i][0]){core=C[i];break;}
+  var cc=core?conf(core[0]):{};return (core?core[1]+' ':'')+BYN.filter(function(o){return c[o[0]]&&c[o[0]]!==cc[o[0]];}).map(function(o){return o[0]+sup(c[o[0]]);}).join(' ');}
+function pos(Z){if(Z===1)return [1,1];if(Z===2)return [1,18];var P=[[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6],[87,118,7]];
+  for(var i=0;i<P.length;i++){var a=P[i];if(Z>=a[0]&&Z<=a[1]){var k=Z-a[0],per=a[2];
+    if(per<=3)return [per,k<2?k+1:k+11];if(per<=5)return [per,k+1];
+    if(k<2)return [per,k+1];if(k<=16)return [per+3,k+2];return [per,k-13];}}}
+function info(Z){var p=pos(Z),row=p[0],col=p[1],f=row>7,per=f?row-3:row,blk=f?'f':(Z===2?'s':col<=2?'s':col<=12?'d':'p');return {per:per,grp:f?3:col,blk:blk,row:row,col:col};}
+
+/* ---------- ল্যাব ১: পর্যায় সারণি ---------- */
+(function(){
+  var pt=$('pt1'),cells=[],h='';
+  for(var Z=1;Z<=118;Z++){var p=pos(Z);cells.push({Z:Z,r:p[0],c:p[1]});}
+  cells.forEach(function(e){var I=info(e.Z);h+='<button class="'+I.blk+'" data-z="'+e.Z+'" style="grid-row:'+e.r+';grid-column:'+e.c+'">'+SYM[e.Z-1]+'<small>'+e.Z+'</small></button>';});
+  h+='<div style="grid-row:6;grid-column:3;font-size:9px;text-align:center;align-self:center;color:#7b5ea7;font-weight:700">57–71</div><div style="grid-row:7;grid-column:3;font-size:9px;text-align:center;align-self:center;color:#7b5ea7;font-weight:700">89–103</div><div style="grid-row:8;grid-column:1/-1;height:8px"></div>';
+  pt.innerHTML=h;
+  function show(Z){pt.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',+b.dataset.z===Z);});var I=info(Z),c=conf(Z);
+    var why={s:'শেষ ইলেকট্রন s অরবিটালে গেছে।',p:'শেষ ইলেকট্রন p অরবিটালে গেছে।',d:'শেষ ইলেকট্রন (n−1)d অরবিটালে গেছে।',f:'শেষ ইলেকট্রন (n−2)f অরবিটালে গেছে।'}[I.blk];
+    var g='';if(I.blk==='s')g=Z===2?'He-এর বিন্যাস 1s², কিন্তু পূর্ণ শেল বলে এটা নিষ্ক্রিয় গ্যাসের গ্রুপ ১৮-তে বসে।':'গ্রুপ = ns ইলেকট্রন = '+bn(I.grp);
+    else if(I.blk==='p')g='গ্রুপ = ১০ + (ns + np ইলেকট্রন) = ১০ + '+bn(I.grp-10)+' = '+bn(I.grp);
+    else if(I.blk==='d')g='গ্রুপ = ns + (n−1)d ইলেকট্রন = '+bn(I.grp);
+    else g='f ব্লকের সব মৌল গ্রুপ ৩-এ ধরা হয় ('+(I.per===6?'ল্যান্থানাইড':'অ্যাক্টিনাইড')+')';
+    var tr=I.blk==='d'?(Z===21||Z===30||Z===39||Z===48||Z===57||Z===80?'<br>⚠️ এটা d ব্লকের হলেও <b>অবস্থান্তর মৌল নয়</b>, কারণ এর সাধারণ আয়নে d অরবিটাল খালি (d⁰) বা পূর্ণ (d¹⁰)।':'<br>✅ এটা অবস্থান্তর মৌল, কারণ এর আয়নে d অরবিটাল আংশিক পূর্ণ থাকে।'):'';
+    $('o1').innerHTML='<span class="big2 fm">'+SYM[Z-1]+' (Z = '+bn(Z)+')</span><br>বিন্যাস: <b class="fm">'+confStr(Z,true)+'</b>'+(EXC[Z]?' <small>(ব্যতিক্রম)</small>':'')+
+      '<br>📦 <b>'+I.blk+' ব্লক</b>: '+why+'<br>📏 <b>পর্যায় '+bn(I.per)+'</b>: সর্বোচ্চ প্রধান কোয়ান্টাম সংখ্যা n = '+bn(I.per)+'।<br>🏷️ <b>গ্রুপ '+bn(I.grp)+'</b>: '+g+tr;}
+  pt.onclick=function(e){var b=e.target.closest('button');if(b)show(+b.dataset.z);};show(26);
+  setOpts('g1p',[1,2,3,4,5,6,7].map(function(n){return [n,bn(n)];}));setOpts('g1g',Array.from({length:18},function(_,i){return [i+1,bn(i+1)];}));
+  var gz;function ng(){var pool=[];for(var z=3;z<=56;z++)pool.push(z);pool.push(26,29,24,80,58,92);gz=pool[Math.floor(Math.random()*pool.length)];$('g1q').textContent=confStr(gz,true);$('g1f').textContent='';}
+  $('g1n').onclick=ng;$('g1c').onclick=function(){var I=info(gz),b=$('g1b').value===I.blk,p=+$('g1p').value===I.per,g=+$('g1g').value===I.grp;
+    $('g1f').innerHTML=(b&&p&&g)?'🎉 সঠিক! এটা '+SYM[gz-1]+' (Z = '+bn(gz)+')।':'❌ '+(b?'':'ব্লক ভুল (সঠিক: '+I.blk+')। ')+(p?'':'পর্যায় ভুল (সঠিক: '+bn(I.per)+')। ')+(g?'':'গ্রুপ ভুল (সঠিক: '+bn(I.grp)+')। ')+'মৌলটি '+SYM[gz-1]+'।';};
+  ng();
+})();
+
+/* ---------- ল্যাব ২: পর্যায়বৃত্ত লেখচিত্র ---------- */
+(function(){
+  var D={ie:[1312,2372,520,900,801,1086,1402,1314,1681,2081,496,738,578,787,1012,1000,1251,1521,419,590,633,659,651,653,717,762,760,737,745,906,579,762,947,941,1140,1351],
+    r:[37,32,134,90,82,77,75,73,71,69,154,130,118,111,106,102,99,97,196,174,144,136,125,127,139,125,126,121,138,131,126,122,119,116,114,110],
+    en:[2.2,null,0.98,1.57,2.04,2.55,3.04,3.44,3.98,null,0.93,1.31,1.61,1.9,2.19,2.58,3.16,null,0.82,1,1.36,1.54,1.63,1.66,1.55,1.83,1.88,1.91,1.9,1.65,1.81,2.01,2.18,2.55,2.96,3],
+    ea:[73,0,60,0,27,122,0,141,328,0,53,0,42,134,72,200,349,0,48,2,18,8,51,65,0,15,64,112,119,0,29,119,78,195,325,0]};
+  var NM={ie:['প্রথম আয়নিকরণ শক্তি','kJ/mol'],r:['পরমাণুর (সমযোজী) ব্যাসার্ধ','pm'],en:['তড়িৎ ঋণাত্মকতা (পলিং)',''],ea:['ইলেকট্রন আসক্তি (নির্গত শক্তি)','kJ/mol']};
+  var cv=$('c2'),x=cv.getContext('2d'),W=cv.width,H=cv.height,key='ie',sel=11,L=46,R=W-14,T=20,B=H-40;
+  function mx(){return Math.max.apply(null,D[key].filter(function(v){return v!==null;}));}
+  function X(z){return L+(z-1)/35*(R-L);}function Y(v){return B-v/mx()*(B-T)*0.95;}
+  function draw(){x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    [[2,'#ffd166'],[10,'#ffd166'],[18,'#ffd166'],[36,'#ffd166']].forEach(function(a){x.fillStyle='rgba(255,209,102,.07)';x.fillRect(X(a[0])-6,T,12,B-T);});
+    x.strokeStyle='#5b6b80';x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+    x.fillStyle='#9fb3c8';x.font='11px '+FONT;for(var z=1;z<=36;z+=5)x.fillText(bn(z),X(z)-4,B+14);x.fillText('পারমাণবিক সংখ্যা →',R-110,B+30);x.fillText(NM[key][0],L+4,T+4);
+    x.strokeStyle='#7fd3ff';x.lineWidth=2;x.beginPath();var st=false;D[key].forEach(function(v,i){if(v===null){st=false;return;}if(st)x.lineTo(X(i+1),Y(v));else{x.moveTo(X(i+1),Y(v));st=true;}});x.stroke();
+    D[key].forEach(function(v,i){if(v===null)return;var z=i+1,col=[1,3,11,19].indexOf(z)>-1?'#ff8fa3':[2,10,18,36].indexOf(z)>-1?'#ffd166':'#7fd3ff';x.fillStyle=col;x.beginPath();x.arc(X(z),Y(v),z===sel?6:3.2,0,7);x.fill();
+      if([2,3,9,10,11,17,18,19,36].indexOf(z)>-1||z===sel){x.fillStyle='#fff';x.font='11px system-ui';x.fillText(SYM[i],X(z)-6,Y(v)-8);}});
+    var v=D[key][sel-1];var h='<b class="fm">'+SYM[sel-1]+' (Z = '+bn(sel)+')</b>: '+(v===null?'নিষ্ক্রিয় গ্যাসের তড়িৎ ঋণাত্মকতা সাধারণত ধরা হয় না।':NM[key][0]+' = <b>'+bn(v)+' '+NM[key][1]+'</b>');
+    h+='<br>'+expl(sel);$('o2').innerHTML=h;}
+  function expl(z){if(key==='ie'){
+      if([2,10,18,36].indexOf(z)>-1)return '⭐ নিষ্ক্রিয় গ্যাস: পূর্ণ শেল খুব স্থিতিশীল, তাই প্রতিটি পর্যায়ে এর আয়নিকরণ শক্তি সর্বোচ্চ (চূড়া)।';
+      if([3,11,19].indexOf(z)>-1)return '⬇️ ক্ষার ধাতু: নতুন শেলে একটিমাত্র ইলেকট্রন, যা নিউক্লিয়াস থেকে দূরে আর ভেতরের ইলেকট্রনে আবৃত। তাই এটা সহজে সরে (খাদ)।';
+      if(z===5||z===13||z===31)return '↘️ ব্যতিক্রম: আগের মৌলের (Be/Mg/Zn) s² উপস্তর পূর্ণ। এখানে নতুন ইলেকট্রন বেশি শক্তির p অরবিটালে বসে, যা সহজে সরে, তাই মান কমে যায়।';
+      if(z===8||z===16||z===34)return '↘️ ব্যতিক্রম: আগের মৌলের (N/P/As) p³ অর্ধপূর্ণ, যা স্থিতিশীল। এখানে p⁴-এ একটি অরবিটালে জোড় বাঁধা ইলেকট্রন পরস্পরকে বিকর্ষণ করে, তাই সহজে সরে।';
+      if(z>=21&&z<=30)return 'অবস্থান্তর মৌলে নতুন ইলেকট্রন ভেতরের 3d-তে যায়, আর বাইরের 4s প্রায় একই থাকে। তাই আয়নিকরণ শক্তি খুব ধীরে বাড়ে।';
+      return 'পর্যায়ে ডানে গেলে নিউক্লিয়াসের চার্জ বাড়ে কিন্তু শেল একই থাকে, তাই আকর্ষণ বাড়ে আর মানও বাড়ে।';}
+    if(key==='r')return [3,11,19].indexOf(z)>-1?'⬆️ নতুন শেল শুরু হওয়ায় ব্যাসার্ধ হঠাৎ অনেক বেড়ে যায় (চূড়া)।':(z>=21&&z<=30?'d ব্লকে নতুন ইলেকট্রন ভেতরের শেলে ঢোকে আর আবরণ দেয়, তাই ব্যাসার্ধ প্রায় একই থাকে।':'পর্যায়ে ডানে নিউক্লিয়াসের কার্যকর চার্জ বাড়ে, শেলগুলো ভেতরে টেনে নেয়, তাই ব্যাসার্ধ কমে।');
+    if(key==='en')return z===9?'⭐ F সবচেয়ে বেশি তড়িৎ ঋণাত্মক: ছোট আকার আর অষ্টক পূর্ণ করতে মাত্র একটি ইলেকট্রন দরকার।':'পর্যায়ে ডানে বাড়ে, গ্রুপে নিচে কমে। আকার ছোট আর নিউক্লিয়াসের চার্জ বেশি হলে বন্ধনের ইলেকট্রন বেশি টানে।';
+    if(key==='ea'){if(z===17)return '⭐ Cl-এর ইলেকট্রন আসক্তি সর্বোচ্চ, F-এর চেয়েও বেশি। F খুব ছোট, তাই এর 2p-তে ইলেকট্রন ঘন হয়ে আছে, আর আগত ইলেকট্রন বেশি বিকর্ষণ পায়।';
+      if([2,4,7,10,12,18,25,30,36].indexOf(z)>-1)return 'প্রায় শূন্য: পূর্ণ (s², p⁶, d¹⁰) বা অর্ধপূর্ণ (p³, d⁵) উপস্তর নতুন ইলেকট্রন সহজে নিতে চায় না।';
+      return 'হ্যালোজেন সবচেয়ে বেশি শক্তি ছাড়ে, কারণ একটি ইলেকট্রন পেলেই অষ্টক পূর্ণ হয়।';}}
+  document.querySelectorAll('#lab2 [data-p]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lab2 [data-p]').forEach(function(y){y.classList.toggle('on',y===b);});key=b.dataset.p;draw();};});
+  cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,z=Math.round((px-L)/(R-L)*35)+1;sel=Math.max(1,Math.min(36,z));draw();});
+  draw();
+})();
+
+/* ---------- ল্যাব ৩: ধারাবাহিক আয়নিকরণ শক্তি ---------- */
+(function(){
+  var S={Li:[520,7298,11815],Be:[900,1757,14849,21007],B:[801,2427,3660,25026,32827],C:[1086,2353,4621,6223,37831,47277],N:[1402,2856,4578,7475,9445,53267,64360],O:[1314,3388,5300,7469,10990,13327,71330,84078],
+    Na:[496,4562,6910,9543,13354,16613],Mg:[738,1451,7733,10543,13630,18020],Al:[578,1817,2745,11577,14842,18379],Si:[787,1577,3232,4356,16091,19805],P:[1012,1907,2914,4964,6274,21267,25431],S:[1000,2252,3357,4556,7004,8496,27107],Cl:[1251,2298,3822,5158,6540,9362,11018,33604],K:[419,3052,4420,5877,7975]};
+  setOpts('s3',Object.keys(S).map(function(k){return [k,k];}),'Al');
+  var cv=$('c3'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  function draw(){var k=$('s3').value,a=S[k],n=a.length,lg=a.map(function(v){return Math.log10(v);}),mx=Math.log10(90000),mn=2.4,jump=0,best=0;
+    for(var i=1;i<n;i++){var r=a[i]/a[i-1];if(r>best){best=r;jump=i;}}
+    x.fillStyle='#0b1424';x.fillRect(0,0,W,H);var bw=(W-80)/n;
+    a.forEach(function(v,i){var hgt=(lg[i]-mn)/(mx-mn)*(H-70),X=50+i*bw+bw*0.15,Y=H-35-hgt;x.fillStyle=i<jump?'#7fd3ff':'#ff8fa3';x.fillRect(X,Y,bw*0.7,hgt);
+      x.fillStyle='#fff';x.font='11px system-ui';x.fillText(String(v),X,Y-5);x.fillStyle='#9fb3c8';x.font='12px '+FONT;x.fillText('IE'+sub(i+1),X+bw*0.15,H-18);});
+    var jx=50+jump*bw;x.strokeStyle='#ffd166';x.setLineDash([5,4]);x.beginPath();x.moveTo(jx,20);x.lineTo(jx,H-35);x.stroke();x.setLineDash([]);
+    x.fillStyle='#ffd166';x.font='13px '+FONT;x.fillText('বড় লাফ ×'+bn(best.toFixed(1)),jx+6,30);x.fillStyle='#9fb3c8';x.fillText('kJ/mol (লগ স্কেল)',8,14);
+    var Z=SYM.indexOf(k)+1;$('o3').innerHTML='<b class="fm">'+k+' (Z = '+bn(Z)+'), বিন্যাস '+confStr(Z,true)+'</b><br>IE'+sub(jump)+' থেকে IE'+sub(jump+1)+'-এ শক্তি প্রায় <b>'+bn(best.toFixed(1))+' গুণ</b> হয়ে গেছে।'+
+      '<br>➡️ তাই <b>যোজ্যতা ইলেকট্রন = '+bn(jump)+'টি</b>, আর মৌলটি গ্রুপ '+bn(jump<=2?jump:jump+10)+'-এর। '+bn(jump)+'টি ইলেকট্রন সরানোর পর বাকিটা নিষ্ক্রিয় গ্যাসের মতো স্থিতিশীল বিন্যাস।'+
+      '<br>💡 প্রতিটি পরের ইলেকট্রন সরাতে বেশি শক্তি লাগে, কারণ আয়নের ধনাত্মক চার্জ যত বাড়ে, বাকি ইলেকট্রনগুলো তত শক্ত করে আটকে থাকে।';}
+  function sub(n){return String(n).replace(/\d/g,function(c){return '₀₁₂₃₄₅₆₇₈₉'[c];});}
+  $('s3').onchange=draw;draw();
+})();
+
+/* ---------- ল্যাব ৪: তড়িৎ ঋণাত্মকতা ---------- */
+(function(){
+  var E={H:2.1,Li:1,Be:1.5,B:2,C:2.5,N:3,O:3.5,F:4,Na:0.9,Mg:1.2,Al:1.5,Si:1.8,P:2.1,S:2.5,Cl:3,K:0.8,Ca:1,Br:2.8,I:2.5,Cs:0.7};
+  var K=Object.keys(E);setOpts('a4',K.map(function(k){return [k,k+' ('+bn(E[k].toFixed(1))+')'];}),'H');setOpts('b4',K.map(function(k){return [k,k+' ('+bn(E[k].toFixed(1))+')'];}),'Cl');
+  var cv=$('c4'),x=cv.getContext('2d'),W=cv.width,H=cv.height,t=0;
+  function st(){var a=$('a4').value,b=$('b4').value,d=Math.abs(E[a]-E[b]),hs=16*d+3.5*d*d,pa=(1-Math.exp(-d*d/4))*100,typ=d>1.7?'আয়নিক':d>=0.4?'পোলার সমযোজী':'অপোলার (বিশুদ্ধ) সমযোজী';
+    var more=E[a]>E[b]?a:E[b]>E[a]?b:null;
+    $('o4').innerHTML='ΔEN = |'+bn(E[a].toFixed(1))+' − '+bn(E[b].toFixed(1))+'| = <span class="big2">'+bn(d.toFixed(1))+'</span> → <b>'+typ+' বন্ধন</b>'+
+      '<br>% আয়নিক বৈশিষ্ট্য (হ্যানি-স্মিথ) = ১৬ΔEN + ৩.৫ΔEN² = <b>'+bn(Math.min(100,hs).toFixed(1))+'%</b> &nbsp;|&nbsp; পলিং সূত্রে = <b>'+bn(pa.toFixed(1))+'%</b>'+
+      (more?'<br>বন্ধনের ইলেকট্রন জোড়া <b class="fm">'+more+'</b>-এর দিকে সরে গেছে, তাই '+more+' আংশিক ঋণাত্মক (δ−) আর অন্যটি আংশিক ধনাত্মক (δ+)।':'<br>দুই পরমাণু একই, তাই ইলেকট্রন জোড়া ঠিক মাঝখানে থাকে।')+
+      (a===b&&a==='H'?'':'')+'<br>💡 সীমা: ΔEN &gt; ১.৭ হলে আয়নিক (≈ ৫০%-এর বেশি আয়নিক বৈশিষ্ট্য), ০.৪–১.৭ হলে পোলার, আর &lt; ০.৪ হলে অপোলার।';}
+  function draw(){if(!cv.isConnected)return;t+=0.03;var a=$('a4').value,b=$('b4').value,d=E[b]-E[a],ad=Math.abs(d),ion=ad>1.7;
+    x.fillStyle='#0b1424';x.fillRect(0,0,W,H);var ax=170,bx=370,y=110,shift=Math.max(-1,Math.min(1,d/2.5));
+    var cx=(ax+bx)/2+shift*90;var g=x.createRadialGradient(cx,y,4,cx,y,ion?60:95);g.addColorStop(0,'rgba(127,211,255,.75)');g.addColorStop(1,'rgba(127,211,255,0)');
+    if(!ion){x.fillStyle=g;x.beginPath();x.ellipse(cx,y,95+10*Math.sin(t),55,0,0,7);x.fill();}
+    else{var g2=x.createRadialGradient(d>0?bx:ax,y,4,d>0?bx:ax,y,70);g2.addColorStop(0,'rgba(127,211,255,.8)');g2.addColorStop(1,'rgba(127,211,255,0)');x.fillStyle=g2;x.beginPath();x.arc(d>0?bx:ax,y,70,0,7);x.fill();}
+    [[ax,a,-d],[bx,b,d]].forEach(function(p){x.fillStyle='#e76f51';x.beginPath();x.arc(p[0],y,26,0,7);x.fill();x.fillStyle='#fff';x.font='bold 18px system-ui';x.textAlign='center';x.fillText(p[1],p[0],y+6);
+      x.font='15px system-ui';x.fillStyle='#ffd166';x.fillText(ad<0.4?'':ion?(p[2]>0?'−':'+'):(p[2]>0?'δ−':'δ+'),p[0],y-38);x.textAlign='left';});
+    var e1=cx-8+Math.cos(t*3)*10,e2=cx+8-Math.cos(t*3)*10;x.fillStyle='#fff';[e1,e2].forEach(function(ex){x.beginPath();x.arc(ion?(d>0?bx:ax)+Math.cos(t*2+ex)*40:ex,y+Math.sin(t*3+ex)*14,4,0,7);x.fill();});
+    x.fillStyle='#9fb3c8';x.font='13px '+FONT;x.fillText(ion?'ইলেকট্রন পুরোপুরি স্থানান্তরিত: আয়নিক':ad>=0.4?'ইলেকট্রন মেঘ একদিকে সরে গেছে: পোলার':'ইলেকট্রন মেঘ মাঝখানে: অপোলার',20,H-16);
+    requestAnimationFrame(draw);}
+  $('a4').onchange=st;$('b4').onchange=st;st();draw();
+})();
+
+/* ---------- ল্যাব ৫: অক্সাইড ---------- */
+(function(){
+  var O=[
+   ['Na₂O',13.5,'Na₂O + H₂O → 2NaOH','ক্ষারীয়','HCl-এ: Na₂O + 2HCl → 2NaCl + H₂O','NaOH-এ বিক্রিয়া নেই (ক্ষারের সাথে ক্ষার)'],
+   ['MgO',10,'MgO + H₂O → Mg(OH)₂ (অল্প দ্রবণীয়)','ক্ষারীয়','HCl-এ: MgO + 2HCl → MgCl₂ + H₂O','NaOH-এ বিক্রিয়া নেই'],
+   ['Al₂O₃',7,'পানিতে অদ্রবণীয়, pH বদলায় না','উভধর্মী','HCl-এ দ্রবীভূত: Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O','NaOH-এও দ্রবীভূত: Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O'],
+   ['SiO₂',7,'পানিতে অদ্রবণীয়','দুর্বল অম্লীয়','HCl-এ বিক্রিয়া নেই','গরম গাঢ় NaOH-এ: SiO₂ + 2NaOH → Na₂SiO₃ + H₂O'],
+   ['P₄O₁₀',1.5,'P₄O₁₀ + 6H₂O → 4H₃PO₄','অম্লীয়','HCl-এ বিক্রিয়া নেই','NaOH-এ প্রশমিত হয়ে ফসফেট লবণ'],
+   ['SO₃',1,'SO₃ + H₂O → H₂SO₄','তীব্র অম্লীয়','HCl-এ বিক্রিয়া নেই','SO₃ + 2NaOH → Na₂SO₄ + H₂O'],
+   ['Cl₂O₇',0.5,'Cl₂O₇ + H₂O → 2HClO₄','অত্যন্ত তীব্র অম্লীয়','HCl-এ বিক্রিয়া নেই','Cl₂O₇ + 2NaOH → 2NaClO₄ + H₂O'],
+   ['Li₂O',13,'Li₂O + H₂O → 2LiOH','ক্ষারীয়','Li₂O + 2HCl → 2LiCl + H₂O','বিক্রিয়া নেই'],
+   ['B₂O₃',5,'B₂O₃ + 3H₂O → 2H₃BO₃ (দুর্বল এসিড)','দুর্বল অম্লীয়','বিক্রিয়া নেই','NaOH-এ বোরেট লবণ'],
+   ['CO₂',5.6,'CO₂ + H₂O ⇌ H₂CO₃','দুর্বল অম্লীয়','বিক্রিয়া নেই','CO₂ + 2NaOH → Na₂CO₃ + H₂O'],
+   ['CO',7,'পানিতে বিক্রিয়া নেই','নিরপেক্ষ','বিক্রিয়া নেই','সাধারণ অবস্থায় বিক্রিয়া নেই']];
+  var cur=0,stage='',ph=7,tph=7,cv=$('c5'),x=cv.getContext('2d');
+  function phCol(p){var C=['#d32f2f','#e64a19','#f57c00','#fbc02d','#cddc39','#8bc34a','#43a047','#2e9d6a','#26a69a','#1e88e5','#3949ab','#5e35b1','#6a1b9a','#7b1fa2','#8e24aa'];var i=Math.max(0,Math.min(14,p)),a=Math.floor(i),f=i-a;return C[Math.min(14,a+(f>.5?1:0))];}
+  btnGroup('ox5',O.map(function(o){return o[0];}),function(i){cur=i;stage='';tph=7;$('o5').innerHTML='"পানিতে দাও" চাপো।';});
+  $('w5').onclick=function(){var o=O[cur];stage='w';tph=o[1];$('o5').innerHTML='💧 <b class="fm">'+o[2]+'</b><br>নির্দেশকের রং থেকে pH ≈ <b>'+bn(o[1])+'</b> → <b>'+o[3]+'</b> অক্সাইড।'+
+    '<br>💡 পর্যায়ে বাম থেকে ডানে মৌলের ধাতব ধর্ম কমে, তাই অক্সাইড ক্ষারীয় থেকে উভধর্মী হয়ে অম্লীয় হয়।';};
+  $('h5').onclick=function(){$('o5').innerHTML='🧪 '+O[cur][4];stage='h';};$('n5').onclick=function(){$('o5').innerHTML='🧪 '+O[cur][5];stage='n';};
+  function draw(){if(!cv.isConnected)return;ph+=(tph-ph)*0.05;x.fillStyle='#0b1424';x.fillRect(0,0,320,300);
+    x.fillStyle=phCol(ph);x.globalAlpha=.85;x.fillRect(82,110,156,140);x.globalAlpha=1;x.strokeStyle='#c9d6e3';x.lineWidth=3;x.beginPath();x.moveTo(80,60);x.lineTo(80,252);x.lineTo(240,252);x.lineTo(240,60);x.stroke();
+    if(stage&&(O[cur][1]===7)){x.fillStyle='#eee';x.fillRect(100,236,120,14);}
+    for(var i=0;i<=14;i++){x.fillStyle=phCol(i);x.fillRect(20+i*20,270,20,16);}x.fillStyle='#fff';x.beginPath();x.moveTo(20+ph*20,266);x.lineTo(14+ph*20,258);x.lineTo(26+ph*20,258);x.fill();
+    x.fillStyle='#c9d6e3';x.font='14px '+FONT;x.fillText(O[cur][0]+' + সর্বজনীন নির্দেশক',70,40);x.fillText('pH ≈ '+bn(ph.toFixed(1)),120,90);requestAnimationFrame(draw);}
+  draw();$('o5').innerHTML='একটি অক্সাইড বেছে "পানিতে দাও" চাপো।';
+})();
+
+/* ---------- ল্যাব ৬: σ ও π ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d'),W=cv.width,H=cv.height,mode='ss',t=0;
+  var TXT={ss:'H₂-এর মতো: দুটি গোলাকার s অরবিটাল মুখোমুখি মিশে <b>σ বন্ধন</b> তৈরি করে। ইলেকট্রন মেঘ বন্ধন অক্ষ বরাবর থাকে।',
+    sp:'HCl-এর মতো: H-এর 1s আর Cl-এর 3p অক্ষ বরাবর মুখোমুখি মেশে, তাই এটাও <b>σ বন্ধন</b>।',
+    pp:'Cl₂-এর মতো: দুটি p অরবিটাল অক্ষ বরাবর মাথায় মাথায় (head-on) মেশে। অধিক্রমণ বেশি, তাই শক্তিশালী <b>σ বন্ধন</b>।',
+    pi:'দুটি সমান্তরাল p অরবিটাল পাশাপাশি মেশে, অক্ষের ওপরে আর নিচে দুটি মেঘ তৈরি হয়। এটা <b>π বন্ধন</b>। অধিক্রমণ কম, তাই দুর্বল। আর σ বন্ধন আগে না থাকলে π তৈরি হয় না।'};
+  document.querySelectorAll('#lab6 [data-o]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lab6 [data-o]').forEach(function(y){y.classList.toggle('on',y===b);});mode=b.dataset.o;t=0;$('o6').innerHTML=TXT[mode];};});
+  function lobe(cx,cy,ang,len,w,col){x.save();x.translate(cx,cy);x.rotate(ang);x.fillStyle=col;x.beginPath();x.ellipse(len/2,0,len/2,w,0,0,7);x.fill();x.restore();}
+  function draw(){if(!cv.isConnected)return;t=Math.min(1,t+0.008);var k=0.5-0.5*Math.cos(Math.PI*t),cy=H/2;x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    var gap=220-k*(mode==='pi'?150:120),ax=W/2-gap/2,bx=W/2+gap/2,A='rgba(90,170,255,.55)',B='rgba(255,140,120,.55)';
+    x.globalCompositeOperation='lighter';
+    if(mode==='ss'){[[ax,A],[bx,B]].forEach(function(p){x.fillStyle=p[1];x.beginPath();x.arc(p[0],cy,48,0,7);x.fill();});}
+    else if(mode==='sp'){x.fillStyle=A;x.beginPath();x.arc(ax,cy,40,0,7);x.fill();lobe(bx,cy,Math.PI,90,30,B);lobe(bx,cy,0,60,24,B);}
+    else if(mode==='pp'){lobe(ax,cy,0,90,30,A);lobe(ax,cy,Math.PI,60,24,A);lobe(bx,cy,Math.PI,90,30,B);lobe(bx,cy,0,60,24,B);}
+    else{[[ax,A],[bx,B]].forEach(function(p){lobe(p[0],cy,-Math.PI/2,80,28,p[1]);lobe(p[0],cy,Math.PI/2,80,28,p[1]);});}
+    x.globalCompositeOperation='source-over';
+    x.strokeStyle='rgba(255,255,255,.35)';x.setLineDash([4,4]);x.beginPath();x.moveTo(20,cy);x.lineTo(W-20,cy);x.stroke();x.setLineDash([]);
+    x.fillStyle='#fff';[ax,bx].forEach(function(p){x.beginPath();x.arc(p,cy,5,0,7);x.fill();});
+    x.fillStyle='#ffd166';x.font='14px '+FONT;x.fillText(t>=1?(mode==='pi'?'π: অক্ষের ওপরে ও নিচে অধিক্রমণ':'σ: অক্ষ বরাবর অধিক্রমণ (হলুদ-সাদা অংশ)'):'অরবিটাল কাছে আসছে…',20,24);
+    x.fillStyle='#9fb3c8';x.fillText('বন্ধন অক্ষ',W-90,cy-8);requestAnimationFrame(draw);}
+  $('o6').innerHTML=TXT.ss;draw();
+  var M=[['H₂ (H–H)',1,0],['N₂ (N≡N)',1,2],['O₂ (O=O)',1,1],['HCl',1,0],['HCN (H–C≡N)',2,2],['CO₂ (O=C=O)',2,2],['CH₄',4,0],['C₂H₆ (ইথেন)',7,0],['C₂H₄ (ইথিন, H₂C=CH₂)',5,1],['C₂H₂ (ইথাইন, HC≡CH)',3,2],['HCHO (ফরমালডিহাইড)',3,1],['CH₃COOH (ইথানয়িক এসিড)',7,1],['C₆H₆ (বেনজিন)',12,3],['H₂O',2,0]],cur;
+  function ng(){cur=M[Math.floor(Math.random()*M.length)];$('g6q').textContent=cur[0];$('g6s').value='';$('g6p').value='';$('g6f').textContent='';}
+  $('g6n').onclick=ng;$('g6c').onclick=function(){var s=num('g6s',-1),p=num('g6p',-1);$('g6f').innerHTML=(s===cur[1]&&p===cur[2])?'🎉 সঠিক! σ = '+bn(cur[1])+', π = '+bn(cur[2])+'।':'❌ হয়নি। সঠিক: σ = '+bn(cur[1])+', π = '+bn(cur[2])+'। নিয়ম: প্রতিটি একক বন্ধন = ১σ, দ্বিবন্ধন = ১σ + ১π, ত্রিবন্ধন = ১σ + ২π।';};ng();
+})();
+
+/* ---------- ল্যাব ৭: সংকরণ ---------- */
+(function(){
+  /* প্রতিটি অবস্থা: [[উপস্তর নাম, [বাক্সের বিষয়বস্তু…], শ্রেণি]] ; শ্রেণি h = সংকর, '' = সাধারণ */
+  var M=[
+   {n:'BeCl₂',a:'Be',st:[[['2s',['⇅'],''],['2p',['','',''],'']],[['2s',['↑'],''],['2p',['↑','',''],'']],[['sp',['↑','↑'],'h'],['2p',['',''],'']]],hy:'sp',sh:'রৈখিক, ১৮০°',b:'দুটি sp অরবিটাল দুটি Cl-এর 3p-এর সাথে ২টি σ বন্ধন তৈরি করে।'},
+   {n:'BF₃',a:'B',st:[[['2s',['⇅'],''],['2p',['↑','',''],'']],[['2s',['↑'],''],['2p',['↑','↑',''],'']],[['sp²',['↑','↑','↑'],'h'],['2p',[''],'']]],hy:'sp²',sh:'ত্রিকোণীয় সমতলীয়, ১২০°',b:'তিনটি sp² অরবিটাল তিনটি F-এর সাথে ৩টি σ বন্ধন তৈরি করে। একটি 2p খালি থাকে, তাই BF₃ ইলেকট্রন জোড়া গ্রহণ করতে পারে (লুইস এসিড)।'},
+   {n:'CH₄',a:'C',st:[[['2s',['⇅'],''],['2p',['↑','↑',''],'']],[['2s',['↑'],''],['2p',['↑','↑','↑'],'']],[['sp³',['↑','↑','↑','↑'],'h']]],hy:'sp³',sh:'চতুস্তলকীয়, ১০৯.৫°',b:'চারটি sp³ অরবিটাল চারটি H-এর 1s-এর সাথে ৪টি সমান σ বন্ধন তৈরি করে।'},
+   {n:'C₂H₄ (ইথিন)',a:'C',st:[[['2s',['⇅'],''],['2p',['↑','↑',''],'']],[['2s',['↑'],''],['2p',['↑','↑','↑'],'']],[['sp²',['↑','↑','↑'],'h'],['2p',['↑'],'']]],hy:'sp²',sh:'প্রতিটি C ত্রিকোণীয় সমতলীয়, ১২০°',b:'তিনটি sp² থেকে ৩টি σ বন্ধন হয় (২টি C–H, ১টি C–C)। অসংকরিত 2p অরবিটাল দুটি পাশাপাশি মিশে ১টি π বন্ধন দেয়, তাই C=C।'},
+   {n:'C₂H₂ (ইথাইন)',a:'C',st:[[['2s',['⇅'],''],['2p',['↑','↑',''],'']],[['2s',['↑'],''],['2p',['↑','↑','↑'],'']],[['sp',['↑','↑'],'h'],['2p',['↑','↑'],'']]],hy:'sp',sh:'রৈখিক, ১৮০°',b:'দুটি sp থেকে ২টি σ বন্ধন হয় (C–H ও C–C)। দুটি অসংকরিত 2p থেকে ২টি π বন্ধন হয়, তাই C≡C।'},
+   {n:'NH₃',a:'N',st:[[['2s',['⇅'],''],['2p',['↑','↑','↑'],'']],[['2s',['⇅'],''],['2p',['↑','↑','↑'],'']],[['sp³',['⇅','↑','↑','↑'],'h']]],hy:'sp³',sh:'ত্রিকোণীয় পিরামিড, ১০৭°',b:'চারটি sp³ অরবিটালের একটিতে নিঃসঙ্গ জোড়া থাকে, বাকি তিনটি H-এর সাথে σ বন্ধন দেয়। নিঃসঙ্গ জোড়ার বিকর্ষণে কোণ ১০৯.৫° থেকে কমে ১০৭° হয়। (N-এ উত্তেজনার দরকার হয় না।)'},
+   {n:'H₂O',a:'O',st:[[['2s',['⇅'],''],['2p',['⇅','↑','↑'],'']],[['2s',['⇅'],''],['2p',['⇅','↑','↑'],'']],[['sp³',['⇅','⇅','↑','↑'],'h']]],hy:'sp³',sh:'কৌণিক (V আকৃতি), ১০৪.৫°',b:'দুটি sp³-এ দুটি নিঃসঙ্গ জোড়া, আর দুটি H-এর সাথে σ বন্ধন। দুটি নিঃসঙ্গ জোড়ার বিকর্ষণ আরও বেশি, তাই কোণ ১০৪.৫°।'},
+   {n:'PCl₅',a:'P',st:[[['3s',['⇅'],''],['3p',['↑','↑','↑'],''],['3d',['','','','',''],'']],[['3s',['↑'],''],['3p',['↑','↑','↑'],''],['3d',['↑','','','',''],'']],[['sp³d',['↑','↑','↑','↑','↑'],'h'],['3d',['','','',''],'']]],hy:'sp³d',sh:'ত্রিকোণীয় দ্বিপিরামিড, ৯০° ও ১২০°',b:'একটি 3s ইলেকট্রন 3d-তে উঠে পাঁচটি sp³d অরবিটাল তৈরি করে, যেগুলো ৫টি Cl-এর সাথে σ বন্ধন দেয়। N-এর d অরবিটাল নেই, তাই NCl₅ সম্ভব নয়।'},
+   {n:'SF₆',a:'S',st:[[['3s',['⇅'],''],['3p',['⇅','↑','↑'],''],['3d',['','','','',''],'']],[['3s',['↑'],''],['3p',['↑','↑','↑'],''],['3d',['↑','↑','','',''],'']],[['sp³d²',['↑','↑','↑','↑','↑','↑'],'h'],['3d',['','',''],'']]],hy:'sp³d²',sh:'অষ্টতলকীয়, ৯০°',b:'একটি 3s ও একটি 3p ইলেকট্রন 3d-তে উঠে ছয়টি sp³d² অরবিটাল তৈরি করে, যেগুলো ৬টি F-এর সাথে σ বন্ধন দেয়।'}];
+  setOpts('s7',M.map(function(m,i){return [i,m.n];}),2);
+  var step=0,LB=['① ভূমি অবস্থা','② উত্তেজিত অবস্থা (ইলেকট্রন প্রমোশন)','③ সংকরণ'];
+  function box(row){return '<div class="obox">'+row.map(function(s){return '<div class="sub"><div class="bx">'+s[1].map(function(v){return '<i class="'+(s[2]==='h'?'h':'')+(v==='⇅'&&s[2]==='h'?' lp':'')+'">'+v+'</i>';}).join('')+'</div><small>'+s[0]+'</small></div>';}).join('')+'</div>';}
+  function draw(){var m=M[+$('s7').value],h='';for(var i=0;i<=step;i++)h+='<div class="hyrow"><b class="lab">'+LB[i]+' — '+m.a+'</b>'+box(m.st[i])+'</div>';$('hy7').innerHTML=h;
+    $('p7').disabled=step>=2;$('o7').innerHTML=step<2?'"পরের ধাপ" চাপো।':'<span class="big2">'+m.hy+' সংকরণ</span> → '+m.sh+'<br>'+m.b+'<br><small>হলুদ বাক্স = সংকর অরবিটাল, গোলাপি = নিঃসঙ্গ জোড়া।</small>';}
+  $('p7').onclick=function(){if(step<2){step++;draw();}};$('r7').onclick=function(){step=0;draw();};$('s7').onchange=function(){step=0;draw();};draw();
+})();
+
+/* ---------- ল্যাব ৮: VSEPR ৩D ---------- */
+(function(){
+  var P=[['BeCl₂','Be','Cl',2,0,'sp'],['CO₂','C','O',2,0,'sp'],['BF₃','B','F',3,0,'sp²'],['SO₂','S','O',2,1,'sp²'],['CH₄','C','H',4,0,'sp³'],['NH₄⁺','N','H',4,0,'sp³'],['NH₃','N','H',3,1,'sp³'],['H₂O','O','H',2,2,'sp³'],['PCl₅','P','Cl',5,0,'sp³d'],['SF₄','S','F',4,1,'sp³d'],['ClF₃','Cl','F',3,2,'sp³d'],['XeF₂','Xe','F',2,3,'sp³d'],['SF₆','S','F',6,0,'sp³d²'],['IF₅','I','F',5,1,'sp³d²'],['XeF₄','Xe','F',4,2,'sp³d²']];
+  var SH={'2,0':['রৈখিক','১৮০°'],'3,0':['ত্রিকোণীয় সমতলীয়','১২০°'],'2,1':['কৌণিক (V)','১২০°-এর কম (SO₂ ≈ ১১৯°)'],'4,0':['চতুস্তলকীয়','১০৯.৫°'],'3,1':['ত্রিকোণীয় পিরামিড','≈ ১০৭°'],'2,2':['কৌণিক (V)','≈ ১০৪.৫°'],
+    '5,0':['ত্রিকোণীয় দ্বিপিরামিড','৯০° ও ১২০°'],'4,1':['সি-স (দোলনা)','৯০°-এর কম ও ১২০°-এর কম'],'3,2':['T-আকৃতি','৯০°-এর কম'],'2,3':['রৈখিক','১৮০°'],'6,0':['অষ্টতলকীয়','৯০°'],'5,1':['বর্গ পিরামিড','৯০°-এর কম'],'4,2':['বর্গ সমতলীয়','৯০°']};
+  var HY={2:'sp',3:'sp²',4:'sp³',5:'sp³d',6:'sp³d²'};
+  var COL={H:'#f1f5f9',C:'#4b5563',N:'#3b82f6',O:'#ef4444',F:'#a3e635',Cl:'#22c55e',B:'#fb923c',Be:'#a78bfa',P:'#f97316',S:'#facc15',Xe:'#22d3ee',I:'#9333ea',X:'#94a3b8',A:'#e9a23b'};
+  function nz(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];}
+  var DIR={2:[[1,0,0],[-1,0,0]],3:[[1,0,0],[-.5,.866,0],[-.5,-.866,0]],4:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(nz),5:[[1,0,0],[-.5,.866,0],[-.5,-.866,0],[0,0,1],[0,0,-1]],6:[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]]};
+  setOpts('s8',[[-1,'— নিজে বানাও —']].concat(P.map(function(p,i){return [i,p[0]];})),4);
+  var cv=$('c8'),x=cv.getContext('2d'),W=cv.width,H=cv.height,ax=0.5,ay=0.6,drag=null,cen='C',lig='H',bp=4,lp=0;
+  function pick(){var i=+$('s8').value;if(i>=0){var p=P[i];cen=p[1];lig=p[2];bp=p[3];lp=p[4];$('bp8').value=bp;$('lp8').value=lp;}upd();}
+  function upd(){bp=+$('bp8').value;lp=+$('lp8').value;if(bp+lp>6){lp=6-bp;$('lp8').value=lp;}if(bp+lp<2){bp=2;$('bp8').value=2;}
+    $('bp8v').textContent=bn(bp);$('lp8v').textContent=bn(lp);var s=SH[bp+','+lp],i=+$('s8').value,name=i>=0?P[i][0]:'AX'+sup(bp)+(lp?'E'+sup(lp):'');
+    if(i<0){cen='A';lig='X';}
+    $('o8').innerHTML='<span class="big2 fm">'+name+'</span><br>মোট ইলেকট্রন জোড়া = '+bn(bp)+' (বন্ধন) + '+bn(lp)+' (নিঃসঙ্গ) = <b>'+bn(bp+lp)+'</b> → সংকরণ <b>'+HY[bp+lp]+'</b>'+
+      '<br>আকৃতি: <b>'+(s?s[0]:'—')+'</b> &nbsp;|&nbsp; বন্ধন কোণ: <b>'+(s?s[1]:'—')+'</b>'+
+      (lp?'<br>💡 নিঃসঙ্গ জোড়া শুধু কেন্দ্রীয় পরমাণুর নিউক্লিয়াসে আটকে থাকে, তাই ছড়িয়ে বেশি জায়গা নেয় আর বন্ধনগুলোকে ঠেলে কাছাকাছি নিয়ে আসে। অণুর "আকৃতি" বলতে শুধু পরমাণুগুলোর অবস্থান বোঝায়।'+(bp+lp===5?' ত্রিকোণীয় দ্বিপিরামিডে নিঃসঙ্গ জোড়া নিরক্ষীয় (equatorial) অবস্থানে বসে, কারণ সেখানে ৯০° বিকর্ষণ কম।':bp+lp===6&&lp===2?' দুটি নিঃসঙ্গ জোড়া পরস্পরের বিপরীতে বসে, তাই আকৃতি বর্গ সমতলীয়।':''):'');}
+  function rot(v){var c=Math.cos(ay),s=Math.sin(ay),x1=v[0]*c+v[2]*s,z1=-v[0]*s+v[2]*c,c2=Math.cos(ax),s2=Math.sin(ax);return [x1,v[1]*c2-z1*s2,v[1]*s2+z1*c2];}
+  function ball(px,py,r,col){var g=x.createRadialGradient(px-r*.35,py-r*.35,r*.15,px,py,r);g.addColorStop(0,'#fff');g.addColorStop(.25,col);g.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}
+  function draw(){if(!cv.isConnected)return;if(!drag)ay+=0.006;x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    var dirs=DIR[bp+lp],cx=W/2,cy=H/2,S=120,items=[];
+    dirs.forEach(function(d,i){var r=rot(d),isLp=i<lp;var f=1/(1-r[2]*0.25);items.push({z:r[2],lp:isLp,X:cx+r[0]*S*f,Y:cy-r[1]*S*f,f:f,r:r});});
+    items.push({z:0,c:true});items.sort(function(a,b){return a.z-b.z;});
+    items.forEach(function(it){if(it.c){ball(cx,cy,26,COL[cen]||'#94a3b8');x.fillStyle='#0b1424';x.font='bold 14px system-ui';x.textAlign='center';x.fillText(cen,cx,cy+5);x.textAlign='left';return;}
+      if(it.lp){var ex=cx+(it.X-cx)*0.62,ey=cy+(it.Y-cy)*0.62;x.save();x.translate(ex,ey);x.rotate(Math.atan2(it.Y-cy,it.X-cx));x.fillStyle='rgba(255,120,170,.32)';x.beginPath();x.ellipse(0,0,46*it.f,30*it.f,0,0,7);x.fill();
+        x.fillStyle='#ffd1e3';x.beginPath();x.arc(6,-7,3.5,0,7);x.arc(6,7,3.5,0,7);x.fill();x.restore();return;}
+      x.strokeStyle='#cbd5e1';x.lineWidth=7*it.f;x.beginPath();x.moveTo(cx,cy);x.lineTo(it.X,it.Y);x.stroke();ball(it.X,it.Y,17*it.f,COL[lig]||'#94a3b8');
+      x.fillStyle='#0b1424';x.font='bold 12px system-ui';x.textAlign='center';x.fillText(lig,it.X,it.Y+4);x.textAlign='left';});
+    x.fillStyle='#9fb3c8';x.font='12px '+FONT;x.fillText('টেনে ঘোরাও',10,H-12);requestAnimationFrame(draw);}
+  cv.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;ay+=(e.clientX-drag[0])*0.01;ax+=(e.clientY-drag[1])*0.01;drag=[e.clientX,e.clientY];});
+  cv.addEventListener('pointerup',function(){drag=null;cv.style.cursor='grab';});
+  $('s8').onchange=pick;$('bp8').oninput=function(){$('s8').value=-1;upd();};$('lp8').oninput=function(){$('s8').value=-1;upd();};pick();draw();
+})();
+
+/* ---------- ল্যাব ৯: সন্নিবেশ বন্ধন ---------- */
+(function(){
+  var R=[['NH₃ + H⁺ → NH₄⁺','NH₃','H⁺','NH₄⁺','N-এর নিঃসঙ্গ জোড়া H⁺-এর খালি 1s অরবিটালে যায়। তৈরি হওয়ার পর চারটি N–H বন্ধনই সমান দৈর্ঘ্য আর শক্তির হয়, আর আকৃতি চতুস্তলকীয় (১০৯.৫°)। কোনটি সন্নিবেশ বন্ধন, তা আর আলাদা করে চেনা যায় না। এটাই প্রমাণ করে যে সন্নিবেশ বন্ধন আসলে সমযোজী বন্ধনেরই একটি রূপ।'],
+   ['H₂O + H⁺ → H₃O⁺','H₂O','H⁺','H₃O⁺','O-এর দুটি নিঃসঙ্গ জোড়ার একটি H⁺-কে দান করে হাইড্রোনিয়াম আয়ন তৈরি করে। এসিড পানিতে দ্রবীভূত হলে এটাই ঘটে। তিনটি O–H বন্ধন সমান হয়ে যায়।'],
+   ['NH₃ + BF₃ → H₃N→BF₃','NH₃','BF₃','H₃N→BF₃','B-এর অষ্টক অপূর্ণ (৬টি ইলেকট্রন), আর একটি 2p অরবিটাল খালি। NH₃-এর নিঃসঙ্গ জোড়া সেখানে ঢোকে। এখানে NH₃ লুইস ক্ষারক আর BF₃ লুইস এসিড। B-এর সংকরণ sp² থেকে sp³ হয়ে যায়।'],
+   ['Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺','4NH₃','Cu²⁺','[Cu(NH₃)₄]²⁺','চারটি NH₃ অণু (লিগ্যান্ড) তাদের নিঃসঙ্গ জোড়া Cu²⁺-এর খালি অরবিটালে দান করে চারটি সন্নিবেশ বন্ধন তৈরি করে। এর ফলে গাঢ় নীল জটিল আয়ন তৈরি হয়।']];
+  var cur=0,t=0,run=false,cv=$('c9'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  btnGroup('rx9',R.map(function(r){return r[0];}),function(i){cur=i;t=0;run=false;$('o9').innerHTML='দাতা: <b>'+R[i][1]+'</b> (নিঃসঙ্গ জোড়া আছে) → গ্রহীতা: <b>'+R[i][2]+'</b> (খালি অরবিটাল আছে)। "যুক্ত করো" চাপো।';});
+  $('go9').onclick=function(){t=0;run=true;};
+  function draw(){if(!cv.isConnected)return;if(run)t=Math.min(1,t+0.01);var k=0.5-0.5*Math.cos(Math.PI*t),r=R[cur];x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    var dx=150+k*80,ax=400-k*80,cy=130;
+    x.fillStyle='rgba(59,130,246,.85)';x.beginPath();x.arc(dx,cy,36,0,7);x.fill();x.fillStyle='#fff';x.font='bold 16px system-ui';x.textAlign='center';x.fillText(r[1],dx,cy+6);
+    x.fillStyle='rgba(233,162,59,.85)';x.beginPath();x.arc(ax,cy,30,0,7);x.fill();x.fillStyle='#0b1424';x.fillText(r[2],ax,cy+6);
+    x.strokeStyle='rgba(255,255,255,.5)';x.setLineDash([4,3]);x.beginPath();x.arc(ax-30,cy,14,0,7);x.stroke();x.setLineDash([]);
+    var ex=dx+36+k*(ax-30-dx-36),ey=cy;x.fillStyle='#ffd166';x.beginPath();x.arc(ex,ey-6,5,0,7);x.arc(ex,ey+6,5,0,7);x.fill();
+    if(t>=1){x.strokeStyle='#ffd166';x.lineWidth=3;x.beginPath();x.moveTo(dx+36,cy);x.lineTo(ax-30,cy);x.stroke();x.fillStyle='#ffd166';x.beginPath();x.moveTo(ax-30,cy);x.lineTo(ax-42,cy-7);x.lineTo(ax-42,cy+7);x.fill();
+      x.fillStyle='#fff';x.font='bold 20px system-ui';x.fillText(r[3],W/2,230);if(run){run=false;$('o9').innerHTML='✅ <b>'+r[0]+'</b><br>'+r[4];}}
+    x.font='13px '+FONT;x.fillStyle='#9fb3c8';x.fillText('দাতা (নিঃসঙ্গ জোড়া)',dx,cy+60);x.fillText('গ্রহীতা (খালি অরবিটাল)',ax,cy+60);x.textAlign='left';
+    x.fillText('হলুদ বিন্দু দুটি = দাতার দেওয়া ইলেকট্রন জোড়া; তীর (→) দাতা থেকে গ্রহীতার দিকে',20,24);requestAnimationFrame(draw);}
+  $('o9').innerHTML='দাতা: <b>NH₃</b> → গ্রহীতা: <b>H⁺</b>। "যুক্ত করো" চাপো।';draw();
+})();
+
+/* ---------- ল্যাব ১০: ফাজান ---------- */
+(function(){
+  var S=[['NaCl',1,102,181,801],['LiCl',1,76,181,605],['MgCl₂',2,72,181,714],['AlCl₃',3,54,181,192],['LiF',1,76,133,845],['LiI',1,76,220,469],['CsCl',1,167,181,645]];
+  btnGroup('ps10',S.map(function(s){return s[0];}),function(i){var s=S[i];$('qc10').value=s[1];$('rc10').value=s[2];$('ra10').value=s[3];upd(s);});
+  var cv=$('c10'),x=cv.getContext('2d'),W=cv.width,H=cv.height,pol=0;
+  function idx(){var q=+$('qc10').value,rc=+$('rc10').value,ra=+$('ra10').value;return (q/(rc*rc))*1e4*Math.pow(ra/181,3);}
+  function upd(s){var q=+$('qc10').value,rc=+$('rc10').value,ra=+$('ra10').value,p=idx(),pp=q/(rc*rc)*1e4;$('qc10v').textContent='+'+bn(q);$('rc10v').textContent=bn(rc);$('ra10v').textContent=bn(ra);pol=p;
+    var lvl=p<1.5?'প্রধানত আয়নিক':p<4?'কিছুটা সমযোজী বৈশিষ্ট্য':p<8?'উল্লেখযোগ্য সমযোজী বৈশিষ্ট্য':'প্রায় সমযোজী';
+    $('o10').innerHTML='ধনাত্মক আয়নের পোলারায়ন ক্ষমতা ∝ চার্জ / ব্যাসার্ধ² = <b>'+bn(pp.toFixed(2))+'</b> (আপেক্ষিক)'+'<br>ঋণাত্মক আয়ন যত বড়, তার মেঘ তত সহজে বেঁকে যায়।'+
+      '<br>➡️ <span class="big2">'+lvl+'</span>'+(s&&s.length?'<br>'+s[0]+': গলনাঙ্ক '+bn(s[4])+'°C। সমযোজী বৈশিষ্ট্য বাড়লে গলনাঙ্ক কমে, পানিতে দ্রাব্যতা কমে, আর জৈব দ্রাবকে দ্রাব্যতা বাড়ে।'+(s[0]==='AlCl₃'?' AlCl₃ ১৮০°C-এ ঊর্ধ্বপাতিত হয় আর বাষ্পে Al₂Cl₆ দ্বি-অণু হিসেবে থাকে।':''):'');}
+  ['qc10','rc10','ra10'].forEach(function(id){$(id).oninput=function(){upd();};});
+  function draw(){if(!cv.isConnected)return;var rc=+$('rc10').value,ra=+$('ra10').value,q=+$('qc10').value,cy=H/2;x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    var cR=rc*0.32,aR=ra*0.32,cX=W/2-60,aX=cX+cR+aR+8,d=Math.min(0.75,pol/12);
+    x.fillStyle='rgba(127,211,255,.45)';x.beginPath();x.ellipse(aX-aR*d*0.6,cy,aR*(1+d*0.35),aR*(1-d*0.15),0,0,7);x.fill();
+    x.fillStyle='#22c55e';x.beginPath();x.arc(aX,cy,aR*0.55,0,7);x.fill();x.fillStyle='#fff';x.font='bold 16px system-ui';x.textAlign='center';x.fillText('X⁻',aX,cy+5);
+    x.fillStyle='#e76f51';x.beginPath();x.arc(cX,cy,cR,0,7);x.fill();x.fillStyle='#fff';x.fillText('M'+(q===1?'⁺':q===2?'²⁺':'³⁺'),cX,cy+5);x.textAlign='left';
+    x.fillStyle='#9fb3c8';x.font='13px '+FONT;x.fillText('নীল মেঘ = ঋণাত্মক আয়নের ইলেকট্রন মেঘ; ধনাত্মক আয়নের দিকে যত টানা, তত সমযোজী',14,H-14);requestAnimationFrame(draw);}
+  upd(S[0]);draw();
+})();
+
+/* ---------- ল্যাব ১১: ডাইপোল ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),W=cv.width,H=cv.height,t=0;
+  function txt(){var l=$('lq11').value,c=$('ch11').value;$('o11').innerHTML=l==='w'?'💧 পানির ধারা দণ্ডের দিকে বেঁকে যায়, দণ্ডে + বা − যেটাই থাকুক। পানির অণু পোলার (μ = ১.৮৫ D)। দণ্ড '+(c==='+'?'ধনাত্মক, তাই অণুগুলো ঘুরে তাদের ঋণাত্মক O প্রান্ত':'ঋণাত্মক, তাই অণুগুলো ঘুরে তাদের ধনাত্মক H প্রান্ত')+' দণ্ডের দিকে রাখে, ফলে আকর্ষিত হয়। <b>এটাই প্রমাণ করে যে পানির অণুতে ডাইপোল আছে।</b>':'🛢️ '+(l==='c'?'CCl₄':'হেক্সেন')+'-এর ধারা প্রায় সোজা নামে। এর অণু প্রতিসম, তাই বন্ধন ডাইপোলগুলো কাটাকাটি হয়ে মোট μ = ০ (অপোলার)। দণ্ড এদের ঘোরাতে পারে না।';}
+  ['lq11','ch11','d11'].forEach(function(id){$(id).oninput=txt;$(id).onchange=txt;});
+  function draw(){if(!cv.isConnected)return;t++;x.fillStyle='#0b1424';x.fillRect(0,0,W,H);var l=$('lq11').value,dd=+$('d11').value,rodX=420-dd*1.6,pol=l==='w'?1:0,str=pol*Math.max(0,1-(rodX-230)/220);
+    x.fillStyle='#8d99a6';x.fillRect(170,10,60,20);x.fillRect(195,30,10,16);
+    x.strokeStyle=l==='w'?'rgba(120,180,255,.9)':'rgba(230,220,160,.85)';x.lineWidth=6;x.beginPath();x.moveTo(200,46);
+    for(var y=46;y<=H-20;y+=6){var k=(y-46)/(H-66),bend=str*90*Math.pow(k,1.6)*(1+0.03*Math.sin(t/5+y/9));x.lineTo(200+bend,y);}x.stroke();
+    x.fillStyle=$('ch11').value==='+'?'#e76f51':'#3b82f6';x.save();x.translate(rodX,150);x.rotate(-0.2);x.fillRect(-10,-90,20,180);x.fillStyle='#fff';x.font='bold 16px system-ui';for(var i=-3;i<=3;i++)x.fillText($('ch11').value,-5,i*24+5);x.restore();
+    x.fillStyle='#9fb3c8';x.font='13px '+FONT;x.fillText('কল থেকে সরু ধারা',20,24);x.fillText('চার্জিত দণ্ড',rodX-30,H-12);requestAnimationFrame(draw);}
+  txt();draw();
+  var M=[['H₂O',[[-0.79,-0.61],[0.79,-0.61]],'O','H',1.85,'কৌণিক আকৃতির জন্য দুটি O–H ডাইপোল যোগ হয়ে নিচের দিকে একটি লব্ধি দেয়।'],['CO₂',[[-1,0],[1,0]],'C','O',0,'রৈখিক, দুটি C=O ডাইপোল সমান ও বিপরীত, তাই কাটাকাটি হয়।'],
+    ['NH₃',[[0,-1],[-0.87,0.5],[0.87,0.5]],'N','H',1.47,'পিরামিড আকৃতি আর নিঃসঙ্গ জোড়ার জন্য লব্ধি শূন্য হয় না।'],['BF₃',[[0,-1],[-0.87,0.5],[0.87,0.5]],'B','F',0,'সমতলীয় ত্রিকোণ, তিনটি B–F ডাইপোল ১২০° কোণে কাটাকাটি হয়।'],
+    ['CCl₄',[[0,-1],[-0.94,0.33],[0.47,0.33],[0.47,0.6]],'C','Cl',0,'চতুস্তলকীয় প্রতিসম, চারটি ডাইপোল কাটাকাটি হয়।'],['CHCl₃',[[0,-1],[-0.94,0.33],[0.47,0.33],[0.47,0.6]],'C','Cl',1.04,'একটি Cl-এর জায়গায় H থাকায় প্রতিসাম্য ভাঙে, তাই পোলার।'],['HCl',[[1,0]],'H','Cl',1.08,'একটিমাত্র বন্ধন, Cl বেশি তড়িৎ ঋণাত্মক।']];
+  var dc=$('d11c'),y=dc.getContext('2d'),cur=0;
+  btnGroup('mo11',M.map(function(m){return m[0];}),function(i){cur=i;dp();});
+  function dp(){var m=M[cur],cx=270,cy=120,L=80;y.fillStyle='#0b1424';y.fillRect(0,0,540,240);var sx=0,sy=0;
+    m[1].forEach(function(v,i){var X=cx+v[0]*L,Y=cy+v[1]*L,lab=m[0]==='CHCl₃'&&i===0?'H':m[3],toOuter=!(m[0]==='CHCl₃'&&i===0)&&m[0]!=='H₂O'&&m[0]!=='NH₃';
+      y.strokeStyle='#cbd5e1';y.lineWidth=5;y.beginPath();y.moveTo(cx,cy);y.lineTo(X,Y);y.stroke();y.fillStyle=lab==='H'?'#f1f5f9':lab==='O'?'#ef4444':lab==='F'?'#a3e635':'#22c55e';y.beginPath();y.arc(X,Y,16,0,7);y.fill();
+      y.fillStyle='#0b1424';y.font='bold 12px system-ui';y.textAlign='center';y.fillText(lab,X,Y+4);
+      var dir=toOuter?1:-1;if(m[0]==='CHCl₃'&&i===0)dir=-1;var ax0=cx+v[0]*L*0.25,ay0=cy+v[1]*L*0.25,ax1=cx+v[0]*L*0.7,ay1=cy+v[1]*L*0.7;if(dir<0){var tx=ax0;ax0=ax1;ax1=tx;tx=ay0;ay0=ay1;ay1=tx;}
+      arrow(ax0+v[1]*14,ay0-v[0]*14,ax1+v[1]*14,ay1-v[0]*14,'#ffd166');sx+=v[0]*dir;sy+=v[1]*dir;});
+    y.fillStyle=m[2]==='O'?'#ef4444':m[2]==='N'?'#3b82f6':m[2]==='B'?'#fb923c':m[2]==='H'?'#f1f5f9':'#4b5563';y.beginPath();y.arc(cx,cy,20,0,7);y.fill();y.fillStyle='#fff';y.fillText(m[2],cx,cy+4);y.textAlign='left';
+    if(m[4]>0){var l=Math.hypot(sx,sy);arrow(cx+40,cy,cx+40+sx/l*70,cy+sy/l*70,'#ff4d8d');y.fillStyle='#ff4d8d';y.font='13px '+FONT;y.fillText('লব্ধি μ',cx+46+sx/l*70,cy+sy/l*70);}
+    y.fillStyle='#9fb3c8';y.font='12px '+FONT;y.fillText('হলুদ তীর = বন্ধন ডাইপোল (কম থেকে বেশি তড়িৎ ঋণাত্মক পরমাণুর দিকে)',14,228);
+    $('p11').innerHTML='<b class="fm">'+m[0]+'</b>: μ = <span class="big2">'+bn(m[4])+' D</span> → '+(m[4]>0?'পোলার অণু':'অপোলার অণু')+'<br>'+m[5]+'<br>💡 μ = q × d (১ D = ৩.৩৪×10⁻³⁰ C·m)। এটা ভেক্টর, তাই অণুর আকৃতি থেকেই বোঝা যায় ডাইপোলগুলো যোগ হবে নাকি কাটাকাটি হবে।';}
+  function arrow(a,b,c,d,col){y.strokeStyle=col;y.fillStyle=col;y.lineWidth=2.5;y.beginPath();y.moveTo(a,b);y.lineTo(c,d);y.stroke();var g=Math.atan2(d-b,c-a);y.beginPath();y.moveTo(c,d);y.lineTo(c-10*Math.cos(g-0.4),d-10*Math.sin(g-0.4));y.lineTo(c-10*Math.cos(g+0.4),d-10*Math.sin(g+0.4));y.fill();}
+  dp();
+})();
+
+/* ---------- ল্যাব ১২: স্ফুটনাঙ্ক ---------- */
+(function(){
+  var G={hyd:[['গ্রুপ ১৪',['CH₄','SiH₄','GeH₄','SnH₄'],[-161.5,-112,-88.5,-52],'#94a3b8'],['গ্রুপ ১৫',['NH₃','PH₃','AsH₃','SbH₃'],[-33.3,-87.7,-62.5,-17],'#3b82f6'],['গ্রুপ ১৬',['H₂O','H₂S','H₂Se','H₂Te'],[100,-60,-41.3,-2],'#ef4444'],['গ্রুপ ১৭',['HF','HCl','HBr','HI'],[19.5,-85,-66.8,-35.4],'#22c55e']],
+    vdw:[['নিষ্ক্রিয় গ্যাস',['He','Ne','Ar','Kr','Xe'],[-269,-246,-186,-153,-108],'#a78bfa'],['হ্যালোজেন',['F₂','Cl₂','Br₂','I₂'],[-188,-34,59,184],'#f97316']]};
+  var key='hyd',cv=$('c12'),x=cv.getContext('2d'),W=cv.width,H=cv.height,L=60,R=W-110,T=20,B=H-40;
+  function draw(){var g=G[key],mn=key==='hyd'?-180:-280,mxv=key==='hyd'?120:200;function Y(v){return B-(v-mn)/(mxv-mn)*(B-T);}function X(i,n){return L+i/(Math.max(4,n)-1)*(R-L);}
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#e3e9ef';x.fillStyle='#5b6770';x.font='11px '+FONT;
+    for(var v=mn;v<=mxv;v+=40){x.beginPath();x.moveTo(L,Y(v));x.lineTo(R,Y(v));x.stroke();x.fillText(bn(v)+'°',L-38,Y(v)+4);}
+    x.fillStyle='#1f3a5f';x.font='12px '+FONT;x.fillText(key==='hyd'?'পর্যায় ২ → ৫ (অণুর আকার বাড়ছে) →':'অণুর আকার ও ইলেকট্রন সংখ্যা বাড়ছে →',L,H-10);x.fillText('স্ফুটনাঙ্ক (°C)',4,14);
+    g.forEach(function(s){x.strokeStyle=s[3];x.lineWidth=2.5;x.beginPath();s[2].forEach(function(v,i){if(i)x.lineTo(X(i,s[2].length),Y(v));else x.moveTo(X(i,s[2].length),Y(v));});x.stroke();
+      s[2].forEach(function(v,i){x.fillStyle=s[3];x.beginPath();x.arc(X(i,s[2].length),Y(v),5,0,7);x.fill();x.fillStyle='#1c2b39';x.font='12px system-ui';x.fillText(s[1][i],X(i,s[2].length)+6,Y(v)-6);});
+      x.fillStyle=s[3];x.font='bold 12px '+FONT;x.fillText(s[0],R+8,Y(s[2][s[2].length-1])+4);});
+    $('o12').innerHTML=key==='hyd'?'📊 গ্রুপ ১৪-এ (CH₄ → SnH₄) স্ফুটনাঙ্ক নিয়মিত বাড়ছে, কারণ অণু বড় হলে ভ্যান্ডার ওয়ালস বল বাড়ে।'+
+      '<br>⭐ কিন্তু <b>NH₃, H₂O ও HF</b>-এর স্ফুটনাঙ্ক হঠাৎ অনেক বেশি! এদের N, O ও F ছোট আর খুব তড়িৎ ঋণাত্মক, তাই অণুগুলো <b>হাইড্রোজেন বন্ধনে</b> যুক্ত থাকে। আলাদা করতে বাড়তি শক্তি লাগে।'+
+      '<br>💧 <b>H₂O (১০০°C) তরল, অথচ H₂S (−৬০°C) গ্যাস।</b> S বড় আর কম তড়িৎ ঋণাত্মক, তাই H₂S-এ হাইড্রোজেন বন্ধন হয় না। CH₄-এর C-এ নিঃসঙ্গ জোড়া নেই, তাই সেখানেও হয় না।':
+      '📊 নিষ্ক্রিয় গ্যাস আর হ্যালোজেন অপোলার, তাই এদের মধ্যে শুধু <b>লন্ডন বিচ্ছুরণ (ভ্যান্ডার ওয়ালস) বল</b> কাজ করে। অণু বড় হলে ইলেকট্রন মেঘ সহজে বিকৃত হয়, ক্ষণস্থায়ী ডাইপোল বড় হয়, আর আকর্ষণ বাড়ে। তাই সাধারণ তাপমাত্রায় F₂ ও Cl₂ গ্যাস, Br₂ তরল আর I₂ কঠিন।';}
+  document.querySelectorAll('#lab12 [data-g]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lab12 [data-g]').forEach(function(y){y.classList.toggle('on',y===b);});key=b.dataset.g;draw();};});draw();
+})();
+
+mcq('imf12',[
+ ['Kr (ক্রিপ্টন)','শুধু বিস্তারণ (লন্ডন) বল',['হাইড্রোজেন বন্ধন','ডাইপোল-ডাইপোল ও বিস্তারণ বল','আয়নিক বন্ধন'],'একপরমাণুক অপোলার, তাই শুধু ক্ষণস্থায়ী ডাইপোলজনিত বিস্তারণ বল।'],
+ ['HCl','ডাইপোল-ডাইপোল ও বিস্তারণ বল',['হাইড্রোজেন বন্ধন','শুধু বিস্তারণ বল','আয়নিক বন্ধন'],'HCl পোলার, কিন্তু Cl বড় বলে হাইড্রোজেন বন্ধন তৈরি করতে পারে না।'],
+ ['CH₃CH₃ (ইথেন)','শুধু বিস্তারণ (লন্ডন) বল',['হাইড্রোজেন বন্ধন','ডাইপোল-ডাইপোল বল','সন্নিবেশ বন্ধন'],'C ও H-এর তড়িৎ ঋণাত্মকতার পার্থক্য খুব কম আর অণু প্রতিসম, তাই অপোলার।'],
+ ['CH₃NH₂ (মিথাইল অ্যামিন)','হাইড্রোজেন বন্ধন, ডাইপোল-ডাইপোল ও বিস্তারণ বল',['শুধু বিস্তারণ বল','শুধু ডাইপোল-ডাইপোল বল','আয়নিক বন্ধন'],'N–H বন্ধন থাকায় হাইড্রোজেন বন্ধন হয়; অণু পোলার, আর বিস্তারণ বল সব অণুতেই থাকে।'],
+ ['CO₂ (কঠিন অবস্থায় শুষ্ক বরফ)','শুধু বিস্তারণ (লন্ডন) বল',['হাইড্রোজেন বন্ধন','ডাইপোল-ডাইপোল বল','আয়নিক বন্ধন'],'রৈখিক অণু, μ = ০, তাই অপোলার।'],
+ ['C₂H₅OH (ইথানল)','হাইড্রোজেন বন্ধন, ডাইপোল-ডাইপোল ও বিস্তারণ বল',['শুধু বিস্তারণ বল','শুধু ডাইপোল-ডাইপোল বল','ধাতব বন্ধন'],'O–H বন্ধন আছে, তাই ইথানলের স্ফুটনাঙ্ক (৭৮°C) সমান ভরের ডাইমিথাইল ইথারের (−২৪°C) চেয়ে অনেক বেশি।'],
+ ['CHCl₃ (ক্লোরোফর্ম)','ডাইপোল-ডাইপোল ও বিস্তারণ বল',['হাইড্রোজেন বন্ধন','শুধু বিস্তারণ বল','আয়নিক বন্ধন'],'প্রতিসাম্য নেই বলে পোলার, কিন্তু H কোনো F, O বা N-এর সাথে যুক্ত নয়, তাই হাইড্রোজেন বন্ধন হয় না।']
+]);
+
+/* ---------- ল্যাব ১৩: হাইড্রোজেন বন্ধন ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),W=cv.width,H=cv.height,N=34,M=[],grid=[];
+  for(var i=0;i<N;i++)M.push({x:30+Math.random()*(W-60),y:30+Math.random()*(H-60),a:Math.random()*6.28,vx:0,vy:0,va:0});
+  for(var r=0;r<5;r++)for(var c=0;c<7;c++){if(grid.length<N)grid.push([70+c*68+(r%2)*34,45+r*52]);}
+  function txt(){var T=+$('t13').value;$('t13v').textContent=bn(T);$('o13').innerHTML=T<=0?'🧊 <b>বরফ:</b> প্রতিটি অণু চারটি হাইড্রোজেন বন্ধনে আটকে ছয়কোণা খোলা কাঠামো তৈরি করে। এতে অণুগুলোর মাঝে ফাঁকা জায়গা বেশি থাকে, তাই বরফের ঘনত্ব (০.৯২ g/cm³) পানির চেয়ে কম। বরফ ভাসে, আর নিচের পানি জমে না বলে জলজ প্রাণী শীতে বাঁচে।':
+    T>=100?'♨️ ১০০°C-এ অণুগুলোর গতিশক্তি হাইড্রোজেন বন্ধনকে ছাড়িয়ে যায়। অণুগুলো আলাদা হয়ে বাষ্প হয়।':'💧 <b>তরল পানি:</b> হাইড্রোজেন বন্ধন অনবরত তৈরি হচ্ছে আর ভাঙছে (হলুদ ডট রেখা)। তাপমাত্রা বাড়লে বন্ধন কমে। এই বন্ধনের জন্যই পানির স্ফুটনাঙ্ক, তাপধারণ ক্ষমতা আর পৃষ্ঠটান বেশি।';}
+  $('t13').oninput=txt;
+  function draw(){if(!cv.isConnected)return;var T=+$('t13').value,ice=T<=0,sp=0.2+T/40;x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    M.forEach(function(m,i){if(ice){var g=grid[i];m.x+=(g[0]-m.x)*0.05;m.y+=(g[1]-m.y)*0.05;m.a+=((i%2?0.5:3.6)-m.a)*0.05;}
+      else{m.vx+=(Math.random()-.5)*sp*0.3;m.vy+=(Math.random()-.5)*sp*0.3;m.vx*=0.96;m.vy*=0.96;m.va+=(Math.random()-.5)*0.02*sp;m.va*=0.95;m.x+=m.vx;m.y+=m.vy;m.a+=m.va;
+        if(m.x<15||m.x>W-15)m.vx*=-1;if(m.y<15||m.y>H-15)m.vy*=-1;m.x=Math.max(15,Math.min(W-15,m.x));m.y=Math.max(15,Math.min(H-15,m.y));}});
+    var lim=ice?40:28-T/10,pr=ice?1:Math.max(0,1-T/100);x.strokeStyle='rgba(255,209,102,.85)';x.setLineDash([3,3]);x.lineWidth=1.5;
+    M.forEach(function(m,i){[0.91,-0.91].forEach(function(o){var hx=m.x+Math.cos(m.a+o)*11,hy=m.y+Math.sin(m.a+o)*11;M.forEach(function(n,j){if(i===j)return;var d=Math.hypot(n.x-hx,n.y-hy);if(d<lim&&((i*7+j*3)%10)/10<pr+0.05){x.beginPath();x.moveTo(hx,hy);x.lineTo(n.x,n.y);x.stroke();}});});});
+    x.setLineDash([]);
+    M.forEach(function(m){x.fillStyle='#ef4444';x.beginPath();x.arc(m.x,m.y,7,0,7);x.fill();x.fillStyle='#f1f5f9';[0.91,-0.91].forEach(function(o){x.beginPath();x.arc(m.x+Math.cos(m.a+o)*11,m.y+Math.sin(m.a+o)*11,4,0,7);x.fill();});});
+    x.fillStyle='#9fb3c8';x.font='12px '+FONT;x.fillText('লাল = O, সাদা = H, হলুদ ডট = হাইড্রোজেন বন্ধন',12,H-10);requestAnimationFrame(draw);}
+  txt();draw();
+  var P={A:'T',T:'A',G:'C',C:'G'},HB={A:2,T:2,G:3,C:3},NM={A:'অ্যাডেনিন',T:'থাইমিন',G:'গুয়ানিন',C:'সাইটোসিন'},cur,sc=0,tt=0;
+  $('g13b').innerHTML=['A','T','G','C'].map(function(b){return '<button class="btn alt" data-b="'+b+'">'+b+' ('+NM[b]+')</button>';}).join('');
+  function ng(){cur='ATGC'[Math.floor(Math.random()*4)];$('g13q').textContent='এক সূত্রে আছে: '+cur+' ('+NM[cur]+')। অন্য সূত্রে কোনটি বসবে?';}
+  $('g13b').onclick=function(e){var b=e.target.closest('button');if(!b)return;tt++;var ok=b.dataset.b===P[cur];if(ok)sc++;
+    $('g13f').innerHTML=(ok?'✅ ঠিক! ':'❌ হয়নি। ')+cur+(HB[cur]===2?' = ':' ≡ ')+P[cur]+', এদের মধ্যে <b>'+bn(HB[cur])+'টি হাইড্রোজেন বন্ধন</b>। G≡C জোড়ায় বন্ধন বেশি বলে বেশি মজবুত। হাইড্রোজেন বন্ধন দুর্বল, তাই কোষ বিভাজনের সময় DNA-র দুই সূত্র সহজে খুলে কপি হতে পারে। (স্কোর '+bn(sc)+'/'+bn(tt)+')';setTimeout(ng,1600);};
+  ng();
+})();
+
+/* ---------- ল্যাব ১৪: অবস্থান্তর মৌলের আয়ন ---------- */
+(function(){
+  var I=[['Sc³⁺',0,'#ffffff','বর্ণহীন'],['Ti³⁺',1,'#a855f7','বেগুনি'],['V³⁺',2,'#16a34a','সবুজ'],['Cr³⁺',3,'#4d7c0f','সবুজ'],['Mn²⁺',5,'#fbcfe8','হালকা গোলাপি'],['Fe²⁺',6,'#bbf7d0','হালকা সবুজ'],['Fe³⁺',5,'#d97706','হলদে বাদামি'],
+    ['Co²⁺',7,'#f472b6','গোলাপি'],['Ni²⁺',8,'#22c55e','সবুজ'],['Cu²⁺',9,'#3b82f6','নীল'],['Cu⁺',10,'#ffffff','বর্ণহীন'],['Zn²⁺',10,'#ffffff','বর্ণহীন']];
+  btnGroup('io14',I.map(function(a){return a[0];}),function(i){show(i);},9);
+  function show(i){var a=I[i],n=a[1],box=[0,0,0,0,0];for(var k=0;k<n;k++){if(k<5)box[k]=1;else box[k-5]=2;}var unp=box.filter(function(v){return v===1;}).length,mu=Math.sqrt(unp*(unp+2));
+    $('o14').innerHTML='<span class="sw" style="background:'+a[2]+'"></span><span class="big2 fm">'+a[0]+'</span> — জলীয় দ্রবণ <b>'+a[3]+'</b>'+
+      '<div class="obox"><div class="sub"><div class="bx">'+box.map(function(v){return '<i>'+(v===2?'⇅':v===1?'↑':'')+'</i>';}).join('')+'</div><small>3d'+sup(n)+'</small></div></div>'+
+      'অযুগ্ম ইলেকট্রন n = <b>'+bn(unp)+'</b> → চৌম্বক মোমেন্ট μ = √(n(n+2)) = √'+bn(unp*(unp+2))+' = <b>'+bn(mu.toFixed(2))+' BM</b> ('+(unp?'প্যারাম্যাগনেটিক, চুম্বকে আকৃষ্ট':'ডায়াম্যাগনেটিক')+')'+
+      '<br>'+(n===0||n===10?'💡 d⁰ বা d¹⁰ হওয়ায় d–d স্থানান্তর সম্ভব নয়, তাই দৃশ্যমান আলো শোষণ করে না আর <b>বর্ণহীন</b> থাকে।'+(a[0]==='Zn²⁺'||a[0]==='Sc³⁺'?' এ কারণেই Zn ও Sc-কে অবস্থান্তর মৌল ধরা হয় না।':''):
+        '💡 আংশিক পূর্ণ d উপস্তরে লিগ্যান্ডের প্রভাবে d অরবিটালগুলো দুই শক্তিস্তরে ভাগ হয়ে যায়। ইলেকট্রন দৃশ্যমান আলোর একটা অংশ শোষণ করে ওপরের স্তরে লাফ দেয় (d–d স্থানান্তর)। আমরা দেখি বাকি অংশের রং, অর্থাৎ শোষিত রঙের পরিপূরক।');}
+  show(9);
+  var MN=[['+2','MnO, MnSO₄','হালকা গোলাপি'],['+3','Mn₂O₃','বাদামি'],['+4','MnO₂','কালো'],['+6','K₂MnO₄ (ম্যাঙ্গানেট)','সবুজ'],['+7','KMnO₄ (পারম্যাঙ্গানেট)','গাঢ় বেগুনি']];
+  btnGroup('mn14',MN.map(function(m){return 'Mn('+m[0]+')';}),function(i){var m=MN[i];$('m14').innerHTML='জারণ সংখ্যা <b>'+m[0]+'</b>: '+m[1]+', রং '+m[2]+'।<br>💡 4s ও 3d অরবিটালের শক্তি খুব কাছাকাছি, তাই Mn প্রয়োজন অনুযায়ী ২টি থেকে ৭টি পর্যন্ত ইলেকট্রন দিতে পারে। এটাই <b>পরিবর্তনশীল যোজ্যতা</b>।';},4);
+  $('m14').innerHTML='জারণ সংখ্যা <b>+7</b>: KMnO₄ (পারম্যাঙ্গানেট), রং গাঢ় বেগুনি।<br>💡 4s ও 3d অরবিটালের শক্তি খুব কাছাকাছি, তাই Mn প্রয়োজন অনুযায়ী ২টি থেকে ৭টি পর্যন্ত ইলেকট্রন দিতে পারে। এটাই <b>পরিবর্তনশীল যোজ্যতা</b>।';
+})();
+
+/* ---------- ল্যাব ১৫: ক্ষার ধাতু ---------- */
+(function(){
+  var A=[['Li',520,134,0.4,0,null,'ধীরে ধীরে বুদবুদ ওঠে আর টুকরাটি ভেসে থাকে। গলে না।'],['Na',496,154,1.2,0,'#ffc21a','দ্রুত গলে রুপালি বলের মতো পানির ওপর ছুটে বেড়ায়, শিস দেওয়ার মতো শব্দ হয়। মাঝে মাঝে হলুদ শিখা জ্বলে।'],
+    ['K',419,196,2.2,0,'#c38df0','সাথে সাথে বেগুনি (লাইলাক) শিখায় জ্বলে ওঠে, কারণ উৎপন্ন H₂ জ্বলে যায়।'],['Rb',403,211,3.2,1,'#d1144a','প্রায় বিস্ফোরণের মতো তীব্র বিক্রিয়া। ক্লাসে কখনো করা হয় না।'],['Cs',376,225,4,1,'#5b9bff','বিস্ফোরক বিক্রিয়া, পাত্র পর্যন্ত ভেঙে যেতে পারে। শুধু ভিডিওতে দেখার মতো।']];
+  var cur=1,t=0,pink=0,parts=[],mx=270,mvx=2,cv=$('c15'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  function txt(){var a=A[cur];$('o15').innerHTML='<b class="fm">'+a[0]+'</b>: প্রথম আয়নিকরণ শক্তি '+bn(a[1])+' kJ/mol, পরমাণুর ব্যাসার্ধ '+bn(a[2])+' pm<br>'+a[6]+
+    '<br>💡 গ্রুপে নিচে গেলে পরমাণু বড় হয় আর বাইরের ইলেকট্রন নিউক্লিয়াস থেকে দূরে থাকে। তাই আয়নিকরণ শক্তি কমে, ইলেকট্রন সহজে দেয়, আর <b>সক্রিয়তা বাড়ে</b>: Li &lt; Na &lt; K &lt; Rb &lt; Cs। উৎপন্ন MOH ক্ষার, তাই ফেনলফথ্যালিন গোলাপি হয়।';}
+  btnGroup('m15',A.map(function(a){return a[0];}),function(i){cur=i;t=0;pink=0;parts=[];mx=270;txt();},1);
+  function draw(){if(!cv.isConnected)return;t++;var a=A[cur],r=a[3];x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    var wy=120;x.fillStyle='rgba(120,180,255,.35)';x.fillRect(40,wy,W-80,H-wy-20);pink=Math.min(1,pink+0.002*r);
+    var g=x.createRadialGradient(mx,wy+20,5,mx,wy+20,40+pink*260);g.addColorStop(0,'rgba(236,72,153,'+(0.6*pink).toFixed(2)+')');g.addColorStop(1,'rgba(236,72,153,0)');x.fillStyle=g;x.fillRect(40,wy,W-80,H-wy-20);
+    mvx+=(Math.random()-.5)*r*0.6;mvx=Math.max(-r*3,Math.min(r*3,mvx));if(cur===0)mvx*=0.9;mx+=mvx*0.6;if(mx<70||mx>W-70){mvx*=-1;mx=Math.max(70,Math.min(W-70,mx));}
+    for(var i=0;i<Math.ceil(r*2);i++)parts.push({x:mx+(Math.random()-.5)*14,y:wy,vx:(Math.random()-.5)*r,vy:-1-Math.random()*r*1.5,l:1});
+    parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.l-=0.025;return p.l>0;});x.fillStyle='rgba(255,255,255,.7)';parts.forEach(function(p){x.globalAlpha=p.l;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();});x.globalAlpha=1;
+    if(a[5]&&(cur>=2||t%60<20)){var fl=x.createRadialGradient(mx,wy-20,4,mx,wy-20,40+r*10);fl.addColorStop(0,a[5]);fl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=fl;x.beginPath();x.arc(mx,wy-20,40+r*10,0,7);x.fill();}
+    if(a[4]&&t%50<6){x.fillStyle='rgba(255,255,255,.55)';x.fillRect(0,0,W,H);}
+    x.fillStyle='#c0c7cf';x.beginPath();x.arc(mx,wy-2,cur===0?9:7,0,7);x.fill();
+    x.fillStyle='#9fb3c8';x.font='13px '+FONT;x.fillText('পানি + ফেনলফথ্যালিন',50,H-28);x.fillText('H₂ বুদবুদ',mx+14,wy-10);requestAnimationFrame(draw);}
+  txt();draw();
+})();
+
+/* ---------- ল্যাব ১৬: হ্যালাইডের আর্দ্র বিশ্লেষণ ---------- */
+(function(){
+  var X=[['CCl₄',0,'কোনো বিক্রিয়া নেই, দুটি স্তর আলাদা থাকে।','C দ্বিতীয় পর্যায়ের, তাই এর খালি d অরবিটাল নেই। চারটি বড় Cl পরমাণু C-কে ঘিরে রাখায় পানির অণু কাছেও যেতে পারে না।'],
+   ['SiCl₄',1,'SiCl₄ + 4H₂O → Si(OH)₄ + 4HCl↑ (সাদা ধোঁয়া)','Si তৃতীয় পর্যায়ের, তাই এর খালি 3d অরবিটাল আছে। পানির O-এর নিঃসঙ্গ জোড়া সেখানে সন্নিবেশ বন্ধন তৈরি করে, তারপর Si–Cl বন্ধন ভেঙে যায়।'],
+   ['NF₃',0,'কোনো বিক্রিয়া নেই।','N আর F, দুটোই দ্বিতীয় পর্যায়ের, তাই কারও খালি d অরবিটাল নেই। F খুব তড়িৎ ঋণাত্মক হওয়ায় N-এর নিঃসঙ্গ জোড়াও দুর্বল।'],
+   ['NCl₃',1,'NCl₃ + 3H₂O → NH₃ + 3HOCl','N-এর d অরবিটাল নেই, কিন্তু Cl-এর খালি 3d অরবিটাল আছে। পানির O সেখানে আক্রমণ করে, আর N-এর নিঃসঙ্গ জোড়া পানির H গ্রহণ করে।'],
+   ['PCl₃',1,'PCl₃ + 3H₂O → H₃PO₃ + 3HCl','P-এর খালি 3d অরবিটাল পানির নিঃসঙ্গ জোড়া গ্রহণ করে।'],
+   ['PCl₅',1,'PCl₅ + 4H₂O → H₃PO₄ + 5HCl','P-এর খালি 3d অরবিটাল থাকায় সম্পূর্ণ আর্দ্র বিশ্লেষণ হয় (অল্প পানিতে প্রথমে POCl₃ তৈরি হয়)।'],
+   ['BCl₃',1,'BCl₃ + 3H₂O → H₃BO₃ + 3HCl','B-এর d অরবিটাল নেই, কিন্তু একটি খালি 2p অরবিটাল আছে আর অষ্টকও অপূর্ণ। তাই পানির নিঃসঙ্গ জোড়া গ্রহণ করে।'],
+   ['SF₆',0,'কোনো বিক্রিয়া নেই, খুব নিষ্ক্রিয় গ্যাস।','S-এর d অরবিটাল থাকলেও ছয়টি F পরমাণু একে পুরোপুরি ঢেকে রাখে (স্টেরিক বাধা), তাই পানি পৌঁছাতে পারে না।']];
+  var cur=0,t=0,cv=$('c16'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  btnGroup('h16',X.map(function(a){return a[0];}),function(i){cur=i;t=0;var a=X[i];$('o16').innerHTML=(a[1]?'✅ <b>আর্দ্র বিশ্লেষিত হয়:</b> ':'⛔ <b>আর্দ্র বিশ্লেষিত হয় না:</b> ')+'<span class="fm">'+a[2]+'</span><br>💡 '+a[3];});
+  function draw(){if(!cv.isConnected)return;t++;var a=X[cur];x.fillStyle='#0b1424';x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(120,180,255,.4)';x.fillRect(180,90,180,110);
+    if(a[1]){x.fillStyle='rgba(255,255,255,'+(0.15+0.1*Math.sin(t/10))+')';for(var i=0;i<14;i++){var px=200+(i*29)%140,py=80-((t*1.2+i*23)%80);x.beginPath();x.arc(px,py,8+((i*5)%6),0,7);x.fill();}
+      for(var j=0;j<10;j++){x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(195+(j*37)%150,195-((t*2+j*31)%100),2.5,0,7);x.fill();}}
+    else{x.fillStyle='rgba(230,220,160,.55)';x.fillRect(180,160,180,40);}
+    x.strokeStyle='#c9d6e3';x.lineWidth=3;x.beginPath();x.moveTo(180,40);x.lineTo(180,200);x.lineTo(360,200);x.lineTo(360,40);x.stroke();
+    x.fillStyle='#c9d6e3';x.font='14px '+FONT;x.fillText(a[0]+' + H₂O',230,30);x.fillText(a[1]?'বিক্রিয়া হচ্ছে, HCl-এর ধোঁয়া':'আলাদা স্তর, কোনো পরিবর্তন নেই',190,228);requestAnimationFrame(draw);}
+  draw();$('o16').innerHTML='⛔ <b>আর্দ্র বিশ্লেষিত হয় না:</b> <span class="fm">'+X[0][2]+'</span><br>💡 '+X[0][3];
+})();
+
+/* ---------- ল্যাব ১৭: IUPAC নামকরণ ---------- */
+(function(){
+  var L=[['FeCl₂','আয়রন(II) ক্লোরাইড','Fe: x + 2(−1) = 0 → x = +2'],['FeCl₃','আয়রন(III) ক্লোরাইড','Fe: x + 3(−1) = 0 → x = +3'],['CuO','কপার(II) অক্সাইড','Cu: x + (−2) = 0 → x = +2'],['Cu₂O','কপার(I) অক্সাইড','Cu: 2x + (−2) = 0 → x = +1'],
+   ['PbO₂','লেড(IV) অক্সাইড','Pb: x + 2(−2) = 0 → x = +4'],['SnCl₄','টিন(IV) ক্লোরাইড','Sn: x + 4(−1) = 0 → x = +4'],['MnO₂','ম্যাঙ্গানিজ(IV) অক্সাইড','Mn: x + 2(−2) = 0 → x = +4'],['Hg₂Cl₂','মারকারি(I) ক্লোরাইড','Hg: 2x + 2(−1) = 0 → x = +1'],
+   ['NaClO','সোডিয়াম হাইপোক্লোরাইট','Cl: +1 + x + (−2) = 0 → x = +1'],['NaClO₂','সোডিয়াম ক্লোরাইট','Cl: +1 + x + 2(−2) = 0 → x = +3'],['NaClO₃','সোডিয়াম ক্লোরেট','Cl: +1 + x + 3(−2) = 0 → x = +5'],['NaClO₄','সোডিয়াম পারক্লোরেট','Cl: +1 + x + 4(−2) = 0 → x = +7'],
+   ['Na₂SO₃','সোডিয়াম সালফাইট','S: 2(+1) + x + 3(−2) = 0 → x = +4'],['Na₂SO₄','সোডিয়াম সালফেট','S: 2(+1) + x + 4(−2) = 0 → x = +6'],['NaNO₂','সোডিয়াম নাইট্রাইট','N: +1 + x + 2(−2) = 0 → x = +3'],['NaHCO₃','সোডিয়াম হাইড্রোজেন কার্বনেট','C: +1 + 1 + x + 3(−2) = 0 → x = +4'],
+   ['KMnO₄','পটাসিয়াম পারম্যাঙ্গানেট (পটাসিয়াম টেট্রাঅক্সোম্যাঙ্গানেট(VII))','Mn: +1 + x + 4(−2) = 0 → x = +7'],['K₂Cr₂O₇','পটাসিয়াম ডাইক্রোমেট(VI)','Cr: 2(+1) + 2x + 7(−2) = 0 → x = +6'],
+   ['N₂O₅','ডাইনাইট্রোজেন পেন্টাঅক্সাইড','N: 2x + 5(−2) = 0 → x = +5'],['P₄O₁₀','টেট্রাফসফরাস ডেকাঅক্সাইড','P: 4x + 10(−2) = 0 → x = +5'],['SF₆','সালফার হেক্সাফ্লুরাইড','S: x + 6(−1) = 0 → x = +6'],['CO','কার্বন মনোক্সাইড','C: x + (−2) = 0 → x = +2'],
+   ['[Cu(NH₃)₄]SO₄','টেট্রাঅ্যামিনকপার(II) সালফেট','Cu: x + 4(0) + (−2) = 0 → x = +2 (NH₃ নিরপেক্ষ লিগ্যান্ড)'],['K₄[Fe(CN)₆]','পটাসিয়াম হেক্সাসায়ানোফেরেট(II)','Fe: 4(+1) + x + 6(−1) = 0 → x = +2']];
+  var mode='f',cur,lock;
+  function nq(){cur=L[Math.floor(Math.random()*L.length)];lock=false;var opts=shuffle([cur].concat(shuffle(L.filter(function(l){return l!==cur;})).slice(0,3)));
+    $('q17').innerHTML=mode==='f'?cur[0]:cur[1];$('b17').innerHTML=opts.map(function(o){return '<button class="chip fm" data-v="'+o[0]+'">'+(mode==='f'?o[1]:o[0])+'</button>';}).join('');$('o17').textContent='একটি উত্তর বেছে নাও।';}
+  $('b17').onclick=function(e){var b=e.target.closest('.chip');if(!b||lock)return;lock=true;var ok=b.dataset.v===cur[0];b.classList.add(ok?'ok':'no');
+    if(!ok)$('b17').querySelector('[data-v="'+cur[0]+'"]').classList.add('ok');
+    $('o17').innerHTML=(ok?'✅ ঠিক! ':'❌ হয়নি। ')+'<b class="fm">'+cur[0]+' = '+cur[1]+'</b><br>জারণ সংখ্যা নির্ণয়: <span class="fm">'+cur[2]+'</span><br>💡 যৌগে সব জারণ সংখ্যার যোগফল ০, আর আয়নে তার চার্জের সমান। O সাধারণত −২, H +১, ক্ষার ধাতু +১, আর হ্যালোজেন (যৌগের শেষে থাকলে) −১।';};
+  $('n17').onclick=nq;
+  $('m17a').onclick=function(){mode='f';this.classList.add('on');$('m17b').classList.remove('on');nq();};$('m17b').onclick=function(){mode='n';this.classList.add('on');$('m17a').classList.remove('on');nq();};
+  nq();
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['Fe (Z = 26)-এর শেষ ইলেকট্রন কোন অরবিটালে যায়?','3d',['4s','4p','3p'],'Fe = [Ar] 3d⁶ 4s², তাই এটি d-ব্লক মৌল।'],
+ ['কোন মৌলটি d-ব্লকের হলেও অবস্থান্তর মৌল নয়?','Zn',['Fe','Cu','Mn'],'Zn²⁺ = 3d¹⁰ (পূর্ণ), কোনো আয়নে d আংশিক পূর্ণ নয়।'],
+ ['[Ar] 3d¹⁰ 4s² 4p⁵ বিন্যাসের মৌলের গ্রুপ কত?','17',['7','15','5'],'p ব্লকে গ্রুপ = ১০ + (২ + ৫) = ১৭; মৌলটি Br।'],
+ ['কোনটির প্রথম আয়নিকরণ শক্তি বেশি?','N',['O','C','B'],'N-এর 2p³ অর্ধপূর্ণ, তাই বেশি স্থিতিশীল।'],
+ ['গ্রুপে ওপর থেকে নিচে আয়নিকরণ শক্তি কমে কেন?','পরমাণুর আকার ও আবরণী প্রভাব বাড়ে',['নিউক্লিয়াসের চার্জ কমে','ইলেকট্রন সংখ্যা কমে','তড়িৎ ঋণাত্মকতা বাড়ে'],'বাইরের ইলেকট্রন নিউক্লিয়াস থেকে দূরে থাকে।'],
+ ['কোন মৌলের ইলেকট্রন আসক্তি সর্বোচ্চ?','Cl',['F','O','Br'],'F ছোট হওয়ায় আগত ইলেকট্রন বেশি বিকর্ষণ পায়।'],
+ ['কোন অক্সাইডটি উভধর্মী?','Al₂O₃',['Na₂O','SO₃','P₄O₁₀'],'এসিড ও ক্ষার, দুটোর সাথেই বিক্রিয়া করে।'],
+ ['তৃতীয় পর্যায়ের কোন অক্সাইড পানিতে সবচেয়ে তীব্র এসিড তৈরি করে?','Cl₂O₇',['SiO₂','MgO','Al₂O₃'],'Cl₂O₇ থেকে HClO₄, যা খুব তীব্র এসিড।'],
+ ['C₂H₂ অণুতে কয়টি σ ও π বন্ধন?','৩σ ও ২π',['২σ ও ৩π','৫σ ও ০π','৩σ ও ১π'],'২টি C–H σ, ১টি C–C σ, আর ত্রিবন্ধনে ২টি π।'],
+ ['π বন্ধন তৈরি হয় কীভাবে?','দুটি সমান্তরাল p অরবিটালের পাশাপাশি অধিক্রমণে',['দুটি s অরবিটালের মুখোমুখি অধিক্রমণে','s ও p অরবিটালের মুখোমুখি অধিক্রমণে','সংকর অরবিটালের অধিক্রমণে'],'π বন্ধনে অক্ষের ওপরে ও নিচে মেঘ থাকে।'],
+ ['BF₃-এ B-এর সংকরণ কোনটি?','sp²',['sp³','sp','sp³d'],'তিনটি বন্ধন জোড়া, কোনো নিঃসঙ্গ জোড়া নেই।'],
+ ['NH₃ অণুর বন্ধন কোণ কত?','১০৭°',['১০৯.৫°','১০৪.৫°','১২০°'],'একটি নিঃসঙ্গ জোড়ার বিকর্ষণে চতুস্তলকীয় কোণ কমে যায়।'],
+ ['XeF₄ অণুর আকৃতি কেমন?','বর্গ সমতলীয়',['চতুস্তলকীয়','সি-স','অষ্টতলকীয়'],'৪টি বন্ধন জোড়া আর ২টি নিঃসঙ্গ জোড়া (মোট ৬), আর নিঃসঙ্গ জোড়া দুটি পরস্পরের বিপরীতে থাকে।'],
+ ['PCl₅-এ P-এর সংকরণ কোনটি?','sp³d',['sp³','sp³d²','dsp²'],'৫টি ইলেকট্রন জোড়ার জন্য একটি d অরবিটালও লাগে।'],
+ ['নিচের কোন আয়নে সন্নিবেশ বন্ধন আছে?','NH₄⁺',['Cl⁻','Na⁺','O²⁻'],'NH₃-এর নিঃসঙ্গ জোড়া H⁺-কে দান করে।'],
+ ['ফাজানের নীতি অনুযায়ী কোনটির সমযোজী বৈশিষ্ট্য সবচেয়ে বেশি?','AlCl₃',['NaCl','MgCl₂','KCl'],'Al³⁺ ছোট আর বেশি চার্জযুক্ত, তাই Cl⁻-কে বেশি পোলারায়িত করে।'],
+ ['LiF ও LiI-এর মধ্যে কোনটির সমযোজী বৈশিষ্ট্য বেশি?','LiI',['LiF','দুটি সমান','বলা যায় না'],'I⁻ বড়, তাই এর মেঘ সহজে বিকৃত হয়।'],
+ ['কোন অণুর ডাইপোল মোমেন্ট শূন্য?','CO₂',['H₂O','NH₃','HCl'],'রৈখিক অণুতে দুটি ডাইপোল কাটাকাটি হয়।'],
+ ['চার্জিত দণ্ডের কাছে পানির ধারা বেঁকে যায় কেন?','পানির অণু পোলার (ডাইপোল আছে)',['পানি আয়নিক যৌগ','পানি চুম্বক','পানিতে ইলেকট্রন বেশি'],'অণুগুলো ঘুরে বিপরীত প্রান্ত দণ্ডের দিকে রাখে।'],
+ ['H₂O তরল কিন্তু H₂S গ্যাস কেন?','পানিতে হাইড্রোজেন বন্ধন আছে',['H₂S-এর আণবিক ভর কম','H₂S আয়নিক','পানিতে ভ্যান্ডার ওয়ালস বল নেই'],'O ছোট ও খুব তড়িৎ ঋণাত্মক, S নয়।'],
+ ['হ্যালোজেনদের স্ফুটনাঙ্ক F₂ থেকে I₂ পর্যন্ত বাড়ে কেন?','লন্ডন বিচ্ছুরণ বল বাড়ে',['হাইড্রোজেন বন্ধন বাড়ে','আয়নিক বন্ধন বাড়ে','ডাইপোল মোমেন্ট বাড়ে'],'অণু বড় হলে ইলেকট্রন মেঘ সহজে বিকৃত হয়।'],
+ ['DNA-তে G ও C-এর মধ্যে কয়টি হাইড্রোজেন বন্ধন থাকে?','৩টি',['২টি','১টি','৪টি'],'A=T জোড়ায় ২টি, G≡C জোড়ায় ৩টি।'],
+ ['Cu²⁺ আয়নের চৌম্বক মোমেন্ট কত?','১.৭৩ BM',['০ BM','২.৮৩ BM','৫.৯২ BM'],'3d⁹-এ ১টি অযুগ্ম ইলেকট্রন, তাই μ = √৩ = ১.৭৩ BM।'],
+ ['কোনটি আর্দ্র বিশ্লেষিত হয় না?','CCl₄',['SiCl₄','PCl₃','BCl₃'],'C-এর খালি d অরবিটাল নেই।'],
+ ['NH₃, PH₃-এর চেয়ে বেশি ক্ষারীয় কেন?','N ছোট ও বেশি তড়িৎ ঋণাত্মক, তাই নিঃসঙ্গ জোড়া বেশি ঘন',['P-এর নিঃসঙ্গ জোড়া নেই','NH₃ আয়নিক','PH₃ পোলার নয়'],'ইলেকট্রন ঘনত্ব বেশি থাকায় NH₃ সহজে প্রোটন গ্রহণ করে।'],
+ ['KMnO₄-এ Mn-এর জারণ সংখ্যা কত?','+7',['+6','+4','+2'],'+1 + x + 4(−2) = 0।'],
+ ['NaClO₂-এর IUPAC নাম কী?','সোডিয়াম ক্লোরাইট',['সোডিয়াম ক্লোরেট','সোডিয়াম হাইপোক্লোরাইট','সোডিয়াম পারক্লোরেট'],'ClO⁻ হাইপোক্লোরাইট, ClO₂⁻ ক্লোরাইট, ClO₃⁻ ক্লোরেট, ClO₄⁻ পারক্লোরেট।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. অবস্থান্তর মৌল কাকে বলে? Zn কেন অবস্থান্তর মৌল নয়?','যেসব d-ব্লক মৌল অন্তত একটি এমন স্থিতিশীল আয়ন গঠন করে, যার d অরবিটাল আংশিক পূর্ণ (d¹ থেকে d⁹), তাদের অবস্থান্তর মৌল বলে। Zn = [Ar] 3d¹⁰ 4s², আর এর একমাত্র স্থিতিশীল আয়ন Zn²⁺ = [Ar] 3d¹⁰। মৌল বা আয়ন, কোনো অবস্থাতেই d অরবিটাল আংশিক পূর্ণ নয়। তাই Zn d-ব্লকের হলেও অবস্থান্তর মৌল নয়। একই কারণে এর যৌগ বর্ণহীন আর ডায়াম্যাগনেটিক।'],
+ ['২. N-এর প্রথম আয়নিকরণ শক্তি O-এর চেয়ে বেশি কেন?','N = 1s² 2s² 2p³। এর তিনটি 2p অরবিটালে একটি করে ইলেকট্রন আছে, অর্থাৎ উপস্তরটি অর্ধপূর্ণ আর প্রতিসম, তাই বেশি স্থিতিশীল। O = 1s² 2s² 2p⁴, যেখানে একটি 2p অরবিটালে দুটি ইলেকট্রন জোড় বেঁধে আছে। এদের পারস্পরিক বিকর্ষণের কারণে একটি ইলেকট্রন সহজে সরানো যায়। তাই O-এর আয়নিকরণ শক্তি (১৩১৪ kJ/mol) N-এর (১৪০২ kJ/mol) চেয়ে কম।'],
+ ['৩. F-এর তড়িৎ ঋণাত্মকতা সর্বোচ্চ কিন্তু ইলেকট্রন আসক্তি Cl-এর চেয়ে কম কেন?','তড়িৎ ঋণাত্মকতা হলো বন্ধনে থাকা ইলেকট্রন জোড়াকে টানার ক্ষমতা। F খুব ছোট আর এর কার্যকর নিউক্লিয়াস চার্জ বেশি, তাই এটা সবচেয়ে বেশি টানে। কিন্তু ইলেকট্রন আসক্তি হলো মুক্ত পরমাণুতে একটি ইলেকট্রন যোগ হওয়ার সময় নির্গত শক্তি। F-এর ছোট 2p উপস্তরে ইতিমধ্যে সাতটি ইলেকট্রন ঘন হয়ে আছে, তাই নতুন ইলেকট্রন বেশি বিকর্ষণ পায় আর কম শক্তি নির্গত হয়। Cl-এর 3p উপস্তর বড়, সেখানে বিকর্ষণ কম, তাই এর ইলেকট্রন আসক্তি বেশি।'],
+ ['৪. তৃতীয় পর্যায়ের অক্সাইডগুলোর অম্ল-ক্ষার প্রকৃতির পরিবর্তন সমীকরণসহ লেখো।','Na₂O ও MgO ক্ষারীয়: Na₂O + H₂O → 2NaOH। Al₂O₃ উভধর্মী: এটা এসিড (Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O) ও ক্ষার (Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O), দুটোর সাথেই বিক্রিয়া করে। SiO₂ দুর্বল অম্লীয়। P₄O₁₀, SO₃ ও Cl₂O₇ অম্লীয়: P₄O₁₀ + 6H₂O → 4H₃PO₄, SO₃ + H₂O → H₂SO₄, Cl₂O₇ + H₂O → 2HClO₄। কারণ পর্যায়ে বাম থেকে ডানে মৌলের ধাতব ধর্ম কমে আর তড়িৎ ঋণাত্মকতা বাড়ে।'],
+ ['৫. ইথিন (C₂H₄) অণুর গঠন সংকরণের সাহায্যে ব্যাখ্যা করো।','C-এর ভূমি অবস্থা 2s² 2p²। উত্তেজিত অবস্থায় একটি 2s ইলেকট্রন 2p-তে উঠে বিন্যাস হয় 2s¹ 2p³। তারপর 2s আর দুটি 2p মিশে তিনটি sp² সংকর অরবিটাল তৈরি করে, যেগুলো একই তলে ১২০° কোণে থাকে। একটি 2p অসংকরিত থাকে। প্রতিটি C-এর দুটি sp² দুটি H-এর 1s-এর সাথে C–H σ বন্ধন দেয়, আর তৃতীয় sp² অন্য C-এর sp²-এর সাথে C–C σ বন্ধন দেয়। দুই C-এর অসংকরিত 2p পাশাপাশি অধিক্রমণ করে একটি π বন্ধন দেয়। ফলে মোট ৫টি σ ও ১টি π বন্ধন হয়, আর অণুটি সমতলীয়।'],
+ ['৬. CH₄, NH₃ ও H₂O-এর বন্ধন কোণ ভিন্ন কেন?','তিনটি অণুতেই কেন্দ্রীয় পরমাণু sp³ সংকরিত আর মোট ইলেকট্রন জোড়া চারটি। CH₄-এ চারটিই বন্ধন জোড়া, তাই নিয়মিত চতুস্তলকীয় আকৃতি আর কোণ ১০৯.৫°। NH₃-এ একটি নিঃসঙ্গ জোড়া আছে, আর নিঃসঙ্গ–বন্ধন জোড়ার বিকর্ষণ বন্ধন–বন্ধন জোড়ার চেয়ে বেশি, তাই কোণ কমে ১০৭° হয়। H₂O-তে দুটি নিঃসঙ্গ জোড়া, যাদের পারস্পরিক বিকর্ষণ সবচেয়ে বেশি, তাই কোণ আরও কমে ১০৪.৫° হয়।'],
+ ['৭. সন্নিবেশ বন্ধন কাকে বলে? এটা যে সমযোজী বন্ধনের একটি রূপ, তা প্রমাণ করো।','যে সমযোজী বন্ধনের দুটি ইলেকট্রনই একটি পরমাণু (দাতা) দান করে আর অন্য পরমাণু (গ্রহীতা) খালি অরবিটালে গ্রহণ করে, তাকে সন্নিবেশ বন্ধন বলে। যেমন NH₃ + H⁺ → NH₄⁺। NH₄⁺ আয়নে চারটি N–H বন্ধনের দৈর্ঘ্য, শক্তি আর কোণ (১০৯.৫°) হুবহু এক। কোনটি সন্নিবেশ বন্ধন, তা পরীক্ষা করে আলাদা করা যায় না। বন্ধনটিও দুটি পরমাণুর মধ্যে ইলেকট্রন জোড়া ভাগাভাগি করেই তৈরি। তাই সন্নিবেশ বন্ধন আসলে সমযোজী বন্ধনেরই একটি বিশেষ রূপ, পার্থক্য শুধু ইলেকট্রনের উৎসে।'],
+ ['৮. ফাজানের নীতির শর্তগুলো লেখো। AlCl₃ কেন সমযোজী বৈশিষ্ট্যযুক্ত?','আয়নিক যৌগে সমযোজী বৈশিষ্ট্য বাড়ে যদি (১) ধনাত্মক আয়ন ছোট হয়, (২) ধনাত্মক আয়নের চার্জ বেশি হয়, (৩) ঋণাত্মক আয়ন বড় হয়, (৪) ঋণাত্মক আয়নের চার্জ বেশি হয়, আর (৫) ধনাত্মক আয়নের বিন্যাস নিষ্ক্রিয় গ্যাসের মতো না হয়ে ১৮-ইলেকট্রন হয়। Al³⁺ খুব ছোট আর তিন একক চার্জযুক্ত, তাই এর পোলারায়ন ক্ষমতা অনেক বেশি। এটা বড় Cl⁻ আয়নের ইলেকট্রন মেঘকে নিজের দিকে টেনে নেয়, ফলে ইলেকট্রন ভাগাভাগির মতো অবস্থা তৈরি হয়। তাই AlCl₃-এর গলনাঙ্ক কম, এটা ঊর্ধ্বপাতিত হয় আর জৈব দ্রাবকে দ্রবণীয়।'],
+ ['৯. CO₂-এর বন্ধন পোলার হলেও অণুটি অপোলার কেন?','C (২.৫) আর O (৩.৫)-এর তড়িৎ ঋণাত্মকতার পার্থক্যের জন্য প্রতিটি C=O বন্ধন পোলার। কিন্তু CO₂ রৈখিক (O=C=O, ১৮০°)। দুটি বন্ধন ডাইপোল মানে সমান আর দিকে পরস্পরের বিপরীত, তাই ভেক্টর যোগফল শূন্য হয়। ফলে অণুর মোট ডাইপোল মোমেন্ট μ = ০, আর অণুটি অপোলার।'],
+ ['১০. হাইড্রোজেন বন্ধন কাকে বলে? জীবজগতে এর গুরুত্ব লেখো।','F, O বা N-এর মতো ছোট আর উচ্চ তড়িৎ ঋণাত্মক পরমাণুর সাথে সমযোজী বন্ধনে যুক্ত H পরমাণু আংশিক ধনাত্মক হয়ে পড়ে। এটা অন্য অণুর (বা একই অণুর) F, O বা N-এর নিঃসঙ্গ জোড়ার সাথে যে দুর্বল তড়িৎ আকর্ষণ তৈরি করে, তাকে হাইড্রোজেন বন্ধন বলে। গুরুত্ব: (১) DNA-র দুই সূত্র A=T ও G≡C জোড়ায় হাইড্রোজেন বন্ধনে যুক্ত থাকে, আর সহজে খুলে প্রতিলিপি তৈরি হয়। (২) প্রোটিনের α-হেলিক্স ও β-শিট গঠন স্থির থাকে। (৩) বরফ পানির চেয়ে হালকা বলে ভাসে, তাই শীতে নিচের পানিতে জলজ প্রাণী বাঁচে। (৪) পানির উচ্চ স্ফুটনাঙ্ক ও তাপধারণ ক্ষমতা পৃথিবীর তাপমাত্রা আর দেহের তাপ নিয়ন্ত্রণে রাখে।'],
+ ['১১. NCl₃ আর্দ্র বিশ্লেষিত হয় কিন্তু NF₃ হয় না কেন?','আর্দ্র বিশ্লেষণে পানির O-এর নিঃসঙ্গ জোড়া হ্যালাইডের কোনো পরমাণুর খালি অরবিটালে সন্নিবেশ বন্ধন তৈরি করে। NCl₃-এ N-এর d অরবিটাল না থাকলেও Cl তৃতীয় পর্যায়ের মৌল, তাই এর খালি 3d অরবিটাল আছে। পানি সেখানে আক্রমণ করে: NCl₃ + 3H₂O → NH₃ + 3HOCl। কিন্তু NF₃-এ N আর F, দুটোই দ্বিতীয় পর্যায়ের, কারও খালি d অরবিটাল নেই। তাই NF₃ আর্দ্র বিশ্লেষিত হয় না।'],
+ ['১২. Fe³⁺ আয়নের চৌম্বক মোমেন্ট নির্ণয় করো।','Fe (২৬) = [Ar] 3d⁶ 4s²। Fe³⁺ তৈরিতে প্রথমে দুটি 4s আর পরে একটি 3d ইলেকট্রন সরে, তাই Fe³⁺ = [Ar] 3d⁵। হুন্ডের নীতিতে পাঁচটি d অরবিটালে একটি করে ইলেকট্রন থাকে, অর্থাৎ অযুগ্ম ইলেকট্রন n = ৫। তাই চৌম্বক মোমেন্ট μ = √(n(n+2)) = √(৫ × ৭) = √৩৫ = ৫.৯২ BM।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>

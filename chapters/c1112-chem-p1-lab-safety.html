@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QRBJbSGZPYs3ctG1a9GLbKJ/CdUDzI0uB07JoIt/8/4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.supabase.co; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ল্যাবরেটরির নিরাপদ ব্যবহার - ShikboLab</title>
+<meta name="description" content="⚗️ একাদশ-দ্বাদশ শ্রেণি রসায়ন ১ম পত্র অধ্যায় ১ — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select,.txt{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:160px;max-width:100%}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.sel{border-color:var(--teal);background:#eaf7f5}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}
+.chip.no{border-color:#e76f51;background:#fdeceb}
+.chip:disabled{opacity:.6;cursor:default}
+.cv{display:block;width:100%;max-width:520px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.cv.lt{background:#f6f9fb;border:1px solid var(--line)}
+.rng{width:100%;max-width:420px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+/* hazard */
+.hzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin:12px 0}
+.hz{background:none;border:none;cursor:pointer;font-family:inherit;padding:4px;text-align:center}
+.hz .dm{width:62px;height:62px;margin:8px auto;transform:rotate(45deg);border:5px solid #d62828;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.hz .dm span{transform:rotate(-45deg);font-size:30px;line-height:1}
+.hz small{display:block;font-weight:700;color:var(--navy);font-size:13px;margin-top:8px}
+.hz:hover .dm{transform:rotate(45deg) scale(1.08)}
+.hz.ok .dm{background:#dff5ee}.hz.no .dm{background:#fdeceb}
+.ring{display:inline-block;border:3px solid #111;border-radius:50%;padding:2px 3px;font-size:22px!important}
+.qcard{background:#1f3a5f;color:#fff;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:700;text-align:center;margin:8px 0}
+/* balance */
+.wts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.wt{font-family:inherit;font-weight:700;font-size:14px;border:2px solid #b08d57;background:#fff8ec;border-radius:16px;padding:5px 11px;cursor:pointer}
+.wt.on{background:#e9a23b;color:#fff;border-color:#c07d16}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+.good{background:#dff5ee!important;border-color:#2a9d8f!important;color:#1d5f55!important}.bad{background:#fdeceb!important;border-color:#e76f51!important}
+ol.ord{padding-left:24px}ol.ord li{background:#eaf7f5;border-radius:8px;padding:6px 10px;margin:5px 0}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+.bars{margin:10px 0}.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bar b{width:120px;flex:none;color:var(--navy)}
+.bar i{display:block;height:24px;border-radius:6px;min-width:3px;transition:width .5s}
+.bar span{font-weight:700;white-space:nowrap}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.bins button{font-family:inherit;font-size:15px;font-weight:700;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:10px 8px;cursor:pointer}
+.bins button:hover{border-color:var(--teal)}
+.prog{height:8px;background:#e6edf2;border-radius:6px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#chemistry">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚗️ রসায়ন ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ১</div>
+  <h1 class="title">🥽 ল্যাবরেটরির নিরাপদ ব্যবহার</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🥼 ল্যাব ১</a><a href="#lab2">☣️ ল্যাব ২</a><a href="#lab3">🔥 ল্যাব ৩</a><a href="#lab4">⚖️ ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">👁️ ল্যাব ৬</a><a href="#lab7">💧 ল্যাব ৭</a><a href="#lab8">⚠️ ল্যাব ৮</a><a href="#lab9">🗑️ ল্যাব ৯</a><a href="#lab10">🔬 ল্যাব ১০</a><a href="#lab11">🩹 ল্যাব ১১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> ল্যাবের পোশাক ও নিয়ম, কাচের যন্ত্রপাতি নিরাপদে ব্যবহার, বুনসেন বার্নারের শিখা, রাসায়নিক নিক্তি ও রাইডার, প্রমাণ দ্রবণ ও টাইট্রেশন, বিকারক সংরক্ষণ ও বর্জ্য ব্যবস্থাপনা, হ্যাজার্ড সিম্বল, সেমিমাইক্রো ও মাইক্রো বিশ্লেষণ এবং দুর্ঘটনায় প্রাথমিক চিকিৎসা।</div>
+
+    <h3>১. ল্যাবের পোশাক ও সাধারণ নিয়ম ⭐⭐⭐</h3>
+    <ul>
+      <li><b>অ্যাপ্রন বা ল্যাব কোট:</b> সাদা সুতির হলে ভালো। সুতি আগুনে গলে চামড়ায় লেগে যায় না, আর সাদা রং তাপ কম শোষণ করে। কোট যেন বেশি ঢিলা না হয়, আর হাতা যেন বার্নারের শিখায় না লাগে।</li>
+      <li><b>নিরাপদ চশমা বা গগলস:</b> এসিডের ছিটা, গরম বাষ্প আর কাচের টুকরা থেকে চোখ বাঁচায়।</li>
+      <li><b>হ্যান্ড গ্লাভস:</b> এসিড, ক্ষার ও ক্ষয়কারী পদার্থ সরাসরি হাতে লাগতে দেয় না। <b>মাস্ক</b> বিষাক্ত গ্যাস ও ধুলা থেকে রক্ষা করে।</li>
+      <li>পা ঢাকা জুতা পরতে হবে, লম্বা চুল বেঁধে রাখতে হবে। ল্যাবে খাওয়া, পান করা বা চিৎকার করা যাবে না।</li>
+      <li>রাসায়নিক পদার্থের <b>স্বাদ বা গন্ধ সরাসরি নেওয়া যাবে না</b>। গন্ধ নিতে হলে হাত দিয়ে বাতাস নাকের দিকে আলতো করে টেনে আনতে হয়।</li>
+      <li>বোতলের লেবেল পড়ে নিশ্চিত হয়ে তবেই ব্যবহার করবে। কাজ শেষে বোতল আবার নিজের জায়গায় রাখবে।</li>
+      <li>বার্নার জ্বালিয়ে রেখে চলে যাওয়া যাবে না। ল্যাব ছাড়ার আগে সাবান দিয়ে হাত ধুতে হবে।</li>
+    </ul>
+
+    <h3>২. কাচের যন্ত্রপাতির নিরাপদ ব্যবহার ⭐⭐</h3>
+    <ul>
+      <li>টেস্টটিউব, বিকার, কনিক্যাল ফ্লাস্ক, আয়তনিক ফ্লাস্ক, পিপেট, ব্যুরেট, মাপার সিলিন্ডার ইত্যাদি কাচের তৈরি, তাই সহজে ভাঙে। ভাঙা কাচে হাত কাটতে পারে।</li>
+      <li><b>কেন কাচ ভাঙে:</b> ধোয়ার সময় কলে বা বেসিনে আঘাত লাগা, ক্ল্যাম্প খুব শক্ত করে আটকানো, বাইরের গা ভেজা অবস্থায় গরম করা, <b>গরম কাচকে হঠাৎ ঠান্ডা পানিতে ডোবানো</b>।</li>
+      <li>কর্ক বা রাবারের ছিপির ছিদ্রে কাচনল ঢোকাতে হলে কাপড় দিয়ে নল ও ছিপি ধরো, ছিদ্রে পানি বা গ্লিসারিন লাগিয়ে আস্তে আস্তে ঘুরিয়ে ঢোকাও।</li>
+      <li>টেস্টটিউব গরম করার সময় মুখ নিজের বা অন্যের দিকে রাখবে না। টিউব একটু হেলিয়ে নাড়তে নাড়তে গরম করবে।</li>
+      <li>আয়তনিক ফ্লাস্ক, ব্যুরেট ও পিপেট কখনো গরম করবে না, কারণ গরম করলে আয়তন বদলে যায় আর মাপ ভুল হয়।</li>
+    </ul>
+
+    <h3>৩. বুনসেন বার্নারের শিখা ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>বিষয়</th><th>দীপ্তিমান (উজ্জ্বল) শিখা</th><th>দীপ্তিহীন (অনুজ্জ্বল) শিখা</th></tr>
+      <tr><td>বায়ুছিদ্র</td><td>বন্ধ</td><td>খোলা</td></tr>
+      <tr><td>দহন</td><td>অসম্পূর্ণ (O₂ কম)</td><td>সম্পূর্ণ (O₂ যথেষ্ট)</td></tr>
+      <tr><td>রং</td><td>হলুদ, উজ্জ্বল</td><td>নীলচে, প্রায় অদৃশ্য</td></tr>
+      <tr><td>তাপমাত্রা</td><td>কম</td><td>বেশি (সর্বোচ্চ প্রায় ১৫৪০–১৫৭০°C)</td></tr>
+      <tr><td>ঝুল বা কালি</td><td>পড়ে (জ্বলন্ত কার্বন কণা)</td><td>পড়ে না</td></tr>
+      <tr><td>ব্যবহার</td><td>সাধারণত ব্যবহার হয় না</td><td>ল্যাবে তাপ দেওয়ার জন্য</td></tr>
+    </table>
+    <ul>
+      <li>দীপ্তিহীন শিখার অংশ: ভেতরে <b>অদগ্ধ গ্যাসের অন্ধকার অঞ্চল (≈৩০০°C)</b>, তার বাইরে <b>নীল বিজারণ মণ্ডল</b>, আর সবচেয়ে বাইরে <b>জারণ মণ্ডল</b>। নীল কোণের ঠিক ওপরের অংশ সবচেয়ে গরম।</li>
+      <li>বুনসেন বার্নারের তিন অংশ: বেস (গ্যাস ঢোকার পথ), ছিদ্রযুক্ত বার্নার টিউব এবং বায়ু নিয়ন্ত্রক রিং।</li>
+    </ul>
+
+    <h3>৪. রাসায়নিক নিক্তি ও রাইডার ⭐⭐⭐</h3>
+    <ul>
+      <li>রাসায়নিক নিক্তিতে বস্তু রাখা হয় <b>বাম পাল্লায়</b>, ওজন রাখা হয় <b>ডান পাল্লায়</b>। ওজন সবসময় চিমটা দিয়ে ধরতে হয়, কারণ হাতের ঘাম আর ময়লা ওজন বাড়িয়ে দেয়।</li>
+      <li>১০ mg-এর কম ভর মাপার জন্য বিমের ওপর একটি হালকা তারের লুপ ব্যবহার করা হয়। এটাকে বলে <b>রাইডার</b>।</li>
+      <li><b>রাইডার ধ্রুবক:</b> বিমের দাগের প্রতি ঘরে রাইডার কত ভর যোগ করে, সেটাই রাইডার ধ্রুবক। পল-বুঙ্গি নিক্তিতে (০ থেকে ১০০ দাগ) এর মান হলো রাইডারের ভর × ২ ÷ ১০০।
+        <div class="eq">5 mg রাইডার → 5 × 2 / 100 = 0.1 mg = 0.0001 g প্রতি দাগ</div></li>
+      <li>সারটোরিয়াস নিক্তিতে বিমের মাঝখানে ০, দুই পাশে ৫০টি করে দাগ থাকে। তাই এখানে ধ্রুবক = 5 mg ÷ 50 = 0.1 mg।</li>
+      <li>এখন বেশিরভাগ ল্যাবে <b>ইলেকট্রনিক ব্যালেন্স</b> ব্যবহার হয়। এতে বাতাস যেন না লাগে, তাই দরজা বন্ধ করে পাঠ নিতে হয়।</li>
+    </ul>
+
+    <h3>৫. প্রমাণ দ্রবণ, আয়তনিক বিশ্লেষণ ও টাইট্রেশন ⭐⭐⭐</h3>
+    <ul>
+      <li>যে দ্রবণের ঘনমাত্রা নির্ভুলভাবে জানা, তাকে বলে <b>প্রমাণ দ্রবণ</b>। যে পদার্থ সরাসরি ওজন করে প্রমাণ দ্রবণ বানানো যায়, তাকে বলে <b>প্রাইমারি স্ট্যান্ডার্ড</b>। উদাহরণ: অনার্দ্র Na₂CO₃, K₂Cr₂O₇, অক্সালিক এসিড (H₂C₂O₄·2H₂O)।</li>
+      <li>প্রাইমারি স্ট্যান্ডার্ড হতে হলে পদার্থটিকে বিশুদ্ধ ও বাতাসে স্থিতিশীল হতে হয়। এটা পানি বা CO₂ শোষণ করবে না, আর এর আণবিক ভর বেশি হলে ভালো। <b>NaOH</b> বাতাস থেকে পানি ও CO₂ টানে, <b>KMnO₄</b> আলোতে বিয়োজিত হয়, আর গাঢ় H₂SO₄ পানি শোষণ করে। তাই এগুলো <b>সেকেন্ডারি স্ট্যান্ডার্ড</b>।</li>
+      <li>দরকারি ভর বের করার সূত্র: <b>w = M × V(L) × আণবিক ভর</b>। যেমন 0.1 M Na₂CO₃-এর 250 mL দ্রবণের জন্য লাগবে 0.1 × 0.25 × 106 = 2.65 g।</li>
+      <li><b>টাইট্রেশন:</b> ব্যুরেট থেকে একটি দ্রবণ ফোঁটায় ফোঁটায় অন্য দ্রবণে যোগ করে নির্দেশকের রং বদলানো পর্যন্ত আয়তন মাপা হয়। যেমন Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂ বিক্রিয়ায় মিথাইল অরেঞ্জ হলুদ থেকে কমলা-লাল হয়।</li>
+      <li>ব্যুরেট ও পিপেট ব্যবহারের আগে যে দ্রবণ নেবে, সেটা দিয়েই ধুয়ে নিতে হয়। কনিক্যাল ফ্লাস্ক ধুতে হয় শুধু পাতিত পানি দিয়ে। পিপেটে মুখ দিয়ে টানা যাবে না, রাবার ফিলার ব্যবহার করতে হবে।</li>
+      <li>পাঠ নেওয়ার সময় চোখ রাখবে <b>মেনিসকাসের নিচের প্রান্তের সমতলে</b>। চোখ ওপরে বা নিচে থাকলে প্যারালাক্স ত্রুটি হয়।</li>
+    </ul>
+
+    <h3>৬. বিকারক সংরক্ষণ ও পরিমিত ব্যবহার ⭐⭐</h3>
+    <ul>
+      <li>তীব্র জারক (KMnO₄, HNO₃, KClO₃) আর দাহ্য বা বিজারক পদার্থ (ইথানল, গ্লিসারিন, সালফার) <b>একসাথে রাখা যাবে না</b>। এসিড আর ক্ষারও আলাদা রাখতে হয়।</li>
+      <li>Na ও K বাতাস এবং পানির সাথে তীব্র বিক্রিয়া করে, তাই এগুলো <b>কেরোসিনের নিচে</b> রাখা হয়। সাদা ফসফরাস রাখা হয় <b>পানির নিচে</b>।</li>
+      <li>AgNO₃ ও KMnO₄ আলোতে বিয়োজিত হয়, তাই বাদামি বোতলে রাখতে হয়। NaOH দ্রবণ কাচের ছিপি আটকে দেয়, তাই এতে রাবার বা প্লাস্টিকের ছিপি দিতে হয়। HF কাচ ক্ষয় করে, তাই এটা রাখা হয় প্লাস্টিকের বোতলে।</li>
+      <li>অব্যবহৃত বিকারক মূল বোতলে ফেরত দেওয়া যাবে না, কারণ তাতে পুরো বোতল দূষিত হতে পারে। প্রয়োজনের বেশি বিকারক নেবে না।</li>
+      <li><b>গাঢ় এসিড লঘু করার নিয়ম:</b> সবসময় <b>পানিতে এসিড</b> ধীরে ধীরে নাড়তে নাড়তে ঢালতে হবে, কখনো এসিডে পানি নয়।</li>
+    </ul>
+
+    <h3>৭. পরিবেশ, বর্জ্য ও বিকল্প বিকারক ⭐⭐</h3>
+    <ul>
+      <li>ল্যাবের বর্জ্য সরাসরি ড্রেনে ফেললে পানি ও মাটি দূষিত হয়, আর মাছ ও অন্যান্য জীব মারা যায়। এসিড বা ক্ষার আগে প্রশমিত করে প্রচুর পানিসহ ফেলতে হবে।</li>
+      <li>জৈব দ্রাবক, ভারী ধাতুর লবণ (Pb, Hg, Cr) আর ভাঙা কাচ আলাদা লেবেল দেওয়া পাত্রে জমাতে হবে।</li>
+      <li>বিষাক্ত বিকারকের বদলে কম ক্ষতিকর বিকল্প ব্যবহার করা ভালো। যেমন CCl₄ বা CHCl₃-এর বদলে হেক্সেন, আর বেনজিনের বদলে টলুইন।</li>
+    </ul>
+
+    <h3>৮. হ্যাজার্ড সিম্বল ⭐⭐⭐</h3>
+    <p>লাল বর্গাকার কাঠামোর ভেতরে কালো চিহ্ন দিয়ে বিপদের ধরন বোঝানো হয়: বিস্ফোরক, দাহ্য, জারক, ক্ষয়কারী, তীব্র বিষাক্ত, ক্ষতিকর বা উত্তেজক, স্বাস্থ্য ঝুঁকি, পরিবেশের জন্য ক্ষতিকর এবং চাপযুক্ত গ্যাস। ল্যাব ২-এ প্রতিটি চিহ্ন নিজে চিনে দেখো।</p>
+
+    <h3>৯. ম্যাক্রো, সেমিমাইক্রো ও মাইক্রো বিশ্লেষণ ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>পদ্ধতি</th><th>কঠিন নমুনা</th><th>দ্রবণ</th></tr>
+      <tr><td>ম্যাক্রো</td><td>0.5–2.0 g</td><td>20–30 mL</td></tr>
+      <tr><td>সেমিমাইক্রো (সেন্টিগ্রাম)</td><td>50–200 mg</td><td>2–4 mL</td></tr>
+      <tr><td>মাইক্রো (মিলিগ্রাম)</td><td>5–20 mg</td><td>0.2–1.0 mL</td></tr>
+    </table>
+    <ul>
+      <li>সেমিমাইক্রো পদ্ধতির সুবিধা হলো বিকারক কম লাগে, খরচ কমে, সময় কম লাগে আর বর্জ্য ও দূষণও কম হয়।</li>
+      <li>সেমিমাইক্রো পদ্ধতিতে কিপস যন্ত্রের H₂S গ্যাসের বদলে <b>থায়োঅ্যাসিটামাইড</b> ব্যবহার করা হয়। এটা গরম করলে দ্রবণের ভেতরেই অল্প H₂S তৈরি হয়, তাই ল্যাবে দুর্গন্ধ ছড়ায় না।
+        <div class="eq">CH₃CSNH₂ + H₂O → CH₃CONH₂ + H₂S</div></li>
+      <li>মাইক্রো পদ্ধতিতে দামি যন্ত্র লাগে, যেমন ক্রোমাটোগ্রাফি (HPLC) আর স্পেকট্রোমেট্রি (IR, UV-Vis, NMR, Mass)।</li>
+    </ul>
+
+    <h3>১০. দুর্ঘটনা ও প্রাথমিক চিকিৎসা ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>দুর্ঘটনা</th><th>প্রথমে কী করবে</th></tr>
+      <tr><td>ত্বকে এসিড</td><td>প্রচুর পানি দিয়ে ধোবে, তারপর লঘু NaHCO₃ দ্রবণ দিয়ে ধোবে</td></tr>
+      <tr><td>ত্বকে ক্ষার</td><td>প্রচুর পানি দিয়ে ধোবে, তারপর লঘু অ্যাসিটিক বা বোরিক এসিড দিয়ে ধোবে</td></tr>
+      <tr><td>চোখে রাসায়নিক</td><td>আই-ওয়াশ বা পরিষ্কার পানি দিয়ে ১০–১৫ মিনিট ধরে ধোবে, তারপর ডাক্তারের কাছে যাবে</td></tr>
+      <tr><td>আগুনে পোড়া</td><td>১০ মিনিট ঠান্ডা পানিতে রাখবে, ফোসকা গলাবে না, তারপর বার্ন মলম লাগাবে</td></tr>
+      <tr><td>কাচে কাটা</td><td>কাচের টুকরা সরাবে, ক্ষত ধুয়ে অ্যান্টিসেপটিক দেবে, চাপ দিয়ে রক্ত থামিয়ে ব্যান্ডেজ করবে</td></tr>
+      <tr><td>বিষাক্ত গ্যাস</td><td>খোলা বাতাসে নিয়ে যাবে, শ্বাস নিতে কষ্ট হলে দ্রুত চিকিৎসা</td></tr>
+    </table>
+    <div class="say">🗣️ মনে রাখার ট্রিক: <b>"আগে পানি, পরে এসিড নয়: পানিতে এসিড"</b>। যেকোনো রাসায়নিক গায়ে লাগলে প্রথম কাজ <b>প্রচুর পানি</b>।</div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির রসায়ন ১ম পত্রের ১ম অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। পরীক্ষার আগে পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🥼 ল্যাব ১: ল্যাবে ঢোকার আগে সাজো</h2>
+    <p>ল্যাবে ঢোকার আগে কোনগুলো সাথে রাখবে বা করবে, সেগুলোতে ক্লিক করো। তারপর "ল্যাবে ঢোকো" চাপো।</p>
+    <div class="grid2" id="dr1"></div>
+    <div class="pr"><button class="btn" id="dr1go">🚪 ল্যাবে ঢোকো</button><button class="btn alt" id="dr1r">🔄 আবার</button></div>
+    <div class="pcard" id="dr1o">যেগুলো ঠিক মনে হয়, সেগুলো বেছে নাও।</div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>☣️ ল্যাব ২: হ্যাজার্ড সিম্বল চেনো</h2>
+    <p>ওপরের বোতলের গায়ে কোন বিপদচিহ্ন বসবে? সঠিক চিহ্নে ক্লিক করো।</p>
+    <div class="qcard" id="hzq"></div>
+    <div class="prog"><i id="hzp"></i></div>
+    <div class="hzg" id="hzg"></div>
+    <div class="pcard" id="hzo">চিহ্নে ক্লিক করলে তার মানেও দেখাবে।</div>
+    <div class="pr"><button class="btn alt" id="hzr">🔄 নতুন করে খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🔥 ল্যাব ৩: বুনসেন বার্নারের শিখা</h2>
+    <p>বায়ু নিয়ন্ত্রক রিং ঘুরিয়ে বায়ুছিদ্র খোলো বা বন্ধ করো। শিখার রং, আকার আর অঞ্চলগুলো কীভাবে বদলায় দেখো।</p>
+    <div class="two">
+      <canvas class="cv" id="c3" width="460" height="360"></canvas>
+      <div>
+        <label class="ctl2" style="display:block"><b>বায়ুছিদ্র খোলা: <span id="a3v">৮০</span>%</b><br><input class="rng" type="range" id="air3" min="0" max="100" value="80"></label>
+        <label style="display:block;margin:8px 0;font-weight:700"><input type="checkbox" id="lb3" checked> অঞ্চলের নাম ও তাপমাত্রা দেখাও</label>
+        <div class="pr"><button class="btn" id="pl3">🍽️ শিখায় চীনামাটির প্লেট ধরো</button></div>
+        <div class="pcard" id="i3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>⚖️ ল্যাব ৪: রাসায়নিক নিক্তি ও রাইডার</h2>
+    <p>বাম পাল্লায় অজানা ভরের একটি বস্তু রাখা আছে। ডান পাল্লায় ওজন দিয়ে আর বিমের ওপর রাইডার সরিয়ে কাঁটা ঠিক মাঝখানে আনো। এখানে 5 mg রাইডার ব্যবহার হচ্ছে, তাই প্রতি দাগ = 0.1 mg।</p>
+    <canvas class="cv lt" id="c4" width="480" height="270"></canvas>
+    <div><b>ওজনের বাক্স (চিমটা দিয়ে তোলো):</b></div>
+    <div class="wts" id="wt4"></div>
+    <label style="display:block;font-weight:700">রাইডারের অবস্থান: <span id="r4v">০</span> দাগ (= <span id="r4m">০</span> mg)<br><input class="rng" type="range" id="r4" min="0" max="100" value="0"></label>
+    <div class="pcard" id="o4"></div>
+    <div class="pr"><button class="btn alt" id="n4">📦 নতুন বস্তু</button></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧪 ল্যাব ৫: প্রমাণ দ্রবণ তৈরি</h2>
+    <p>পদার্থ, ঘনমাত্রা আর আয়তনিক ফ্লাস্ক বেছে নাও। কত গ্রাম ওজন করতে হবে আর পদার্থটা প্রাইমারি স্ট্যান্ডার্ড কি না দেখো।</p>
+    <div class="ctl2">
+      <label>পদার্থ<br><select id="s5"></select></label>
+      <label>ঘনমাত্রা (M)<br><input type="number" id="m5" value="0.1" min="0.001" max="2" step="0.01"></label>
+      <label>আয়তনিক ফ্লাস্ক<br><select id="v5"><option value="100">100 mL</option><option value="250" selected>250 mL</option><option value="500">500 mL</option><option value="1000">1000 mL</option></select></label>
+    </div>
+    <div class="pcard" id="o5"></div>
+    <h3>ধাপগুলো সঠিক ক্রমে সাজাও</h3>
+    <p>নিচের বোতামগুলো থেকে প্রথম ধাপ, তারপর দ্বিতীয় ধাপ, এভাবে ক্লিক করো।</p>
+    <div class="grid2" id="st5"></div>
+    <ol class="ord" id="ord5"></ol>
+    <div class="fb" id="f5"></div>
+    <div class="pr"><button class="btn alt" id="st5r">🔄 আবার সাজাও</button></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>👁️ ল্যাব ৬: মেনিসকাস ও প্যারালাক্স ত্রুটি</h2>
+    <p>চোখের অবস্থান ওপর-নিচ করো। লাল বিন্দুটা দেখায় তোমার চোখে স্কেলের কোন দাগ মেনিসকাসের সাথে মিলছে। চোখ সমতলে এনে সঠিক পাঠ লেখো।</p>
+    <div class="ctl2">
+      <label>যন্ত্র<br><select id="md6"><option value="b">ব্যুরেট (দাগ নিচের দিকে বাড়ে)</option><option value="c">মাপার সিলিন্ডার (দাগ ওপরের দিকে বাড়ে)</option></select></label>
+    </div>
+    <div class="two">
+      <canvas class="cv lt" id="c6" width="460" height="330"></canvas>
+      <div>
+        <label style="display:block;font-weight:700">চোখের উচ্চতা<br><input class="rng" type="range" id="eye6" min="-100" max="100" value="60"></label>
+        <div class="pcard" id="o6"></div>
+        <div class="ctl2"><label>তোমার পাঠ (mL)<br><input type="text" id="in6" inputmode="decimal" placeholder="যেমন 12.35"></label><button class="btn" id="ck6">✔️ যাচাই</button><button class="btn alt" id="nw6">🔄 নতুন</button></div>
+        <div class="fb" id="f6"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>💧 ল্যাব ৭: টাইট্রেশন (Na₂CO₃ বনাম HCl)</h2>
+    <p>কনিক্যাল ফ্লাস্কে পিপেট দিয়ে নেওয়া আছে <b>10.00 mL 0.100 M Na₂CO₃</b>, সাথে ২ ফোঁটা মিথাইল অরেঞ্জ। ব্যুরেটে অজানা ঘনমাত্রার HCl। রং হলুদ থেকে কমলা হওয়া পর্যন্ত HCl যোগ করো। এন্ড পয়েন্টের কাছে এসে ফোঁটায় ফোঁটায় দেবে।</p>
+    <div class="eq">Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂</div>
+    <div class="two">
+      <canvas class="cv lt" id="c7" width="460" height="390"></canvas>
+      <div>
+        <div class="pr"><button class="btn" data-v="5">+5 mL</button><button class="btn" data-v="1">+1 mL</button><button class="btn" data-v="0.1">+0.1 mL</button><button class="btn" data-v="0.05">💧 ১ ফোঁটা</button></div>
+        <div class="pcard" id="o7"></div>
+        <div class="pr"><button class="btn" id="rec7">📋 পাঠ লিখে রাখো</button><button class="btn alt" id="new7">🔁 নতুন ট্রায়াল</button></div>
+        <table class="t" id="tb7"><tr><th>ট্রায়াল</th><th>প্রাথমিক পাঠ</th><th>শেষ পাঠ</th><th>HCl আয়তন</th></tr></table>
+        <div class="pcard" id="r7">কমপক্ষে ২টি ট্রায়াল নাও, তারপর হিসাব দেখাবে।</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>⚠️ ল্যাব ৮: গাঢ় এসিড লঘুকরণ: কোনটা আগে?</h2>
+    <p>গাঢ় H₂SO₄ পানিতে মেশালে প্রচুর তাপ বের হয়। দুইভাবে মিশিয়ে দেখো কী হয়।</p>
+    <div class="two">
+      <canvas class="cv lt" id="c8" width="380" height="290"></canvas>
+      <div>
+        <div class="pr"><button class="btn" id="w8">❌ এসিডে পানি ঢালো</button><button class="btn" id="r8">✅ পানিতে এসিড ঢালো (নাড়তে নাড়তে)</button></div>
+        <div class="pcard" id="o8">একটা বোতাম চাপো।</div>
+        <h3>কত এসিড লাগবে? (M₁V₁ = M₂V₂)</h3>
+        <div class="ctl2">
+          <label>গাঢ় H₂SO₄ (M₁)<br><input type="number" id="m1" value="18" step="0.1"></label>
+          <label>চাই ঘনমাত্রা M₂<br><input type="number" id="m2" value="1" step="0.1"></label>
+          <label>চাই আয়তন V₂ (mL)<br><input type="number" id="v2" value="250" step="10"></label>
+        </div>
+        <div class="pcard" id="c8o"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🗑️ ল্যাব ৯: বর্জ্য কোথায় ফেলবে, বিকারক কীভাবে রাখবে</h2>
+    <h3>ক) বর্জ্য সাজাও</h3>
+    <div class="qcard" id="wq"></div>
+    <div class="prog"><i id="wp"></i></div>
+    <div class="bins" id="wb"></div>
+    <div class="pcard" id="wo">সঠিক পাত্রটি বেছে নাও।</div>
+    <h3>খ) এভাবে রাখা কি নিরাপদ?</h3>
+    <div id="stbox"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🔬 ল্যাব ১০: ম্যাক্রো, সেমিমাইক্রো না মাইক্রো?</h2>
+    <p>তোমার কলেজে কতজন শিক্ষার্থী বছরে কতগুলো লবণ বিশ্লেষণ করে, সেটা দাও। তিন পদ্ধতিতে মোট কত রাসায়নিক খরচ হয় আর কত বর্জ্য তৈরি হয় তুলনা করো।</p>
+    <div class="ctl2">
+      <label>শিক্ষার্থী<br><input type="number" id="n10" value="200" min="1"></label>
+      <label>প্রতি জনের পরীক্ষা<br><input type="number" id="e10" value="10" min="1"></label>
+    </div>
+    <h3>কঠিন রাসায়নিক (মোট)</h3><div class="bars" id="b10a"></div>
+    <h3>দ্রবণ ও তরল বর্জ্য (মোট)</h3><div class="bars" id="b10b"></div>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🩹 ল্যাব ১১: দুর্ঘটনা হলে কী করবে?</h2>
+    <p>প্রতিটি ঘটনায় সবচেয়ে সঠিক প্রথম পদক্ষেপ বেছে নাও।</p>
+    <div id="fabox"></div>
+    <div class="score" id="fas"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; ল্যাবরেটরির নিরাপদ ব্যবহার (রসায়ন ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ১)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var v=parseFloat(en($(id).value));return isNaN(v)?def:v;}
+function fx(n,d){return bn(n.toFixed(d));}
+var FONT="'Hind Siliguri',sans-serif";
+/* একই ধরনের MCQ দেখানো: arr = [[প্রশ্ন, সঠিক, [ভুলগুলো], ব্যাখ্যা], ...] */
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){var o=[r[1]].concat(r[2]);return {q:r[0],o:o,a:0,e:r[3]};}),done=0,ok=0;
+  box.innerHTML='';
+  items.forEach(function(it,qi){
+    var d=document.createElement('div');d.className='q';
+    var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);
+  });
+  box.onclick=function(ev){
+    var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o'),p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(oi===0)ok++;else b.classList.add('no');
+    p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);
+  };
+  return items.length;
+}
+
+/* ---------- ল্যাব ১: পোশাক ---------- */
+(function(){
+  var D=[['🥼 সাদা সুতির অ্যাপ্রন বা ল্যাব কোট',1,'শরীর ও কলেজ-ড্রেসকে রাসায়নিক ছিটা থেকে বাঁচায়; সুতি আগুনে গলে না।'],
+   ['🥽 নিরাপদ চশমা (গগলস)',1,'এসিডের ছিটা, বাষ্প ও কাচের টুকরা থেকে চোখ রক্ষা করে।'],
+   ['🧤 হ্যান্ড গ্লাভস',1,'এসিড-ক্ষারের মতো ক্ষয়কারী পদার্থ হাতে লাগে না।'],
+   ['😷 মাস্ক',1,'ক্ষতিকর গ্যাস, ধোঁয়া ও গুঁড়া শ্বাসে ঢোকা কমায়।'],
+   ['👟 পা ঢাকা জুতা',1,'মেঝেতে এসিড বা ভাঙা কাচ পড়লে পা বাঁচে।'],
+   ['🎀 লম্বা চুল বেঁধে রাখা',1,'খোলা চুল বার্নারের শিখায় লেগে আগুন ধরতে পারে।'],
+   ['🩴 খোলা স্যান্ডেল',0,'পা খোলা থাকে, এসিড বা কাচ পড়লে সরাসরি আঘাত লাগে।'],
+   ['🧥 নাইলনের সিনথেটিক জ্যাকেট',0,'সিনথেটিক কাপড় আগুনে গলে চামড়ায় লেগে যায়।'],
+   ['🧣 খোলা ঝুলন্ত ওড়না বা স্কার্ফ',0,'ঝুলন্ত কাপড় শিখায় বা যন্ত্রে লেগে দুর্ঘটনা ঘটাতে পারে।'],
+   ['🍫 পকেটে খাবার ও পানির বোতল',0,'ল্যাবে খাওয়া-দাওয়া নিষেধ; খাবারে রাসায়নিক লেগে যেতে পারে।'],
+   ['🎧 কানে হেডফোন',0,'সতর্কবার্তা বা শিক্ষকের নির্দেশ শোনা যায় না, মনোযোগও নষ্ট হয়।'],
+   ['🧴 কন্টাক্ট লেন্স পরে কাজ (চশমা ছাড়া)',0,'গ্যাস বা ছিটা লেন্সের নিচে আটকে চোখের বেশি ক্ষতি করতে পারে; লাগলে গগলস অবশ্যই।']];
+  var box=$('dr1');
+  function draw(){box.innerHTML=shuffle(D.map(function(d,i){return i;})).map(function(i){return '<button class="chip" data-i="'+i+'">'+D[i][0]+'</button>';}).join('');$('dr1o').innerHTML='যেগুলো ঠিক মনে হয়, সেগুলো বেছে নাও।';$('dr1go').disabled=false;}
+  box.onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;b.classList.toggle('sel');};
+  $('dr1go').onclick=function(){
+    var miss=[],wrong=[],good=0;
+    box.querySelectorAll('.chip').forEach(function(b){var d=D[+b.dataset.i],s=b.classList.contains('sel');b.disabled=true;
+      if(d[1]&&s){good++;b.classList.add('ok');}else if(d[1]&&!s){miss.push(d);b.classList.add('no');}else if(!d[1]&&s){wrong.push(d);b.classList.add('no');}});
+    var h=(!miss.length&&!wrong.length)?'🎉 <b>চমৎকার! তুমি নিরাপদভাবে ল্যাবে ঢুকেছ।</b>':'⚠️ <b>শিক্ষক তোমাকে দরজায় থামালেন!</b>';
+    if(miss.length)h+='<br><b>যা ভুলে গেছ:</b><ul>'+miss.map(function(d){return '<li>'+d[0]+': '+d[2]+'</li>';}).join('')+'</ul>';
+    if(wrong.length)h+='<b>যা রাখা ঠিক নয়:</b><ul>'+wrong.map(function(d){return '<li>'+d[0]+': '+d[2]+'</li>';}).join('')+'</ul>';
+    $('dr1o').innerHTML=h;$('dr1go').disabled=true;
+  };
+  $('dr1r').onclick=draw;draw();
+})();
+
+/* ---------- ল্যাব ২: হ্যাজার্ড সিম্বল ---------- */
+(function(){
+  var S=[{k:'exp',e:'💥',n:'বিস্ফোরক',d:'আঘাত, ঘর্ষণ, আগুন বা তাপে বিস্ফোরিত হতে পারে।'},
+   {k:'fla',e:'🔥',n:'দাহ্য',d:'সহজে আগুন ধরে; শিখা ও তাপ থেকে দূরে রাখতে হয়।'},
+   {k:'oxi',e:'<b class="ring">🔥</b>',n:'জারক',d:'নিজে না পুড়লেও অক্সিজেন দিয়ে অন্য পদার্থকে পুড়তে সাহায্য করে, আগুন বাড়ায়।'},
+   {k:'cor',e:'🧪',n:'ক্ষয়কারী',d:'ত্বক, চোখ ও ধাতু ক্ষয় করে পুড়িয়ে দেয়।'},
+   {k:'tox',e:'☠️',n:'তীব্র বিষাক্ত',d:'অল্প পরিমাণ গিলে, শ্বাসে বা ত্বক দিয়ে ঢুকলেও মৃত্যু হতে পারে।'},
+   {k:'irr',e:'❗',n:'ক্ষতিকর/উত্তেজক',d:'ত্বক বা চোখে জ্বালা, অ্যালার্জি বা হালকা বিষক্রিয়া করে।'},
+   {k:'hea',e:'🫁',n:'স্বাস্থ্য ঝুঁকি',d:'দীর্ঘমেয়াদে ক্যান্সার, শ্বাসযন্ত্র বা অঙ্গের ক্ষতি করতে পারে।'},
+   {k:'env',e:'🐟',n:'পরিবেশের ক্ষতি',d:'পানিতে মাছ ও জলজ জীবের জন্য বিষাক্ত; ড্রেনে ফেলা যাবে না।'},
+   {k:'gas',e:'🛢️',n:'চাপযুক্ত গ্যাস',d:'উচ্চ চাপে সিলিন্ডারে রাখা গ্যাস; গরম হলে বিস্ফোরিত হতে পারে।'}];
+  var C=[['গাঢ় সালফিউরিক এসিড (H₂SO₄)','cor'],['ইথানল / অ্যাসিটোন','fla'],['পটাসিয়াম ক্লোরেট (KClO₃)','oxi'],['TNT (ট্রাইনাইট্রোটলুইন)','exp'],
+   ['পটাসিয়াম সায়ানাইড (KCN)','tox'],['বেনজিন (ক্যান্সার সৃষ্টিকারী)','hea'],['মারকিউরিক ক্লোরাইড দ্রবণের বর্জ্য (মাছের জন্য বিষাক্ত)','env'],['অক্সিজেন সিলিন্ডার','gas'],
+   ['সোডিয়াম হাইড্রোক্সাইড দানা (NaOH)','cor'],['পেট্রোল / কেরোসিন','fla'],['হাইড্রোজেন পার-অক্সাইড ৩০% (H₂O₂)','oxi'],['লঘু অ্যামোনিয়া দ্রবণ (চোখ-নাকে জ্বালা)','irr']];
+  var grid=$('hzg'),order,ix,ok,lock;
+  grid.innerHTML=S.map(function(s){return '<button class="hz" data-k="'+s.k+'"><div class="dm"><span>'+s.e+'</span></div><small>'+s.n+'</small></button>';}).join('');
+  function sym(k){return S.filter(function(s){return s.k===k;})[0];}
+  function show(){grid.querySelectorAll('.hz').forEach(function(b){b.classList.remove('ok','no');});lock=false;
+    if(ix>=order.length){$('hzq').innerHTML='🏁 খেলা শেষ! স্কোর: '+bn(ok)+' / '+bn(order.length);$('hzp').style.width='100%';return;}
+    $('hzq').innerHTML='🧴 '+order[ix][0];$('hzp').style.width=(ix/order.length*100)+'%';}
+  function start(){order=shuffle(C);ix=0;ok=0;show();$('hzo').innerHTML='চিহ্নে ক্লিক করলে তার মানেও দেখাবে।';}
+  grid.onclick=function(e){var b=e.target.closest('.hz');if(!b)return;var s=sym(b.dataset.k);
+    if(lock||ix>=order.length){$('hzo').innerHTML='<b>'+s.n+':</b> '+s.d;return;}
+    lock=true;var right=order[ix][1],r=sym(right);
+    if(b.dataset.k===right){ok++;b.classList.add('ok');$('hzo').innerHTML='✅ ঠিক! <b>'+s.n+':</b> '+s.d;}
+    else{b.classList.add('no');grid.querySelector('[data-k="'+right+'"]').classList.add('ok');$('hzo').innerHTML='❌ এটা "'+s.n+'"। সঠিক উত্তর <b>'+r.n+'</b>: '+r.d;}
+    ix++;setTimeout(show,1500);};
+  $('hzr').onclick=start;start();
+})();
+
+/* ---------- ল্যাব ৩: বুনসেন বার্নার ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),W=cv.width,H=cv.height,t=0,soot=[],plate=0,plateSoot=0,cx=150,base=240;
+  function mix(a,b,k){return 'rgba('+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*k);}).join(',')+','+(a[3]+(b[3]-a[3])*k).toFixed(2)+')';}
+  function cone(h,w,f){x.beginPath();x.moveTo(cx-w/2,base);x.bezierCurveTo(cx-w*0.85,base-h*0.45,cx-w*0.25+f,base-h*0.82,cx+f*1.4,base-h);x.bezierCurveTo(cx+w*0.25+f,base-h*0.82,cx+w*0.85,base-h*0.45,cx+w/2,base);x.closePath();}
+  function label(px,py,ly,txt,col){x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(268,ly);x.stroke();
+    x.fillStyle=col||'#fff';x.beginPath();x.arc(px,py,3,0,7);x.fill();x.font='14px '+FONT;x.fillStyle='#fff';x.fillText(txt,272,ly+5);}
+  function info(a){var h;
+    if(a<0.3)h='🟡 <b>দীপ্তিমান শিখা:</b> বায়ুছিদ্র প্রায় বন্ধ, তাই O₂ কম পাচ্ছে আর দহন অসম্পূর্ণ হচ্ছে। না পোড়া কার্বন কণা গরম হয়ে হলুদ আলো দেয়। শিখা বড় ও কাঁপা, তাপ কম, আর ঝুল পড়ে।';
+    else if(a<0.65)h='🟠 <b>মাঝামাঝি:</b> বায়ু কিছুটা ঢুকছে। হলুদ ভাব কমছে আর নিচে নীল কোণ দেখা দিচ্ছে।';
+    else h='🔵 <b>দীপ্তিহীন শিখা:</b> বায়ুছিদ্র খোলা, তাই পর্যাপ্ত O₂ পেয়ে সম্পূর্ণ দহন হচ্ছে। শিখা ছোট, নীলচে, স্থির আর খুব গরম, ঝুলও পড়ে না। ল্যাবে তাপ দিতে এই শিখাই ব্যবহার হয়।';
+    if(plateSoot>0.05)h+='<br>🍽️ প্লেটে <b>কালো ঝুলের দাগ</b> পড়েছে, যা অসম্পূর্ণ দহনের প্রমাণ।';
+    else if(plate>0&&a>=0.5)h+='<br>🍽️ প্লেট পরিষ্কার আছে, কারণ সম্পূর্ণ দহনে কার্বন কণা থাকে না।';
+    $('i3').innerHTML=h;}
+  var last=-1;
+  function frame(){
+    if(!cv.isConnected)return;
+    t+=0.05;var a=+$('air3').value/100,L=1-a;
+    x.fillStyle='#0f1b2b';x.fillRect(0,0,W,H);
+    // বার্নার
+    x.fillStyle='#4b5560';x.fillRect(cx-55,H-26,110,16);
+    x.fillStyle='#9aa6b2';x.fillRect(cx-13,base,26,H-26-base);
+    x.fillStyle='#6b7783';x.fillRect(cx-17,H-70,34,18);
+    x.fillStyle='#111';var hw=Math.max(1,14*a);x.fillRect(cx-hw/2,H-66,hw,10);
+    x.fillStyle='#c9d1d9';x.font='12px '+FONT;x.fillText('বায়ুছিদ্র',cx+22,H-56);
+    // শিখা
+    var f=Math.sin(t*3)*2.5+Math.sin(t*7.3)*4*L,Ho=85+120*L,Wo=26+24*L;
+    cone(Ho,Wo,f);var g=x.createLinearGradient(0,base,0,base-Ho);
+    g.addColorStop(0,mix([90,120,255,.75],[255,130,30,.95],L));g.addColorStop(.45,mix([140,130,255,.45],[255,205,60,.95],L));g.addColorStop(1,mix([190,150,255,.12],[255,245,170,.75],L));
+    x.fillStyle=g;x.fill();
+    var k=Math.max(0,(a-0.2)/0.8),hi=22+30*k;
+    if(k>0){cone(hi,22,f*0.2);x.fillStyle='rgba(40,90,255,'+(0.9*k).toFixed(2)+')';x.fill();cone(hi*0.55,13,0);x.fillStyle='rgba(15,25,55,'+(0.8*k).toFixed(2)+')';x.fill();}
+    // ঝুল
+    if(L>0.55&&Math.random()<L*0.7)soot.push({x:cx+f*1.4+(Math.random()-.5)*10,y:base-Ho,v:0.8+Math.random(),a:1});
+    soot=soot.filter(function(p){p.y-=p.v;p.x+=Math.sin(p.y/9)*0.4;p.a-=0.012;return p.a>0;});
+    soot.forEach(function(p){x.fillStyle='rgba(60,60,60,'+p.a.toFixed(2)+')';x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill();});
+    // প্লেট
+    if(plate>0){plate--;var py=base-Ho*0.55;if(L>0.5)plateSoot=Math.min(1,plateSoot+0.006*L);
+      x.fillStyle='#f4f4f2';x.beginPath();x.ellipse(cx,py,70,9,0,0,7);x.fill();
+      if(plateSoot>0){x.fillStyle='rgba(20,20,20,'+plateSoot.toFixed(2)+')';x.beginPath();x.ellipse(cx,py,22+20*plateSoot,6,0,0,7);x.fill();}
+      if(plate===0)info(a);}
+    // লেবেল
+    if($('lb3').checked){
+      if(a>=0.6){label(cx+Wo*0.3,base-Ho*0.72,40,'বাইরের জারণ মণ্ডল (পূর্ণ দহন)');
+        label(cx,base-hi-8,95,'সবচেয়ে গরম ≈ ১৫৪০–১৫৭০°C','#ffd166');
+        label(cx+8,base-hi*0.6,150,'নীল বিজারণ মণ্ডল','#4f7dff');
+        label(cx,base-hi*0.22,205,'অদগ্ধ গ্যাস ≈ ৩০০°C','#9aa6b2');}
+      else if(a<0.35){label(cx+f,base-Ho*0.6,60,'হলুদ উজ্জ্বল শিখা: জ্বলন্ত C কণা','#ffd166');
+        label(cx+f*1.4,base-Ho-12,22,'কালো ঝুল (কার্বন)','#888');
+        label(cx+6,base-20,200,'তাপ কম, অসম্পূর্ণ দহন');}
+    }
+    var ai=Math.round(a*100);if(ai!==last){last=ai;$('a3v').textContent=bn(ai);if(!plate)info(a);}
+    requestAnimationFrame(frame);
+  }
+  $('pl3').onclick=function(){plate=150;plateSoot=0;};
+  $('air3').oninput=function(){plateSoot=0;};
+  frame();
+})();
+
+/* ---------- ল্যাব ৪: নিক্তি ও রাইডার (একক: 0.1 mg) ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),W=cv.width;
+  var WT=[[200000,'20 g'],[100000,'10 g'],[100000,'10 g'],[50000,'5 g'],[20000,'2 g'],[20000,'2 g'],[10000,'1 g'],[5000,'500 mg'],[2000,'200 mg'],[2000,'200 mg'],[1000,'100 mg'],[500,'50 mg'],[200,'20 mg'],[200,'20 mg'],[100,'10 mg']];
+  var on=[],obj=0,ang=0,done=false;
+  $('wt4').innerHTML=WT.map(function(w,i){return '<button class="wt" data-i="'+i+'">'+bn(w[1])+'</button>';}).join('');
+  function total(){var s=0;on.forEach(function(v,i){if(v)s+=WT[i][0];});return s;}
+  function rider(){return +$('r4').value;} // প্রতি দাগ 0.1 mg = 1 একক
+  function newObj(){obj=20000+Math.floor(Math.random()*250000);on=WT.map(function(){return false;});$('r4').value=0;done=false;
+    $('wt4').querySelectorAll('.wt').forEach(function(b){b.classList.remove('on');});upd();}
+  function g4(u){return bn((u/10000).toFixed(4));}
+  function upd(){var r=rider(),tot=total()+r,d=obj-tot;
+    $('r4v').textContent=bn(r);$('r4m').textContent=bn((r*0.1).toFixed(1));
+    var h='ডান পাল্লায় ওজন: <b>'+g4(total())+' g</b> &nbsp;|&nbsp; রাইডার: <b>'+bn((r*0.1).toFixed(1))+' mg</b> &nbsp;|&nbsp; মোট: <b>'+g4(tot)+' g</b><br>';
+    if(Math.abs(d)<1){h+='🎉 <b>কাঁটা ঠিক মাঝখানে! বস্তুর ভর = '+g4(tot)+' g</b>';if(!done){done=true;}}
+    else if(d>0)h+='⬅️ বাম পাল্লা ভারী, তাই ডানে আরও ওজন দাও।'+(d<100?' (১০ mg-এর কম বাকি, এখন রাইডার সরাও)':'');
+    else h+='➡️ ডান পাল্লা ভারী, তাই ওজন কমাও বা রাইডার বামে আনো।';
+    $('o4').innerHTML=h;}
+  $('wt4').onclick=function(e){var b=e.target.closest('.wt');if(!b)return;var i=+b.dataset.i;on[i]=!on[i];b.classList.toggle('on',on[i]);upd();};
+  $('r4').oninput=upd;$('n4').onclick=newObj;
+  function draw(){
+    if(!cv.isConnected)return;
+    var d=obj-total()-rider(),tgt=-(d>0?1:-1)*Math.min(13,3*Math.log10(1+Math.abs(d)));if(Math.abs(d)<1)tgt=0;
+    ang+=(tgt-ang)*0.08;var th=ang*Math.PI/180,px=240,py=62,Lb=170;
+    x.clearRect(0,0,W,cv.height);
+    x.fillStyle='#3d4852';x.fillRect(px-6,py,12,170);x.fillRect(px-110,240,220,14);
+    // স্কেল
+    x.strokeStyle='#3d4852';x.lineWidth=1;for(var s=-5;s<=5;s++){x.beginPath();x.moveTo(px+s*8,212);x.lineTo(px+s*8,s===0?200:206);x.stroke();}
+    x.save();x.translate(px,py);x.rotate(th);
+    x.fillStyle='#b08d57';x.fillRect(-Lb,-4,2*Lb,8);
+    x.fillStyle='#3d4852';x.font='10px '+FONT;
+    for(var m=0;m<=100;m+=10){var mx=-Lb+m/100*2*Lb;x.fillRect(mx-0.5,-9,1,5);if(m%20===0)x.fillText(bn(m),mx-6,-12);}
+    var rx=-Lb+rider()/100*2*Lb;x.strokeStyle='#d62828';x.lineWidth=2;x.beginPath();x.arc(rx,-6,5,Math.PI,0);x.stroke();
+    x.strokeStyle='#e9a23b';x.lineWidth=3;x.beginPath();x.moveTo(0,0);x.lineTo(0,140);x.stroke();
+    x.restore();
+    [-1,1].forEach(function(sd){var ex=px+sd*Lb*Math.cos(th),ey=py+sd*Lb*Math.sin(th);
+      x.strokeStyle='#6b7783';x.lineWidth=1.5;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex-38,ey+110);x.moveTo(ex,ey);x.lineTo(ex+38,ey+110);x.stroke();
+      x.fillStyle='#9aa6b2';x.beginPath();x.ellipse(ex,ey+112,44,7,0,0,7);x.fill();
+      if(sd<0){x.fillStyle='#2a9d8f';x.fillRect(ex-16,ey+86,32,24);x.fillStyle='#fff';x.font='bold 16px '+FONT;x.fillText('?',ex-4,ey+104);}
+      else{var n=0;on.forEach(function(v,i){if(v){var big=WT[i][0]>=10000;x.fillStyle=big?'#c9a227':'#cfd8dc';var w=big?12:8,h=big?18:4;x.fillRect(ex-34+(n%6)*12,ey+108-h-Math.floor(n/6)*20,w,h);n++;}});}
+    });
+    x.fillStyle='#1f3a5f';x.font='13px '+FONT;x.fillText('বাম পাল্লা: বস্তু',20,262);x.fillText('ডান পাল্লা: ওজন',360,262);
+    requestAnimationFrame(draw);
+  }
+  newObj();draw();
+})();
+
+/* ---------- ল্যাব ৫: প্রমাণ দ্রবণ ---------- */
+(function(){
+  var S=[['অনার্দ্র সোডিয়াম কার্বনেট (Na₂CO₃)',106,1,''],['পটাসিয়াম ডাইক্রোমেট (K₂Cr₂O₇)',294,1,''],['অক্সালিক এসিড (H₂C₂O₄·2H₂O)',126,1,''],
+   ['সোডিয়াম হাইড্রোক্সাইড (NaOH)',40,0,'NaOH বাতাস থেকে পানি শোষণ করে (জলাকর্ষী) আর CO₂ নিয়ে Na₂CO₃ হয়ে যায়, তাই ওজন করা ভর নির্ভুল থাকে না।'],
+   ['পটাসিয়াম পারম্যাঙ্গানেট (KMnO₄)',158,0,'KMnO₄ আলো ও জৈব ধুলায় ধীরে বিয়োজিত হয়ে MnO₂ তৈরি করে, তাই বিশুদ্ধ থাকে না।'],
+   ['সোডিয়াম থায়োসালফেট (Na₂S₂O₃·5H₂O)',248,0,'বাতাসের CO₂ ও জীবাণুর প্রভাবে এর দ্রবণ ধীরে বিয়োজিত হয়; কেলাস পানিও হারাতে পারে।']];
+  $('s5').innerHTML=S.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>';}).join('');
+  function calc(){var s=S[+$('s5').value],M=num('m5',0.1),V=+$('v5').value,w=M*V/1000*s[1];
+    var h='w = M × V × আণবিক ভর = '+bn(M)+' × '+bn((V/1000).toFixed(3))+' L × '+bn(s[1])+' = <span class="big2">'+bn(w.toFixed(4))+' g</span>';
+    h+=s[2]?'<br>✅ <b>প্রাইমারি স্ট্যান্ডার্ড:</b> বিশুদ্ধ, বাতাসে স্থিতিশীল, তাই সরাসরি ওজন করে প্রমাণ দ্রবণ বানানো যায়।':'<br>⚠️ <b>সেকেন্ডারি স্ট্যান্ডার্ড:</b> '+s[3]+' তাই এর দ্রবণ বানিয়ে পরে প্রাইমারি স্ট্যান্ডার্ড দিয়ে টাইট্রেশন করে আসল ঘনমাত্রা বের করতে হয় (প্রমিতকরণ)।';
+    $('o5').innerHTML=h;}
+  ['s5','m5','v5'].forEach(function(id){$(id).oninput=calc;$(id).onchange=calc;});calc();
+  var ST=['🧼 ওয়াচগ্লাস পরিষ্কার-শুকনো করে নিক্তিতে নির্ভুল ভর মাপো','🥣 বিকারে অল্প পাতিত পানি নিয়ে নাড়তে নাড়তে দ্রবীভূত করো','🫗 ফানেল দিয়ে দ্রবণ আয়তনিক ফ্লাস্কে ঢালো','🚿 ওয়াচগ্লাস, বিকার ও ফানেল পাতিত পানিতে ধুয়ে সেই পানিও ফ্লাস্কে দাও','💧 দাগের কাছে এসে ড্রপার দিয়ে মেনিসকাসের নিচ দাগে মেলাও','🔄 ছিপি লাগিয়ে কয়েকবার উল্টে ঝাঁকাও, তারপর লেবেল লাগাও'];
+  var WHY=['আগে সঠিক পরিমাণ পদার্থ মাপতে হবে।','সরাসরি ফ্লাস্কে কঠিন দিলে গলতে দেরি হয় ও দাগ পার হতে পারে, তাই আগে বিকারে গলাও।','দ্রবণ ফ্লাস্কে নিতে হবে, ফানেল দিলে বাইরে পড়ে না।','গায়ে লেগে থাকা কণাও ফ্লাস্কে না নিলে ঘনমাত্রা কম হবে।','শেষে আস্তে আস্তে পানি দিয়ে ঠিক দাগে আনতে হয়।','সবশেষে মিশিয়ে সমসত্ত্ব করো ও লেবেল দাও।'];
+  var nx=0;
+  function draw(){nx=0;$('ord5').innerHTML='';$('f5').textContent='';
+    $('st5').innerHTML=shuffle(ST.map(function(s,i){return i;})).map(function(i){return '<button class="chip" data-i="'+i+'">'+ST[i]+'</button>';}).join('');}
+  $('st5').onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;var i=+b.dataset.i;
+    if(i===nx){b.disabled=true;b.classList.add('ok');$('ord5').insertAdjacentHTML('beforeend','<li>'+ST[i]+'</li>');nx++;
+      $('f5').innerHTML=nx===ST.length?'🎉 দারুণ! তোমার প্রমাণ দ্রবণ তৈরি।':'✅ ঠিক। এবার পরের ধাপ বেছে নাও।';}
+    else{b.classList.add('no');setTimeout(function(){b.classList.remove('no');},700);$('f5').innerHTML='❌ এটা এখন নয়। ইঙ্গিত: '+WHY[nx];}};
+  $('st5r').onclick=draw;draw();
+})();
+
+/* ---------- ল্যাব ৬: মেনিসকাস ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d'),W=cv.width,H=cv.height,y0=30,ppm=80,mode='b',T,r;
+  var XS=250,XE=370,XC=310,XEYE=40;
+  function val(y){return mode==='b'?T+(y-y0)/ppm:T-(y-y0)/ppm;}
+  function yOf(v){return mode==='b'?y0+(v-T)*ppm:y0+(T-v)*ppm;}
+  function fresh(){mode=$('md6').value;
+    if(mode==='b'){T=11;r=11.5+Math.round(Math.random()*44)*0.05;}else{T=46;r=42.8+Math.round(Math.random()*26)*0.1;}
+    $('in6').value='';$('f6').textContent='';draw();}
+  function draw(){
+    var my=yOf(r),eo=+$('eye6').value,ey=my-eo*1.3,yi=ey+(my-ey)*((XS-XEYE)/(XC-XEYE)),app=val(yi);
+    x.clearRect(0,0,W,H);
+    // তরল
+    x.fillStyle='rgba(66,135,245,.28)';x.beginPath();x.moveTo(XS,my-9);x.quadraticCurveTo(XC,my+9,XE,my-9);x.lineTo(XE,H);x.lineTo(XS,H);x.closePath();x.fill();
+    x.strokeStyle='#1f5fbf';x.lineWidth=2;x.beginPath();x.moveTo(XS,my-9);x.quadraticCurveTo(XC,my+9,XE,my-9);x.stroke();
+    // নল
+    x.strokeStyle='#5b6770';x.lineWidth=3;x.beginPath();x.moveTo(XS,0);x.lineTo(XS,H);x.moveTo(XE,0);x.lineTo(XE,H);x.stroke();
+    // দাগ
+    x.lineWidth=1;x.strokeStyle='#1c2b39';x.fillStyle='#1c2b39';x.font='13px '+FONT;
+    for(var i=0;i<=40;i++){var v=mode==='b'?T+i*0.1:T-i*0.1,y=y0+i*8;if(y>H-4)break;var mj=i%10===0,md=i%5===0;
+      x.beginPath();x.moveTo(XS,y);x.lineTo(XS+(mj?40:md?26:14),y);x.stroke();if(mj)x.fillText(bn(Math.round(v)),XS+44,y+5);}
+    // চোখ ও দৃষ্টিরেখা
+    x.strokeStyle='rgba(214,40,40,.7)';x.setLineDash([5,4]);x.beginPath();x.moveTo(XEYE+14,ey);x.lineTo(XC,my);x.stroke();x.setLineDash([]);
+    x.font='28px sans-serif';x.fillText('👁️',XEYE-14,ey+10);
+    x.fillStyle='#d62828';x.beginPath();x.arc(XS,yi,5,0,7);x.fill();
+    x.fillStyle='#1f5fbf';x.beginPath();x.arc(XC,my,3,0,7);x.fill();
+    var lvl=Math.abs(eo)<8;
+    var h='তোমার চোখে পাঠ মনে হচ্ছে: <span class="big2">'+bn(app.toFixed(2))+' mL</span><br>';
+    h+=lvl?'✅ চোখ মেনিসকাসের নিচের প্রান্তের সমতলে আছে, তাই এই পাঠ সঠিক।':(eo>0?'⬆️ চোখ ওপরে, তাই '+(mode==='b'?'পাঠ আসলের চেয়ে <b>কম</b> দেখাচ্ছে।':'পাঠ আসলের চেয়ে <b>বেশি</b> দেখাচ্ছে।'):'⬇️ চোখ নিচে, তাই '+(mode==='b'?'পাঠ আসলের চেয়ে <b>বেশি</b> দেখাচ্ছে।':'পাঠ আসলের চেয়ে <b>কম</b> দেখাচ্ছে।'));
+    $('o6').innerHTML=h;}
+  $('eye6').oninput=draw;$('md6').onchange=fresh;$('nw6').onclick=fresh;
+  $('ck6').onclick=function(){var v=parseFloat(en($('in6').value)),tol=mode==='b'?0.025:0.051;
+    if(isNaN(v)){$('f6').textContent='আগে একটা সংখ্যা লেখো।';return;}
+    if(Math.abs(v-r)<=tol)$('f6').innerHTML='🎉 সঠিক! পাঠ = '+bn(r.toFixed(2))+' mL'+(mode==='b'?' (ব্যুরেটে দুই দশমিক পর্যন্ত লেখা হয়)।':'।');
+    else $('f6').innerHTML='❌ হয়নি। চোখ সমতলে এনে (স্লাইডার মাঝখানে) মেনিসকাসের নিচের প্রান্ত যে দাগে আছে সেটা পড়ো।';};
+  fresh();
+})();
+
+/* ---------- ল্যাব ৭: টাইট্রেশন ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),W=cv.width,H=cv.height,Mt,ve,v,flash=0,drops=[],trials=[],bx=150,top=20,ppm=4.4;
+  function fresh(){v=0;flash=0;drops=[];out();}
+  function init(){Mt=0.08+Math.round(Math.random()*6)/100;ve=2*0.1*10/Mt;trials=[];redrawTable();fresh();}
+  function col(){var d=v-ve;if(flash>0&&d<0)return [245,150,40];if(d<-0.05)return [250,210,40];if(d<=0.06)return [240,120,40];return [225,45,70];}
+  function out(){var d=v-ve,h='ব্যুরেটের পাঠ: <span class="big2">'+bn(v.toFixed(2))+' mL</span><br>';
+    if(d<-1)h+='🟡 রং হলুদ। এখনো Na₂CO₃ বাকি আছে।';else if(d<-0.05)h+='🟡 ফোঁটা পড়লে একটু কমলা হয়ে ঝাঁকালে মিলিয়ে যাচ্ছে। <b>এন্ড পয়েন্ট খুব কাছে, এখন ফোঁটায় ফোঁটায় দাও!</b>';
+    else if(d<=0.06)h+='🟠 <b>এন্ড পয়েন্ট!</b> স্থায়ী কমলা রং। এখনই পাঠ লিখে রাখো।';else h+='🔴 লাল হয়ে গেছে, তার মানে এন্ড পয়েন্ট পার হয়ে গেছে। এই পাঠ বাদ দিয়ে নতুন ট্রায়াল নাও।';
+    $('o7').innerHTML=h;}
+  document.querySelectorAll('#lab7 [data-v]').forEach(function(b){b.onclick=function(){var a=+b.dataset.v;if(v+a>50){$('o7').innerHTML='ব্যুরেট প্রায় খালি! নতুন ট্রায়াল নাও।';return;}
+    v=Math.round((v+a)*100)/100;var n=Math.min(6,Math.max(1,Math.round(a*2)));for(var i=0;i<n;i++)drops.push({y:285-i*14,vy:2});
+    if(v-ve<0&&v-ve>-1)flash=40;out();};});
+  $('new7').onclick=fresh;
+  $('rec7').onclick=function(){var d=v-ve;if(v===0){$('o7').innerHTML='আগে টাইট্রেশন করো।';return;}
+    if(d<-0.05){$('o7').innerHTML='⚠️ এখনো রং হলুদ, তাই এন্ড পয়েন্ট হয়নি।';return;}
+    if(d>0.06){$('o7').innerHTML='⚠️ এন্ড পয়েন্ট পার হয়ে গেছে, এই পাঠ নেওয়া যাবে না। নতুন ট্রায়াল নাও।';return;}
+    trials.push(v);redrawTable();fresh();};
+  function redrawTable(){var tb=$('tb7');while(tb.rows.length>1)tb.deleteRow(1);
+    trials.forEach(function(t,i){var r=tb.insertRow();r.innerHTML='<td>'+bn(i+1)+'</td><td>'+bn('0.00')+'</td><td>'+bn(t.toFixed(2))+'</td><td>'+bn(t.toFixed(2))+' mL</td>';});
+    if(trials.length<2){$('r7').innerHTML='কমপক্ষে ২টি ট্রায়াল নাও, তারপর হিসাব দেখাবে।';return;}
+    var av=trials.reduce(function(a,b){return a+b;},0)/trials.length,M=2*0.1*10/av,sp=Math.max.apply(null,trials)-Math.min.apply(null,trials);
+    $('r7').innerHTML='গড় আয়তন V(HCl) = <b>'+bn(av.toFixed(2))+' mL</b>'+(sp>0.1?' ⚠️ (পাঠগুলোর পার্থক্য 0.1 mL-এর বেশি, আরেকটা ট্রায়াল নাও)':' ✅ পাঠগুলো কাছাকাছি')+
+      '<br>মোল অনুপাত Na₂CO₃ : HCl = 1 : 2, তাই<br><div class="eq">M(HCl) = 2 × M(Na₂CO₃) × V(Na₂CO₃) / V(HCl) = 2 × 0.100 × 10.00 / '+av.toFixed(2)+' = '+M.toFixed(4)+' M</div>'+
+      'আসল ঘনমাত্রা ছিল '+bn(Mt.toFixed(2))+' M। তোমার ত্রুটি '+bn((Math.abs(M-Mt)/Mt*100).toFixed(2))+'%।';}
+  function draw(){
+    if(!cv.isConnected)return;
+    x.clearRect(0,0,W,H);
+    // স্ট্যান্ড
+    x.fillStyle='#5b6770';x.fillRect(40,10,8,H-20);x.fillRect(20,H-14,240,8);x.fillRect(44,120,bx-44-8,5);
+    // ব্যুরেট
+    var lt=top+v*ppm;x.fillStyle='rgba(200,225,255,.5)';x.fillRect(bx-9,lt,18,top+50*ppm-lt);
+    x.strokeStyle='#5b6770';x.lineWidth=2;x.strokeRect(bx-9,top,18,50*ppm);
+    x.fillStyle='#1c2b39';x.font='11px '+FONT;for(var m=0;m<=50;m+=5){var y=top+m*ppm;x.fillRect(bx-9,y,m%10?5:9,1);if(m%10===0)x.fillText(bn(m),bx+13,y+4);}
+    x.strokeStyle='#1f5fbf';x.beginPath();x.moveTo(bx-9,lt);x.quadraticCurveTo(bx,lt+4,bx+9,lt);x.stroke();
+    var sy=top+50*ppm;x.fillStyle='#5b6770';x.fillRect(bx-3,sy,6,22);x.fillStyle='#c0392b';x.fillRect(bx-12,sy+6,24,6);
+    // ফোঁটা
+    drops=drops.filter(function(d){d.y+=d.vy;d.vy+=0.25;return d.y<310;});
+    x.fillStyle='rgba(120,170,255,.9)';drops.forEach(function(d){if(d.y>sy+22){x.beginPath();x.arc(bx,d.y,3,0,7);x.fill();}});
+    // ফ্লাস্ক
+    var c=col();x.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+',.8)';
+    x.beginPath();x.moveTo(bx-55,H-22);x.lineTo(bx-14,318);x.lineTo(bx+14,318);x.lineTo(bx+55,H-22);x.closePath();x.fill();
+    x.strokeStyle='#5b6770';x.lineWidth=2;x.beginPath();x.moveTo(bx-12,290);x.lineTo(bx-12,305);x.lineTo(bx-58,H-20);x.lineTo(bx+58,H-20);x.lineTo(bx+12,305);x.lineTo(bx+12,290);x.stroke();
+    // লেখা
+    x.fillStyle='#1f3a5f';x.font='14px '+FONT;x.fillText('ব্যুরেট: HCl (?)',250,60);x.fillText('ফ্লাস্ক: 10 mL Na₂CO₃',250,330);x.fillText('+ মিথাইল অরেঞ্জ',250,350);
+    if(flash>0)flash--;
+    requestAnimationFrame(draw);}
+  init();draw();
+})();
+
+/* ---------- ল্যাব ৮: এসিড লঘুকরণ ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),W=cv.width,H=cv.height,mode=0,t=0,temp=25,sp=[];
+  function run(m){mode=m;t=0;temp=25;sp=[];
+    $('o8').innerHTML=m===1?'⏳ গাঢ় এসিডের ওপর পানি ঢালা হচ্ছে...':'⏳ পানির মধ্যে এসিড ধীরে ধীরে ঢালা হচ্ছে, কাচদণ্ড দিয়ে নাড়া চলছে...';}
+  $('w8').onclick=function(){run(1);};$('r8').onclick=function(){run(2);};
+  function draw(){
+    if(!cv.isConnected)return;
+    x.clearRect(0,0,W,H);t++;
+    var bxl=110,bxr=270,bt=110,bb=260;
+    // তরল
+    var lvl=bb-70-(mode?Math.min(t,90)*0.35:0);
+    x.fillStyle=mode===1?'rgba(240,200,150,.75)':'rgba(170,205,255,.6)';x.fillRect(bxl,lvl,bxr-bxl,bb-lvl);
+    x.strokeStyle='#5b6770';x.lineWidth=3;x.beginPath();x.moveTo(bxl,bt);x.lineTo(bxl,bb);x.lineTo(bxr,bb);x.lineTo(bxr,bt);x.stroke();
+    x.fillStyle='#1f3a5f';x.font='13px '+FONT;x.fillText(mode===1?'গাঢ় H₂SO₄':'পানি',bxl+8,bb-8);
+    // ঢালার ধারা
+    if(mode&&t<90){x.strokeStyle=mode===1?'rgba(90,150,255,.9)':'rgba(230,170,90,.95)';x.lineWidth=mode===1?7:3;x.beginPath();x.moveTo(mode===1?190:bxl+14,30);x.lineTo(mode===1?190:bxl+14,lvl);x.stroke();
+      x.font='12px '+FONT;x.fillText(mode===1?'পানি':'গাঢ় এসিড (ধীরে, গা বেয়ে)',mode===1?200:bxl+20,40);}
+    // নাড়া
+    if(mode===2){var sx=190+Math.sin(t/8)*45;x.strokeStyle='#8d99a6';x.lineWidth=4;x.beginPath();x.moveTo(sx,bt-30);x.lineTo(190+Math.sin(t/8)*25,bb-10);x.stroke();}
+    // তাপমাত্রা
+    if(mode===1)temp=Math.min(115,25+t*2.2);else if(mode===2)temp=Math.min(48,25+t*0.28);
+    if(mode===1&&t>15&&t<220){for(var i=0;i<4;i++)sp.push({x:170+Math.random()*40,y:lvl,vx:(Math.random()-.5)*6,vy:-4-Math.random()*6});}
+    sp=sp.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.3;return p.y<H;});
+    sp.forEach(function(p){x.fillStyle='rgba(230,90,60,.8)';x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill();});
+    // থার্মোমিটার
+    var th=Math.min(1,(temp-20)/100);x.fillStyle='#eee';x.fillRect(320,60,14,180);x.fillStyle=temp>80?'#d62828':'#e76f51';x.fillRect(320,240-170*th,14,170*th);
+    x.beginPath();x.arc(327,248,12,0,7);x.fill();x.fillStyle='#1f3a5f';x.font='bold 14px '+FONT;x.fillText(bn(Math.round(temp))+'°C',300,50);
+    if(mode===1&&t===120)$('o8').innerHTML='💥 <b>বিপদ!</b> পানি এসিডের চেয়ে হালকা, তাই ওপরে ভাসে আর অল্প পানিতে বিপুল তাপ জমে। পানি সাথে সাথে <b>ফুটে বাষ্প হয়ে এসিডসহ ছিটকে</b> মুখে-চোখে পড়তে পারে। তাই কখনো এসিডে পানি ঢালবে না।';
+    if(mode===2&&t===120)$('o8').innerHTML='✅ <b>নিরাপদ!</b> এসিড ভারী, তাই ধীরে নিচে ডুবে যায়। তৈরি হওয়া তাপ বিপুল পরিমাণ পানিতে ছড়িয়ে পড়ে আর নাড়ার ফলে কোথাও স্থানীয়ভাবে ফুটে ওঠে না। বিকার গরম হয়, তবে ছিটকায় না।';
+    requestAnimationFrame(draw);}
+  function calc(){var m1=num('m1',18),m2=num('m2',1),v2=num('v2',250);
+    if(m2>=m1){$('c8o').innerHTML='⚠️ চাওয়া ঘনমাত্রা গাঢ় এসিডের চেয়ে কম হতে হবে।';return;}
+    var v1=m2*v2/m1;$('c8o').innerHTML='V₁ = M₂V₂ / M₁ = '+bn(m2)+' × '+bn(v2)+' / '+bn(m1)+' = <span class="big2">'+bn(v1.toFixed(2))+' mL</span> গাঢ় এসিড<br>প্রায় '+bn(Math.round(v2*0.7))+' mL পানি নিয়ে তাতে এই এসিড ধীরে ধীরে নাড়তে নাড়তে ঢালো। ঠান্ডা হলে আয়তনিক ফ্লাস্কে নিয়ে পানি দিয়ে '+bn(v2)+' mL দাগ পর্যন্ত পূর্ণ করো।';}
+  ['m1','m2','v2'].forEach(function(id){$(id).oninput=calc;});calc();draw();
+})();
+
+/* ---------- ল্যাব ৯: বর্জ্য ও সংরক্ষণ ---------- */
+(function(){
+  var B=[['sink','🚰 প্রচুর পানিসহ সিংকে'],['glass','🫙 ভাঙা কাচের বিন'],['org','🛢️ জৈব দ্রাবক বর্জ্য পাত্র'],['heavy','☢️ ভারী ধাতু বর্জ্য পাত্র'],['solid','🗑️ কঠিন রাসায়নিক বর্জ্য']];
+  var I=[['ভাঙা টেস্টটিউব ও কাচের টুকরা','glass','কাচ আলাদা মজবুত বিনে রাখতে হয়, না হলে পরিচ্ছন্নতাকর্মীর হাত কাটে।'],
+   ['ব্যবহৃত হেক্সেন ও অ্যাসিটোন','org','জৈব দ্রাবক দাহ্য ও পানিতে মেশে না। ড্রেনে ফেললে আগুন ও দূষণের ঝুঁকি থাকে।'],
+   ['লেড নাইট্রেট দ্রবণের বর্জ্য','heavy','Pb, Hg, Cr-এর মতো ভারী ধাতু জমে জীবদেহে বিষক্রিয়া করে। আলাদা করে শোধন করতে হয়।'],
+   ['প্রশমিত লঘু এসিড-ক্ষার মিশ্রণ (pH ≈ ৭)','sink','প্রশমিত লবণ পানি প্রচুর পানির সাথে ড্রেনে ফেলা যায়।'],
+   ['ফিল্টার পেপারে থাকা কঠিন অবক্ষেপ','solid','কঠিন অবশেষ সিংকে দিলে পাইপ আটকায়, তাই কঠিন বর্জ্যের পাত্রে দিতে হয়।'],
+   ['ভাঙা থার্মোমিটারের পারদ (Hg)','heavy','পারদ উদ্বায়ী ও বিষাক্ত। গন্ধক গুঁড়া দিয়ে ঢেকে সংগ্রহ করে ভারী ধাতুর পাত্রে রাখতে হয়।'],
+   ['ক্লোরোফর্ম (CHCl₃)','org','হ্যালোজেনযুক্ত জৈব দ্রাবক বিষাক্ত। আলাদা পাত্রে সংগ্রহ করতে হয়।'],
+   ['লবণ পানি (লঘু NaCl দ্রবণ)','sink','ক্ষতিকর নয়, তাই পানিসহ ফেলা যায়।'],
+   ['পটাসিয়াম ডাইক্রোমেটের বর্জ্য','heavy','Cr(VI) ক্যান্সার সৃষ্টিকারী ভারী ধাতু আয়ন।']];
+  var ord,ix,ok,lock;
+  $('wb').innerHTML=B.map(function(b){return '<button data-k="'+b[0]+'">'+b[1]+'</button>';}).join('');
+  function show(){lock=false;$('wb').querySelectorAll('button').forEach(function(b){b.classList.remove('good','bad');});
+    if(ix>=ord.length){$('wq').innerHTML='🏁 শেষ! স্কোর: '+bn(ok)+' / '+bn(ord.length);$('wp').style.width='100%';$('wo').innerHTML+='<br><button class="btn alt" id="wr">🔄 আবার খেলো</button>';$('wr').onclick=start;return;}
+    $('wq').innerHTML='🧫 '+ord[ix][0];$('wp').style.width=(ix/ord.length*100)+'%';}
+  function start(){ord=shuffle(I);ix=0;ok=0;$('wo').innerHTML='সঠিক পাত্রটি বেছে নাও।';show();}
+  $('wb').onclick=function(e){var b=e.target.closest('button');if(!b||lock||ix>=ord.length)return;lock=true;var it=ord[ix];
+    if(b.dataset.k===it[1]){ok++;b.classList.add('good');$('wo').innerHTML='✅ ঠিক! '+it[2];}
+    else{b.classList.add('bad');$('wb').querySelector('[data-k="'+it[1]+'"]').classList.add('good');$('wo').innerHTML='❌ ভুল। '+it[2];}
+    ix++;setTimeout(show,1700);};
+  start();
+  mcq('stbox',[
+   ['গাঢ় নাইট্রিক এসিড আর ইথানল একই তাকে পাশাপাশি','না, নিরাপদ নয়',['হ্যাঁ, নিরাপদ'],'তীব্র জারক (HNO₃) আর দাহ্য জৈব পদার্থ একসাথে থাকলে আগুন বা বিস্ফোরণ হতে পারে।'],
+   ['সোডিয়াম ধাতু কেরোসিনের ভেতরে ডুবিয়ে','হ্যাঁ, নিরাপদ',['না, নিরাপদ নয়'],'Na বাতাসের O₂ ও আর্দ্রতার সাথে বিক্রিয়া করে। কেরোসিন এটাকে বাতাস থেকে আলাদা রাখে।'],
+   ['সাদা ফসফরাস পানির নিচে','হ্যাঁ, নিরাপদ',['না, নিরাপদ নয়'],'সাদা ফসফরাস বাতাসে নিজে থেকেই জ্বলে ওঠে, তাই পানির নিচে রাখতে হয়।'],
+   ['NaOH দ্রবণ কাচের ছিপিওয়ালা বোতলে','না, নিরাপদ নয়',['হ্যাঁ, নিরাপদ'],'ক্ষার কাচের সিলিকার সাথে বিক্রিয়া করে ছিপি আটকে দেয়। রাবার বা প্লাস্টিকের ছিপি ব্যবহার করতে হয়।'],
+   ['সিলভার নাইট্রেট বাদামি বোতলে','হ্যাঁ, নিরাপদ',['না, নিরাপদ নয়'],'AgNO₃ আলোতে বিয়োজিত হয়। বাদামি কাচ আলো আটকায়।'],
+   ['হাইড্রোফ্লুরিক এসিড (HF) কাচের বোতলে','না, নিরাপদ নয়',['হ্যাঁ, নিরাপদ'],'HF কাচ (SiO₂) ক্ষয় করে, তাই প্লাস্টিকের বোতলে রাখতে হয়।'],
+   ['অব্যবহৃত বিকারক আবার মূল বোতলে ঢেলে রাখা','না, নিরাপদ নয়',['হ্যাঁ, নিরাপদ'],'এতে পুরো বোতলের বিকারক দূষিত হতে পারে। বেঁচে যাওয়া অংশ বর্জ্য পাত্রে ফেলতে হয়।']
+  ]);
+})();
+
+/* ---------- ল্যাব ১০: ম্যাক্রো/সেমিমাইক্রো/মাইক্রো ---------- */
+(function(){
+  var M=[['ম্যাক্রো',1.25,25,'#e76f51'],['সেমিমাইক্রো',0.125,3,'#e9a23b'],['মাইক্রো',0.0125,0.6,'#2a9d8f']];
+  function g(v){return v>=1000?bn((v/1000).toFixed(2))+' kg':bn(v.toFixed(v<10?2:0))+' g';}
+  function l(v){return v>=1000?bn((v/1000).toFixed(2))+' L':bn(v.toFixed(v<10?1:0))+' mL';}
+  function calc(){var n=Math.max(1,num('n10',200))*Math.max(1,num('e10',10)),A=M.map(function(m){return m[1]*n;}),Bv=M.map(function(m){return m[2]*n;});
+    $('b10a').innerHTML=M.map(function(m,i){return '<div class="bar"><b>'+m[0]+'</b><i style="width:'+Math.max(0.6,A[i]/A[0]*75)+'%;background:'+m[3]+'"></i><span>'+g(A[i])+'</span></div>';}).join('');
+    $('b10b').innerHTML=M.map(function(m,i){return '<div class="bar"><b>'+m[0]+'</b><i style="width:'+Math.max(0.6,Bv[i]/Bv[0]*75)+'%;background:'+m[3]+'"></i><span>'+l(Bv[i])+'</span></div>';}).join('');
+    $('o10').innerHTML='মোট '+bn(n)+'টি পরীক্ষায় ম্যাক্রো থেকে সেমিমাইক্রোতে গেলে প্রায় <b>'+g(A[0]-A[1])+'</b> রাসায়নিক আর <b>'+l(Bv[0]-Bv[1])+'</b> দ্রবণ বাঁচে। এতে খরচ কমে, বর্জ্য ও দূষণও কমে।<br>🔬 সেমিমাইক্রো পদ্ধতিতে কিপস যন্ত্রের দুর্গন্ধযুক্ত বিষাক্ত H₂S গ্যাসের বদলে থায়োঅ্যাসিটামাইড ব্যবহার হয়। এটা দ্রবণের ভেতরেই অল্প H₂S তৈরি করে, ফলে ল্যাবের বাতাস দূষিত হয় না।<br>(এখানে প্রতি পরীক্ষার গড় ধরা হয়েছে: ম্যাক্রো ১.২৫ g ও ২৫ mL, সেমিমাইক্রো ১২৫ mg ও ৩ mL, মাইক্রো ১২.৫ mg ও ০.৬ mL।)';}
+  ['n10','e10'].forEach(function(id){$(id).oninput=calc;});calc();
+})();
+
+/* ---------- ল্যাব ১১: প্রাথমিক চিকিৎসা ---------- */
+mcq('fabox',[
+ ['🖐️ হাতে গাঢ় H₂SO₄ পড়েছে।','সাথে সাথে প্রচুর পানি দিয়ে ধুয়ে তারপর লঘু NaHCO₃ দ্রবণ দিয়ে ধোবে',['NaOH দ্রবণ ঢেলে প্রশমিত করবে','কাপড় দিয়ে ঘষে মুছে ফেলবে'],'তীব্র ক্ষার দিলে আরও তাপ ও ক্ষত হয়। প্রথম কাজ প্রচুর পানি, তারপর মৃদু ক্ষারীয় NaHCO₃।'],
+ ['🖐️ ত্বকে NaOH দ্রবণ লেগেছে।','প্রচুর পানি দিয়ে ধুয়ে লঘু অ্যাসিটিক বা বোরিক এসিড দিয়ে ধোবে',['গাঢ় HCl দিয়ে প্রশমিত করবে','কিছু না করে শুকাতে দেবে'],'ক্ষার ত্বকে পিচ্ছিল হয়ে গভীরে ঢোকে। পানি, তারপর মৃদু এসিড দিতে হয়।'],
+ ['👁️ চোখে রাসায়নিক ছিটে পড়েছে।','আই-ওয়াশ বা পরিষ্কার পানি দিয়ে ১০–১৫ মিনিট ধুয়ে ডাক্তারের কাছে যাবে',['চোখ জোরে কচলাবে','চোখে প্রশমক দ্রবণ ঢালবে'],'চোখ কচলালে ক্ষত বাড়ে। দীর্ঘক্ষণ পানি দিয়ে ধোয়াই সবচেয়ে কার্যকর।'],
+ ['🔥 গরম টেস্টটিউবে হাত পুড়ে গেছে।','১০ মিনিট ঠান্ডা চলমান পানিতে রেখে বার্ন মলম দেবে, ফোসকা গলাবে না',['ফোসকা গলিয়ে দেবে','পোড়া জায়গায় বরফ ঘষবে'],'ঠান্ডা পানি তাপ সরিয়ে নেয়। ফোসকা গললে সংক্রমণ হতে পারে, আর বরফ ত্বকের আরও ক্ষতি করে।'],
+ ['🩸 ভাঙা কাচে আঙুল কেটে গেছে।','কাচের টুকরা সরিয়ে ক্ষত ধুয়ে অ্যান্টিসেপটিক দেবে ও চাপ দিয়ে ব্যান্ডেজ করবে',['খালি হাতে ভাঙা কাচ জড়ো করবে','ক্ষত খোলা রেখে কাজ চালিয়ে যাবে'],'ক্ষতে কাচ থাকলে সংক্রমণ হয়। চাপ দিলে রক্তপাত থামে। গভীর ক্ষত হলে ডাক্তার।'],
+ ['👕 সহপাঠীর জামায় আগুন ধরেছে।','দৌড়াতে না দিয়ে মেঝেতে গড়িয়ে বা ফায়ার ব্ল্যাঙ্কেট দিয়ে মুড়িয়ে আগুন নেভাবে',['দৌড়ে বাইরে যেতে বলবে','গায়ে অ্যালকোহল ঢালবে'],'দৌড়ালে বাতাস পেয়ে আগুন বাড়ে। মুড়িয়ে দিলে O₂ বন্ধ হয়ে আগুন নিভে যায়।'],
+ ['😵 Cl₂ বা H₂S গ্যাস শ্বাসে নেওয়ার পর মাথা ঘুরছে।','দ্রুত খোলা বাতাসে নিয়ে যাবে, প্রয়োজনে চিকিৎসা',['ল্যাবেই বসিয়ে পানি খাওয়াবে','গ্যাসের উৎসের কাছে নিয়ে কারণ খুঁজবে'],'বিষাক্ত গ্যাস থেকে দূরে বিশুদ্ধ বাতাস সবচেয়ে জরুরি।'],
+ ['🧪 টেবিলে জ্বলন্ত ইথানল ছড়িয়ে পড়েছে।','বার্নার ও গ্যাস বন্ধ করে বালু বা ফায়ার ব্ল্যাঙ্কেট দিয়ে ঢাকবে, অথবা CO₂ নির্বাপক দেবে',['বালতি ভরে পানি ঢালবে','ফুঁ দিয়ে নেভাবে'],'জৈব দ্রাবকের আগুনে পানি ঢাললে তা ছড়িয়ে আগুন আরও বিস্তার লাভ করতে পারে। ঢেকে দিলে O₂ বন্ধ হয়।']
+],'fas');
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['ল্যাব কোট সাদা সুতির হওয়া ভালো কেন?','সুতি আগুনে গলে না ও সাদা রং তাপ কম শোষণ করে',['সুতি সস্তা বলে','সাদা রঙে দাগ লুকায়','সুতি পানি শোষণ করে না'],'সিনথেটিক কাপড় গলে চামড়ায় লাগে; সাদা রং তাপ বিকিরণ কম শোষণ করে।'],
+ ['বুনসেন বার্নারের দীপ্তিমান শিখা হলুদ হয় কেন?','অসম্পূর্ণ দহনে না পোড়া কার্বন কণা জ্বলজ্বল করে',['গ্যাস বেশি গরম বলে','নীল বিজারণ মণ্ডলের জন্য','বায়ুছিদ্র খোলা বলে'],'বায়ুছিদ্র বন্ধ থাকলে O₂ কম, কার্বন কণা পুরো পোড়ে না।'],
+ ['দীপ্তিহীন শিখার কোন অংশ সবচেয়ে গরম?','নীল কোণের ঠিক ওপরের অংশ',['শিখার একদম নিচ','অদগ্ধ গ্যাসের অঞ্চল','শিখার বাইরের ঠান্ডা কিনারা'],'এখানে দহন পূর্ণ, তাপমাত্রা প্রায় ১৫৪০–১৫৭০°C।'],
+ ['5 mg রাইডারযুক্ত পল-বুঙ্গি নিক্তির রাইডার ধ্রুবক কত?','0.0001 g',['0.001 g','0.0002 g','0.01 g'],'5 mg × 2 / 100 = 0.1 mg = 0.0001 g।'],
+ ['সারটোরিয়াস নিক্তিতে 10 mg রাইডার ব্যবহার করলে রাইডার ধ্রুবক কত?','0.0002 g',['0.0001 g','0.002 g','0.02 g'],'10 mg ÷ 50 = 0.2 mg = 0.0002 g।'],
+ ['নিচের কোনটি প্রাইমারি স্ট্যান্ডার্ড পদার্থ?','অনার্দ্র Na₂CO₃',['NaOH','KMnO₄','গাঢ় H₂SO₄'],'Na₂CO₃ বিশুদ্ধ ও বাতাসে স্থিতিশীল; বাকিগুলো সেকেন্ডারি।'],
+ ['0.1 M Na₂CO₃-এর 250 mL দ্রবণ তৈরিতে কত গ্রাম লাগবে? (Na₂CO₃ = 106)','2.65 g',['26.5 g','10.6 g','1.06 g'],'0.1 × 0.25 × 106 = 2.65 g।'],
+ ['গাঢ় এসিড লঘু করার সঠিক নিয়ম কোনটি?','পানিতে ধীরে ধীরে এসিড ঢেলে নাড়তে হবে',['এসিডে দ্রুত পানি ঢালতে হবে','দুটো একসাথে ঢালতে হবে','এসিড গরম করে পানি দিতে হবে'],'এসিডে পানি দিলে পানি ফুটে এসিড ছিটকায়।'],
+ ['সোডিয়াম ধাতু কোথায় সংরক্ষণ করা হয়?','কেরোসিনে',['পানিতে','ইথানলে','খোলা বাতাসে'],'Na পানি ও বাতাসের সাথে তীব্র বিক্রিয়া করে; ইথানলের সাথেও বিক্রিয়া করে।'],
+ ['সেমিমাইক্রো বিশ্লেষণে কঠিন নমুনার পরিমাণ কত?','50–200 mg',['0.5–2.0 g','5–20 mg','2–4 g'],'ম্যাক্রো 0.5–2 g, সেমিমাইক্রো 50–200 mg, মাইক্রো 5–20 mg।'],
+ ['সেমিমাইক্রো পদ্ধতিতে H₂S গ্যাসের বিকল্প হিসেবে কী ব্যবহৃত হয়?','থায়োঅ্যাসিটামাইড (CH₃CSNH₂)',['অ্যাসিটামাইড (CH₃CONH₂)','থায়োইউরিয়া','সোডিয়াম সালফেট'],'এটা গরম পানিতে আর্দ্রবিশ্লেষিত হয়ে দ্রবণেই H₂S দেয়।'],
+ ['ব্যুরেটের পাঠ নেওয়ার সময় চোখ কোথায় রাখতে হয়?','মেনিসকাসের নিচের প্রান্তের সমতলে',['মেনিসকাসের ওপরে','মেনিসকাসের নিচে','যেকোনো জায়গায়'],'চোখ সমতলে না থাকলে প্যারালাক্স ত্রুটি হয়।'],
+ ['Na₂CO₃ ও HCl-এর টাইট্রেশনে উপযুক্ত নির্দেশক কোনটি?','মিথাইল অরেঞ্জ',['ফেনলফথ্যালিন','স্টার্চ','KMnO₄'],'সম্পূর্ণ প্রশমনে (CO₂ বের হওয়া পর্যন্ত) মিথাইল অরেঞ্জ হলুদ থেকে কমলা হয়।'],
+ ['কার্বন টেট্রাক্লোরাইডের (CCl₄) কম ক্ষতিকর বিকল্প দ্রাবক কোনটি?','হেক্সেন',['বেনজিন','ক্লোরোফর্ম','মিথানল'],'হেক্সেন কম বিষাক্ত ও পরিবেশের জন্য কম ক্ষতিকর।'],
+ ['লাল কাঠামোর ভেতরে কালো আগুনের শিখার চিহ্ন কী বোঝায়?','দাহ্য পদার্থ',['বিষাক্ত পদার্থ','ক্ষয়কারী পদার্থ','চাপযুক্ত গ্যাস'],'বৃত্তের ওপর শিখা হলে সেটা জারক পদার্থ বোঝায়।'],
+ ['ত্বকে এসিড পড়লে পানি দিয়ে ধোয়ার পর কী দিয়ে ধুতে হয়?','লঘু NaHCO₃ দ্রবণ',['লঘু NaOH দ্রবণ','গাঢ় অ্যামোনিয়া','লঘু HCl'],'NaHCO₃ মৃদু ক্ষার, তাই নিরাপদে এসিড প্রশমিত করে।'],
+ ['HF সংরক্ষণে কোন ধরনের বোতল ব্যবহৃত হয়?','প্লাস্টিকের বোতল',['কাচের বোতল','বাদামি কাচের বোতল','ধাতব বোতল'],'HF কাচের SiO₂-এর সাথে বিক্রিয়া করে।'],
+ ['আয়তনিক ফ্লাস্ক গরম করা নিষেধ কেন?','তাপে কাচ প্রসারিত হয়ে আয়তনের মাপ নষ্ট হয়',['ফ্লাস্ক রং বদলায়','দ্রবণ জমে যায়','ফ্লাস্ক চুম্বকিত হয়'],'আয়তনিক যন্ত্র নির্দিষ্ট তাপমাত্রায় (সাধারণত ২০°C) ক্যালিব্রেট করা থাকে।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. রাইডার ধ্রুবক কাকে বলে? 5 mg রাইডারের ক্ষেত্রে এর মান কত?','রাসায়নিক নিক্তির বিমের প্রতি দাগে রাইডার সরালে যে পরিমাণ ভর যোগ হয়, তাকে রাইডার ধ্রুবক বলে। পল-বুঙ্গি নিক্তিতে বিমে ০ থেকে ১০০ দাগ থাকে। 5 mg রাইডার ০ থেকে ১০০ দাগে নিলে মোট 10 mg ভর যোগ হয়। তাই ধ্রুবক = 5 × 2 / 100 = 0.1 mg = 0.0001 g।'],
+ ['২. দীপ্তিমান ও দীপ্তিহীন শিখার তিনটি পার্থক্য লেখো।','(১) দীপ্তিমান শিখায় বায়ুছিদ্র বন্ধ থাকে, দীপ্তিহীন শিখায় খোলা থাকে। (২) প্রথমটিতে দহন অসম্পূর্ণ, শিখা হলুদ ও ঝুল পড়ে; দ্বিতীয়টিতে দহন সম্পূর্ণ, শিখা নীলচে আর ঝুল পড়ে না। (৩) দীপ্তিহীন শিখার তাপমাত্রা অনেক বেশি, তাই ল্যাবে তাপ দিতে এটা ব্যবহার করা হয়।'],
+ ['৩. প্রাইমারি স্ট্যান্ডার্ড পদার্থের বৈশিষ্ট্য লেখো। NaOH কেন প্রাইমারি স্ট্যান্ডার্ড নয়?','প্রাইমারি স্ট্যান্ডার্ড পদার্থ বিশুদ্ধ অবস্থায় পাওয়া যায়, বাতাসে স্থিতিশীল থাকে (জলাকর্ষী নয়, CO₂ বা O₂-এর সাথে বিক্রিয়া করে না), পানিতে সহজে দ্রবীভূত হয়, আর এর আণবিক ভর তুলনামূলক বেশি। NaOH বাতাস থেকে জলীয় বাষ্প শোষণ করে আর CO₂-এর সাথে বিক্রিয়া করে Na₂CO₃ তৈরি করে। ফলে ওজন নেওয়া ভর নির্ভুল থাকে না, তাই এটা প্রাইমারি স্ট্যান্ডার্ড নয়।'],
+ ['৪. গাঢ় H₂SO₄ লঘু করার সময় এসিডে পানি ঢালা হয় না কেন?','গাঢ় H₂SO₄ ও পানি মেশালে প্রচুর তাপ উৎপন্ন হয়। এসিডে অল্প পানি ঢাললে পানি হালকা বলে ওপরে থাকে, আর অল্প পানিতেই এই বিপুল তাপ জমে যায়। ফলে পানি সাথে সাথে ফুটে বাষ্প হয় আর এসিডসহ ছিটকে পড়ে চোখ-মুখ পুড়াতে পারে। তাই সবসময় বেশি পানিতে এসিড ধীরে ধীরে নাড়তে নাড়তে ঢালতে হয়।'],
+ ['৫. সেমিমাইক্রো পদ্ধতির তিনটি সুবিধা লেখো।','(১) নমুনা ও বিকারক কম লাগে, তাই খরচ কমে। (২) কম সময়ে পরীক্ষা শেষ হয়। (৩) বর্জ্য কম হয়, তাই পরিবেশ দূষণ কমে। এ ছাড়া কিপস যন্ত্রের H₂S গ্যাসের বদলে থায়োঅ্যাসিটামাইড ব্যবহার করা যায়, ফলে ল্যাবে দুর্গন্ধ ও বিষাক্ত গ্যাস ছড়ায় না।'],
+ ['৬. থায়োঅ্যাসিটামাইড থেকে H₂S উৎপন্নের বিক্রিয়াটি লেখো।','থায়োঅ্যাসিটামাইড গরম পানিতে আর্দ্রবিশ্লেষিত হয়ে অ্যাসিটামাইড ও H₂S দেয়: CH₃CSNH₂ + H₂O → CH₃CONH₂ + H₂S। উৎপন্ন H₂S-এর প্রায় সবটাই দ্রবণে বিক্রিয়ায় খরচ হয়।'],
+ ['৭. ল্যাবরেটরিতে বিকারক সংরক্ষণের পাঁচটি নিয়ম লেখো।','(১) প্রতিটি বোতলে স্পষ্ট লেবেল থাকবে। (২) জারক ও বিজারক বা দাহ্য পদার্থ আলাদা রাখতে হবে। (৩) আলোতে বিয়োজিত হয় এমন পদার্থ (AgNO₃, KMnO₄) বাদামি বোতলে রাখতে হবে। (৪) Na ও K কেরোসিনে, আর সাদা ফসফরাস পানির নিচে রাখতে হবে। (৫) অব্যবহৃত বিকারক মূল বোতলে ফেরত দেওয়া যাবে না।'],
+ ['৮. ব্যুরেট ও পিপেট ব্যবহারের আগে কোন দ্রবণ দিয়ে ধুতে হয় এবং কেন?','প্রথমে পাতিত পানি দিয়ে ধুয়ে, তারপর যে দ্রবণ নেওয়া হবে সেই দ্রবণ দিয়ে ২–৩ বার ধুয়ে নিতে হয়। তা না হলে ভেতরে লেগে থাকা পানি দ্রবণকে লঘু করে দেয় আর ঘনমাত্রা বদলে যায়। তবে কনিক্যাল ফ্লাস্ক শুধু পাতিত পানি দিয়ে ধুতে হয়, কারণ ফ্লাস্কে নেওয়া দ্রবণের মোল সংখ্যা পিপেট দিয়েই নির্দিষ্ট করা হয়।'],
+ ['৯. ল্যাবরেটরির বর্জ্য সরাসরি ড্রেনে ফেললে পরিবেশের কী ক্ষতি হয়?','এসিড-ক্ষার পানির pH বদলে মাছ ও জলজ জীব মেরে ফেলে। Pb, Hg, Cr-এর মতো ভারী ধাতু খাদ্য-শৃঙ্খলে জমে মানুষের কিডনি, স্নায়ু ও যকৃতের ক্ষতি করে। জৈব দ্রাবক মাটি ও ভূগর্ভস্থ পানি দূষিত করে আর আগুনের ঝুঁকি বাড়ায়। তাই বর্জ্য প্রশমিত করে বা আলাদা পাত্রে জমিয়ে নিরাপদে নিষ্পত্তি করতে হয়।'],
+ ['১০. ত্বকে গাঢ় এসিড পড়লে কী প্রাথমিক চিকিৎসা দেবে?','প্রথমে প্রচুর চলমান পানি দিয়ে আক্রান্ত স্থান কয়েক মিনিট ধরে ধুতে হবে। তারপর লঘু সোডিয়াম বাইকার্বনেট (NaHCO₃) দ্রবণ দিয়ে ধুয়ে অবশিষ্ট এসিড প্রশমিত করতে হবে। এরপর আবার পানি দিয়ে ধুয়ে বার্ন মলম লাগাতে হবে। ক্ষত গভীর হলে দ্রুত ডাক্তারের কাছে নিতে হবে।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
