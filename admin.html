@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+5xTuMswanqfKgVVkpv4TbmdETCM7CxjPhrBPcPKa1A='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XiSyVbCKbKcdM11SPBuTSTieTZ8aXBe4mol+4R6mcmE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -99,27 +99,30 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  function copy(id){var e=q(id);e.select();try{document.execCommand('copy');toast('✅ কপি হয়েছে');}catch(x){toast('হাতে কপি করো');}}
  function stat(a){var s=SL.status(a);return s;}
  function badge(a){var s=stat(a);return s.state==='active'&&s.comp?'<span class="bdg t">🎁 ফ্রি অ্যাক্সেস · '+bn(s.left)+' দিন</span>':s.state==='active'?'<span class="bdg">✅ চালু · '+bn(s.left)+' দিন</span>':s.state==='trial'?'<span class="bdg t">🎁 ট্রায়াল · '+bn(s.left)+' দিন</span>':s.state==='suspended'?'<span class="bdg s">🚫 বন্ধ</span>':'<span class="bdg x">⛔ মেয়াদ শেষ</span>';}
- var CLOUD=SL.cloud,TOK='',CACHE={acc:{},prog:{}},loaded=false;
- try{TOK=localStorage.getItem('sl_admin_token')||'';}catch(e){}
+ var CLOUD=SL.cloud,TOK='',AS='',CACHE={acc:{},prog:{}},loaded=false;
+ try{TOK=localStorage.getItem('sl_admin_token')||'';var as0=JSON.parse(localStorage.getItem('sl_admin_ses')||'null');if(as0&&as0.exp>Date.now())AS=String(as0.as||'');}catch(e){}
+ /* অ্যাডমিন অনুরোধের পরিচয়: সার্ভারের দেওয়া ৬ ঘণ্টার সেশন চাবি; পুরনো সার্ভারে (২-ধাপ নেই) টোকেন */
+ function ac(o){return Object.assign(o,AS?{as:AS}:{k:TOK});}
+ function admDrop(){AS='';TOK='';try{localStorage.removeItem('sl_admin_ses');localStorage.removeItem('sl_admin_token');localStorage.removeItem('sl_admin_until');}catch(e){}}
  function link(a,mem){var b=new URL('account.html',location.href).href;return CLOUD?b:b+'#a='+SL.pack(a,!!mem);}
  function accMap(){return CLOUD?CACHE.acc:SL.get().acc;}
  function dbLoad(){
   if(!CLOUD)return Promise.resolve(true);
-  return SL.api({a:'adm_list',k:TOK}).then(function(r){
-   if(!r.ok){toast('❌ '+(r.err||'ক্লাউড থেকে লোড হয়নি'));return false;}
+  return SL.api(ac({a:'adm_list'})).then(function(r){
+   if(!r.ok){if(r.admout)admDrop();toast('❌ '+(r.err||'ক্লাউড থেকে লোড হয়নি'));return false;}
    CACHE={acc:{},prog:r.prog||{}};(r.acc||[]).forEach(function(a){a.members=a.members||[];a.pays=a.pays||[];a.reqs=a.reqs||[];CACHE.acc[a.email]=a;});loaded=true;return true;
   });
  }
  function dbSave(email){
   if(!CLOUD)return;
-  SL.api({a:'adm_put',k:TOK,email:email,rec:CACHE.acc[email]}).then(function(r){
+  SL.api(ac({a:'adm_put',email:email,rec:CACHE.acc[email]})).then(function(r){
    if(!r.ok)return toast('❌ ক্লাউডে সেভ হয়নি: '+(r.err||''));
    var a=CACHE.acc[email];if(a&&r.acc){a.reqs=r.acc.reqs;a.members=r.acc.members;a.mv=r.acc.mv;}
   });
  }
  function dbDel(email){
   if(!CLOUD){var x=SL.get();delete x.acc[email];delete x.prog[email];if(x.ses===email)x.ses=null;SL.put(x);return;}
-  delete CACHE.acc[email];SL.api({a:'adm_del',k:TOK,email:email}).then(function(r){if(!r.ok)toast('❌ মুছতে পারেনি: '+(r.err||''));});
+  delete CACHE.acc[email];SL.api(ac({a:'adm_del',email:email})).then(function(r){if(!r.ok)toast('❌ মুছতে পারেনি: '+(r.err||''));});
  }
  function dbCreate(a){if(CLOUD){CACHE.acc[a.email]=a;dbSave(a.email);}else{var x=SL.get();x.acc[a.email]=a;SL.put(x);}}
  function dbProg(email){return CLOUD?(CACHE.prog[email]||{}):SL.progress(email);}
@@ -154,18 +157,24 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  function gateView(){
   var has=admHash();
   app.innerHTML='<div class="sl-box ad-lock"><div style="text-align:center;font-size:52px">👑</div><h2 style="text-align:center">'+(has?'সুপার অ্যাডমিন লগইন':'প্রথমবার সেটআপ')+'</h2>'+(has?'':'<p style="color:#5b6b78">এই ব্রাউজারের জন্য তোমার সুপার অ্যাডমিন পাসওয়ার্ড বানাও। মনে রেখো, এটা ভুলে গেলে ডাটা ব্যাকআপ ছাড়া ফেরত পাবে না।</p>')
-  +'<form id="gf" class="sl-f"><div><label>পাসওয়ার্ড'+(has?'':' (কমপক্ষে ৬ অক্ষর)')+'</label><input type="password" id="ap" autocomplete="'+(has?'current-password':'new-password')+'"></div>'+(has?'':'<div><label>আবার লেখো</label><input type="password" id="ap2"></div>')+''+(CLOUD?'<div><label>☁️ ক্লাউড টোকেন (Code.gs-এ যেটা দিয়েছ)</label><input id="tk" value="'+esc(TOK)+'" autocomplete="off"></div>':'')+'<div id="ge" class="sl-err"></div><button class="slb p" type="submit">'+(has?'🔓 ঢোকো':'✅ সেট করো')+'</button></form></div>';
+  +'<form id="gf" class="sl-f"><div><label>পাসওয়ার্ড'+(has?'':' (কমপক্ষে ৬ অক্ষর)')+'</label><input type="password" id="ap" autocomplete="'+(has?'current-password':'new-password')+'"></div>'+(has?'':'<div><label>আবার লেখো</label><input type="password" id="ap2"></div>')+''+(CLOUD?'<div><label>☁️ অ্যাডমিন টোকেন</label><input type="password" id="tk" autocomplete="off"></div><div><label>🔐 Google Authenticator কোড (৬ অঙ্ক)</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="২-ধাপ যাচাই চালু থাকলে"></div>':'')+'<div id="ge" class="sl-err"></div><button class="slb p" type="submit">'+(has?'🔓 ঢোকো':'✅ সেট করো')+'</button></form></div>';
   q('gf').onsubmit=function(e){e.preventDefault();var p=q('ap').value,ge=q('ge');function er(t){ge.textContent=t;ge.style.display='block';}
    if(has){SL.hash('adm|'+p).then(function(h){if(h!==has.h)return er('পাসওয়ার্ড ভুল।');enter(er);});}
    else{if(p.length<6)return er('কমপক্ষে ৬ অক্ষর দাও।');if(p!==q('ap2').value)return er('দুটো পাসওয়ার্ড মেলেনি।');SL.hash('adm|'+p).then(function(h){localStorage.setItem('sl_admin',JSON.stringify({h:h,t:Date.now()}));enter(er);});}};
  }
  function enter(er){
-  var go=function(){if(window.ADO)ADO.log('অ্যাডমিন লগইন (ডেমো)','','auth');localStorage.setItem('sl_admin_until',String(Date.now()+8*3600*1000));if(CLOUD)localStorage.setItem('sl_admin_token',TOK);render();};
+  var go=function(until){if(window.ADO)ADO.log('অ্যাডমিন লগইন','','auth');localStorage.setItem('sl_admin_until',String(until||Date.now()+8*3600*1000));render();};
   if(!CLOUD)return go();
-  var t=q('tk')?q('tk').value.trim():TOK;if(!t)return er&&er('ক্লাউড টোকেন লেখো।');TOK=t;
-  dbLoad().then(function(ok){if(ok)go();else if(er)er('টোকেন ভুল, বা ইন্টারনেট/ক্লাউড URL-এ সমস্যা।');});
+  var t=q('tk')?q('tk').value.trim():TOK,otp=q('otp')?q('otp').value.replace(/\D/g,''):'';if(!t)return er&&er('অ্যাডমিন টোকেন লেখো।');
+  SL.api({a:'adm_login',k:t,otp:otp}).then(function(r){
+   if(r.ok){AS=r.as;TOK='';try{localStorage.setItem('sl_admin_ses',JSON.stringify({as:r.as,exp:r.exp}));localStorage.removeItem('sl_admin_token');}catch(e){}
+    return dbLoad().then(function(ok){if(ok)go(r.exp);else if(er)er('ক্লাউড থেকে লোড হয়নি।');});}
+   if(r.err==='অজানা অনুরোধ'){ /* পুরনো Code.gs: ২-ধাপ যাচাই নেই, আগের মতো টোকেন */
+    AS='';TOK=t;return dbLoad().then(function(ok){if(ok){localStorage.setItem('sl_admin_token',TOK);go();}else if(er)er('টোকেন ভুল, বা ইন্টারনেট/ক্লাউড URL-এ সমস্যা।');});}
+   if(er)er(r.err||'ইন্টারনেট/ক্লাউড URL-এ সমস্যা।');
+  });
  }
- function exit(){if(window.ADO)ADO.log('অ্যাডমিন লগআউট','','auth');localStorage.removeItem('sl_admin_until');gateView();}
+ function exit(){if(window.ADO)ADO.log('অ্যাডমিন লগআউট','','auth');if(CLOUD&&AS)SL.api({a:'adm_logout',as:AS});admDrop();gateView();}
  /* ---------- Phase 2: নতুন শেল (সাইডবার, ডার্ক মোড, গ্লোবাল সার্চ) ---------- */
  var dark=false,col=false,side=false,chq='',chs='',cht='',cha='';
  try{dark=localStorage.getItem('sl_admin_theme')==='dark';col=localStorage.getItem('sl_admin_col')==='1';}catch(e){}
@@ -417,7 +426,7 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   +'<div class="sl-box"><h2>📋 বর্তমান কনফিগ (দাম বদলাতে 🏷️ প্রাইস ট্যাব)</h2><div class="sl-scroll"><table class="sl-tbl"><tr><th></th><th>মাসিক</th><th>সাপ্তাহিক</th><th>শিক্ষার্থী</th><th>শিক্ষক</th></tr>'+Object.keys(C.PLANS).map(function(k){var p=C.PLANS[k],m=SL.price(k,'month'),w=SL.price(k,'week');return '<tr><td>'+p.emoji+' '+p.name+'</td><td>'+(m.disc?'<s>'+money(m.base)+'</s> ':'')+money(m.eff)+'</td><td>'+(w.disc?'<s>'+money(w.base)+'</s> ':'')+money(w.eff)+'</td><td>'+bn(p.students)+'</td><td>'+bn(p.teachers)+'</td></tr>';}).join('')+'</table></div><p style="margin:10px 0 0;color:#5b6b78">ট্রায়াল: '+bn(C.TRIAL_DAYS)+' দিন · বিকাশ: '+esc(C.PAY.bkash)+' · নগদ: '+esc(C.PAY.nagad)+' · WhatsApp: '+esc(C.PAY.wa)+' · ইনস্ট্যান্ট ডেমো পেমেন্ট: '+(C.INSTANT?'চালু':'বন্ধ')+'</p></div>'
   +(CLOUD?'<div class="sl-box"><h2>💳 পেমেন্ট নম্বর (গ্রাহক এটাই দেখবে)</h2><p style="color:#5b6b78;margin-top:0">গ্রাহক প্ল্যান নিতে গেলে এই নম্বরগুলো দেখবে। টাকা পাঠিয়ে TrxID দিলে তুমি যাচাই করে অনুমোদন করবে।</p><div class="ad-inl"><input id="pbk" placeholder="বিকাশ নম্বর" inputmode="numeric"><input id="png" placeholder="নগদ নম্বর" inputmode="numeric"><input id="pwa" placeholder="WhatsApp (8801...)" inputmode="numeric"><button class="slb o ad-sm" id="psn">💾 সেভ করো</button></div></div>':'')
   +'<div class="sl-box"><h2>🧹 ডেঞ্জার জোন</h2><button class="slb r" id="wp">সব ডেমো ডাটা মুছে ফেলো</button></div>';
-  if(CLOUD){SL.loadCfg().then(function(){var P=C.PAY;q('pbk').value=/X/i.test(P.bkash)?'':P.bkash;q('png').value=/X/i.test(P.nagad)?'':P.nagad;q('pwa').value=/X/i.test(P.wa)?'':P.wa;});q('psn').onclick=function(){var pay={bkash:q('pbk').value.trim(),nagad:q('png').value.trim(),wa:q('pwa').value.trim()};if(pay.bkash.replace(/\D/g,'').length<10&&pay.nagad.replace(/\D/g,'').length<10)return toast('অন্তত একটা সঠিক নম্বর দাও');SL.api({a:'adm_cfg',k:TOK,pay:pay}).then(function(r){if(r.ok){C.PAY.bkash=r.pay.bkash;C.PAY.nagad=r.pay.nagad;C.PAY.wa=r.pay.wa;try{localStorage.setItem('sl_pay',JSON.stringify(r.pay));}catch(e){}toast('✅ নম্বর সেভ হয়েছে, সবার জন্য লাইভ');}else toast('❌ '+(r.err||'সেভ হয়নি'));});};}
+  if(CLOUD){SL.loadCfg().then(function(){var P=C.PAY;q('pbk').value=/X/i.test(P.bkash)?'':P.bkash;q('png').value=/X/i.test(P.nagad)?'':P.nagad;q('pwa').value=/X/i.test(P.wa)?'':P.wa;});q('psn').onclick=function(){var pay={bkash:q('pbk').value.trim(),nagad:q('png').value.trim(),wa:q('pwa').value.trim()};if(pay.bkash.replace(/\D/g,'').length<10&&pay.nagad.replace(/\D/g,'').length<10)return toast('অন্তত একটা সঠিক নম্বর দাও');SL.api(ac({a:'adm_cfg',pay:pay})).then(function(r){if(r.ok){C.PAY.bkash=r.pay.bkash;C.PAY.nagad=r.pay.nagad;C.PAY.wa=r.pay.wa;try{localStorage.setItem('sl_pay',JSON.stringify(r.pay));}catch(e){}toast('✅ নম্বর সেভ হয়েছে, সবার জন্য লাইভ');}else toast('❌ '+(r.err||'সেভ হয়নি'));});};}
   if(CLOUD){var wpb=q('wp');if(wpb)wpb.parentNode.style.display='none';}
   q('cp').onclick=function(){var o=q('op').value,n=q('n1').value;if(n.length<6)return toast('নতুন পাসওয়ার্ড ৬+ অক্ষর');SL.hash('adm|'+o).then(function(h){if(h!==admHash().h)return toast('❌ বর্তমান পাসওয়ার্ড ভুল');SL.hash('adm|'+n).then(function(nh){localStorage.setItem('sl_admin',JSON.stringify({h:nh,t:Date.now()}));toast('✅ বদলেছে');q('op').value=q('n1').value='';});});};
   q('wp').onclick=function(){if(prompt('নিশ্চিত হতে "মুছো" লেখো')==='মুছো'){localStorage.removeItem('sl_demo_v1');toast('মুছে গেছে');render();}};

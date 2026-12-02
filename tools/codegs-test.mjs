@@ -1,0 +1,151 @@
+// ShikboLab: backend/apps-script/Code.gs এর পূর্ণ টেস্ট (Google ছাড়াই, Node এ নকল Sheet/Cache/Properties দিয়ে)
+// চালানো:  node tools/codegs-test.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let pass = 0, fail = 0;
+function check(name, cond, info) {
+  if (cond) { pass++; console.log('  ✅ ' + name); } else { fail++; console.log('  ❌ ' + name + (info !== undefined ? '  →  ' + JSON.stringify(info).slice(0, 300) : '')); }
+}
+
+const toBuf = b => Buffer.from(Array.isArray(b) ? b.map(x => x & 255) : String(b), Array.isArray(b) ? undefined : 'utf8');
+const toSigned = buf => [...buf].map(x => (x > 127 ? x - 256 : x));
+let now = 1_800_000_000_000;
+let cache, props, sheets, logs, mails;
+
+function makeSheet() {
+  const rows = [];
+  return {
+    rows,
+    getLastRow: () => rows.length,
+    getRange: (r, c, n, m) => ({
+      getValues: () => rows.slice(r - 1, r - 1 + n).map(x => x.slice(0, m).concat(Array(Math.max(0, m - x.length)).fill(''))),
+      setValues: v => { v.forEach((row, i) => { rows[r - 1 + i] = row.slice(); }); }
+    }),
+    appendRow: row => rows.push(row.slice()),
+    deleteRow: r => rows.splice(r - 1, 1),
+    deleteRows: (r, n) => rows.splice(r - 1, n)
+  };
+}
+function fresh() {
+  cache = new Map(); props = {}; sheets = {}; logs = []; mails = [];
+  const ctx = {
+    Utilities: {
+      MacAlgorithm: { HMAC_SHA_256: 'sha256', HMAC_SHA_1: 'sha1' }, DigestAlgorithm: { SHA_256: 'sha256' }, Charset: { UTF_8: 'utf8' },
+      computeHmacSignature: (alg, v, k) => toSigned(crypto.createHmac(alg, toBuf(k)).update(toBuf(v)).digest()),
+      computeHmacSha256Signature: (v, k) => toSigned(crypto.createHmac('sha256', String(k)).update(String(v)).digest()),
+      computeDigest: (alg, s) => toSigned(crypto.createHash(alg).update(String(s), 'utf8').digest()),
+      base64Encode: b => toBuf(b).toString('base64'),
+      newBlob: s => ({ getBytes: () => toSigned(Buffer.from(String(s), 'utf8')) }),
+      getUuid: () => crypto.randomUUID()
+    },
+    CacheService: { getScriptCache: () => ({
+      get: k => { const e = cache.get(k); return e && e.exp > now ? e.v : null; },
+      put: (k, v, sec) => cache.set(k, { v: String(v), exp: now + Math.min(sec || 600, 21600) * 1000 }),
+      remove: k => cache.delete(k) }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = String(v); } }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = makeSheet()) }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
+    MailApp: { sendEmail: (...a) => mails.push(a), getRemainingDailyQuota: () => 100 },
+    Logger: { log: m => logs.push(String(m)) },
+    Date: Object.assign(function (...a) { return new Date(...(a.length ? a : [now])); }, { now: () => now }),
+    Math, JSON, String, Number, Error, parseInt, Array, Object
+  };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'backend', 'apps-script', 'Code.gs'), 'utf8'), ctx, { filename: 'Code.gs' });
+  return ctx;
+}
+let G = fresh();
+const call = b => JSON.parse(G.doPost({ postData: { contents: JSON.stringify(b) } }).text);
+const ch = pw => crypto.createHash('sha256').update('sl|' + pw).digest('hex');
+const dev = { id: 'devABCDEF12', n: 'টেস্ট' };
+const accRow = em => { const r = sheets.acc.rows.find(x => x[0] === em); return r && JSON.parse(r[1]); };
+function b32(s) { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; let bits = ''; for (const c of s) bits += A.indexOf(c).toString(2).padStart(5, '0'); const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
+function totp(secret, t = now) { const msg = Buffer.alloc(8); msg.writeBigUInt64BE(BigInt(Math.floor(t / 30000))); const h = crypto.createHmac('sha1', b32(secret)).update(msg).digest(); const o = h[19] & 15; return String(((h.readUInt32BE(o) & 0x7fffffff) % 1e6)).padStart(6, '0'); }
+
+console.log('\n১. সেটআপের আগে');
+check('ADMIN_TOKEN না বসালে অ্যাডমিন বন্ধ', /বসানো হয়নি/.test(call({ a: 'adm_list', k: 'CHANGE_ME_TOKEN' }).err));
+check('ADMIN_TOKEN না বসালে adm_login বন্ধ', call({ a: 'adm_login', k: 'CHANGE_ME_TOKEN' }).ok === false);
+let r = call({ a: 'signup', email: 'A@t.test', hash: ch('Secret123'), name: 'আ', kind: 'student', dev });
+check('pepper ছাড়া সাইনআপ চলে (পুরনো v1 পদ্ধতি)', r.ok && !!r.tok, r);
+check('গ্রাহক উত্তরে pw/ses/hash নেই', !('pw' in r.acc) && !('ses' in r.acc) && !('hash' in r.acc));
+const v1 = accRow('a@t.test').pw;
+check('v1: জমা মান ব্রাউজারের hash থেকে আলাদা', v1 && v1.h !== ch('Secret123') && !v1.v);
+
+console.log('\n২. setupSecurity');
+G.setupSecurity();
+check('PASSWORD_PEPPER, ADMIN_TOKEN, ADMIN_TOTP_SECRET তৈরি', props.PASSWORD_PEPPER?.length >= 32 && props.ADMIN_TOKEN?.length === 40 && /^[A-Z2-7]{32}$/.test(props.ADMIN_TOTP_SECRET), props);
+const snap = JSON.stringify(props);
+G.setupSecurity();
+check('আবার চালালে কিছুই বদলায় না (pepper নিরাপদ)', JSON.stringify(props) === snap);
+check('log এ টোকেন ও setup key দেখায়', logs.some(l => l.includes(props.ADMIN_TOKEN)) && logs.some(l => l.includes(props.ADMIN_TOTP_SECRET)));
+
+console.log('\n৩. গ্রাহক লগইন ও পাসওয়ার্ড');
+r = call({ a: 'login', email: 'a@t.test', hash: ch('Secret123'), dev });
+check('সঠিক পাসওয়ার্ডে লগইন', r.ok && !!r.tok, r);
+const v2 = accRow('a@t.test').pw;
+check('লগইনের পর v1 → v2 (pepper সহ) এ উঠে গেছে', v2.v === 2 && v2.h !== v1.h);
+check('v2 তেও সঠিক পাসওয়ার্ড চলে', call({ a: 'login', email: 'a@t.test', hash: ch('Secret123'), dev }).ok);
+const wrong = call({ a: 'login', email: 'a@t.test', hash: ch('Wrong999'), dev });
+const nouser = call({ a: 'login', email: 'nobody@t.test', hash: ch('Wrong999'), dev });
+check('ভুল পাসওয়ার্ড আর অচেনা ইমেইলে হুবহু একই বার্তা (enumeration বন্ধ)', wrong.err === nouser.err && wrong.badcred && nouser.badcred, [wrong.err, nouser.err]);
+check('জমা v2 মান নিজেই পাঠালে লগইন হয় না', !call({ a: 'login', email: 'a@t.test', hash: v2.h.slice(0, 64), dev }).ok);
+for (let i = 0; i < 8; i++) call({ a: 'login', email: 'b@t.test', hash: ch('x' + i), dev });
+check('৮ বার ভুলের পর ১৫ মিনিট লক', call({ a: 'login', email: 'b@t.test', hash: ch('y'), dev }).locked === true);
+// খুব পুরনো সারি: শুধু ব্রাউজারের hash জমা
+sheets.acc.appendRow(['old@t.test', JSON.stringify({ email: 'old@t.test', name: 'পুরনো', kind: 'student', hash: ch('OldPass1'), members: [], reqs: [], pays: [] }), '', now]);
+r = call({ a: 'login', email: 'old@t.test', hash: ch('OldPass1'), dev });
+check('খুব পুরনো (hash-only) অ্যাকাউন্ট লগইন করে v2 তে ওঠে', r.ok && accRow('old@t.test').pw?.v === 2 && !accRow('old@t.test').hash, accRow('old@t.test'));
+
+console.log('\n৪. অ্যাডমিন ২-ধাপ যাচাই');
+const T = props.ADMIN_TOKEN, S = props.ADMIN_TOTP_SECRET;
+check('শুধু টোকেন (কোড ছাড়া) দিয়ে adm_login হয় না', call({ a: 'adm_login', k: T }).ok === false);
+check('শুধু টোকেন দিয়ে সরাসরি adm_list হয় না', (r = call({ a: 'adm_list', k: T })).ok === false && r.admout, r);
+r = call({ a: 'adm_login', k: T, otp: totp(S) });
+check('টোকেন + সঠিক কোডে অ্যাডমিন সেশন পাওয়া যায়', r.ok && /^[0-9a-f]{64}$/.test(r.as) && r.mfa === true, r);
+const AS = r.as;
+check('সেশন চাবি দিয়ে adm_list চলে, তাতে pw/ses নেই', (r = call({ a: 'adm_list', as: AS })).ok && r.acc.every(a => !a.pw && !a.ses), r);
+check('একই কোড দ্বিতীয়বার চলে না (replay)', call({ a: 'adm_login', k: T, otp: totp(S) }).ok === false);
+check('ভুল টোকেন + সঠিক কোড চলে না', call({ a: 'adm_login', k: T + 'x', otp: totp(S, now + 30000) }).ok === false);
+check('বানানো সেশন চাবি চলে না', call({ a: 'adm_list', as: 'f'.repeat(64) }).admout === true);
+r = call({ a: 'adm_cfg', as: AS, pay: { bkash: '01700-000000<script>', nagad: '', wa: '' } });
+check('adm_cfg চলে এবং নম্বর থেকে বাজে অক্ষর বাদ যায়', r.ok && r.pay.bkash === '01700000000', r);
+call({ a: 'adm_logout', as: AS });
+check('লগআউটের পর সেশন চাবি বাতিল', call({ a: 'adm_list', as: AS }).ok === false);
+now += 60000;
+const AS2 = call({ a: 'adm_login', k: T, otp: totp(S) }).as;
+now += 6 * 3600 * 1000 + 1000;
+check('৬ ঘণ্টা পরে সেশন নিজে থেকে বাতিল', call({ a: 'adm_list', as: AS2 }).ok === false);
+for (let i = 0; i < 10; i++) call({ a: 'adm_login', k: 'bad-token-xxxxxxxx', otp: '000000' });
+now += 30000;
+check('১০ বার ভুলের পর সঠিক তথ্যেও ১৫ মিনিট লক', call({ a: 'adm_login', k: T, otp: totp(S) }).ok === false);
+now += 16 * 60000;
+check('লক শেষে আবার ঢোকা যায়', call({ a: 'adm_login', k: T, otp: totp(S) }).ok === true);
+check('admin log শিটে লগইন/ব্যর্থতা লেখা থাকে', sheets.log.rows.some(x => x[1] === 'admin_login') && sheets.log.rows.some(x => x[1] === 'admin_login_fail'));
+
+console.log('\n৫. পুরনো নিয়ম (২-ধাপ চালুর আগে)');
+G = fresh(); props.ADMIN_TOKEN = 'legacy-token-123456';
+check('TOTP না থাকলে টোকেন দিয়ে adm_list চলে (কিছু ভাঙে না)', call({ a: 'adm_list', k: 'legacy-token-123456' }).ok === true);
+r = call({ a: 'adm_login', k: 'legacy-token-123456' });
+check('TOTP না থাকলে adm_login শুধু টোকেনে সেশন দেয় (mfa=false)', r.ok && r.mfa === false, r);
+check('ভুল টোকেন বাতিল', call({ a: 'adm_list', k: 'legacy-token-12345X' }).ok === false);
+
+console.log('\n৬. পেমেন্ট অনুরোধ ও error');
+G = fresh(); G.setupSecurity();
+r = call({ a: 'signup', email: 'p@t.test', hash: ch('Secret123'), name: 'প', kind: 'student', dev });
+r = call({ a: 'pay', email: 'p@t.test', tok: r.tok, dev, plan: 'student', period: 'month', price: -5e9, trx: ' ab12-cd34<x> ', method: 'bkash', from: '01712345678', bands: ['c910'] });
+const req = r.acc && r.acc.reqs[0];
+check('TrxID বড় হাতের অক্ষর-সংখ্যায় পরিষ্কার, দাম সীমার মধ্যে', req && req.trx === 'AB12CD34X' && req.price === 0 && req.status === 'pending', req);
+props.PASSWORD_PEPPER = '';
+r = call({ a: 'login', email: 'p@t.test', hash: ch('Secret123'), dev });
+check('ভেতরের ভুলে গ্রাহক শুধু সাধারণ বার্তা + কোড পায়', r.ok === false && /কোড [0-9a-f]{8}/.test(r.err) && !/PEPPER|stack|Error/.test(r.err), r);
+check('বিস্তারিত শুধু সার্ভার log এ', logs.some(l => /PASSWORD_PEPPER/.test(l)));
+check('অনেক বড় অনুরোধ বাতিল', JSON.parse(G.doPost({ postData: { contents: 'x'.repeat(300001) } }).text).ok === false);
+
+console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
+process.exit(fail ? 1 : 0);

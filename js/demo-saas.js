@@ -169,7 +169,7 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
     if(r.tok){var t0=get(),a0=t0.acc[a.email];if(a0){a0.tok=r.tok;a0.hash='';put(t0);}}
     var y=get();if(y.dirty&&y.dirty[a.email])Object.keys(dirty).forEach(function(pid){Object.keys(dirty[pid]).forEach(function(f){var c=y.dirty[a.email][pid]&&y.dirty[a.email][pid][f];if(c&&c.w===dirty[pid][f].w)delete y.dirty[a.email][pid][f];});});
     put(y);applyServer(r.acc,r.prog);
-   }else if(r.devout||r.devfull||r.sesout||r.err==='পাসওয়ার্ড ভুল'||r.err==='এই ইমেইলে অ্যাকাউন্ট নেই'){var z=get();z.ses=null;put(z);r.loggedOut=true;}
+   }else if(r.devout||r.devfull||r.sesout||r.badcred||r.err==='পাসওয়ার্ড ভুল'||r.err==='এই ইমেইলে অ্যাকাউন্ট নেই'){var z=get();z.ses=null;put(z);r.loggedOut=true;}
    return r;
   });
  }
@@ -245,8 +245,8 @@ SL.api=function(b){return api(b);};
  /* পেইড অধ্যায়ের চাবি সার্ভারের কাছে চাই (এনক্রিপ্ট করা পেজ খোলার জন্য) */
  SL.unlockKey=function(file){
   var a=acc(),body={a:'ck',file:file,dev:dev()};
-  if(CLOUD&&isAdmin()){var t='';try{t=localStorage.getItem('sl_admin_token')||'';}catch(e){}if(t)body.k=t;}
-  if(!body.k){
+  if(CLOUD&&isAdmin()){var t='',as=null;try{as=JSON.parse(localStorage.getItem('sl_admin_ses')||'null');t=localStorage.getItem('sl_admin_token')||'';}catch(e){}if(as&&as.exp>Date.now()&&as.as)body.as=String(as.as);else if(t)body.k=t;}
+  if(!body.k&&!body.as){
    if(!a||!(a.tok||a.hash))return Promise.resolve({ok:false,why:'noacc',err:'এই অধ্যায় দেখতে আগে লগইন করো।'});
    body=Object.assign(body,{email:a.email},cred(a));
   }
