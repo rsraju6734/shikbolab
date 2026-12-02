@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mW6pp7CuOpYZEy2JRzzXUME9UP8tB+KP0js3d0/anJU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অর্থনৈতিক রসায়ন - ShikboLab</title>
+<meta name="description" content="⚗️ একাদশ-দ্বাদশ শ্রেণি রসায়ন ২য় পত্র অধ্যায় ৫ (অর্থনৈতিক রসায়ন) — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}td.no{background:#fdeceb}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}.chip.sel{border-color:var(--navy);background:#eaf2f8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.ord{padding-left:22px}.ord li{background:#eaf7f5;border-radius:8px;padding:5px 10px;margin:4px 0}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#chemistry">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚗️ রসায়ন ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৫</div>
+  <h1 class="title">🏭 অর্থনৈতিক রসায়ন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> রাসায়নিক শিল্প স্থাপনের বিবেচ্য বিষয়, প্রাকৃতিক গ্যাস ও তা থেকে তৈরি জ্বালানি গ্যাস, হেবার পদ্ধতিতে অ্যামোনিয়া ও ইউরিয়া সার, মারুত চুল্লিতে লোহা নিষ্কাশন, কাচ, সিমেন্ট ও সিরামিক শিল্প, চামড়া ট্যানিং, কাগজ শিল্প, পুনঃচক্রায়ন আর সবুজ রসায়ন (অ্যাটম ইকোনমি)।</div>
+
+    <h3>১. রাসায়নিক শিল্প ও প্রাকৃতিক গ্যাস ⭐⭐</h3>
+    <ul>
+      <li><b>শিল্প স্থাপনের বিবেচ্য:</b> কাঁচামালের প্রাপ্যতা, শক্তি (গ্যাস, বিদ্যুৎ), পানি, পরিবহন (নদী, রেল, সড়ক, বন্দর), বাজার, দক্ষ শ্রমিক, পরিবেশগত প্রভাব ও বর্জ্য ব্যবস্থাপনা।</li>
+      <li><b>বাংলাদেশের প্রাকৃতিক গ্যাস:</b> প্রধানত মিথেন (সাধারণত ৯৫%-এর বেশি), সঙ্গে সামান্য ইথেন, প্রোপেন, N₂ ও CO₂; সালফার প্রায় নেই। ব্যবহার: বিদ্যুৎ উৎপাদন, সার কারখানা (কাঁচামাল ও জ্বালানি), শিল্প, গৃহস্থালি, CNG।</li>
+      <li><b>জ্বালানি গ্যাস:</b> সংশ্লেষণ গ্যাস CH₄ + H₂O → CO + 3H₂ (Ni, ~৯০০°C); প্রোডিউসার গ্যাস: লোহিত তপ্ত কোকের ওপর বাতাস (CO + N₂); পানি গ্যাস: C + H₂O → CO + H₂। ফিশার-ট্রপশ পদ্ধতিতে CO ও H₂ থেকে তরল হাইড্রোকার্বন জ্বালানি। LPG: প্রোপেন ও বিউটেনের তরলীকৃত মিশ্রণ (গন্ধের জন্য মারক্যাপটান মেশানো হয়)।</li>
+    </ul>
+
+    <h3>২. অ্যামোনিয়া ও ইউরিয়া সার ⭐⭐⭐</h3>
+    <ul>
+      <li><b>হেবার-বস পদ্ধতি:</b> N₂ + 3H₂ ⇌ 2NH₃, ΔH = −৯২ kJ। লা শাতেলিয়ের নীতি অনুযায়ী নিম্ন তাপমাত্রা ও উচ্চ চাপে সাম্যাবস্থায় NH₃ বেশি; কিন্তু নিম্ন তাপমাত্রায় বিক্রিয়া খুব ধীর। তাই আপসমূলক শর্ত: ~৪৫০°C, ২০০ atm, লোহা অনুঘটক (K₂O ও Al₂O₃ উদ্দীপক); প্রতি পাসে ~১৫% রূপান্তর, অবিক্রিত গ্যাস পুনরায় পাঠানো হয়। H₂ আসে প্রাকৃতিক গ্যাস থেকে, N₂ বাতাস থেকে।</li>
+      <li><b>ইউরিয়া:</b> 2NH₃ + CO₂ → NH₂COONH₄ (অ্যামোনিয়াম কার্বামেট), তারপর NH₂COONH₄ → CO(NH₂)₂ + H₂O। ইউরিয়ায় নাইট্রোজেন ৪৬.৭%, যা প্রচলিত কঠিন সারের মধ্যে সবচেয়ে বেশি।</li>
+    </ul>
+
+    <h3>৩. ধাতু নিষ্কাশন: মারুত চুল্লি ⭐⭐</h3>
+    <ul>
+      <li>কাঁচামাল: হেমাটাইট (Fe₂O₃), কোক, চুনাপাথর; নিচ দিয়ে গরম বাতাস। কোক পুড়ে CO₂, তারপর C + CO₂ → 2CO (বিজারক)। Fe₂O₃ + 3CO → 2Fe + 3CO₂। CaCO₃ → CaO + CO₂, আর CaO + SiO₂ → CaSiO₃ (ধাতুমল, স্ল্যাগ), যা গলিত লোহার ওপর ভাসে। প্রাপ্ত লোহা পিগ আয়রন (~৪% C)।</li>
+    </ul>
+
+    <h3>৪. কাচ, সিমেন্ট ও সিরামিক ⭐⭐⭐</h3>
+    <ul>
+      <li><b>কাচ:</b> অনিয়তাকার (অকেলাসিত) অতিশীতল তরল। সাধারণ (সোডা) কাচ: বালি (SiO₂) + সোডা অ্যাশ (Na₂CO₃) + চুনাপাথর (CaCO₃) ~১৪০০°C-এ গলিয়ে। শক্ত কাচে K₂CO₃, ফ্লিন্ট (অপটিক্যাল) কাচে PbO, পাইরেক্সে B₂O₃ (বোরোসিলিকেট, তাপে কম প্রসারিত), ক্রুকস কাচে CeO₂ (UV শোষণ), দুধ-সাদা কাচে CaF₂। ধীরে ঠান্ডা করা (অ্যানিলিং) ভেতরের পীড়ন দূর করে। রং: CoO নীল, Cr₂O₃ সবুজ, MnO₂ বেগুনি, Cu₂O বা সোনা লাল, CdS হলুদ।</li>
+      <li><b>পোর্টল্যান্ড সিমেন্ট:</b> চুনাপাথর ও কাদামাটি ঘূর্ণায়মান চুল্লিতে ~১৪৫০°C-এ পুড়িয়ে ক্লিংকার (C₃S, C₂S, C₃A, C₄AF), তারপর ২–৫% জিপসাম মিশিয়ে গুঁড়া। জিপসাম জমাট বাঁধার সময় নিয়ন্ত্রণ করে (না দিলে মুহূর্তে জমে যায়)। পানি দিলে হাইড্রেশন বিক্রিয়ায় শক্ত হয়।</li>
+      <li><b>সিরামিক:</b> কাদামাটি (কেওলিন), ফেল্ডস্পার ও কোয়ার্টজ পুড়িয়ে তৈরি। মাটির পাত্র (কম তাপে, সছিদ্র), স্টোনওয়্যার, চীনামাটি বা পোর্সেলিন (উচ্চ তাপে কাচের মতো হয়ে যায়, অছিদ্র ও স্বচ্ছাভ)।</li>
+    </ul>
+
+    <h3>৫. চামড়া, কাগজ, পুনঃচক্রায়ন ও সবুজ রসায়ন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>চামড়া ট্যানিং:</b> কাঁচা চামড়ার কোলাজেন প্রোটিনকে স্থায়ী, পচনরোধী চামড়ায় রূপান্তর। ধাপ: লবণ দিয়ে সংরক্ষণ (কিউরিং) → ভেজানো → চুন ও Na₂S দিয়ে লোম ছাড়ানো (লাইমিং) → চুন অপসারণ ও বেটিং → H₂SO₄ ও লবণে পিকলিং → ক্রোমিয়াম(III) সালফেটে ট্যানিং (ক্রোম ট্যানিং) বা ট্যানিন দিয়ে (ভেজিটেবল ট্যানিং) → প্রশমন, রং, তেল দেওয়া ও ফিনিশিং। বর্জ্যে ক্রোমিয়াম ও সালফাইড থাকে, তাই ETP বাধ্যতামূলক।</li>
+      <li><b>কাগজ:</b> কাঠ, বাঁশ বা আখের ছোবড়া থেকে সেলুলোজ তন্তু; ক্রাফট পদ্ধতিতে NaOH ও Na₂S দিয়ে ফুটিয়ে লিগনিন দূর করা হয় (মণ্ড), তারপর ব্লিচিং, পরিশোধন, পাতলা স্তরে বিছিয়ে শুকানো।</li>
+      <li><b>পুনঃচক্রায়ন:</b> খনিজ থেকে নতুন ধাতু তৈরির চেয়ে পুরনো ধাতু গলানোয় শক্তি অনেক কম লাগে (অ্যালুমিনিয়ামে প্রায় ৯৫% সাশ্রয়), খনন ও বর্জ্য কমে।</li>
+      <li><b>সবুজ রসায়ন:</b> অ্যাটম ইকোনমি = (কাঙ্ক্ষিত উৎপাদের মোলার ভর ÷ সব বিক্রিয়কের মোট মোলার ভর) × ১০০। যুত বিক্রিয়ায় ১০০%; প্রতিস্থাপন ও বিয়োজনে কম। বর্জ্য কম, নিরাপদ দ্রাবক, নবায়নযোগ্য কাঁচামাল, শক্তি সাশ্রয় এর মূলনীতি।</li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: হেবার পদ্ধতির শর্ত <b>"৪৫০–২০০–লোহা"</b> (°C, atm, অনুঘটক)। সিমেন্টে জিপসাম <b>"ব্রেক"</b>: না দিলে মুহূর্তে জমে যায়। পাইরেক্সে <b>B</b> (বোরন) তাপের ধাক্কা সামলায়।</div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির রসায়ন ২য় পত্রের ৫ম অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। শিল্পের তাপমাত্রা, চাপ, শতাংশ ও শক্তি-সাশ্রয়ের মানগুলো প্রচলিত আনুমানিক মান; কারখানাভেদে ভিন্ন হয়। পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🗺️ ল্যাব ১: কারখানা কোথায় বসাবে?</h2>
+    <p>একটি শিল্প বেছে নাও, তারপর মানচিত্রের চারটি জায়গার মধ্যে সবচেয়ে উপযুক্তটিতে চাপ দাও।</p>
+    <div class="pr" id="m1"></div>
+    <canvas class="cv" id="c1" width="540" height="300"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🔥 ল্যাব ২: প্রাকৃতিক গ্যাস: গঠন, দহন ও ব্যবহার</h2>
+    <div class="ctl2"><label>ব্যবহৃত গ্যাস: <span id="v2v"></span> m³ (STP)<br><input type="range" id="v2" min="1" max="1000" value="100"></label></div>
+    <div class="pr" id="u2"></div>
+    <canvas class="cv" id="c2" width="540" height="260"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>⛽ ল্যাব ৩: জ্বালানি গ্যাস তৈরি</h2>
+    <div class="pr" id="m3"></div>
+    <div class="ctl2"><label>চুল্লির তাপমাত্রা: <span id="t3v"></span>°C<br><input type="range" id="t3" min="300" max="1500" step="50" value="900"></label><label><input type="checkbox" id="k3" checked> অনুঘটক</label></div>
+    <canvas class="cv" id="c3" width="540" height="260"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>⚗️ ল্যাব ৪: হেবার পদ্ধতিতে অ্যামোনিয়া</h2>
+    <div class="ctl2"><label>তাপমাত্রা: <span id="t4v"></span>°C<br><input type="range" id="t4" min="200" max="600" step="10" value="450"></label><label>চাপ: <span id="p4v"></span> atm<br><input type="range" id="p4" min="10" max="1000" step="10" value="200"></label><label><input type="checkbox" id="k4" checked> লোহা অনুঘটক</label><label><input type="checkbox" id="r4" checked> অবিক্রিত গ্যাস পুনঃপ্রেরণ</label></div>
+    <canvas class="cv" id="c4" width="540" height="280"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🌾 ল্যাব ৫: ইউরিয়া উৎপাদন ও সারের নাইট্রোজেন</h2>
+    <div class="ctl2"><label>উৎপাদন লক্ষ্য: <span id="u5v"></span> টন ইউরিয়া/দিন<br><input type="range" id="u5" min="100" max="3000" step="50" value="1700"></label><label>রূপান্তর দক্ষতা: <span id="e5v"></span>%<br><input type="range" id="e5" min="50" max="100" value="95"></label></div>
+    <canvas class="cv" id="c5" width="540" height="240"></canvas>
+    <div class="pcard" id="o5"></div>
+    <h3>জমিতে ২৩ kg নাইট্রোজেন দিতে কতটা সার লাগবে?</h3>
+    <div class="pr" id="f5"></div>
+    <div class="pcard" id="o5b"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🏗️ ল্যাব ৬: মারুত চুল্লিতে লোহা নিষ্কাশন</h2>
+    <div class="ctl2"><label>হেমাটাইট (Fe₂O₃): <span id="o6v"></span> টন<br><input type="range" id="o6r" min="100" max="1000" step="10" value="500"></label><label>চুনাপাথর: <span id="l6v"></span> টন<br><input type="range" id="l6" min="0" max="200" step="5" value="100"></label><label>বালি অপদ্রব্য (SiO₂): <span id="s6v"></span>%<br><input type="range" id="s6" min="2" max="15" value="8"></label></div>
+    <canvas class="cv" id="c6" width="540" height="320"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🪟 ল্যাব ৭: কাচ তৈরি ও অ্যানিলিং</h2>
+    <p>কাঁচামাল বেছে মিশ্রণ বানাও, গলাও, তারপর ঠান্ডা করার গতি ঠিক করো।</p>
+    <div class="pr" id="r7"></div>
+    <div class="ctl2"><label>ঠান্ডা করার গতি: <span id="a7v"></span><br><input type="range" id="a7" min="1" max="10" value="3"></label><button class="btn" id="b7">🔥 গলাও ও ছাঁচে ঢালো</button></div>
+    <canvas class="cv" id="c7" width="540" height="260"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🌈 ল্যাব ৮: রঙিন কাচ</h2>
+    <div class="ctl2"><label>রঞ্জক অক্সাইড:<br><select id="s8"></select></label><label>পরিমাণ: <span id="q8v"></span>%<br><input type="range" id="q8" min="0" max="3" step="0.1" value="0.5"></label></div>
+    <canvas class="cv" id="c8" width="540" height="220"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🧱 ল্যাব ৯: সিমেন্ট: ঘূর্ণায়মান চুল্লি ও জমাট বাঁধা</h2>
+    <canvas class="cv" id="c9" width="540" height="200"></canvas>
+    <div class="pcard" id="o9"></div>
+    <div class="ctl2"><label>জিপসাম: <span id="g9v"></span>%<br><input type="range" id="g9" min="0" max="8" step="0.5" value="3"></label><label>পানি-সিমেন্ট অনুপাত: <span id="w9v"></span><br><input type="range" id="w9" min="0.3" max="0.8" step="0.05" value="0.45"></label></div>
+    <canvas class="cv" id="d9" width="540" height="200"></canvas>
+    <div class="pcard" id="o9b"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🏺 ল্যাব ১০: সিরামিক: মাটি ও পোড়ানোর তাপমাত্রা</h2>
+    <div class="ctl2"><label>কেওলিন: <span id="k10v"></span>%<br><input type="range" id="k10" min="20" max="80" value="50"></label><label>ফেল্ডস্পার: <span id="f10v"></span>%<br><input type="range" id="f10" min="0" max="40" value="25"></label><label>পোড়ানোর তাপমাত্রা: <span id="t10v"></span>°C<br><input type="range" id="t10" min="700" max="1450" step="25" value="1000"></label><label><input type="checkbox" id="g10"> গ্লেজ</label></div>
+    <canvas class="cv" id="c10" width="540" height="240"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>👞 ল্যাব ১১: চামড়া ট্যানিং প্রক্রিয়া</h2>
+    <p>কাঁচা চামড়াকে চামড়ায় রূপান্তরের ধাপগুলো সঠিক ক্রমে সাজাও।</p>
+    <div class="pr" id="s11"></div>
+    <canvas class="cv" id="c11" width="540" height="200"></canvas>
+    <div class="pcard" id="o11"></div>
+    <h3>বর্জ্য পানিতে ক্রোমিয়াম</h3>
+    <div class="ctl2"><label>ETP-এর দক্ষতা: <span id="e11v"></span>%<br><input type="range" id="e11" min="0" max="99.99" step="0.01" value="0"></label></div>
+    <div class="pcard" id="o11b"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>📄 ল্যাব ১২: কাগজ তৈরি</h2>
+    <div class="ctl2"><label>কাঁচামাল:<br><select id="s12"><option value="b">বাঁশ</option><option value="w">কাঠ (গেওয়া/পাইন)</option><option value="g">আখের ছোবড়া (ব্যাগাস)</option><option value="r">পুরনো কাগজ (পুনঃচক্রায়ন)</option></select></label></div>
+    <div class="pr" id="p12"></div>
+    <canvas class="cv" id="c12" width="540" height="220"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>♻️ ল্যাব ১৩: পুনঃচক্রায়ন</h2>
+    <p>বর্জ্যটি সঠিক বিনে ফেলো। তারপর পুনঃচক্রায়নে শক্তি কত বাঁচে দেখো।</p>
+    <div class="pcard" id="q13" style="font-size:20px;font-weight:700;text-align:center"></div>
+    <div class="pr" id="b13"></div>
+    <div class="fb" id="f13"></div>
+    <canvas class="cv" id="c13" width="540" height="230"></canvas>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🌿 ল্যাব ১৪: সবুজ রসায়ন: অ্যাটম ইকোনমি</h2>
+    <div class="ctl2"><label>শিল্প বিক্রিয়া:<br><select id="s14"></select></label><label>শতকরা উৎপাদন: <span id="y14v"></span>%<br><input type="range" id="y14" min="10" max="100" value="90"></label></div>
+    <canvas class="cv" id="c14" width="540" height="230"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; অর্থনৈতিক রসায়ন (রসায়ন ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৫)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function sci(v,d){if(v===0)return '০';if(!isFinite(v))return '∞';var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);if(+Math.abs(m).toFixed(d)>=10){m/=10;e++;}if(e>=-2&&e<=4)return fx(+v.toPrecision(d+1),Math.max(0,d-e));return fx(m,d)+'×10'+sup(e);}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a){var v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+t+'</option>';}).join('');}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif",RL=0.0821,R=8.314;
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+function axes(x,o){x.fillStyle='#fff';x.fillRect(0,0,o.W,o.H);x.strokeStyle='#e3e9ef';x.lineWidth=1;x.fillStyle='#5b6770';x.font='11px '+FONT;
+  o.xt.forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();x.fillText(o.xf?o.xf(v):fx(v,v%1?1:0),X-8,o.B+14);});
+  o.yt.forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();x.fillText(o.yf?o.yf(v):fx(v,v%1?1:0),2,Y+4);});
+  x.fillStyle='#1f3a5f';x.font='12px '+FONT;if(o.xl)x.fillText(o.xl,o.R-x.measureText(o.xl).width,o.H-4);if(o.yl)x.fillText(o.yl,o.L+4,o.T-6);}
+function plot(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=200;i++){var v=a+(b-a)*i/200,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-5,Math.min(o.B+5,o.Y(y)));if(st)x.lineTo(X,Y);else{x.moveTo(X,Y);st=true;}}x.stroke();x.setLineDash([]);}
+
+
+/* ---------- সাধারণ সরঞ্জাম ---------- */
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function pick(btns,el){btns.forEach(function(b){b.classList.toggle('on',b===el);});}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function tabs(id,items,cb,sel){$(id).innerHTML=items.map(function(t,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+t+'</button>';}).join('');$(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;pick([].slice.call($(id).children),b);cb(+b.dataset.i);};}
+function orderGame(boxId,steps,onStep,onDone){var order=shuffle(steps.map(function(s,i){return i;})),next=0;
+  function render(){$(boxId).innerHTML=order.map(function(i){var done=i<next;return '<button class="btn'+(done?'':' alt')+'" data-i="'+i+'"'+(done?' disabled':'')+'>'+(done?bn(i+1)+'. ':'')+steps[i][0]+'</button>';}).join('')+'<button class="btn alt" data-r="1">↺ আবার</button>';}
+  $(boxId).onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.r){next=0;order=shuffle(order);render();onStep(-1);return;}var i=+b.dataset.i;if(i===next){next++;onStep(i,true);render();if(next===steps.length)onDone();}else onStep(i,false,next);};render();return {next:function(){return next;}};}
+
+/* ---------- ল্যাব ১: শিল্প স্থাপন ---------- */
+(function(){
+  var IND=[{n:'ইউরিয়া সার কারখানা',need:{gas:3,river:2,rail:1,city:0,clear:2}},{n:'সিমেন্ট কারখানা',need:{port:3,river:2,city:1,clear:2,lime:2}},{n:'কাগজ কল',need:{forest:3,river:3,clear:1}},{n:'চামড়া শিল্প পার্ক',need:{city:1,river:1,clear:3,etp:3}}],
+   L=[{n:'ক',x:110,y:90,p:{gas:1,river:1,rail:1,clear:1},d:'গ্যাসক্ষেত্রের কাছে, নদীর পাশে, রেললাইন আছে, জনবসতি দূরে'},{n:'খ',x:400,y:80,p:{city:1,clear:0,river:1},d:'বড় শহরের মাঝখানে, ঘনবসতি'},{n:'গ',x:150,y:230,p:{forest:1,river:1,clear:1},d:'বাঁশবন ও পাহাড়ি নদীর কাছে, জনবসতি কম'},{n:'ঘ',x:420,y:230,p:{port:1,river:1,lime:1,clear:1,etp:1,city:0.5},d:'সমুদ্রবন্দরের কাছে, আমদানিকৃত ক্লিংকার/চুনাপাথর সহজলভ্য, নির্ধারিত শিল্প এলাকা ও কেন্দ্রীয় ETP'}],ii=0,ch=null,done={};
+  tabs('m1',IND.map(function(i){return i.n;}),function(i){ii=i;ch=null;$('o1').textContent='এখন মানচিত্রে জায়গা বেছে নাও।';});
+  function score(ind,loc){var s=0;for(var k in ind.need)s+=ind.need[k]*(loc.p[k]||0);if(ind.n.indexOf('চামড়া')>=0&&loc.n==='খ')s-=5;return s;}
+  var cv=$('c1'),x=cv.getContext('2d');
+  cv.onclick=function(e){var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height;L.forEach(function(l){if(Math.hypot(mx-l.x,my-l.y)<40){ch=l;var ind=IND[ii],sc=L.map(function(q){return score(ind,q);}),best=L[sc.indexOf(Math.max.apply(null,sc))],ok=l===best;if(ok)done[ii]=1;
+    $('o1').innerHTML=(ok?'✅ <b>উপযুক্ত জায়গা!</b> ':'❌ <b>এর চেয়ে ভালো জায়গা আছে ('+best.n+')।</b> ')+'জায়গা '+l.n+': '+l.d+'।<br>'+({0:'ইউরিয়া কারখানায় প্রাকৃতিক গ্যাস কাঁচামাল ও জ্বালানি দুটোই; প্রচুর পানি লাগে; সার পরিবহনে রেল/নদী সুবিধা।',1:'সিমেন্টে ভারী কাঁচামাল (চুনাপাথর, ক্লিংকার) আমদানি হয়, তাই বন্দরের কাছে পরিবহন খরচ কম।',2:'কাগজ কলে প্রচুর বাঁশ বা কাঠ আর প্রচুর পানি লাগে (যেমন কর্ণফুলী পেপার মিল বাঁশ ব্যবহার করে)।',3:'ট্যানারির বর্জ্যে ক্রোমিয়াম ও সালফাইড থাকে, তাই জনবসতি থেকে দূরে কেন্দ্রীয় ETP-সহ শিল্প এলাকায় বসাতে হয় (হাজারীবাগ থেকে সাভারে স্থানান্তরের কারণ)।'})[ii]+(Object.keys(done).length===4?'<br>🎉 চারটি শিল্পই সঠিক জায়গায় বসিয়েছ!':'');}});};
+  loop(cv,function(){bg(x,cv);x.fillStyle='rgba(34,197,94,.08)';x.fillRect(0,0,540,300);x.strokeStyle='rgba(96,165,250,.6)';x.lineWidth=6;x.beginPath();x.moveTo(0,150);x.bezierCurveTo(150,120,300,190,540,150);x.stroke();T(x,'নদী',500,140,'#93c5fd',11);x.strokeStyle='rgba(203,213,225,.5)';x.lineWidth=2;x.setLineDash([8,6]);x.beginPath();x.moveTo(0,60);x.lineTo(540,110);x.stroke();x.setLineDash([]);T(x,'রেললাইন',20,52,DIM,10);
+   x.fillStyle='rgba(30,64,175,.35)';x.fillRect(470,190,70,110);T(x,'সমুদ্র',505,290,'#93c5fd',11,'center');x.fillStyle='#f59e0b';x.beginPath();x.arc(60,70,10,0,7);x.fill();T(x,'গ্যাসক্ষেত্র',60,52,'#fcd34d',10,'center');for(var i=0;i<12;i++){x.fillStyle='#16a34a';x.beginPath();x.arc(60+(i%4)*22,250+Math.floor(i/4)*14,7,0,7);x.fill();}T(x,'বাঁশবন',90,296,'#86efac',10,'center');
+   for(var b=0;b<10;b++){x.fillStyle='#64748b';x.fillRect(370+(b%5)*14,60+Math.floor(b/5)*16,10,12);}
+   L.forEach(function(l){x.fillStyle=ch===l?'rgba(253,224,71,.35)':'rgba(255,255,255,.08)';x.strokeStyle=ch===l?AMB:'#94a3b8';x.lineWidth=2;x.beginPath();x.arc(l.x,l.y,26,0,7);x.fill();x.stroke();T(x,l.n,l.x,l.y+7,'#fff',20,'center','700');});T(x,'শিল্প: '+IND[ii].n,270,20,AMB,14,'center','700');});
+  $('o1').textContent='শিল্প বেছে নিয়ে মানচিত্রে জায়গায় চাপ দাও।';
+})();
+
+/* ---------- ল্যাব ২: প্রাকৃতিক গ্যাস ---------- */
+(function(){
+  var U=[['বিদ্যুৎ উৎপাদন','CH₄ + 2O₂ → CO₂ + 2H₂O + তাপ (টারবাইন ঘোরায়)'],['সার কারখানা','CH₄ + H₂O → CO + 3H₂ → H₂ থেকে হেবার পদ্ধতিতে NH₃ → ইউরিয়া'],['গৃহস্থালি জ্বালানি','রান্নার চুলায় দহন; গন্ধহীন গ্যাসে লিক ধরতে গন্ধযুক্ত মারক্যাপটান মেশানো হয়'],['CNG যানবাহন','২০০ বারের বেশি চাপে সংকুচিত গ্যাস; পেট্রোলের চেয়ে কম দূষণ'],['শিল্প কাঁচামাল','মিথানল (CO + 2H₂ → CH₃OH), হাইড্রোজেন, কার্বন ব্ল্যাক ইত্যাদি']],ui=0;
+  tabs('u2',U.map(function(u){return u[0];}),function(i){ui=i;info();});
+  function info(){var V=+$('v2').value,n=V*1000/22.4,E=n*890/1000,co2=n*44/1000,o2=n*2*22.4/1000;$('v2v').textContent=bn(V);
+    $('o2').innerHTML='<b>'+U[ui][0]+':</b> '+U[ui][1]+'<br>'+bn(V)+' m³ মিথেন = '+fx(n,0)+' মোল → দহনে তাপ ≈ <b>'+fx(E,0)+' MJ</b> (৮৯০ kJ/mol), লাগে '+fx(o2,1)+' m³ O₂, তৈরি হয় <b>'+fx(co2,1)+' kg CO₂</b>।<br>💡 বাংলাদেশের গ্যাস প্রায় বিশুদ্ধ মিথেন আর সালফারমুক্ত ("মিষ্টি গ্যাস"), তাই পোড়ালে SO₂ প্রায় হয় না; তবু CO₂ গ্রিনহাউস গ্যাস।';}
+  $('v2').oninput=info;var cv=$('c2'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var comp=[['CH₄',96,'#60a5fa'],['C₂H₆',2,'#34d399'],['C₃H₈ ও অন্যান্য',1,'#fbbf24'],['N₂ + CO₂',1,'#9ca3af']],a=-Math.PI/2;comp.forEach(function(c){var b=a+c[1]/100*Math.PI*2;x.fillStyle=c[2];x.beginPath();x.moveTo(120,130);x.arc(120,130,90,a,b);x.closePath();x.fill();a=b;});
+   comp.forEach(function(c,i){x.fillStyle=c[2];x.fillRect(230,60+i*24,14,14);T(x,c[0]+' ~'+bn(c[1])+'%',252,72+i*24,INK,13);});T(x,'আনুমানিক গঠন (আয়তনে)',120,24,DIM,12,'center');
+   x.fillStyle='rgba(96,165,250,.7)';x.beginPath();x.moveTo(430,220);x.quadraticCurveTo(455,140-Math.sin(t*12)*8,480,220);x.fill();x.fillStyle='#374151';x.fillRect(420,220,70,12);T(x,'নীল শিখা: সম্পূর্ণ দহন',455,250,DIM,11,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৩: জ্বালানি গ্যাস ---------- */
+(function(){
+  var G=[{n:'সংশ্লেষণ গ্যাস',eq:'CH₄ + H₂O → CO + 3H₂',T:900,cat:'Ni',comp:[['CO',25],['H₂',75]],cv:12.6,u:'হেবারের H₂, মিথানল ও ফিশার-ট্রপশ জ্বালানির কাঁচামাল।'},{n:'পানি গ্যাস',eq:'C + H₂O → CO + H₂',T:1000,cat:null,comp:[['CO',45],['H₂',50],['অন্যান্য',5]],cv:11,u:'লোহিত তপ্ত কোকের ওপর বাষ্প; তাপহারী বিক্রিয়া, তাই কোক ঠান্ডা হয়ে যায়, পর্যায়ক্রমে বাতাস দিয়ে আবার গরম করতে হয়।'},
+   {n:'প্রোডিউসার গ্যাস',eq:'2C + O₂ + 3.76N₂ → 2CO + 3.76N₂',T:1100,cat:null,comp:[['CO',34],['N₂',64],['অন্যান্য',2]],cv:4.5,u:'অনেকটা N₂ থাকায় তাপ উৎপাদন কম, কিন্তু সস্তা; চুল্লি গরম করতে।'},{n:'ফিশার-ট্রপশ তরল জ্বালানি',eq:'nCO + (2n+1)H₂ → CₙH₂ₙ₊₂ + nH₂O',T:250,cat:'Co/Fe',comp:[['তরল হাইড্রোকার্বন',70],['মিথেন ও গ্যাস',20],['মোম',10]],cv:44,u:'কয়লা বা গ্যাস থেকে কৃত্রিম পেট্রোল-ডিজেল (MJ/kg)।'}],gi=0,COL=['#60a5fa','#34d399','#fbbf24','#9ca3af'];
+  tabs('m3',G.map(function(g){return g.n;}),function(i){gi=i;$('t3').value=G[i].T;info();});
+  function eff(){var g=G[gi],T=+$('t3').value,c=$('k3').checked;var k=1/(1+Math.exp(-(T-g.T+100)/60));if(g.cat&&!c)k*=0.15;if(gi===3&&T>350)k*=Math.max(0.1,1-(T-350)/300);return Math.max(0,Math.min(1,k));}
+  function info(){var g=G[gi],k=eff();$('t3v').textContent=bn($('t3').value);$('o3').innerHTML='<b>'+g.n+':</b> '+g.eq+' (আদর্শ ~'+bn(g.T)+'°C'+(g.cat?', অনুঘটক '+g.cat:'')+')<br>এই অবস্থায় রূপান্তর ≈ <b>'+fx(k*100,0)+'%</b> · দহন তাপ ≈ '+fx(g.cv,1)+(gi===3?' MJ/kg':' MJ/m³')+' (তুলনায় প্রাকৃতিক গ্যাস ~৩৭ MJ/m³)<br>💡 '+g.u+(g.cat&&!$('k3').checked?'<br>⚠️ অনুঘটক ছাড়া বিক্রিয়া খুব ধীর।':'')+(gi===3&&+$('t3').value>350?'<br>⚠️ বেশি তাপে তরলের বদলে প্রধানত মিথেন হয়।':'');}
+  ['t3','k3'].forEach(function(id){$(id).oninput=$(id).onchange=info;});var cv=$('c3'),x=cv.getContext('2d');
+  loop(cv,function(t){var g=G[gi],k=eff();bg(x,cv);x.fillStyle='#374151';x.fillRect(60,60,140,160);x.fillStyle='rgba(239,68,68,'+(0.2+0.6*(+$('t3').value/1500))+')';x.fillRect(70,70,120,140);T(x,bn($('t3').value)+'°C',130,145,'#fff',16,'center','700');T(x,'চুল্লি',130,236,DIM,12,'center');
+   for(var q=0;q<10;q++){var ph=(t*0.5+q/10)%1;x.fillStyle=COL[q%g.comp.length];x.globalAlpha=k;x.beginPath();x.arc(210+ph*130,90+q*12,5,0,7);x.fill();x.globalAlpha=1;}
+   var y=60;g.comp.forEach(function(c,i){var w=c[1]/100*160*k;x.fillStyle=COL[i];x.fillRect(360,y,w,20);T(x,c[0]+' '+bn(c[1])+'%',360+w+6,y+15,INK,12);y+=30;});T(x,'উৎপন্ন গ্যাসের গঠন',360,44,DIM,12);});
+  info();
+})();
+
+/* ---------- ল্যাব ৪: হেবার ---------- */
+(function(){
+  var TT=[200,300,400,500,600],PP=[10,50,100,200,300,1000],D=[[50.7,74.4,81.5,89.0,90.6,98.3],[14.7,39.4,52.0,66.7,71.0,92.6],[3.9,15.3,25.1,38.7,47.0,79.8],[1.2,5.6,10.6,18.3,26.4,57.5],[0.5,2.3,4.5,8.8,13.8,31.4]];
+  function eqY(T,P){var ti=Math.max(0,Math.min(3,Math.floor((T-200)/100))),ft=(T-TT[ti])/100,lp=Math.log10(P),pj=0;for(var j=0;j<5;j++)if(lp>=Math.log10(PP[j]))pj=j;pj=Math.min(4,pj);var fp=(lp-Math.log10(PP[pj]))/(Math.log10(PP[pj+1])-Math.log10(PP[pj]));fp=Math.max(0,Math.min(1,fp));
+   function at(i){return D[i][pj]+(D[i][pj+1]-D[i][pj])*fp;}return Math.max(0,at(ti)+(at(ti+1)-at(ti))*ft);}
+  function rate(T,cat){return Math.exp(-(cat?50000:160000)/8.314*(1/(T+273)-1/723))*(cat?1:1);}
+  function info(){var T=+$('t4').value,P=+$('p4').value,cat=$('k4').checked,rc=$('r4').checked,Y=eqY(T,P),r=rate(T,cat),frac=1-Math.exp(-r*0.5),pass=Y*frac,overall=rc?Math.min(98,pass>0.5?97:pass*5):pass;$('t4v').textContent=bn(T);$('p4v').textContent=bn(P);
+    var cost=P>400?'⚠️ এত উচ্চ চাপে যন্ত্র ও শক্তির খরচ খুব বেশি, নিরাপত্তা ঝুঁকিও।':'',slow=frac<0.2?'⚠️ এই তাপমাত্রায় বিক্রিয়া খুব ধীর: সাম্যাবস্থায় পৌঁছাতে অনেক সময় লাগে।':'';
+    $('o4').innerHTML='সাম্যাবস্থায় NH₃ = <b>'+fx(Y,1)+'%</b> · বিক্রিয়ার আপেক্ষিক বেগ = '+fx(r,2)+(cat?'':' (অনুঘটক ছাড়া)')+'<br>প্রতি পাসে প্রকৃত রূপান্তর ≈ <b>'+fx(pass,1)+'%</b>'+(rc?' · পুনঃপ্রেরণ করে মোট রূপান্তর প্রায় <b>'+fx(overall,0)+'%</b>':'')+'<br>'+(cost||slow||(T>=400&&T<=500&&P>=150&&P<=300&&cat?'✅ শিল্পের আপসমূলক শর্ত: যথেষ্ট দ্রুত, যুক্তিসঙ্গত উৎপাদন, সহনীয় খরচ।':''))+'<br>💡 সম্মুখ বিক্রিয়া তাপোৎপাদী (ΔH = −৯২ kJ) ও গ্যাসের মোল কমায় (৪ → ২): তাই তাপ কমালে ও চাপ বাড়ালে সাম্যাবস্থা ডানে সরে। কিন্তু কম তাপে বেগ খুব কম, অনুঘটক বেগ বাড়ায় তবে সাম্যাবস্থা বদলায় না।';}
+  ['t4','p4','k4','r4'].forEach(function(id){$(id).oninput=$(id).onchange=info;});var cv=$('c4'),x=cv.getContext('2d');
+  loop(cv,function(t){var Tc=+$('t4').value,P=+$('p4').value,Y=eqY(Tc,P);bg(x,cv);var gx=50,gy=20,gw=280,gh=220;x.strokeStyle='#3b4b63';x.strokeRect(gx,gy,gw,gh);T2(x,'সাম্যাবস্থায় NH₃ % বনাম তাপমাত্রা',gx+gw/2,14);
+   [10,50,200,1000].forEach(function(p,i){x.strokeStyle=['#64748b','#60a5fa','#f472b6','#34d399'][i];x.lineWidth=p===P?3:1.5;x.beginPath();for(var tt=200;tt<=600;tt+=10){var X=gx+(tt-200)/400*gw,Y2=gy+gh-eqY(tt,p)/100*gh;tt>200?x.lineTo(X,Y2):x.moveTo(X,Y2);}x.stroke();T(x,bn(p)+' atm',gx+gw+4,gy+gh-eqY(600,p)/100*gh+4-(i===0?8:0),['#64748b','#60a5fa','#f472b6','#34d399'][i],10);});
+   x.fillStyle='#fde047';x.beginPath();x.arc(gx+(Tc-200)/400*gw,gy+gh-Y/100*gh,6,0,7);x.fill();[200,300,400,500,600].forEach(function(tt){T(x,bn(tt),gx+(tt-200)/400*gw,gy+gh+14,DIM,10,'center');});
+   x.strokeStyle='#cbd5e1';x.strokeRect(420,40,90,180);x.fillStyle='rgba(148,163,184,.3)';x.fillRect(421,41,88,178);for(var q=0;q<18;q++){var nh=q/18<Y/100;x.fillStyle=nh?'#34d399':q%4===0?'#60a5fa':'#e5e7eb';x.beginPath();x.arc(430+(q*23+t*30*(q%3+1))%70,55+(q*37)%150,nh?5:3.5,0,7);x.fill();}T(x,'চুল্লি: সবুজ = NH₃',465,236,DIM,11,'center');});
+  function T2(x,s,X,Y){T(x,s,X,Y,DIM,11,'center');}
+  info();
+})();
+
+/* ---------- ল্যাব ৫: ইউরিয়া ---------- */
+(function(){
+  function info(){var U=+$('u5').value,e=+$('e5').value/100,nU=U/60,nh3=2*nU/e*17,co2=nU/e*44,h2o=nU*18,N=U*28/60;$('u5v').textContent=bn(U);$('e5v').textContent=bn(Math.round(e*100));
+    $('o5').innerHTML='2NH₃ + CO₂ → NH₂COONH₄ → CO(NH₂)₂ + H₂O<br>'+bn(U)+' টন ইউরিয়া/দিন পেতে লাগবে NH₃ ≈ <b>'+fx(nh3,0)+' টন</b>, CO₂ ≈ <b>'+fx(co2,0)+' টন</b> ('+bn(Math.round(e*100))+'% দক্ষতায়); উপজাত পানি '+fx(h2o,0)+' টন। ইউরিয়ায় নাইট্রোজেন: '+fx(N,0)+' টন (৪৬.৭%)।<br>💡 CO₂ আসে NH₃ তৈরির সময় সংশ্লেষণ গ্যাস থেকেই (CO + H₂O → CO₂ + H₂), তাই একই কারখানায় দুটো ধাপ যুক্ত থাকে।';}
+  ['u5','e5'].forEach(function(id){$(id).oninput=info;});var cv=$('c5'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var B=[['প্রাকৃতিক গ্যাস\n+ বাষ্প',30],['সংশ্লেষণ গ্যাস\nCO + H₂',125],['CO₂ আলাদা\n+ H₂',220],['হেবার চুল্লি\nNH₃',315],['ইউরিয়া চুল্লি\n+ CO₂',410]];B.forEach(function(b,i){x.fillStyle='rgba(96,165,250,.15)';x.strokeStyle='#60a5fa';x.fillRect(b[1],90,90,60);x.strokeRect(b[1],90,90,60);b[0].split('\n').forEach(function(l,k){T(x,l,b[1]+45,114+k*18,INK,11,'center','700');});if(i<B.length-1){x.strokeStyle='#fde047';x.beginPath();x.moveTo(b[1]+90,120);x.lineTo(b[1]+95,120);x.stroke();var ph=(t*0.5+i*0.2)%1;x.fillStyle='#fde047';x.beginPath();x.arc(b[1]+90+ph*5,120,3,0,7);x.fill();}});
+   x.strokeStyle='rgba(244,114,182,.7)';x.setLineDash([5,4]);x.beginPath();x.moveTo(265,150);x.quadraticCurveTo(360,220,455,150);x.stroke();x.setLineDash([]);T(x,'CO₂ পুনর্ব্যবহার',360,210,'#f9a8d4',11,'center');x.fillStyle='#f1f5f9';for(var g=0;g<16;g++)x.fillRect(470+(g%4)*12,170+Math.floor(g/4)*10,8,6);T(x,'ইউরিয়া দানা',500,228,DIM,11,'center');});
+  var FZ=[['ইউরিয়া CO(NH₂)₂',46.7],['অ্যামোনিয়াম নাইট্রেট NH₄NO₃',35],['অ্যামোনিয়াম সালফেট (NH₄)₂SO₄',21.2],['ডাই-অ্যামোনিয়াম ফসফেট (DAP)',18]];
+  tabs('f5',FZ.map(function(f){return f[0];}),function(i){var f=FZ[i],m=23/(f[1]/100);$('o5b').innerHTML='২৩ kg N পেতে <b>'+fx(m,1)+' kg</b> '+f[0]+' লাগবে (N = '+fx(f[1],1)+'%)।<br>💡 যার N% বেশি তা কম বস্তায় বেশি নাইট্রোজেন দেয়, তাই পরিবহন খরচ কম; এজন্য ইউরিয়া সবচেয়ে জনপ্রিয় নাইট্রোজেন সার।';},0);$('o5b').innerHTML='সার বেছে নাও।';
+  info();
+})();
+
+/* ---------- ল্যাব ৬: মারুত চুল্লি ---------- */
+(function(){
+  var Z=[['৪০০–৭০০°C (ওপরের অঞ্চল)','3Fe₂O₃ + CO → 2Fe₃O₄ + CO₂; আকরিক শুকায় ও আংশিক বিজারিত হয়'],['৭০০–১০০০°C (মাঝের অঞ্চল)','Fe₃O₄ + CO → 3FeO + CO₂; FeO + CO → Fe + CO₂; CaCO₃ → CaO + CO₂'],['১০০০–১৫০০°C (নিচের অঞ্চল)','C + CO₂ → 2CO (বিজারক তৈরি); CaO + SiO₂ → CaSiO₃ (ধাতুমল); লোহা গলে নিচে জমে'],['~১৯০০°C (টুইয়ার)','C + O₂ → CO₂ (তাপ উৎপাদন); গরম বাতাস ঢোকে']],zi=-1,cv=$('c6'),x=cv.getContext('2d');
+  function info(){var ore=+$('o6r').value,lime=+$('l6').value,si=+$('s6').value/100,fe=ore*(1-si)*112/160,sio2=ore*si,needCaO=sio2*56/60,needLime=needCaO*100/56,slag=Math.min(lime*56/100,needCaO)*116/56;$('o6v').textContent=bn(ore);$('l6v').textContent=bn(lime);$('s6v').textContent=bn(+$('s6').value);
+    $('o6').innerHTML=(zi>=0?'<b>'+Z[zi][0]+':</b> '+Z[zi][1]+'<br>':'চুল্লির কোনো অঞ্চলে চাপ দিলে সেখানকার বিক্রিয়া দেখাবে।<br>')+'Fe₂O₃-এ লোহা ৭০% (১১২/১৬০) → পিগ আয়রন ≈ <b>'+fx(fe,1)+' টন</b><br>'+bn(Math.round(sio2))+' টন SiO₂ অপসারণে চুনাপাথর লাগবে ≈ <b>'+fx(needLime,1)+' টন</b>; দেওয়া হয়েছে '+bn(lime)+' টন। '+(lime<needLime*0.95?'⚠️ চুনাপাথর কম: সব বালি ধাতুমল হবে না, লোহা অশুদ্ধ থাকবে।':lime>needLime*1.4?'⚠️ চুনাপাথর অনেক বেশি: অপচয় ও অতিরিক্ত তাপ খরচ।':'✅ পরিমাণ ঠিক আছে।')+' ধাতুমল (CaSiO₃) ≈ '+fx(slag,1)+' টন (রাস্তা ও সিমেন্টে ব্যবহার হয়)।';}
+  ['o6r','l6','s6'].forEach(function(id){$(id).oninput=info;});
+  cv.onclick=function(e){var r=cv.getBoundingClientRect(),my=(e.clientY-r.top)*cv.height/r.height,mx=(e.clientX-r.left)*cv.width/r.width;if(mx<120||mx>320)return;zi=my<110?0:my<180?1:my<250?2:3;info();};
+  loop(cv,function(t){bg(x,cv);x.save();x.beginPath();x.moveTo(170,30);x.lineTo(270,30);x.lineTo(310,160);x.lineTo(290,280);x.lineTo(150,280);x.lineTo(130,160);x.closePath();x.clip();
+   var gr=x.createLinearGradient(0,30,0,280);gr.addColorStop(0,'#7c2d12');gr.addColorStop(0.5,'#c2410c');gr.addColorStop(0.85,'#f59e0b');gr.addColorStop(1,'#fde047');x.fillStyle=gr;x.fillRect(120,30,200,250);
+   for(var q=0;q<40;q++){var ph=(t*0.08+q/40)%1;x.fillStyle=q%3===0?'#1f2937':q%3===1?'#b91c1c':'#e5e7eb';x.fillRect(150+(q*29)%130,40+ph*200,6,6);}x.fillStyle='#fde68a';x.fillRect(120,262,200,18);x.fillStyle='#a8a29e';x.fillRect(120,248,200,14);x.restore();
+   x.strokeStyle='#e5e7eb';x.lineWidth=3;x.beginPath();x.moveTo(170,30);x.lineTo(130,160);x.lineTo(150,280);x.lineTo(290,280);x.lineTo(310,160);x.lineTo(270,30);x.stroke();if(zi>=0){var ys=[[30,110],[110,180],[180,250],[250,280]][zi];x.fillStyle='rgba(253,224,71,.25)';x.fillRect(120,ys[0],200,ys[1]-ys[0]);}
+   T(x,'আকরিক + কোক + চুনাপাথর ↓',220,22,DIM,11,'center');x.strokeStyle='#93c5fd';x.beginPath();x.moveTo(90,265);x.lineTo(140,265);x.moveTo(350,265);x.lineTo(300,265);x.stroke();T(x,'গরম বাতাস',60,262,'#93c5fd',10,'center');T(x,'ধাতুমল →',350,255,'#d6d3d1',11);T(x,'গলিত লোহা →',350,284,'#fde68a',11);
+   [['৪০০–৭০০°C',70],['৭০০–১০০০°C',145],['১০০০–১৫০০°C',215],['১৯০০°C',265]].forEach(function(z){T(x,z[0],330,z[1],DIM,11);});T(x,'অঞ্চলে চাপ দাও',220,310,DIM,11,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৭: কাচ ---------- */
+(function(){
+  var RM=[['SiO₂','বালি'],['Na₂CO₃','সোডা অ্যাশ'],['CaCO₃','চুনাপাথর'],['K₂CO₃','পটাশ'],['PbO','লেড অক্সাইড'],['B₂O₃','বোরিক অক্সাইড'],['CeO₂','সিরিয়াম অক্সাইড'],['CaF₂','ফ্লুরস্পার'],['cullet','ভাঙা কাচ (কালেট)']],sel={SiO2:1,'Na₂CO₃':1,'CaCO₃':1},made=null,t0=0;sel={};sel['SiO₂']=1;sel['Na₂CO₃']=1;sel['CaCO₃']=1;
+  function render(){$('r7').innerHTML=RM.map(function(r){return '<button class="btn'+(sel[r[0]]?' on':' alt')+'" data-k="'+r[0]+'">'+(r[0]==='cullet'?'':r[0]+' ')+r[1]+'</button>';}).join('');}
+  $('r7').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;sel[k]=!sel[k];made=null;render();};render();
+  function kind(){if(!sel['SiO₂'])return ['কাচ হবে না','সিলিকা (বালি) কাচের মূল উপাদান, এটা ছাড়া কাচ তৈরি হয় না।',null];var al=sel['Na₂CO₃']?'Na':sel['K₂CO₃']?'K':null;if(!al&&!sel['B₂O₃'])return ['খুব কঠিন কাচ (প্রায় বিশুদ্ধ সিলিকা)','ক্ষারক না দিলে বালির গলনাঙ্ক ~১৭০০°C, সাধারণ চুল্লিতে গলানো কঠিন। সোডা বা পটাশ গলনাঙ্ক কমায়।','#e0f2fe'];
+   if(!sel['CaCO₃']&&!sel['PbO']&&!sel['B₂O₃'])return ['পানিতে দ্রবণীয় কাচ (ওয়াটার গ্লাস)','শুধু সিলিকা ও ক্ষারক দিলে Na₂SiO₃ তৈরি হয়, যা পানিতে গলে যায়; CaO বা অন্য স্থিতিদায়ক অক্সাইড লাগে।','#bae6fd'];
+   if(sel['B₂O₃'])return ['বোরোসিলিকেট বা পাইরেক্স কাচ','তাপে খুব কম প্রসারিত হয়, তাই হঠাৎ গরম-ঠান্ডায় ফাটে না: ল্যাবের বিকার, রান্নার পাত্র।','#ecfeff'];if(sel['PbO'])return ['ফ্লিন্ট বা অপটিক্যাল (লেড) কাচ','উচ্চ প্রতিসরাঙ্ক, ঝকঝকে: লেন্স, প্রিজম, ঝাড়বাতি।','#f0f9ff'];if(sel['CeO₂'])return ['ক্রুকস কাচ','অতিবেগুনি রশ্মি শোষণ করে: রোদচশমা।','#e0e7ff'];if(sel['CaF₂'])return ['দুধ-সাদা (অপাল) কাচ','অস্বচ্ছ সাদা: বাল্বের ঢাকনা, অলংকার।','#f8fafc'];
+   return al==='K'?['শক্ত (পটাশ) কাচ','সোডা কাচের চেয়ে বেশি তাপে গলে, রাসায়নিক সহনশীল: কিছু ল্যাব সামগ্রী।','#e0f2fe']:['সাধারণ (সোডা-লাইম) কাচ','জানালা, বোতল, গ্লাস: সবচেয়ে সস্তা ও প্রচলিত।','#dbeafe'];}
+  $('b7').onclick=function(){made={k:kind(),rate:+$('a7').value};t0=performance.now();info();};$('a7').oninput=function(){$('a7v').textContent=['','খুব ধীরে','','ধীরে','','মাঝারি','','দ্রুত','','খুব দ্রুত','বরফ পানিতে'][+this.value]||bn(this.value);};$('a7').oninput.call($('a7'));
+  function info(){if(!made){$('o7').textContent='উপাদান বেছে "গলাও" চাপো।';return;}var k=made.k,cr=made.rate>=7&&!sel['B₂O₃'];$('o7').innerHTML='<span class="big2">'+k[0]+'</span><br>'+k[1]+(sel['cullet']?'<br>♻️ কালেট গলনে শক্তি কমায় ও কাঁচামাল বাঁচায়।':'')+(k[2]?'<br>'+(cr?'⚠️ খুব দ্রুত ঠান্ডা করায় বাইরের স্তর আগে শক্ত হয়ে ভেতরে পীড়ন জমেছে: কাচ ফেটে গেছে! অ্যানিলিং চুল্লিতে ধীরে ঠান্ডা করতে হয়।':'✅ ধীরে ঠান্ডা (অ্যানিলিং) করায় পীড়নমুক্ত শক্ত কাচ।'):'')+'<br>💡 Na₂CO₃ + SiO₂ → Na₂SiO₃ + CO₂; CaCO₃ + SiO₂ → CaSiO₃ + CO₂; কাচ এই সিলিকেটগুলোর অকেলাসিত মিশ্রণ।';}
+  var cv=$('c7'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);x.fillStyle='#374151';x.fillRect(40,60,160,150);var k=made?Math.min(1,(performance.now()-t0)/2500):0;x.fillStyle='rgba(249,115,22,'+(0.3+0.5*(made?1-k:0.2))+')';x.fillRect(55,75,130,120);T(x,'চুল্লি ~১৪০০°C',120,226,DIM,11,'center');
+   if(made&&made.k[2]){var cr=made.rate>=7&&!sel['B₂O₃'];x.fillStyle=made.k[2];x.globalAlpha=0.5+0.4*k;x.beginPath();x.moveTo(330,70);x.lineTo(330,90);x.quadraticCurveTo(300,120,310,200);x.lineTo(410,200);x.quadraticCurveTo(420,120,390,90);x.lineTo(390,70);x.closePath();x.fill();x.globalAlpha=1;x.strokeStyle='#fff';x.stroke();
+    if(cr&&k>0.7){x.strokeStyle='#ef4444';x.lineWidth=2;x.beginPath();x.moveTo(340,110);x.lineTo(355,140);x.lineTo(345,165);x.lineTo(370,190);x.stroke();}x.fillStyle='rgba(255,255,255,'+(0.25*k)+')';x.fillRect(318,100,8,80);}
+   else if(made){T(x,'✖',360,140,'#f87171',40,'center','700');}T(x,'তৈরি কাচ',360,226,DIM,11,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৮: রঙিন কাচ ---------- */
+(function(){
+  var C=[['CoO (কোবাল্ট অক্সাইড)',[30,60,200],'গাঢ় নীল'],['Cr₂O₃ (ক্রোমিয়াম অক্সাইড)',[30,150,60],'সবুজ'],['FeO / Fe₂O₃ (আয়রন অক্সাইড)',[110,140,70],'বোতলের সবুজ-বাদামি'],['MnO₂ (ম্যাঙ্গানিজ ডাইঅক্সাইড)',[140,60,160],'বেগুনি'],['Cu₂O বা কলয়েডীয় সোনা',[190,20,40],'রুবি লাল'],['CdS (ক্যাডমিয়াম সালফাইড)',[230,190,30],'হলুদ'],['CuO (কপার অক্সাইড)',[40,160,170],'নীলাভ সবুজ']];
+  setOpts('s8',C.map(function(c,i){return [i,c[0]];}),0);
+  function col(){var c=C[+$('s8').value],q=+$('q8').value,a=Math.min(0.9,q/2);return [c,a];}
+  function info(){var o=col(),c=o[0],q=+$('q8').value;$('q8v').textContent=fx(q,1);$('o8').innerHTML='<b>'+c[0]+'</b> মেশালে কাচ <b>'+c[2]+'</b> হয়।'+(q===0?' (রঞ্জক নেই: স্বচ্ছ, তবে বালির সামান্য লোহার জন্য কিনারায় হালকা সবুজাভ)':'')+'<br>💡 ধাতব আয়ন নির্দিষ্ট তরঙ্গদৈর্ঘ্যের আলো শোষণ করে, বাকি আলো দেখা যায়। বোতলের বাদামি কাচ ভেতরের জিনিসকে আলো থেকে রক্ষা করে। পুরনো দিনে MnO₂ দিয়ে লোহার সবুজ ভাব কাটানো হতো ("কাচ সাবান")।';}
+  ['s8','q8'].forEach(function(id){$(id).oninput=$(id).onchange=info;});var cv=$('c8'),x=cv.getContext('2d');
+  loop(cv,function(t){var o=col(),c=o[0][1],a=o[1];bg(x,cv);x.fillStyle='#fde68a';for(var k=0;k<8;k++)x.fillRect(40+k*60,20,4,180);[[120,'গ্লাস'],[270,'বোতল'],[420,'জানালার কাচ']].forEach(function(g,i){x.fillStyle='rgba('+c.join(',')+','+(0.08+a)+')';x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=2;x.beginPath();if(i===0){x.moveTo(g[0]-35,40);x.lineTo(g[0]-28,170);x.lineTo(g[0]+28,170);x.lineTo(g[0]+35,40);}else if(i===1){x.moveTo(g[0]-10,30);x.lineTo(g[0]-10,70);x.quadraticCurveTo(g[0]-40,90,g[0]-38,170);x.lineTo(g[0]+38,170);x.quadraticCurveTo(g[0]+40,90,g[0]+10,70);x.lineTo(g[0]+10,30);}else x.rect(g[0]-60,40,120,130);x.closePath();x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.2)';x.fillRect(g[0]-20,60,6,90);T(x,g[1],g[0],196,DIM,11,'center');});});
+  info();
+})();
+
+/* ---------- ল্যাব ৯: সিমেন্ট ---------- */
+(function(){
+  var Z=[['শুকানো','১০০–৪০০°C','কাঁচামালের পানি বাষ্প হয়।'],['ক্যালসিনেশন','৮০০–১০০০°C','CaCO₃ → CaO + CO₂ (সিমেন্ট শিল্পে সবচেয়ে বেশি CO₂ এখান থেকে)।'],['ক্লিংকার গঠন','১৪০০–১৫০০°C','CaO কাদামাটির SiO₂, Al₂O₃, Fe₂O₃-এর সাথে বিক্রিয়া করে: 3CaO·SiO₂ (C₃S), 2CaO·SiO₂ (C₂S), 3CaO·Al₂O₃ (C₃A), 4CaO·Al₂O₃·Fe₂O₃ (C₄AF)। আংশিক গলে মার্বেলের মতো দানা।'],['শীতলীকরণ','~১০০°C পর্যন্ত','ক্লিংকার দ্রুত ঠান্ডা করে, পরে ২–৫% জিপসাম মিশিয়ে মিহি গুঁড়া করা হয়।']],zi=2;
+  var cv=$('c9'),x=cv.getContext('2d');cv.onclick=function(e){var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width;if(mx<60||mx>480)return;zi=Math.min(3,Math.floor((mx-60)/105));z();};
+  function z(){var q=Z[zi];$('o9').innerHTML='<b>'+q[0]+' ('+q[1]+'):</b> '+q[2]+'<br>চুল্লির যেকোনো অঞ্চলে চাপ দাও। ক্লিংকারে সাধারণত C₃S ৫০–৭০%, C₂S ১৫–৩০%, C₃A ৫–১০%, C₄AF ৫–১৫%।';}
+  loop(cv,function(t){bg(x,cv);x.save();x.translate(270,90);x.rotate(0.06);var g=x.createLinearGradient(-210,0,210,0);g.addColorStop(0,'#7c2d12');g.addColorStop(0.6,'#ea580c');g.addColorStop(0.85,'#fde047');g.addColorStop(1,'#94a3b8');x.fillStyle=g;x.fillRect(-210,-30,420,60);
+   for(var q=0;q<30;q++){var ph=(t*0.07+q/30)%1;x.fillStyle=ph<0.25?'#a8a29e':ph<0.75?'#f59e0b':'#374151';x.beginPath();x.arc(-200+ph*400,10+Math.sin(q+t*3)*12,4,0,7);x.fill();}x.strokeStyle='#e5e7eb';x.lineWidth=2;x.strokeRect(-210,-30,420,60);x.fillStyle='rgba(253,224,71,.25)';x.fillRect(-210+zi*105,-30,105,60);x.restore();
+   x.fillStyle='rgba(239,68,68,.8)';x.beginPath();x.moveTo(495,90);x.lineTo(470,80);x.lineTo(470,100);x.fill();T(x,'শিখা',505,94,'#fca5a5',11);T(x,'কাঁচামাল →',40,64,DIM,11);Z.forEach(function(q,i){T(x,q[0],112+i*105,150,i===zi?AMB:DIM,12,'center','700');T(x,q[1],112+i*105,168,DIM,10,'center');});T(x,'ঘূর্ণায়মান চুল্লি (ঢালু, ঘুরতে থাকে)',270,190,DIM,11,'center');});
+  var d=$('d9'),y=d.getContext('2d');
+  function set(){var gp=+$('g9').value,w=+$('w9').value,st=gp<0.5?0.1:gp<1.5?0.8:gp<=5?2.5+0.3*(gp-2):3+0.6*(gp-5),fc=96/Math.pow(14,w),wk=w<0.38?'খুব শক্ত, মেশানো ও ঢালা কঠিন':w<0.55?'ভালো কর্মক্ষম':'খুব পাতলা';$('g9v').textContent=fx(gp,1);$('w9v').textContent=fx(w,2);
+    $('o9b').innerHTML='প্রাথমিক জমাট বাঁধার সময় ≈ <b>'+(st<0.5?bn(Math.round(st*60))+' মিনিট (ফ্ল্যাশ সেট!)':fx(st,1)+' ঘণ্টা')+'</b> · ২৮ দিনের আনুমানিক চাপসহন ক্ষমতা ≈ <b>'+fx(fc,0)+' MPa</b> · মিশ্রণ: '+wk+'<br>'+(gp<0.5?'⚠️ জিপসাম ছাড়া C₃A পানির সাথে মুহূর্তে বিক্রিয়া করে শক্ত হয়ে যায়, ঢালার সময়ই পাওয়া যায় না।':gp>5?'⚠️ অতিরিক্ত জিপসাম পরে ফুলে ফাটল ধরায়।':'✅ জিপসাম C₃A-এর বিক্রিয়া ধীর করে কাজের সময় দেয়।')+'<br>💡 পানি বেশি দিলে মেশানো সহজ কিন্তু শুকানোর পর ফাঁপা ছিদ্র থাকে, শক্তি কমে (আব্রামসের সূত্র)। হাইড্রেশন: 2C₃S + 6H₂O → C₃S₂H₃ (জেল) + 3Ca(OH)₂। জমাট বাঁধার পরও কয়েক সপ্তাহ পানি দিয়ে ভিজিয়ে রাখতে হয় (কিউরিং)।';}
+  ['g9','w9'].forEach(function(id){$(id).oninput=set;});
+  loop(d,function(t){var gp=+$('g9').value,w=+$('w9').value;y.fillStyle=BG;y.fillRect(0,0,540,200);var fc=96/Math.pow(14,w);y.fillStyle='rgba(255,255,255,.08)';y.fillRect(40,30,460,24);y.fillStyle=fc>40?'#34d399':fc>25?'#fbbf24':'#f87171';y.fillRect(40,30,460*Math.min(1,fc/70),24);T(y,'চাপসহন ক্ষমতা',40,24,DIM,11);
+   for(var k=0;k<8;k++){var px=70+k*55;y.fillStyle='#9ca3af';y.fillRect(px,90,40,40);var holes=Math.round((w-0.3)*20);y.fillStyle=BG;for(var h=0;h<holes;h++){y.beginPath();y.arc(px+6+(h*13+k*7)%30,96+(h*11)%30,2,0,7);y.fill();}}T(y,'কংক্রিট ব্লকের প্রস্থচ্ছেদ: বেশি পানিতে বেশি ছিদ্র',270,160,DIM,11,'center');});
+  z();set();
+})();
+
+/* ---------- ল্যাব ১০: সিরামিক ---------- */
+(function(){
+  function info(){var k=+$('k10').value,f=+$('f10').value,q=Math.max(0,100-k-f),T=+$('t10').value,g=$('g10').checked;$('k10v').textContent=bn(k);$('f10v').textContent=bn(f);$('t10v').textContent=bn(T);
+    var vit=Math.max(0,Math.min(1,(T-1050)/350+f/200)),abs=Math.max(0.2,15*(1-vit)),type=T<800?'পোড়ানো হয়নি ঠিকমতো (কাঁচা, পানিতে গলে যাবে)':vit<0.3?'মাটির পাত্র (আর্দেনওয়্যার)':vit<0.7?'স্টোনওয়্যার':k>=40&&f>=20?'চীনামাটি / পোর্সেলিন':'স্টোনওয়্যার (পোর্সেলিনের জন্য আরও কেওলিন ও ফেল্ডস্পার লাগে)';
+    $('o10').innerHTML='গঠন: কেওলিন '+bn(k)+'%, ফেল্ডস্পার '+bn(f)+'%, কোয়ার্টজ '+bn(q)+'%<br>পণ্য: <span class="big2">'+type+'</span><br>পানি শোষণ ≈ <b>'+fx(abs,1)+'%</b>'+(g?' (গ্লেজের কাচের মতো আবরণে উপরিতল অছিদ্র ও চকচকে)':'')+'<br>💡 তাপে কাদামাটি পানি হারায় (Al₂O₃·2SiO₂·2H₂O → মুলাইট), ফেল্ডস্পার গলে কাচের মতো হয়ে কণার ফাঁক ভরায় (ভিট্রিফিকেশন)। তাপমাত্রা যত বেশি আর ফেল্ডস্পার যত বেশি, তত কম ছিদ্র; পোর্সেলিন স্বচ্ছাভ ও টুংটাং শব্দ করে।';}
+  ['k10','f10','t10','g10'].forEach(function(id){$(id).oninput=$(id).onchange=info;});var cv=$('c10'),x=cv.getContext('2d');
+  loop(cv,function(){var k=+$('k10').value,Tf=+$('t10').value,g=$('g10').checked,vit=Math.max(0,Math.min(1,(Tf-1050)/350+(+$('f10').value)/200));bg(x,cv);var col=vit<0.3?'#c2410c':vit<0.7?'#a8a29e':'#f5f5f4';x.fillStyle=col;x.beginPath();x.moveTo(200,60);x.quadraticCurveTo(140,120,170,200);x.lineTo(310,200);x.quadraticCurveTo(340,120,280,60);x.closePath();x.fill();
+   if(g){x.fillStyle='rgba(147,197,253,.35)';x.fill();x.fillStyle='rgba(255,255,255,.5)';x.fillRect(190,90,8,80);}if(vit<0.5){x.fillStyle='rgba(0,0,0,.25)';for(var h=0;h<40*(1-vit);h++)x.fillRect(180+(h*17)%120,80+(h*29)%110,2,2);}
+   x.fillStyle='rgba(255,255,255,.08)';x.fillRect(400,40,30,170);var hh=170*(Tf-700)/750;x.fillStyle='#f97316';x.fillRect(400,210-hh,30,hh);T2(x,'°C',415,226);
+   function T2(c,s,X,Y){T(c,s,X,Y,DIM,11,'center');}});
+  info();
+})();
+
+/* ---------- ল্যাব ১১: চামড়া ট্যানিং ---------- */
+(function(){
+  var S=[['কিউরিং (লবণ)','কাঁচা চামড়ায় NaCl মাখিয়ে পানি টেনে নেওয়া হয়, ব্যাকটেরিয়া জন্মাতে পারে না।'],['ভেজানো (সোকিং)','লবণ ও ময়লা ধুয়ে চামড়া আবার নরম করা।'],['লাইমিং','Ca(OH)₂ ও Na₂S দিয়ে লোম ও এপিডার্মিস আলগা করা; কোলাজেন ফুলে ওঠে। (বর্জ্যে সালফাইড আসে এখান থেকে।)'],['ডিলাইমিং ও বেটিং','অ্যামোনিয়াম লবণ দিয়ে চুন সরানো, এনজাইম দিয়ে অপ্রয়োজনীয় প্রোটিন দূর।'],['পিকলিং','H₂SO₄ ও NaCl দিয়ে pH ~৩ করা, যাতে ক্রোমিয়াম লবণ চামড়ায় ঢুকতে পারে।'],['ক্রোম ট্যানিং','ক্ষারীয় ক্রোমিয়াম(III) সালফেট কোলাজেনের −COOH মূলকের সাথে যুক্ত হয়ে আড়াআড়ি বন্ধন গড়ে; চামড়া পচনরোধী ও তাপসহ হয় (নীলাভ "ওয়েট ব্লু")।'],['বেসিফিকেশন ও প্রশমন','ধীরে pH বাড়িয়ে ক্রোমিয়াম স্থায়ীভাবে আটকানো।'],['রং, তেল ও ফিনিশিং','রং দেওয়া, তেল (ফ্যাটলিকারিং) দিয়ে নরম করা, শুকিয়ে উপরিতল চকচকে করা।']],cur=-1;
+  orderGame('s11',S,function(i,ok,need){if(i<0){cur=-1;$('o11').textContent='প্রথম ধাপ বেছে নাও।';return;}if(ok){cur=i;$('o11').innerHTML='✅ <b>'+bn(i+1)+'. '+S[i][0]+':</b> '+S[i][1];}else $('o11').innerHTML='❌ '+S[i][0]+' এখন নয়। আগে কী লাগবে ভাবো (পরের সঠিক ধাপ নম্বর '+bn(need+1)+')।';},function(){$('o11').innerHTML+='<br>🎉 পুরো ট্যানিং প্রক্রিয়া সঠিক ক্রমে সম্পন্ন! ক্রোম ট্যানিংয়ে কয়েক ঘণ্টা লাগে; গাছের ট্যানিন দিয়ে ভেজিটেবল ট্যানিংয়ে কয়েক সপ্তাহ, তবে চামড়া শক্ত ও ভারী হয় (জুতার তলা)।';});
+  var cv=$('c11'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var k=(cur+1)/S.length,col=cur<2?'#d6b38a':cur<5?'#f5f5f4':cur<6?'#5b8db8':'#7c2d12';x.fillStyle=col;x.beginPath();x.moveTo(170,40);x.bezierCurveTo(120,60,110,150,170,170);x.lineTo(370,170);x.bezierCurveTo(430,150,420,60,370,40);x.closePath();x.fill();
+   if(cur<2){x.strokeStyle='#78350f';for(var h=0;h<60;h++){x.beginPath();x.moveTo(160+(h*4)%220,50+(h*13)%110);x.lineTo(162+(h*4)%220,44+(h*13)%110);x.stroke();}}if(cur>=7){x.fillStyle='rgba(255,255,255,.25)';x.fillRect(200,60,20,90);}
+   x.fillStyle='rgba(255,255,255,.08)';x.fillRect(40,186,460,8);x.fillStyle='#34d399';x.fillRect(40,186,460*k,8);});
+  function eff(){var e=+$('e11').value,cr=3500*(1-e/100);$('e11v').textContent=fx(e,2);$('o11b').innerHTML='কাঁচা বর্জ্যে মোট ক্রোমিয়াম ≈ ৩৫০০ mg/L (আনুমানিক) → শোধনের পর <b>'+fx(cr,cr<10?2:0)+' mg/L</b>। বাংলাদেশের নির্গমন মান (মোট Cr) ০.৫ mg/L। '+(cr<=0.5?'✅ মানসম্মত, নদীতে ছাড়া যায়।':'❌ মান ছাড়িয়েছে: নদীতে ছাড়লে মাছ ও মানুষের বিপদ।')+'<br>💡 Cr(III) কম বিষাক্ত, কিন্তু জারিত হয়ে Cr(VI) হলে তা ক্যান্সার-সৃষ্টিকারী। ETP-তে ক্ষার দিয়ে Cr(OH)₃ অধঃক্ষিপ্ত করে আলাদা করা হয়, পুনরুদ্ধার করে আবার ব্যবহারও করা যায়।';}
+  $('e11').oninput=eff;eff();$('o11').textContent='প্রথম ধাপ বেছে নাও।';
+})();
+
+/* ---------- ল্যাব ১২: কাগজ ---------- */
+(function(){
+  var RAW={b:['বাঁশ','সেলুলোজ ~৪৫–৫০%, তন্তু লম্বা; কর্ণফুলী কাগজকলের প্রধান কাঁচামাল।',0.45],w:['কাঠ','সেলুলোজ ~৪০–৫০%, লিগনিন ~২৫–৩০%।',0.45],g:['আখের ছোবড়া','চিনিকলের উপজাত, সস্তা; তন্তু খাটো।',0.4],r:['পুরনো কাগজ','লিগনিন আগেই সরানো; ধুয়ে কালি তুলে (ডিইংকিং) আবার মণ্ড; গাছ, পানি ও শক্তি বাঁচে।',0.85]};
+  var S=[['কাটা ও টুকরো করা','কাঁচামাল ছোট চিপসে কাটা হয়।'],['রাসায়নিক মণ্ডকরণ (ক্রাফট)','NaOH ও Na₂S দ্রবণে চাপে ফুটিয়ে লিগনিন (আঠার মতো বাঁধনকারী) দ্রবীভূত করা; সেলুলোজ তন্তু মুক্ত হয়ে মণ্ড হয়। কালো তরল (ব্ল্যাক লিকার) পুড়িয়ে রাসায়নিক পুনরুদ্ধার করা হয়।'],['ধোয়া ও ছাঁকা','মণ্ড থেকে দ্রবীভূত লিগনিন ও রাসায়নিক ধুয়ে ফেলা।'],['ব্লিচিং','ClO₂, H₂O₂ বা O₂ দিয়ে অবশিষ্ট লিগনিনের বাদামি রং দূর করে সাদা করা।'],['বিটিং ও সংযোজন','তন্তু থেঁতলে নরম; ফিলার (চক, কাদামাটি) ও সাইজিং (রোজিন, অ্যালাম) দিয়ে কালি ছড়ানো রোধ।'],['পাতা তৈরি','পাতলা মণ্ড চলমান জালে ছড়িয়ে পানি ঝরানো, রোলারে চেপে গরম সিলিন্ডারে শুকানো।']],step=0;
+  $('s12').onchange=function(){step=$('s12').value==='r'?1:0;info();};
+  orderGame('p12',S,function(i,ok,need){if(i<0){step=0;info();return;}if(ok){step=i+1;info();}else $('o12').innerHTML='❌ '+S[i][0]+' এখন নয়। পরের সঠিক ধাপ নম্বর '+bn(need+1)+'।';},function(){$('o12').innerHTML+='<br>🎉 কাগজ তৈরি সম্পন্ন!';});
+  function info(){var r=RAW[$('s12').value];$('o12').innerHTML='<b>কাঁচামাল: '+r[0]+'</b>। '+r[1]+'<br>১ টন কাঁচামাল থেকে মণ্ড ≈ <b>'+fx(r[2]*1000,0)+' kg</b>'+(step>0?'<br>✅ ধাপ '+bn(step)+': <b>'+S[step-1][0]+'</b>: '+S[step-1][1]:'<br>ধাপগুলো সঠিক ক্রমে চাপো।');}
+  var cv=$('c12'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var k=step/S.length,col=step<=1?'#a16207':step<=3?'#d6b370':'#f8fafc';x.fillStyle=col;if(step<1){for(var i=0;i<20;i++){x.fillRect(80+(i*23)%200,60+(i*37)%100,16,8);}}else if(step<6){x.beginPath();x.ellipse(200,130,120,50,0,0,7);x.fill();for(var f=0;f<20;f++){x.strokeStyle='rgba(120,80,40,.5)';x.beginPath();x.moveTo(110+f*9,110+Math.sin(f+t)*10);x.lineTo(120+f*9,150);x.stroke();}}else{x.fillRect(80,70,240,120);x.strokeStyle='#cbd5e1';x.strokeRect(80,70,240,120);for(var l=0;l<6;l++){x.fillStyle='rgba(148,163,184,.4)';x.fillRect(100,90+l*16,200,2);}}
+   x.fillStyle='rgba(255,255,255,.08)';x.fillRect(380,40,24,160);x.fillStyle='#34d399';x.fillRect(380,200-160*k,24,160*k);T(x,'অগ্রগতি',392,214,DIM,11,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ১৩: পুনঃচক্রায়ন ---------- */
+(function(){
+  var BINS=[['metal','🥫 ধাতু'],['paper','📰 কাগজ'],['glass','🍾 কাচ'],['plastic','🧴 প্লাস্টিক'],['organic','🍂 জৈব (কম্পোস্ট)']],IT=shuffle([['কোমল পানীয়ের ক্যান (অ্যালুমিনিয়াম)','metal'],['পুরনো খবরের কাগজ','paper'],['কাচের বোতল','glass'],['পানির বোতল (PET, কোড ১)','plastic'],['সবজির খোসা','organic'],['ভাঙা তামার তার','metal'],['কার্ডবোর্ডের বাক্স','paper'],['জ্যাম-জেলির কাচের জার','glass'],['শ্যাম্পুর বোতল (HDPE, কোড ২)','plastic'],['চা-পাতার উচ্ছিষ্ট','organic'],['লোহার পুরনো পাইপ','metal'],['ডিমের খোসা','organic']]),i=0,ok=0,n=0;
+  var E=[['অ্যালুমিনিয়াম',95],['তামা',85],['প্লাস্টিক',70],['ইস্পাত',60],['কাগজ',40],['কাচ',30]];
+  $('b13').innerHTML=BINS.map(function(b){return '<button class="btn" data-b="'+b[0]+'">'+b[1]+'</button>';}).join('');
+  function show(){$('q13').textContent=i<IT.length?IT[i][0]:'🎉 সব বর্জ্য সাজানো শেষ!';}
+  $('b13').onclick=function(e){var b=e.target.closest('button');if(!b||i>=IT.length)return;var it=IT[i],good=b.dataset.b===it[1];n++;if(good)ok++;$('f13').innerHTML=(good?'✅ ঠিক! ':'❌ এটা যায় '+BINS.filter(function(q){return q[0]===it[1];})[0][1]+' বিনে। ')+' স্কোর: '+bn(ok)+'/'+bn(n)+(it[1]==='metal'&&good?' · ধাতু গলিয়ে বারবার নতুন জিনিস বানানো যায়, মান কমে না।':it[1]==='plastic'&&good?' · প্লাস্টিকের নিচের কোড (১–৭) দেখে ধরন বোঝা যায়।':it[1]==='organic'&&good?' · জৈব বর্জ্য পচিয়ে জৈব সার হয়।':'');i++;show();};
+  var cv=$('c13'),x=cv.getContext('2d');
+  loop(cv,function(){bg(x,cv);T(x,'নতুন কাঁচামাল থেকে বানানোর তুলনায় পুনঃচক্রায়নে শক্তি সাশ্রয় (আনুমানিক)',270,22,DIM,12,'center');E.forEach(function(e,k){var Y=40+k*30;T(x,e[0],110,Y+15,INK,13,'right','700');x.fillStyle='rgba(255,255,255,.08)';x.fillRect(120,Y,380,20);x.fillStyle='#34d399';x.fillRect(120,Y,380*e[1]/100,20);T(x,'~'+bn(e[1])+'%',126+380*e[1]/100,Y+15,'#fff',12);});});
+  show();
+})();
+
+/* ---------- ল্যাব ১৪: অ্যাটম ইকোনমি ---------- */
+(function(){
+  var R=[['হেবার: N₂ + 3H₂ → 2NH₃',[['N₂',28],['3H₂',6]],['2NH₃',34],'যুত বিক্রিয়া: সব পরমাণু উৎপাদে।'],['ইথিনের জলযোজন: C₂H₄ + H₂O → C₂H₅OH',[['C₂H₄',28],['H₂O',18]],['C₂H₅OH',46],'যুত বিক্রিয়া।'],['ইউরিয়া: 2NH₃ + CO₂ → CO(NH₂)₂ + H₂O',[['2NH₃',34],['CO₂',44]],['CO(NH₂)₂',60],'উপজাত পানি।'],['চুন তৈরি: CaCO₃ → CaO + CO₂',[['CaCO₃',100]],['CaO',56],'প্রায় অর্ধেক ভর CO₂ হিসেবে বাতাসে যায়।'],['গাঁজন: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂',[['C₆H₁₂O₆',180]],['2C₂H₅OH',92],'CO₂ উপজাত।'],['লোহা নিষ্কাশন: Fe₂O₃ + 3CO → 2Fe + 3CO₂',[['Fe₂O₃',160],['3CO',84]],['2Fe',112],'বিপুল CO₂ নির্গমন।'],['সলভে (মোট): CaCO₃ + 2NaCl → Na₂CO₃ + CaCl₂',[['CaCO₃',100],['2NaCl',117]],['Na₂CO₃',106],'উপজাত CaCl₂-এর বাজার কম, বর্জ্য সমস্যা।']];
+  setOpts('s14',R.map(function(r,i){return [i,r[0]];}),0);
+  function calc(){var r=R[+$('s14').value],tot=r[1].reduce(function(a,q){return a+q[1];},0),ae=r[2][1]/tot*100,y=+$('y14').value;$('y14v').textContent=bn(y);return {r:r,tot:tot,ae:ae,eff:ae*y/100};}
+  function info(){var o=calc();$('o14').innerHTML='অ্যাটম ইকোনমি = '+bn(o.r[2][1])+' ÷ '+bn(o.tot)+' × ১০০ = <span class="big2">'+fx(o.ae,1)+'%</span> · '+bn(+$('y14').value)+'% উৎপাদন ধরলে কাঁচামালের মাত্র <b>'+fx(o.eff,1)+'%</b> কাঙ্ক্ষিত পণ্যে যায়।<br>💡 '+o.r[3]+' শতকরা উৎপাদন বেশি হলেও অ্যাটম ইকোনমি কম হলে প্রচুর উপজাত বা বর্জ্য তৈরি হয়; সবুজ রসায়নে দুটোই বেশি রাখার চেষ্টা করা হয়।';}
+  ['s14','y14'].forEach(function(id){$(id).oninput=$(id).onchange=info;});var cv=$('c14'),x=cv.getContext('2d');
+  loop(cv,function(){var o=calc();bg(x,cv);var X=40,W=460;T(x,'বিক্রিয়কের মোট ভর '+bn(o.tot),40,30,DIM,12);var x0=X;o.r[1].forEach(function(q,i){var w=q[1]/o.tot*W;x.fillStyle=['#60a5fa','#a78bfa'][i];x.fillRect(x0,40,w,40);T(x,q[0]+' ('+bn(q[1])+')',x0+w/2,65,'#0b1424',12,'center','700');x0+=w;});
+   var wp=o.ae/100*W;x.fillStyle='#34d399';x.fillRect(X,120,wp,40);T(x,o.r[2][0],X+wp/2,145,'#0b1424',12,'center','700');x.fillStyle='rgba(248,113,113,.6)';x.fillRect(X+wp,120,W-wp,40);if(W-wp>40)T(x,'উপজাত/বর্জ্য',X+wp+(W-wp)/2,145,'#fff',12,'center','700');T(x,'কাঙ্ক্ষিত পণ্য বনাম অপচয়',40,112,DIM,12);
+   x.fillStyle='#fde047';x.fillRect(X,185,o.eff/100*W,16);T(x,'বাস্তবে পাওয়া: '+fx(o.eff,1)+'%',X,222,AMB,12);});
+  info();
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['বাংলাদেশের প্রাকৃতিক গ্যাসের প্রধান উপাদান?','মিথেন',['ইথেন','প্রোপেন','বিউটেন'],''],
+ ['সংশ্লেষণ গ্যাসের উপাদান?','CO ও H₂',['CO₂ ও N₂','CH₄ ও O₂','N₂ ও H₂'],''],
+ ['প্রোডিউসার গ্যাসে কোন অক্রিয় উপাদান বেশি থাকে?','N₂',['H₂','CH₄','CO₂'],''],
+ ['LPG-র প্রধান উপাদান?','প্রোপেন ও বিউটেন',['মিথেন','হাইড্রোজেন','ইথিন'],''],
+ ['হেবার পদ্ধতির অনুঘটক?','লোহা',['প্লাটিনাম','নিকেল','V₂O₅'],''],
+ ['হেবার পদ্ধতিতে চাপ বাড়ালে NH₃-এর উৎপাদন?','বাড়ে',['কমে','অপরিবর্তিত','শূন্য হয়'],'গ্যাসের মোল ৪ থেকে ২।'],
+ ['হেবার পদ্ধতিতে কম তাপমাত্রা ব্যবহার করা হয় না কেন?','বিক্রিয়ার বেগ খুব কম',['সাম্যাবস্থা বামে সরে','অনুঘটক গলে যায়','NH₃ জমে যায়'],''],
+ ['ইউরিয়াতে নাইট্রোজেনের শতকরা পরিমাণ?','৪৬.৭%',['২১.২%','৩৫%','৮২%'],''],
+ ['ইউরিয়া তৈরির মধ্যবর্তী যৌগ?','অ্যামোনিয়াম কার্বামেট',['অ্যামোনিয়াম নাইট্রেট','অ্যামোনিয়াম সালফেট','সায়ানামাইড'],''],
+ ['মারুত চুল্লিতে প্রধান বিজারক?','CO',['CO₂','CaO','O₂'],''],
+ ['মারুত চুল্লিতে চুনাপাথরের কাজ?','বালির অপদ্রব্য ধাতুমল করে সরানো',['জ্বালানি','বিজারক','লোহা গলানো'],''],
+ ['Fe₂O₃-এ লোহার শতকরা পরিমাণ?','৭০%',['৫০%','৬০%','৮০%'],''],
+ ['সাধারণ কাচের কাঁচামাল?','বালি, সোডা অ্যাশ ও চুনাপাথর',['কাদামাটি ও জিপসাম','লোহা ও কোক','চুন ও লবণ'],''],
+ ['পাইরেক্স কাচে কোনটি থাকে?','B₂O₃',['PbO','CeO₂','CoO'],''],
+ ['লেন্স তৈরিতে কোন কাচ?','ফ্লিন্ট (লেড) কাচ',['সোডা কাচ','ক্রুকস কাচ','অপাল কাচ'],''],
+ ['কাচ নীল করতে কোন অক্সাইড?','CoO',['Cr₂O₃','MnO₂','CdS'],''],
+ ['অ্যানিলিং কেন করা হয়?','ভেতরের পীড়ন দূর করতে',['রং দিতে','গলাতে','স্বচ্ছ করতে'],''],
+ ['সিমেন্টে জিপসাম দেওয়া হয় কেন?','জমাট বাঁধার সময় নিয়ন্ত্রণ করতে',['রং দিতে','শক্তি কমাতে','দাম বাড়াতে'],''],
+ ['সিমেন্ট চুল্লিতে ক্লিংকার গঠনের তাপমাত্রা?','১৪০০–১৫০০°C',['২০০°C','৮০০°C','৩০০০°C'],''],
+ ['ক্যালসিনেশনে কী ঘটে?','CaCO₃ → CaO + CO₂',['CaO + H₂O → Ca(OH)₂','C + O₂ → CO₂','SiO₂ গলে যায়'],''],
+ ['পোর্সেলিনের উপাদান?','কেওলিন, ফেল্ডস্পার, কোয়ার্টজ',['বালি ও সোডা','চুন ও কাদা','লোহা ও কার্বন'],''],
+ ['চামড়ার কোন প্রোটিন ট্যানিংয়ে স্থিতিশীল হয়?','কোলাজেন',['কেরাটিন','হিমোগ্লোবিন','মায়োসিন'],''],
+ ['ক্রোম ট্যানিংয়ে কোন লবণ?','ক্রোমিয়াম(III) সালফেট',['পটাশিয়াম ডাইক্রোমেট মাত্র','সোডিয়াম ক্লোরাইড','কপার সালফেট'],''],
+ ['লাইমিংয়ে লোম ছাড়াতে কী ব্যবহার করা হয়?','Ca(OH)₂ ও Na₂S',['H₂SO₄','ট্যানিন','NaOH ও Cl₂'],''],
+ ['ক্রাফট পদ্ধতিতে মণ্ড তৈরিতে কোন রাসায়নিক?','NaOH ও Na₂S',['HCl','Cl₂','CaCO₃'],''],
+ ['কাগজ তৈরিতে মণ্ডকরণের উদ্দেশ্য?','লিগনিন দূর করে সেলুলোজ তন্তু আলাদা করা',['রং দেওয়া','শুকানো','কালি দেওয়া'],''],
+ ['পুনঃচক্রায়নে কোন ধাতুতে সবচেয়ে বেশি শক্তি সাশ্রয় হয়?','অ্যালুমিনিয়াম',['লোহা','কাচ','কাগজ'],''],
+ ['N₂ + 3H₂ → 2NH₃-এর অ্যাটম ইকোনমি?','১০০%',['৫০%','৮২%','৩৪%'],''],
+ ['CaCO₃ → CaO + CO₂-এর অ্যাটম ইকোনমি?','৫৬%',['১০০%','৪৪%','৭০%'],''],
+ ['ট্যানারি শিল্প সাভারে সরানো হয়েছে মূলত কেন?','বর্জ্য শোধন ও পরিবেশ রক্ষা',['কাঁচামাল বেশি','বন্দরের কাছে','বিদ্যুৎ সস্তা'],'']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. রাসায়নিক শিল্প স্থাপনে কোন বিষয়গুলো বিবেচনা করতে হয়?','(১) কাঁচামালের সহজলভ্যতা, (২) জ্বালানি ও বিদ্যুৎ, (৩) পর্যাপ্ত পানি, (৪) পরিবহন সুবিধা (নদী, রেল, সড়ক, বন্দর), (৫) বাজারের নৈকট্য, (৬) দক্ষ জনবল, (৭) জমির দাম ও সরকারি নীতি, (৮) পরিবেশের ওপর প্রভাব, জনবসতি থেকে দূরত্ব ও বর্জ্য শোধনের ব্যবস্থা। যেমন ইউরিয়া কারখানা গ্যাসক্ষেত্র ও নদীর কাছে স্থাপন করা হয়।'],
+ ['২. প্রাকৃতিক গ্যাস থেকে সংশ্লেষণ গ্যাস কীভাবে তৈরি হয়? এর ব্যবহার কী?','প্রাকৃতিক গ্যাসের মিথেন ও জলীয় বাষ্প নিকেল অনুঘটকের ওপর দিয়ে প্রায় ৯০০°C-এ চালালে: CH₄ + H₂O → CO + 3H₂। CO ও H₂-এর মিশ্রণই সংশ্লেষণ গ্যাস। ব্যবহার: হেবার পদ্ধতির জন্য H₂ (এরপর CO + H₂O → CO₂ + H₂ দিয়ে আরও H₂), মিথানল উৎপাদন (CO + 2H₂ → CH₃OH), ফিশার-ট্রপশ পদ্ধতিতে কৃত্রিম তরল জ্বালানি, জ্বালানি হিসেবেও।'],
+ ['৩. হেবার পদ্ধতিতে অ্যামোনিয়া উৎপাদনের অনুকূল শর্তগুলো লা শাতেলিয়ের নীতি দিয়ে ব্যাখ্যা করো।','N₂ + 3H₂ ⇌ 2NH₃, ΔH = −৯২ kJ। (১) চাপ: বিক্রিয়ায় গ্যাসের মোল ৪ থেকে ২ হয়, তাই উচ্চ চাপে সাম্যাবস্থা ডানে সরে; ব্যবহার করা হয় ~২০০ atm (আরও বেশি চাপে খরচ ও ঝুঁকি বেশি)। (২) তাপমাত্রা: সম্মুখ বিক্রিয়া তাপোৎপাদী, তাই কম তাপমাত্রায় উৎপাদন বেশি; কিন্তু তখন বেগ খুব কম, তাই আপস হিসেবে ~৪৫০°C। (৩) অনুঘটক: সূক্ষ্ম লোহা (K₂O, Al₂O₃ উদ্দীপক) সাম্যাবস্থায় দ্রুত পৌঁছাতে সাহায্য করে। (৪) উৎপন্ন NH₃ ঠান্ডা করে তরল হিসেবে সরিয়ে নেওয়া হয় আর অবিক্রিত গ্যাস আবার পাঠানো হয়।'],
+ ['৪. ইউরিয়া সার উৎপাদনের বিক্রিয়াগুলো লেখো।','প্রথমে উচ্চ চাপে NH₃ ও CO₂ বিক্রিয়া করে অ্যামোনিয়াম কার্বামেট তৈরি করে: 2NH₃ + CO₂ → NH₂COONH₄। তারপর উত্তপ্ত অবস্থায় কার্বামেট পানি হারিয়ে ইউরিয়া হয়: NH₂COONH₄ → CO(NH₂)₂ + H₂O। গলিত ইউরিয়া উঁচু টাওয়ার থেকে ফোঁটা ফোঁটা ফেলে দানাদার করা হয়। ইউরিয়ায় নাইট্রোজেন ৪৬.৭%।'],
+ ['৫. মারুত চুল্লিতে লোহা নিষ্কাশনের বিক্রিয়াগুলো লেখো।','টুইয়ার অঞ্চলে কোক পোড়ে: C + O₂ → CO₂ (প্রচুর তাপ)। ওপরে উঠে: CO₂ + C → 2CO। বিজারণ: Fe₂O₃ + 3CO → 2Fe + 3CO₂ (ধাপে ধাপে Fe₃O₄, FeO হয়ে)। চুনাপাথর বিয়োজিত হয়: CaCO₃ → CaO + CO₂; CaO বালির সাথে ধাতুমল তৈরি করে: CaO + SiO₂ → CaSiO₃। গলিত লোহা নিচে জমে, হালকা ধাতুমল তার ওপরে ভাসে; দুটো আলাদা নির্গমপথে বের করা হয়।'],
+ ['৬. কাচ কাকে বলে? সাধারণ কাচ তৈরির বিক্রিয়া লেখো।','কাচ একটি অনিয়তাকার, স্বচ্ছ বা অস্বচ্ছ, অতিশীতল তরল, যা বিভিন্ন ধাতব সিলিকেটের অকেলাসিত মিশ্রণ। বালি, সোডা অ্যাশ ও চুনাপাথর ~১৪০০°C-এ গলালে: Na₂CO₃ + SiO₂ → Na₂SiO₃ + CO₂; CaCO₃ + SiO₂ → CaSiO₃ + CO₂। গলিত মিশ্রণ ছাঁচে ঢেলে বা ফুঁ দিয়ে আকার দেওয়া হয়, তারপর অ্যানিলিং চুল্লিতে ধীরে ঠান্ডা করা হয়।'],
+ ['৭. কয়েক ধরনের কাচের উপাদান ও ব্যবহার লেখো।','সোডা কাচ (Na, Ca সিলিকেট): জানালা, বোতল। শক্ত কাচ (K, Ca সিলিকেট): বেশি তাপসহ। পাইরেক্স (বোরোসিলিকেট): তাপে কম প্রসারণ, ল্যাবের পাত্র। ফ্লিন্ট কাচ (PbO যুক্ত): উচ্চ প্রতিসরাঙ্ক, লেন্স ও প্রিজম। ক্রুকস কাচ (CeO₂): UV শোষণ, চশমা। অপাল কাচ (CaF₂): দুধ-সাদা, বাল্বের ঢাকনা। রঙিন কাচে ধাতব অক্সাইড: CoO নীল, Cr₂O₃ সবুজ।'],
+ ['৮. পোর্টল্যান্ড সিমেন্ট উৎপাদন ও এর জমাট বাঁধার রসায়ন লেখো।','চুনাপাথর ও কাদামাটি গুঁড়া করে মিশিয়ে ঘূর্ণায়মান চুল্লিতে ক্রমে বাড়ন্ত তাপে পোড়ানো হয়: শুকানো, ক্যালসিনেশন (CaCO₃ → CaO + CO₂), আর ১৪০০–১৫০০°C-এ ক্লিংকার গঠন (C₃S, C₂S, C₃A, C₄AF)। ঠান্ডা ক্লিংকারের সাথে ২–৫% জিপসাম মিশিয়ে মিহি গুঁড়া করা হয়। পানি দিলে সিলিকেট ও অ্যালুমিনেটগুলোর হাইড্রেশন ঘটে, জেল ও কেলাস তৈরি হয়ে শক্ত হয়; জিপসাম C₃A-এর অতি দ্রুত বিক্রিয়া ধীর করে জমাট বাঁধার সময় নিয়ন্ত্রণ করে।'],
+ ['৯. চামড়া ট্যানিং কী? ক্রোম ট্যানিংয়ের ধাপগুলো লেখো।','ট্যানিং হলো কাঁচা চামড়ার কোলাজেন প্রোটিনকে রাসায়নিকভাবে স্থিতিশীল করে পচনরোধী, নমনীয় ও টেকসই চামড়ায় রূপান্তর। ধাপ: কিউরিং (লবণ), সোকিং, লাইমিং (চুন ও Na₂S দিয়ে লোম অপসারণ), ডিলাইমিং ও বেটিং, পিকলিং (H₂SO₄ + NaCl), ক্রোম ট্যানিং (ক্ষারীয় ক্রোমিয়াম সালফেট কোলাজেনের কার্বক্সিল মূলকের সাথে আড়াআড়ি বন্ধন গড়ে), বেসিফিকেশন, তারপর রং, তেল ও ফিনিশিং।'],
+ ['১০. ট্যানারি বর্জ্য কীভাবে পরিবেশ দূষণ করে? প্রতিকার কী?','ট্যানারির বর্জ্য পানিতে ক্রোমিয়াম, সালফাইড, লবণ, চুন ও জৈব পদার্থ থাকে; BOD ও COD খুব বেশি। ক্রোমিয়াম জারিত হয়ে Cr(VI) হলে ক্যান্সার-সৃষ্টিকারী; সালফাইড থেকে বিষাক্ত H₂S গ্যাস। নদীর মাছ ও জলজ প্রাণী মারা যায়, মানুষের চর্মরোগ হয়। প্রতিকার: কেন্দ্রীয় ETP, ক্রোমিয়াম পুনরুদ্ধার ও পুনর্ব্যবহার, সালফাইডমুক্ত বা এনজাইমভিত্তিক লোম অপসারণ, ট্যানারিকে জনবসতি থেকে দূরে শিল্প পার্কে স্থানান্তর।'],
+ ['১১. কাগজ তৈরির ধাপগুলো লেখো।','(১) কাঁচামাল (বাঁশ, কাঠ, ব্যাগাস) ছোট টুকরো করা। (২) মণ্ডকরণ: ক্রাফট পদ্ধতিতে NaOH ও Na₂S-এ চাপে ফুটিয়ে লিগনিন দ্রবীভূত করে সেলুলোজ তন্তু আলাদা করা। (৩) ধুয়ে পরিষ্কার করা। (৪) ClO₂ বা H₂O₂ দিয়ে ব্লিচিং। (৫) বিটিং ও ফিলার-সাইজিং যোগ। (৬) জালে ছড়িয়ে পানি ঝরানো, রোলারে চাপা ও গরম সিলিন্ডারে শুকিয়ে কাগজের পাতা তৈরি।'],
+ ['১২. অ্যাটম ইকোনমি কী? সবুজ রসায়নে এর গুরুত্ব লেখো।','অ্যাটম ইকোনমি = (কাঙ্ক্ষিত উৎপাদের মোলার ভর ÷ সব বিক্রিয়কের মোট মোলার ভর) × ১০০। এটা দেখায় বিক্রিয়কের কত অংশ পরমাণু শেষ পর্যন্ত কাঙ্ক্ষিত পণ্যে যায়। যেমন N₂ + 3H₂ → 2NH₃-এ ১০০%, কিন্তু CaCO₃ → CaO + CO₂-এ মাত্র ৫৬%। বেশি অ্যাটম ইকোনমির পদ্ধতিতে উপজাত ও বর্জ্য কম, কাঁচামাল সাশ্রয় হয়, পরিবেশ দূষণ কমে, তাই সবুজ রসায়নে এমন বিক্রিয়াপথ বেছে নেওয়া হয়।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>

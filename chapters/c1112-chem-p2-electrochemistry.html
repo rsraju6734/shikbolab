@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-the7wvtW6oVROhGUbPmE27fr+AoiHYQhcZptIjUpf4E='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তড়িৎ রসায়ন - ShikboLab</title>
+<meta name="description" content="⚗️ একাদশ-দ্বাদশ শ্রেণি রসায়ন ২য় পত্র অধ্যায় ৪ (তড়িৎ রসায়ন) — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}td.no{background:#fdeceb}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}.chip.sel{border-color:var(--navy);background:#eaf2f8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.ord{padding-left:22px}.ord li{background:#eaf7f5;border-radius:8px;padding:5px 10px;margin:4px 0}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#chemistry">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚗️ রসায়ন ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৪</div>
+  <h1 class="title">⚡ তড়িৎ রসায়ন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> তড়িৎ পরিবাহী ও তড়িৎবিশ্লেষ্য, গলিত ও জলীয় দ্রবণের তড়িৎ বিশ্লেষণ, ফ্যারাডের সূত্র, তড়িৎলেপন ও ধাতু বিশোধন, পরিবাহিতা ও কোষ ধ্রুবক, তড়িৎদ্বার বিভব ও তড়িৎ রাসায়নিক সারি, গ্যালভানিক কোষ ও কোষের বিভব, নার্নস্ট সমীকরণ, pH মিটার, ব্যাটারি ও জ্বালানি কোষ, আর ধাতুর ক্ষয় ও প্রতিরোধ।</div>
+
+    <h3>১. তড়িৎ পরিবাহী ও তড়িৎ বিশ্লেষণ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ধাতব পরিবাহী</b> (Cu, গ্রাফাইট): মুক্ত ইলেকট্রন দিয়ে বিদ্যুৎ চলে, রাসায়নিক পরিবর্তন হয় না, তাপমাত্রা বাড়লে পরিবাহিতা কমে। <b>তড়িৎবিশ্লেষ্য</b> (গলিত বা দ্রবীভূত আয়নিক যৌগ, এসিড, ক্ষার): আয়নের চলাচলে বিদ্যুৎ চলে, তড়িৎদ্বারে রাসায়নিক পরিবর্তন ঘটে, তাপমাত্রা বাড়লে পরিবাহিতা বাড়ে। তীব্র তড়িৎবিশ্লেষ্য (NaCl, HCl) প্রায় সম্পূর্ণ আয়নিত, মৃদু তড়িৎবিশ্লেষ্য (CH₃COOH, NH₃) আংশিক।</li>
+      <li><b>তড়িৎ বিশ্লেষণ:</b> বিদ্যুৎ দিয়ে তড়িৎবিশ্লেষ্যের বিয়োজন। ক্যাথোডে (ঋণাত্মক) বিজারণ, অ্যানোডে (ধনাত্মক) জারণ। গলিত NaCl: ক্যাথোডে Na⁺ + e⁻ → Na, অ্যানোডে 2Cl⁻ → Cl₂ + 2e⁻।</li>
+      <li><b>জলীয় দ্রবণে অগ্রাধিকার নির্গমন:</b> ক্যাথোডে যে আয়নের বিজারণ বিভব বেশি সেটা আগে বিজারিত হয় (Cu²⁺, Ag⁺ ধাতু হয়ে জমে; Na⁺, K⁺-এর বদলে পানি থেকে H₂)। অ্যানোডে নিষ্ক্রিয় তড়িৎদ্বার হলে গাঢ় Cl⁻, Br⁻, I⁻ হ্যালোজেন হয়; SO₄²⁻ ও NO₃⁻ জারিত হয় না, পানি থেকে O₂ হয়। কপারের মতো সক্রিয় অ্যানোড নিজেই দ্রবীভূত হয়।</li>
+    </ul>
+
+    <h3>২. ফ্যারাডের সূত্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>প্রথম সূত্র:</b> তড়িৎদ্বারে জমা বা মুক্ত পদার্থের ভর প্রবাহিত চার্জের সমানুপাতিক: W = ZIt, যেখানে Z তড়িৎ রাসায়নিক তুল্যাঙ্ক।</li>
+      <li><b>দ্বিতীয় সূত্র:</b> একই পরিমাণ চার্জ বিভিন্ন তড়িৎবিশ্লেষ্যে চালালে মুক্ত পদার্থের ভর তাদের তুল্য ভরের (M/n) সমানুপাতিক।</li>
+      <li><b>ফ্যারাডে ধ্রুবক:</b> ১ মোল ইলেকট্রনের চার্জ ১ F = ৯৬৫০০ C। তাই W = (M × I × t) / (n × ৯৬৫০০)। যেমন ২ A কারেন্ট ৩০ মিনিট CuSO₄ দ্রবণে চালালে Cu = ৬৩.৫ × ২ × ১৮০০ / (২ × ৯৬৫০০) = ১.১৮ g।</li>
+      <li><b>প্রয়োগ:</b> তড়িৎলেপন (বস্তু ক্যাথোড, লেপনের ধাতু অ্যানোড, সেই ধাতুর লবণ দ্রবণ), তামার বিশোধন (অশুদ্ধ তামা অ্যানোড, বিশুদ্ধ তামা ক্যাথোড; Ag, Au অ্যানোড-কাদা হয়ে পড়ে), অ্যালুমিনিয়াম ও সোডিয়াম নিষ্কাশন।</li>
+    </ul>
+
+    <h3>৩. পরিবাহিতা ⭐⭐</h3>
+    <ul>
+      <li>রোধ R = ρ(l/A); পরিবাহিতা G = ১/R। আপেক্ষিক পরিবাহিতা κ = (১/R) × (l/A), যেখানে l/A হলো কোষ ধ্রুবক (cm⁻¹)। কোষ ধ্রুবক জানা κ-এর প্রমাণ KCl দ্রবণ দিয়ে বের করা হয়।</li>
+      <li>মোলার পরিবাহিতা Λm = κ × ১০০০ / C (S cm² mol⁻¹)। লঘুকরণে κ কমে (প্রতি cm³-এ আয়ন কম) কিন্তু Λm বাড়ে। তীব্র তড়িৎবিশ্লেষ্যে Λm = Λ° − A√C (কোলরাউশ), মৃদুতে খুব লঘু অবস্থায় হঠাৎ অনেক বাড়ে; আয়নন মাত্রা α = Λm / Λ°।</li>
+    </ul>
+
+    <h3>৪. তড়িৎদ্বার বিভব ও গ্যালভানিক কোষ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>প্রমাণ হাইড্রোজেন তড়িৎদ্বার</b> (SHE, ১ atm H₂, [H⁺] = ১ M, Pt): বিভব ০ V ধরা হয়। অন্য অর্ধকোষকে এর সাথে জুড়ে প্রমাণ বিজারণ বিভব E° মাপা হয় (২৫°C, ১ M)।</li>
+      <li><b>তড়িৎ রাসায়নিক সারি:</b> E° ঋণাত্মক যত বেশি (Li, K, Na, Mg, Al, Zn, Fe), ধাতু তত সক্রিয় ও শক্তিশালী বিজারক; E° ধনাত্মক যত বেশি (Cu, Ag, Au, F₂, Cl₂), তত শক্তিশালী জারক। ওপরের ধাতু নিচের ধাতুর আয়নকে প্রতিস্থাপন করে।</li>
+      <li><b>গ্যালভানিক কোষ:</b> স্বতঃস্ফূর্ত জারণ-বিজারণ বিক্রিয়ার রাসায়নিক শক্তি বিদ্যুৎ শক্তিতে রূপান্তর। অ্যানোড (জারণ, ঋণাত্মক) ও ক্যাথোড (বিজারণ, ধনাত্মক), লবণ সেতু আধান সমতা রাখে। E°কোষ = E°ক্যাথোড − E°অ্যানোড। ড্যানিয়েল কোষ: Zn(s) | Zn²⁺ ‖ Cu²⁺ | Cu(s), E° = ০.৩৪ − (−০.৭৬) = ১.১০ V। ΔG° = −nFE°; E° ধনাত্মক মানে স্বতঃস্ফূর্ত।</li>
+      <li><b>নার্নস্ট সমীকরণ</b> (২৫°C): E = E° − (০.০৫৯১/n) log Q। ড্যানিয়েল কোষে Q = [Zn²⁺]/[Cu²⁺]। <b>pH মিটার:</b> কাচ তড়িৎদ্বারের বিভব pH-এর সাথে প্রতি এককে ০.০৫৯১ V বদলায়; দুটি বাফার দিয়ে ক্যালিব্রেট করা হয়।</li>
+    </ul>
+
+    <h3>৫. ব্যাটারি ও ক্ষয় ⭐⭐</h3>
+    <ul>
+      <li><b>শুষ্ক কোষ</b> (১.৫ V): Zn পাত্র অ্যানোড, গ্রাফাইট দণ্ড ক্যাথোড, MnO₂ ও NH₄Cl পেস্ট; পুনরায় চার্জ করা যায় না। <b>সীসা সঞ্চয়ী কোষ</b> (২ V প্রতি কোষ): Pb অ্যানোড, PbO₂ ক্যাথোড, H₂SO₄; ডিসচার্জে দুই তড়িৎদ্বারে PbSO₄ জমে আর এসিডের ঘনত্ব কমে; চার্জ করলে উল্টো। <b>লিথিয়াম-আয়ন</b> (৩.৭ V): Li⁺ আয়ন গ্রাফাইট ও ধাতব অক্সাইডের মাঝে আসা-যাওয়া করে। <b>জ্বালানি কোষ</b>: 2H₂ + O₂ → 2H₂O থেকে সরাসরি বিদ্যুৎ, উপজাত শুধু পানি।</li>
+      <li><b>মরিচা</b> (তড়িৎ রাসায়নিক ক্ষয়): লোহা অ্যানোডের মতো জারিত হয় (Fe → Fe²⁺ + 2e⁻), পানিতে দ্রবীভূত O₂ বিজারিত হয়; শেষে Fe₂O₃·xH₂O। বাতাস ও পানি দুটোই লাগে; লবণ পানিতে দ্রুত হয়। প্রতিরোধ: রং, তেল, গ্যালভানাইজিং (দস্তার প্রলেপ, আঁচড় লাগলেও Zn আগে ক্ষয় হয়ে লোহা বাঁচায়), টিনের প্রলেপ (আঁচড়ে লোহা আরও দ্রুত ক্ষয় হয়, কারণ Fe টিনের চেয়ে সক্রিয়), ত্যাগী অ্যানোড (Mg বা Zn ব্লক জাহাজ ও পাইপে)।</li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: <b>"AN OX, RED CAT"</b>: ANode-এ OXidation, REDuction-এ CAThode। গ্যালভানিক কোষে অ্যানোড ঋণাত্মক, তড়িৎ বিশ্লেষণে অ্যানোড ধনাত্মক, কিন্তু অ্যানোডে সবসময় জারণ। <b>১ F = ৯৬৫০০ C = ১ মোল ইলেকট্রন।</b></div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির রসায়ন ২য় পত্রের ৪র্থ অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। E° ও পরিবাহিতার মানগুলো প্রচলিত সারণির কাছাকাছি (২৫°C); পাঠ্যবইয়ের মানের সাথে সামান্য পার্থক্য হতে পারে। তড়িৎ বিশ্লেষণে বিষাক্ত Cl₂ গ্যাস তৈরি হয়, তাই বাস্তব পরীক্ষা শুধু শিক্ষকের তত্ত্বাবধানে।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>💡 ল্যাব ১: কোনটি বিদ্যুৎ পরিবহন করে?</h2>
+    <p>দুটি তড়িৎদ্বার নমুনায় ডুবিয়ে বাল্ব জ্বলে কি না দেখো।</p>
+    <div class="pr" id="s1"></div>
+    <canvas class="cv" id="c1" width="540" height="270"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🔥 ল্যাব ২: গলিত NaCl-এর তড়িৎ বিশ্লেষণ</h2>
+    <div class="ctl2"><label><input type="checkbox" id="k2"> 🔌 সুইচ চালু</label><label>অবস্থা:<br><select id="m2"><option value="s">কঠিন NaCl (কক্ষ তাপমাত্রা)</option><option value="l" selected>গলিত NaCl (৮০১°C-এর বেশি)</option></select></label></div>
+    <canvas class="cv" id="c2" width="540" height="300"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🧫 ল্যাব ৩: জলীয় দ্রবণের তড়িৎ বিশ্লেষণ (অগ্রাধিকার নির্গমন)</h2>
+    <div class="ctl2"><label>তড়িৎবিশ্লেষ্য ও তড়িৎদ্বার:<br><select id="s3"></select></label><label>কারেন্ট: <span id="i3v"></span> A<br><input type="range" id="i3" min="0.2" max="3" step="0.1" value="1"></label><button class="btn" id="b3">▶️ চালাও</button><button class="btn alt" id="x3">↺ আবার</button></div>
+    <canvas class="cv" id="c3" width="540" height="300"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>⚖️ ল্যাব ৪: ফ্যারাডের প্রথম সূত্র</h2>
+    <div class="ctl2"><label>ধাতুর লবণ:<br><select id="s4"></select></label><label>কারেন্ট: <span id="i4v"></span> A<br><input type="range" id="i4" min="0.2" max="5" step="0.1" value="2"></label><label>সময়: <span id="t4v"></span> মিনিট<br><input type="range" id="t4" min="1" max="120" value="30"></label><button class="btn" id="r4">📋 পাঠ নাও</button><button class="btn alt" id="x4">🧹 মুছো</button></div>
+    <div class="two"><canvas class="cv" id="c4" width="300" height="270" style="max-width:300px"></canvas><canvas class="cv" id="g4" width="300" height="270" style="max-width:300px"></canvas></div>
+    <table class="t" id="t4t"><tr><th>I (A)</th><th>t (s)</th><th>Q = It (C)</th><th>জমা ভর (g)</th></tr></table>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🔗 ল্যাব ৫: ফ্যারাডের দ্বিতীয় সূত্র (সিরিজে তিনটি কোষ)</h2>
+    <div class="ctl2"><label>কারেন্ট: <span id="i5v"></span> A<br><input type="range" id="i5" min="0.5" max="5" step="0.1" value="1"></label><label>সময়: <span id="t5v"></span> মিনিট<br><input type="range" id="t5" min="5" max="120" value="60"></label></div>
+    <canvas class="cv" id="c5" width="540" height="260"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>✨ ল্যাব ৬: তড়িৎলেপন (ইলেকট্রোপ্লেটিং)</h2>
+    <p>একটি লোহার চামচে রুপা বা নিকেলের প্রলেপ দাও। ভুল সংযোগ দিলে কী হয় দেখো।</p>
+    <div class="ctl2"><label>প্রলেপের ধাতু:<br><select id="p6"><option value="Ag">রুপা (Ag)</option><option value="Ni">নিকেল (Ni)</option><option value="Cu">তামা (Cu)</option></select></label><label>ক্যাথোডে (ঋণাত্মক প্রান্তে):<br><select id="k6"><option value="spoon">চামচ</option><option value="metal">প্রলেপের ধাতুর পাত</option></select></label><label>দ্রবণ:<br><select id="e6"><option value="ok">ধাতুর লবণের দ্রবণ</option><option value="nacl">NaCl দ্রবণ</option></select></label><label>কারেন্ট: <span id="i6v"></span> A<br><input type="range" id="i6" min="0.1" max="2" step="0.1" value="0.5"></label><button class="btn" id="b6">▶️ ১০ মিনিট চালাও</button></div>
+    <canvas class="cv" id="c6" width="540" height="270"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🏭 ল্যাব ৭: তামার তড়িৎ বিশোধন</h2>
+    <div class="ctl2"><label>অশুদ্ধ তামায় অপদ্রব্য: <span id="p7v"></span>%<br><input type="range" id="p7" min="1" max="20" value="5"></label><label>সময়: <span id="t7v"></span> ঘণ্টা<br><input type="range" id="t7" min="0" max="48" value="0"></label><label>কারেন্ট: ১০০ A</label></div>
+    <canvas class="cv" id="c7" width="540" height="280"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>📏 ল্যাব ৮: পরিবাহিতা ও কোষ ধ্রুবক</h2>
+    <p>ধাপ ১: জানা κ-এর প্রমাণ KCl দ্রবণে রোধ মেপে কোষ ধ্রুবক বের করো। ধাপ ২: সেই কোষে অজানা দ্রবণের রোধ মেপে κ ও Λm বের করো।</p>
+    <div class="ctl2"><label>কোষে দ্রবণ:<br><select id="s8"></select></label><button class="btn" id="b8">📟 রোধ মাপো</button></div>
+    <canvas class="cv" id="c8" width="540" height="220"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>📉 ল্যাব ৯: লঘুকরণে মোলার পরিবাহিতা (কোলরাউশ)</h2>
+    <div class="ctl2"><label>তড়িৎবিশ্লেষ্য:<br><select id="s9"><option value="KCl">KCl (তীব্র)</option><option value="HCl">HCl (তীব্র)</option><option value="AcOH">CH₃COOH (মৃদু)</option></select></label><label>ঘনমাত্রা: <span id="c9v"></span> M<br><input type="range" id="c9r" min="-4" max="-0.5" step="0.1" value="-2"></label><button class="btn" id="r9">📋 পাঠ নাও</button><button class="btn alt" id="x9">🧹 মুছো</button></div>
+    <canvas class="cv" id="c9" width="540" height="280"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🔋 ল্যাব ১০: প্রমাণ হাইড্রোজেন তড়িৎদ্বার দিয়ে E° মাপা</h2>
+    <div class="ctl2"><label>পরীক্ষাধীন অর্ধকোষ:<br><select id="s10"></select></label><button class="btn" id="b10">🔌 ভোল্টমিটার জোড়ো</button></div>
+    <canvas class="cv" id="c10" width="540" height="280"></canvas>
+    <div class="pcard" id="o10"></div>
+    <h3>তড়িৎ রাসায়নিক সারি সাজাও</h3>
+    <p>মাপা মানগুলো থেকে ধাতুগুলোকে সবচেয়ে সক্রিয় (সবচেয়ে ঋণাত্মক E°) থেকে কম সক্রিয় ক্রমে চাপো।</p>
+    <div class="pr" id="q10"></div>
+    <div class="fb" id="f10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🔌 ল্যাব ১১: ড্যানিয়েল কোষ</h2>
+    <div class="ctl2"><label><input type="checkbox" id="k11" checked> লবণ সেতু</label><label><input type="checkbox" id="l11" checked> বাহ্যিক বর্তনী (বাল্ব)</label><button class="btn alt" id="x11">↺ নতুন কোষ</button></div>
+    <canvas class="cv" id="c11" width="540" height="300"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🛠️ ল্যাব ১২: যেকোনো গ্যালভানিক কোষ তৈরি করো</h2>
+    <div class="ctl2"><label>বাম অর্ধকোষ:<br><select id="a12"></select></label><label>ডান অর্ধকোষ:<br><select id="b12"></select></label></div>
+    <canvas class="cv" id="c12" width="540" height="260"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>📐 ল্যাব ১৩: নার্নস্ট সমীকরণ ও ঘনমাত্রা কোষ</h2>
+    <div class="pr" id="m13"></div>
+    <div class="ctl2"><label><span id="l13a"></span>: <span id="a13v"></span> M<br><input type="range" id="a13" min="-4" max="0.3" step="0.1" value="0"></label><label><span id="l13b"></span>: <span id="b13v"></span> M<br><input type="range" id="b13" min="-4" max="0.3" step="0.1" value="0"></label></div>
+    <canvas class="cv" id="c13" width="540" height="270"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🧪 ল্যাব ১৪: pH মিটার ক্যালিব্রেশন ও পরিমাপ</h2>
+    <p>কাচ তড়িৎদ্বার mV দেখায়। আগে pH ৪ ও pH ৭ বাফার দিয়ে ক্যালিব্রেট করো, তারপর অজানা নমুনার pH মাপো।</p>
+    <div class="pr" id="s14"></div>
+    <canvas class="cv" id="c14" width="540" height="260"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🔋 ল্যাব ১৫: ব্যাটারি ও জ্বালানি কোষ</h2>
+    <div class="pr" id="m15"></div>
+    <div class="ctl2"><label>চার্জের অবস্থা: <span id="q15v"></span>%<br><input type="range" id="q15" min="0" max="100" value="100"></label><button class="btn" id="d15">⬇️ ডিসচার্জ (ব্যবহার)</button><button class="btn alt" id="r15">⬆️ চার্জ দাও</button></div>
+    <canvas class="cv" id="c15" width="540" height="280"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🔩 ল্যাব ১৬: মরিচা পড়ার শর্ত ও প্রতিরোধ</h2>
+    <div class="pr" id="m16"></div>
+    <div class="ctl2"><label>সময়: <span id="d16v"></span> দিন<br><input type="range" id="d16" min="0" max="14" value="0"></label></div>
+    <canvas class="cv" id="c16" width="540" height="280"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>🔄 ল্যাব ১৭: ধাতু প্রতিস্থাপন ভবিষ্যদ্বাণী</h2>
+    <p>ধাতুর পাত দ্রবণে ডোবালে বিক্রিয়া হবে কি না আগে অনুমান করো, তারপর পরীক্ষা করো।</p>
+    <div class="ctl2"><label>ধাতুর পাত:<br><select id="a17"></select></label><label>দ্রবণ:<br><select id="b17"></select></label><label>অনুমান:<br><select id="g17"><option value="">—</option><option value="y">বিক্রিয়া হবে</option><option value="n">বিক্রিয়া হবে না</option></select></label><button class="btn" id="go17">🧪 ডোবাও</button></div>
+    <canvas class="cv" id="c17" width="540" height="240"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; তড়িৎ রসায়ন (রসায়ন ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৪)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function sci(v,d){if(v===0)return '০';if(!isFinite(v))return '∞';var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);if(+Math.abs(m).toFixed(d)>=10){m/=10;e++;}if(e>=-2&&e<=4)return fx(+v.toPrecision(d+1),Math.max(0,d-e));return fx(m,d)+'×10'+sup(e);}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a){var v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+t+'</option>';}).join('');}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif",RL=0.0821,R=8.314;
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+function axes(x,o){x.fillStyle='#fff';x.fillRect(0,0,o.W,o.H);x.strokeStyle='#e3e9ef';x.lineWidth=1;x.fillStyle='#5b6770';x.font='11px '+FONT;
+  o.xt.forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();x.fillText(o.xf?o.xf(v):fx(v,v%1?1:0),X-8,o.B+14);});
+  o.yt.forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();x.fillText(o.yf?o.yf(v):fx(v,v%1?1:0),2,Y+4);});
+  x.fillStyle='#1f3a5f';x.font='12px '+FONT;if(o.xl)x.fillText(o.xl,o.R-x.measureText(o.xl).width,o.H-4);if(o.yl)x.fillText(o.yl,o.L+4,o.T-6);}
+function plot(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=200;i++){var v=a+(b-a)*i/200,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-5,Math.min(o.B+5,o.Y(y)));if(st)x.lineTo(X,Y);else{x.moveTo(X,Y);st=true;}}x.stroke();x.setLineDash([]);}
+
+
+/* ---------- সাধারণ সরঞ্জাম ---------- */
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166',F_=96500;
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function pick(btns,el){btns.forEach(function(b){b.classList.toggle('on',b===el);});}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function beaker(x,X,Y,w,h,liq,lvl){x.strokeStyle='rgba(220,235,255,.85)';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(X+4,Y+h);x.lineTo(X+w-4,Y+h);x.lineTo(X+w,Y);x.stroke();if(liq){x.fillStyle=liq;x.beginPath();var top=Y+h*(1-lvl);x.moveTo(X+2+(top-Y)/h*4,top);x.lineTo(X+5,Y+h-1);x.lineTo(X+w-5,Y+h-1);x.lineTo(X+w-2-(top-Y)/h*4,top);x.closePath();x.fill();}}
+function electrode(x,X,Y,h,col,lab){x.fillStyle=col;x.fillRect(X-6,Y,12,h);T(x,lab,X,Y-6,INK,12,'center','700');}
+function battery(x,X,Y,lab){x.fillStyle='#374151';x.fillRect(X-30,Y-14,60,28);x.fillStyle='#f59e0b';x.fillRect(X+30,Y-6,6,12);T(x,lab||'DC',X,Y+5,'#fff',12,'center','700');T(x,'+',X+44,Y+5,'#fca5a5',14,'center','700');T(x,'−',X-42,Y+5,'#93c5fd',16,'center','700');}
+function wire(x,pts,on,t,rev){x.strokeStyle='#cbd5e1';x.lineWidth=2;x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.stroke();if(!on)return;var L=0,seg=[];for(var i=1;i<pts.length;i++){var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d;}
+ for(var k=0;k<Math.floor(L/40);k++){var s=((k*40+t*60*(rev?-1:1))%L+L)%L,j=0;while(s>seg[j]){s-=seg[j];j++;}var a=pts[j],b=pts[j+1],f=s/seg[j];x.fillStyle='#fde047';x.beginPath();x.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,2.8,0,7);x.fill();}}
+var EO=[['Li⁺/Li','Li',-3.04,1],['K⁺/K','K',-2.93,1],['Ca²⁺/Ca','Ca',-2.87,2],['Na⁺/Na','Na',-2.71,1],['Mg²⁺/Mg','Mg',-2.37,2],['Al³⁺/Al','Al',-1.66,3],['Zn²⁺/Zn','Zn',-0.76,2],['Fe²⁺/Fe','Fe',-0.44,2],['Ni²⁺/Ni','Ni',-0.25,2],['Sn²⁺/Sn','Sn',-0.14,2],['Pb²⁺/Pb','Pb',-0.13,2],['H⁺/H₂','H₂',0,2],['Cu²⁺/Cu','Cu',0.34,2],['I₂/I⁻','I₂',0.54,2],['Fe³⁺/Fe²⁺','Fe³⁺',0.77,1],['Ag⁺/Ag','Ag',0.80,1],['Br₂/Br⁻','Br₂',1.07,2],['Cl₂/Cl⁻','Cl₂',1.36,2],['Au³⁺/Au','Au',1.50,3],['F₂/F⁻','F₂',2.87,2]];
+
+/* ---------- ল্যাব ১: পরিবাহী ---------- */
+(function(){
+  var S=[['তামার তার',1,'ধাতব পরিবাহী: মুক্ত ইলেকট্রন বিদ্যুৎ বহন করে, কোনো রাসায়নিক পরিবর্তন নেই।','m'],['গ্রাফাইট দণ্ড',0.8,'অধাতু হলেও প্রতিটি C-এর একটি মুক্ত ইলেকট্রন স্তর বরাবর চলতে পারে।','m'],['কঠিন NaCl',0,'আয়ন আছে কিন্তু কেলাসে আটকে, নড়তে পারে না, তাই বিদ্যুৎ চলে না।','n'],['NaCl দ্রবণ',0.9,'পানিতে Na⁺ ও Cl⁻ মুক্ত হয়ে চলতে পারে: তীব্র তড়িৎবিশ্লেষ্য। তড়িৎদ্বারে গ্যাস বুদবুদ ওঠে।','e'],['চিনির দ্রবণ',0,'চিনি সমযোজী অণু হিসেবে দ্রবীভূত হয়, আয়ন তৈরি করে না: অতড়িৎবিশ্লেষ্য।','n'],['লঘু HCl',0.95,'HCl পানিতে প্রায় সম্পূর্ণ আয়নিত (H⁺, Cl⁻): তীব্র তড়িৎবিশ্লেষ্য।','e'],['ভিনেগার (CH₃COOH)',0.25,'অ্যাসিটিক এসিড অল্প আয়নিত: মৃদু তড়িৎবিশ্লেষ্য, বাল্ব মৃদু জ্বলে।','e'],['পাতিত পানি',0.02,'বিশুদ্ধ পানি খুব সামান্য আয়নিত (১০⁻⁷ M H⁺), কার্যত অপরিবাহী।','n'],['কেরোসিন',0,'জৈব সমযোজী তরল, কোনো আয়ন নেই।','n']],i=0,t0=0;
+  $('s1').innerHTML=S.map(function(s,k){return '<button class="btn'+(k?'':' on')+'" data-k="'+k+'">'+s[0]+'</button>';}).join('');
+  $('s1').onclick=function(e){var b=e.target.closest('button');if(!b)return;pick([].slice.call($('s1').children),b);i=+b.dataset.k;t0=performance.now();info();};
+  function info(){var s=S[i];$('o1').innerHTML='<span class="big2">'+(s[1]>0.5?'💡 উজ্জ্বল':s[1]>0.1?'🔅 মৃদু':'⚫ জ্বলে না')+'</span> &nbsp; '+({m:'ধাতব পরিবাহী',e:'তড়িৎবিশ্লেষ্য',n:'অপরিবাহী'}[s[3]])+'<br>'+s[2];}
+  var cv=$('c1'),x=cv.getContext('2d');
+  loop(cv,function(t){var s=S[i];bg(x,cv);battery(x,270,40,'৬ V');var br=s[1];var gr=x.createRadialGradient(400,40,2,400,40,40);gr.addColorStop(0,'rgba(253,224,71,'+(0.9*br).toFixed(2)+')');gr.addColorStop(1,'rgba(253,224,71,0)');if(br>0.02){x.fillStyle=gr;x.beginPath();x.arc(400,40,40,0,7);x.fill();}
+   x.fillStyle=br>0.02?'rgba(253,224,71,'+(0.3+0.7*br)+')':'rgba(255,255,255,.1)';x.beginPath();x.arc(400,40,14,0,7);x.fill();x.strokeStyle='#cbd5e1';x.stroke();
+   wire(x,[[230,40],[160,40],[160,130]],br>0.02,t,true);wire(x,[[306,40],[386,40]],br>0.02,t);wire(x,[[414,40],[440,40],[440,130],[380,130]],br>0.02,t);
+   if(s[3]==='m'){x.fillStyle=i===0?'#b45309':'#374151';x.fillRect(160,150,220,12);x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(160,130);x.lineTo(160,156);x.moveTo(380,130);x.lineTo(380,156);x.stroke();}
+   else{beaker(x,180,140,180,110,s[0].indexOf('কেরোসিন')>=0?'rgba(250,204,21,.25)':s[0].indexOf('কঠিন')>=0?null:'rgba(125,211,252,.3)',0.75);if(s[0].indexOf('কঠিন')>=0){x.fillStyle='#f1f5f9';for(var k=0;k<30;k++)x.fillRect(200+(k*11)%140,236-Math.floor(k/12)*6,6,5);}
+    electrode(x,220,130,100,'#6b7280','');electrode(x,320,130,100,'#6b7280','');x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(160,130);x.lineTo(220,130);x.moveTo(380,130);x.lineTo(320,130);x.stroke();
+    if(s[3]==='e'){for(var q=0;q<12;q++){var ph=(t*0.7+q/12)%1;x.fillStyle=q%2?'#fca5a5':'#93c5fd';var X=q%2?220+ph*100:320-ph*100;x.beginPath();x.arc(X,190+((q*13)%40),4,0,7);x.fill();}x.fillStyle='rgba(230,240,255,.8)';for(var b=0;b<8*br;b++){var py=(t*0.8+b*0.17)%1;x.beginPath();x.arc(214+(b%2)*12,225-py*80,2,0,7);x.arc(314+(b%2)*12,225-py*80,2,0,7);x.fill();}T(x,'লাল = ধনাত্মক আয়ন (ক্যাথোডে যায়) · নীল = ঋণাত্মক আয়ন',270,264,DIM,11,'center');}}
+   T(x,s[0],270,120,AMB,15,'center','700');});
+  info();
+})();
+
+/* ---------- ল্যাব ২: গলিত NaCl ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),P=[],na=0,cl=0;for(var i=0;i<30;i++)P.push({q:i%2?-1:1,x:170+Math.random()*200,y:140+Math.random()*100,hx:180+(i%6)*36,hy:150+Math.floor(i/6)*18});
+  function on(){return $('k2').checked;}function liq(){return $('m2').value==='l';}
+  function info(){$('o2').innerHTML=!on()?'সুইচ বন্ধ।':!liq()?'⚫ কঠিন NaCl-এ আয়নগুলো কেলাস জালিকায় আটকে আছে, চলতে পারে না, তাই কোনো তড়িৎ বিশ্লেষণ হয় না।':
+    '<b>ক্যাথোড (−):</b> Na⁺ + e⁻ → Na (বিজারণ; গলিত সোডিয়াম ভেসে ওঠে)<br><b>অ্যানোড (+):</b> 2Cl⁻ → Cl₂ + 2e⁻ (জারণ; হলদে-সবুজ গ্যাস)<br><b>মোট:</b> 2NaCl(l) → 2Na(l) + Cl₂(g)<br>💡 শিল্পে ডাউনস কোষে এভাবে সোডিয়াম তৈরি হয়; গলনাঙ্ক কমাতে CaCl₂ মেশানো হয়। ইলেকট্রন বাইরের তারে অ্যানোড থেকে ক্যাথোডে যায়, দ্রবণে আয়ন চলে।';}
+  $('k2').onchange=info;$('m2').onchange=info;
+  loop(cv,function(t,dt){bg(x,cv);var go=on()&&liq();battery(x,270,36);wire(x,[[240,36],[180,36],[180,120]],go,t,true);wire(x,[[306,36],[360,36],[360,120]],go,t,true);
+   beaker(x,140,110,260,150,liq()?'rgba(251,146,60,.35)':null,0.8);electrode(x,180,105,130,'#6b7280','− ক্যাথোড');electrode(x,360,105,130,'#6b7280','+ অ্যানোড');
+   if(liq()){x.fillStyle='#ef4444';x.globalAlpha=.6;x.beginPath();x.moveTo(240,290);x.quadraticCurveTo(270,262-Math.sin(t*14)*5,300,290);x.fill();x.globalAlpha=1;T(x,'৮০১°C',270,282,'#fca5a5',11,'center');}
+   P.forEach(function(p){if(go){var tx=p.q>0?190:350;p.x+=(tx-p.x)*0.01+(Math.random()-.5)*2;p.y+=(Math.random()-.5)*2;if(Math.abs(p.x-tx)<8){if(p.q>0)na+=dt;else cl+=dt;p.x=200+Math.random()*140;}}else if(liq()){p.x+=(Math.random()-.5)*2;p.y+=(Math.random()-.5)*2;p.x=Math.max(170,Math.min(370,p.x));p.y=Math.max(140,Math.min(250,p.y));}else{p.x=p.hx;p.y=p.hy;}
+    x.fillStyle=p.q>0?'#a855f7':'#22c55e';x.beginPath();x.arc(p.x,p.y,p.q>0?4:6,0,7);x.fill();});
+   if(go){x.fillStyle='#d1d5db';x.fillRect(172,128,16,Math.min(12,na*2));x.fillStyle='rgba(163,230,53,.6)';for(var b=0;b<6;b++){var ph=(t*0.6+b/6)%1;x.beginPath();x.arc(356+(b%2)*8,230-ph*110,4,0,7);x.fill();}T(x,'Na',150,150,'#d1d5db',13,'center','700');T(x,'Cl₂↑',395,150,'#bef264',13,'center','700');}
+   T(x,'বেগুনি = Na⁺ · সবুজ = Cl⁻',270,300,DIM,11,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৩: জলীয় দ্রবণের তড়িৎ বিশ্লেষণ ---------- */
+(function(){
+  var S=[{n:'গাঢ় NaCl দ্রবণ (গ্রাফাইট)',c:'H₂',ce:'2H₂O + 2e⁻ → H₂ + 2OH⁻',a:'Cl₂',ae:'2Cl⁻ → Cl₂ + 2e⁻',cg:0.5,ag:0.5,cc:'#e0f2fe',ac:'#bef264',why:'Na⁺-এর চেয়ে পানির বিজারণ সহজ, তাই ক্যাথোডে H₂। গাঢ় দ্রবণে Cl⁻ বেশি থাকায় অ্যানোডে Cl₂। দ্রবণে NaOH জমে (ক্লোর-অ্যালকালি শিল্প)।',liq:'rgba(125,211,252,.3)'},
+   {n:'খুব লঘু NaCl দ্রবণ (গ্রাফাইট)',c:'H₂',ce:'2H₂O + 2e⁻ → H₂ + 2OH⁻',a:'O₂',ae:'2H₂O → O₂ + 4H⁺ + 4e⁻',cg:0.5,ag:0.25,cc:'#e0f2fe',ac:'#e0f2fe',why:'Cl⁻ খুব কম থাকলে অ্যানোডে পানি জারিত হয়ে O₂ বের হয়। ঘনমাত্রাও কোন আয়ন নির্গত হবে তা ঠিক করে।',liq:'rgba(125,211,252,.25)'},
+   {n:'লঘু H₂SO₄ (প্লাটিনাম): পানির তড়িৎ বিশ্লেষণ',c:'H₂',ce:'2H⁺ + 2e⁻ → H₂',a:'O₂',ae:'2H₂O → O₂ + 4H⁺ + 4e⁻',cg:0.5,ag:0.25,cc:'#e0f2fe',ac:'#e0f2fe',why:'SO₄²⁻ জারিত হয় না, পানি জারিত হয়ে O₂। মোট 2H₂O → 2H₂ + O₂: H₂ ও O₂-এর আয়তন ২ : ১।',liq:'rgba(125,211,252,.25)'},
+   {n:'CuSO₄ দ্রবণ (গ্রাফাইট)',c:'Cu',ce:'Cu²⁺ + 2e⁻ → Cu',a:'O₂',ae:'2H₂O → O₂ + 4H⁺ + 4e⁻',cg:0,ag:0.25,cc:'#b45309',ac:'#e0f2fe',why:'Cu²⁺ পানির চেয়ে সহজে বিজারিত হয় (E° = +০.৩৪ V), তাই ক্যাথোডে লালচে তামা জমে। নীল রং ক্রমে ফিকে হয়, দ্রবণ অম্লীয় হয়।',liq:'rgba(59,130,246,.5)',fade:1},
+   {n:'CuSO₄ দ্রবণ (তামার তড়িৎদ্বার)',c:'Cu',ce:'Cu²⁺ + 2e⁻ → Cu',a:'Cu²⁺ (অ্যানোড ক্ষয়)',ae:'Cu → Cu²⁺ + 2e⁻',cg:0,ag:0,cc:'#b45309',ac:null,why:'সক্রিয় তামার অ্যানোড নিজেই জারিত হয়ে দ্রবীভূত হয়; যতটা তামা অ্যানোড থেকে যায় ততটাই ক্যাথোডে জমে, তাই নীল রং অপরিবর্তিত থাকে। এটাই তড়িৎলেপন ও বিশোধনের নীতি।',liq:'rgba(59,130,246,.5)',act:1},
+   {n:'KI দ্রবণ (গ্রাফাইট)',c:'H₂',ce:'2H₂O + 2e⁻ → H₂ + 2OH⁻',a:'I₂',ae:'2I⁻ → I₂ + 2e⁻',cg:0.5,ag:0,cc:'#e0f2fe',ac:'#92400e',why:'I⁻ সহজে জারিত হয়, অ্যানোডের চারপাশে বাদামি আয়োডিন জমে।',liq:'rgba(125,211,252,.25)'},
+   {n:'AgNO₃ দ্রবণ (গ্রাফাইট)',c:'Ag',ce:'Ag⁺ + e⁻ → Ag',a:'O₂',ae:'2H₂O → O₂ + 4H⁺ + 4e⁻',cg:0,ag:0.25,cc:'#e5e7eb',ac:'#e0f2fe',why:'Ag⁺ খুব সহজে বিজারিত হয় (E° = +০.৮০ V), ক্যাথোডে রুপালি কেলাস। NO₃⁻ জারিত হয় না, পানি থেকে O₂।',liq:'rgba(220,235,255,.25)'}],si=0,run=false,tsec=0;
+  setOpts('s3',S.map(function(s,i){return [i,s.n];}),0);
+  function I(){return +$('i3').value;}
+  function info(){var s=S[si],q=I()*tsec,ne=q/F_;$('i3v').textContent=fx(I(),1);$('o3').innerHTML='<b>ক্যাথোড (−):</b> '+s.ce+' → <b>'+s.c+'</b><br><b>অ্যানোড (+):</b> '+s.ae+' → <b>'+s.a+'</b><br>💡 '+s.why+(tsec>0?'<br>চার্জ = '+fx(q,0)+' C = '+sci(ne,3)+' মোল e⁻ → ক্যাথোডে '+(s.cg?fx(s.cg*ne*22400,1)+' mL H₂':fx(ne/(s.c==='Ag'?1:2)*(s.c==='Ag'?108:63.5),3)+' g '+s.c)+(s.ag?', অ্যানোডে '+fx(s.ag*ne*22400,1)+' mL '+s.a:'')+' (STP)':'');}
+  $('s3').onchange=function(){si=+this.value;tsec=0;run=false;info();};$('i3').oninput=info;$('b3').onclick=function(){run=true;};$('x3').onclick=function(){tsec=0;run=false;info();};
+  var cv=$('c3'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){var s=S[si];if(run){tsec+=dt*120;if(Math.round(t*10)%5===0)info();}bg(x,cv);battery(x,270,30);wire(x,[[240,30],[190,30],[190,90]],run,t,true);wire(x,[[306,30],[350,30],[350,90]],run,t,true);
+   var k=Math.min(1,tsec/3600);var lq=s.liq;if(s.fade)lq='rgba(59,130,246,'+(0.5-0.35*k).toFixed(2)+')';beaker(x,140,90,260,170,lq,0.8);
+   [[190,'#6b7280','− ক্যাথোড'],[350,s.act?'#b45309':'#6b7280','+ অ্যানোড']].forEach(function(e,j){var w=s.act&&j===1?12-6*k:12;x.fillStyle=e[1];x.fillRect(e[0]-w/2,84,w,140);T(x,e[2],e[0],78,INK,12,'center','700');});
+   if(!s.cg&&run){x.fillStyle=s.cc;x.fillRect(181,150,4+4*k,74);x.fillRect(195-4*k,150,4+4*k,74);}if(s.a==='I₂'&&run){x.fillStyle='rgba(146,64,14,'+(0.6*k+0.1)+')';x.beginPath();x.ellipse(350,200,22+20*k,40,0,0,7);x.fill();}
+   if(run){[[190,s.cg],[350,s.ag]].forEach(function(e){if(!e[1])return;x.fillStyle='rgba(230,240,255,.85)';var n=Math.round(e[1]*20);for(var b=0;b<n;b++){var ph=(t*0.7+b/n)%1;x.beginPath();x.arc(e[0]-8+(b%3)*8,220-ph*110,2.5,0,7);x.fill();}});}
+   x.strokeStyle='rgba(220,235,255,.7)';[[470,s.cg,'H₂/ক্যাথোড'],[510,s.ag,'অ্যানোড']].forEach(function(g){x.strokeRect(g[0]-14,110,28,140);var v=Math.min(130,(g[1]||0)*I()*tsec/F_*22400/2);x.fillStyle='rgba(125,211,252,.3)';x.fillRect(g[0]-13,111,26,139-v);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(g[0]-13,250-v,26,v);});T(x,'সংগৃহীত গ্যাস',490,100,DIM,11,'center');
+   T(x,'সময়: '+fx(tsec/60,1)+' মিনিট (দ্রুত)',270,290,DIM,12,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৪: ফ্যারাডের প্রথম সূত্র ---------- */
+(function(){
+  var M=[['CuSO₄ → Cu',63.5,2,'#b45309'],['AgNO₃ → Ag',108,1,'#e5e7eb'],['NiSO₄ → Ni',58.7,2,'#9ca3af'],['ZnSO₄ → Zn',65.4,2,'#cbd5e1'],['AlCl₃ (গলিত) → Al',27,3,'#d1d5db']],mi=0,pts=[];
+  setOpts('s4',M.map(function(m,i){return [i,m[0]];}),0);
+  function W(){var m=M[mi],I=+$('i4').value,t=+$('t4').value*60;return {m:m,I:I,t:t,Q:I*t,w:m[1]*I*t/(m[2]*F_)};}
+  function info(){var o=W();$('i4v').textContent=fx(o.I,1);$('t4v').textContent=bn($('t4').value);var Z=o.m[1]/(o.m[2]*F_);
+    $('o4').innerHTML='W = (M / nF) × It = ('+fx(o.m[1],1)+' / ('+bn(o.m[2])+' × ৯৬৫০০)) × '+fx(o.I,1)+' × '+bn(o.t)+' = <span class="big2">'+fx(o.w,4)+' g</span><br>তড়িৎ রাসায়নিক তুল্যাঙ্ক Z = '+sci(Z,3)+' g/C'+(pts.length>=3?'<br>💡 লেখচিত্রে W বনাম Q মূলবিন্দুগামী সরলরেখা, ঢাল = Z: প্রথম সূত্র প্রমাণিত।':'');}
+  ['i4','t4'].forEach(function(id){$(id).oninput=info;});$('s4').onchange=function(){mi=+this.value;pts=[];var tb=$('t4t');while(tb.rows.length>1)tb.deleteRow(1);info();};
+  $('r4').onclick=function(){var o=W();pts.push([o.Q,o.w]);var r=$('t4t').insertRow();r.innerHTML='<td>'+fx(o.I,1)+'</td><td>'+bn(o.t)+'</td><td>'+fx(o.Q,0)+'</td><td>'+fx(o.w,4)+'</td>';info();};
+  $('x4').onclick=function(){pts=[];var tb=$('t4t');while(tb.rows.length>1)tb.deleteRow(1);info();};
+  var cv=$('c4'),x=cv.getContext('2d'),g=$('g4'),y=g.getContext('2d');
+  loop(cv,function(t){var o=W();bg(x,cv);battery(x,150,30);wire(x,[[120,30],[90,30],[90,80]],true,t,true);wire(x,[[186,30],[210,30],[210,80]],true,t,true);beaker(x,50,75,200,160,'rgba(59,130,246,.35)',0.8);
+   x.fillStyle='#6b7280';x.fillRect(84,75,12,140);var th=Math.min(10,o.w*2);x.fillStyle=o.m[3];x.fillRect(84-th/2,110,12+th,105);x.fillStyle='#b45309';x.fillRect(204,75,12,140);T(x,'ক্যাথোড',90,70,DIM,11,'center');T(x,'অ্যানোড',210,70,DIM,11,'center');
+   x.fillStyle='#111827';x.fillRect(80,240,140,24);T(x,fx(o.w,4)+' g',150,257,'#34d399',14,'center','700');
+   y.fillStyle=BG;y.fillRect(0,0,300,270);y.strokeStyle='#3b4b63';y.strokeRect(40,20,240,210);T(y,'জমা ভর (g) বনাম চার্জ Q (C)',150,14,DIM,11,'center');var mq=Math.max(1000,o.Q*1.1);pts.forEach(function(p){mq=Math.max(mq,p[0]*1.1);});var mw=o.m[1]/(o.m[2]*F_)*mq;
+   y.strokeStyle='rgba(52,211,153,.4)';y.beginPath();y.moveTo(40,230);y.lineTo(280,20);y.stroke();pts.forEach(function(p){y.fillStyle='#34d399';y.beginPath();y.arc(40+p[0]/mq*240,230-p[1]/mw*210,4,0,7);y.fill();});y.fillStyle='#fde047';y.beginPath();y.arc(40+o.Q/mq*240,230-o.w/mw*210,3,0,7);y.fill();T(y,fx(mq,0),280,246,DIM,10,'right');});
+  info();
+})();
+
+/* ---------- ল্যাব ৫: ফ্যারাডের দ্বিতীয় সূত্র ---------- */
+(function(){
+  var C=[['AgNO₃','Ag',108,1,'#e5e7eb'],['CuSO₄','Cu',63.5,2,'#b45309'],['গলিত AlCl₃','Al',27,3,'#d1d5db']];
+  function info(){var I=+$('i5').value,t=+$('t5').value*60,Q=I*t,ne=Q/F_;$('i5v').textContent=fx(I,1);$('t5v').textContent=bn($('t5').value);
+    var rows=C.map(function(c){var w=ne/c[3]*c[2];return [c,w,c[2]/c[3]];});
+    $('o5').innerHTML='একই চার্জ Q = '+fx(Q,0)+' C = '+sci(ne,3)+' মোল e⁻ তিনটি কোষেই গেছে।<table class="t"><tr><th>ধাতু</th><th>তুল্য ভর (M/n)</th><th>জমা ভর (g)</th><th>ভর ÷ তুল্য ভর</th></tr>'+rows.map(function(r){return '<tr><td>'+r[0][1]+'</td><td>'+fx(r[2],2)+'</td><td>'+fx(r[1],4)+'</td><td>'+sci(r[1]/r[2],3)+'</td></tr>';}).join('')+'</table>💡 শেষ কলাম সব কোষে সমান: জমা ভর তুল্য ভরের সমানুপাতিক (দ্বিতীয় সূত্র)। W(Ag) : W(Cu) : W(Al) = ১০৮ : ৩১.৭৫ : ৯।';}
+  ['i5','t5'].forEach(function(id){$(id).oninput=info;});
+  var cv=$('c5'),x=cv.getContext('2d');
+  loop(cv,function(t){var I=+$('i5').value,ne=I*(+$('t5').value*60)/F_;bg(x,cv);battery(x,270,26);wire(x,[[240,26],[40,26],[40,110],[60,110]],true,t,true);wire(x,[[306,26],[500,26],[500,110],[480,110]],true,t);
+   C.forEach(function(c,i){var X=70+i*150;beaker(x,X,90,120,130,i===2?'rgba(251,146,60,.3)':i===1?'rgba(59,130,246,.4)':'rgba(220,235,255,.25)',0.8);x.fillStyle='#6b7280';x.fillRect(X+20,85,10,110);x.fillRect(X+90,85,10,110);var w=ne/c[3]*c[2];x.fillStyle=c[4];x.fillRect(X+20-Math.min(6,w*3),120,10+2*Math.min(6,w*3),75);
+    if(i<2){x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(X+95,85);x.lineTo(X+95,70);x.lineTo(X+175,70);x.lineTo(X+175,85);x.stroke();}T(x,c[0],X+60,240,INK,12,'center','700');T(x,fx(w,3)+' g '+c[1],X+60,256,AMB,12,'center','700');});});
+  info();
+})();
+
+/* ---------- ল্যাব ৬: তড়িৎলেপন ---------- */
+(function(){
+  var MET={Ag:[108,1,'#e5e7eb','AgNO₃ (বা সায়ানাইড জটিল)'],Ni:[58.7,2,'#a3a3a3','NiSO₄'],Cu:[63.5,2,'#b45309','CuSO₄']},run=false,tsec=0;
+  function ok(){return $('k6').value==='spoon'&&$('e6').value==='ok';}
+  function info(){var m=MET[$('p6').value],I=+$('i6').value,w=m[0]*I*tsec/(m[1]*F_),area=40,thick=w/(m[0]===108?10.5:m[0]===58.7?8.9:8.96)/area*1e4;$('i6v').textContent=fx(I,1);
+    if($('k6').value!=='spoon')$('o6').innerHTML='⚠️ চামচ অ্যানোডে (ধনাত্মক) লাগানো! অ্যানোডে জারণ হয়, তাই চামচের লোহা নিজেই ক্ষয় হয়ে দ্রবণে যাচ্ছে, প্রলেপ পড়ছে প্রলেপের ধাতুর পাতে। যে বস্তুতে প্রলেপ দেবে তাকে <b>ক্যাথোড</b> করতে হয়।';
+    else if($('e6').value!=='ok')$('o6').innerHTML='⚠️ NaCl দ্রবণে প্রলেপের ধাতুর আয়ন নেই: ক্যাথোডে H₂ গ্যাস উঠছে, কোনো প্রলেপ পড়ছে না। দ্রবণে প্রলেপের ধাতুর লবণ ('+m[3]+') লাগে।';
+    else $('o6').innerHTML='✅ ক্যাথোড (চামচ): '+$('p6').value+'ⁿ⁺ + ne⁻ → '+$('p6').value+' · অ্যানোড (ধাতুর পাত): '+$('p6').value+' → '+$('p6').value+'ⁿ⁺ + ne⁻<br>জমা ভর = <b>'+fx(w,4)+' g</b>, ৪০ cm² চামচে প্রলেপের পুরুত্ব ≈ <b>'+fx(thick,2)+' µm</b>'+(I>1.2?'<br>⚠️ কারেন্ট বেশি হলে প্রলেপ খসখসে ও দুর্বল হয়; কম কারেন্টে ধীরে, মসৃণ প্রলেপ ভালো।':'')+'<br>💡 প্রলেপের আগে বস্তু ঘষে পরিষ্কার ও তেলমুক্ত করতে হয়।';}
+  ['p6','k6','e6','i6'].forEach(function(id){$(id).oninput=$(id).onchange=function(){tsec=0;run=false;info();};});$('b6').onclick=function(){tsec=0;run=true;};
+  var cv=$('c6'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){if(run&&tsec<600){tsec=Math.min(600,tsec+dt*150);if(Math.round(t*10)%4===0)info();}var m=MET[$('p6').value],k=tsec/600,sp=$('k6').value==='spoon';bg(x,cv);battery(x,270,26);wire(x,[[240,26],[170,26],[170,80]],run,t,true);wire(x,[[306,26],[370,26],[370,80]],run,t,true);
+   beaker(x,120,80,300,160,$('e6').value==='ok'?($('p6').value==='Cu'?'rgba(59,130,246,.4)':$('p6').value==='Ni'?'rgba(34,197,94,.3)':'rgba(220,235,255,.25)'):'rgba(220,235,255,.2)',0.8);
+   var spoonX=sp?170:370,metX=sp?370:170;x.fillStyle='#78716c';x.beginPath();x.ellipse(spoonX,190,18,30,0,0,7);x.fill();x.fillRect(spoonX-3,80,6,90);if(ok()&&run){x.globalAlpha=Math.min(1,k*1.2);x.fillStyle=m[2];x.beginPath();x.ellipse(spoonX,190,19,31,0,0,7);x.fill();x.fillRect(spoonX-4,120,8,60);x.globalAlpha=1;}
+   if(!sp&&run){x.fillStyle='rgba(120,53,15,'+(0.4*k)+')';x.beginPath();x.ellipse(370,180,30,40,0,0,7);x.fill();}
+   x.fillStyle=m[2];x.fillRect(metX-10,80,20,140-(ok()&&run?20*k:0));if($('e6').value!=='ok'&&run){x.fillStyle='rgba(230,240,255,.8)';for(var b=0;b<10;b++){var ph=(t*0.7+b/10)%1;x.beginPath();x.arc(165+(b%3)*6,220-ph*120,2.5,0,7);x.fill();}}
+   T(x,'চামচ ('+(sp?'ক্যাথোড −':'অ্যানোড +')+')',spoonX,255,INK,12,'center','700');T(x,$('p6').value+' পাত ('+(sp?'অ্যানোড +':'ক্যাথোড −')+')',metX,255,INK,12,'center','700');T(x,'সময়: '+fx(tsec/60,1)+'/১০ মিনিট',470,40,DIM,12,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৭: তামার বিশোধন ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d');
+  function info(){var p=+$('p7').value,h=+$('t7').value,Q=100*h*3600,cu=63.5*Q/(2*F_)/1000;$('p7v').textContent=bn(p);$('t7v').textContent=bn(h);
+    $('o7').innerHTML='১০০ A কারেন্টে '+bn(h)+' ঘণ্টায় ক্যাথোডে জমা বিশুদ্ধ তামা = ৬৩.৫ × ১০০ × '+bn(h*3600)+' / (২ × ৯৬৫০০) = <b>'+fx(cu,2)+' kg</b> (৯৯.৯৯% বিশুদ্ধ)<br>অপদ্রব্যের মধ্যে Zn, Fe, Ni (তামার চেয়ে সক্রিয়) জারিত হয়ে দ্রবণে থেকে যায়, ক্যাথোডে জমে না। Ag, Au, Pt (কম সক্রিয়) জারিত হয় না, অ্যানোডের নিচে <b>অ্যানোড-কাদা</b> হয়ে জমে; এখান থেকে মূল্যবান ধাতু সংগ্রহ করা হয়।';}
+  ['p7','t7'].forEach(function(id){$(id).oninput=info;});
+  loop(cv,function(t){var p=+$('p7').value/100,h=+$('t7').value,k=h/48;bg(x,cv);battery(x,270,26);wire(x,[[240,26],[160,26],[160,70]],h>0,t,true);wire(x,[[306,26],[380,26],[380,70]],h>0,t,true);beaker(x,100,70,340,180,'rgba(59,130,246,.4)',0.85);
+   x.fillStyle='#d97706';x.fillRect(150,70,20+30*k,170);T(x,'বিশুদ্ধ তামা (ক্যাথোড −)',160,64,'#fdba74',11,'center','700');var aw=60*(1-k*0.9);x.fillStyle='#92400e';x.fillRect(380-aw/2,70,aw,170);for(var i=0;i<20*p*10;i++){x.fillStyle=i%3?'#9ca3af':'#facc15';x.fillRect(380-aw/2+(i*7)%Math.max(4,aw),90+(i*13)%140,3,3);}T(x,'অশুদ্ধ তামা (অ্যানোড +)',380,64,'#fdba74',11,'center','700');
+   x.fillStyle='rgba(250,204,21,.7)';x.beginPath();x.ellipse(380,238,40*k*p*6+2,6,0,0,7);x.fill();if(h>0)T(x,'অ্যানোড-কাদা (Ag, Au)',380,268,'#fde047',11,'center');
+   if(h>0){for(var q=0;q<10;q++){var ph=(t*0.5+q/10)%1;x.fillStyle='#60a5fa';x.beginPath();x.arc(360-ph*180,120+q*12,3,0,7);x.fill();}T(x,'Cu²⁺ →',270,110,'#93c5fd',12,'center');}});
+  info();
+})();
+
+/* ---------- ল্যাব ৮: পরিবাহিতা ও কোষ ধ্রুবক ---------- */
+(function(){
+  var K=0.85,S=[['০.১ M KCl (প্রমাণ, κ = ০.০১২৮৮ S/cm)',0.1,0.01288,1],['০.০১ M KCl (প্রমাণ, κ = ০.০০১৪১৩ S/cm)',0.01,0.001413,1],['০.০৫ M NaOH',0.05,0.0115,0],['০.০১ M HCl',0.01,0.00412,0],['০.১ M CH₃COOH',0.1,0.00052,0],['০.০২ M CuSO₄',0.02,0.00216,0]],si=0,R=null,Kmeas=null;
+  setOpts('s8',S.map(function(s,i){return [i,s[0]];}),0);
+  $('s8').onchange=function(){si=+this.value;R=null;info();};
+  $('b8').onclick=function(){var s=S[si];R=K/s[2]*(1+(Math.random()-.5)*0.006);if(s[3])Kmeas=s[2]*R;info();};
+  function info(){var s=S[si];if(R==null){$('o8').innerHTML='"রোধ মাপো" চাপো।'+(Kmeas?' (মাপা কোষ ধ্রুবক = '+fx(Kmeas,3)+' cm⁻¹)':' আগে একটি প্রমাণ KCl দ্রবণ দিয়ে কোষ ধ্রুবক বের করো।');return;}
+    if(s[3])$('o8').innerHTML='মাপা রোধ R = <b>'+fx(R,1)+' Ω</b><br>কোষ ধ্রুবক = κ × R = '+s[2]+' × '+fx(R,1)+' = <span class="big2">'+fx(Kmeas,3)+' cm⁻¹</span><br>💡 প্রমাণ দ্রবণের κ জানা, তাই এটাই কোষের l/A।';
+    else{if(!Kmeas){$('o8').innerHTML='⚠️ R = '+fx(R,1)+' Ω মাপা হলো, কিন্তু কোষ ধ্রুবক জানা নেই। আগে প্রমাণ KCl দ্রবণে মাপো।';return;}var kap=Kmeas/R,Lm=kap*1000/s[1];$('o8').innerHTML='R = <b>'+fx(R,1)+' Ω</b> → κ = কোষ ধ্রুবক / R = '+fx(Kmeas,3)+' / '+fx(R,1)+' = <b>'+sci(kap,3)+' S cm⁻¹</b><br>Λm = κ × ১০০০ / C = '+sci(kap,3)+' × ১০০০ / '+bn(s[1])+' = <span class="big2">'+fx(Lm,1)+' S cm² mol⁻¹</span>'+(s[0].indexOf('CH₃COOH')>=0?'<br>💡 মৃদু এসিড: Λm অনেক কম, কারণ খুব অল্প অণু আয়নিত (α = '+fx(Lm/390.7,3)+')।':'');}}
+  var cv=$('c8'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);beaker(x,60,50,160,140,'rgba(125,211,252,.3)',0.8);x.fillStyle='#d1d5db';x.fillRect(110,90,6,70);x.fillRect(154,90,6,70);x.fillStyle='rgba(203,213,225,.5)';x.fillRect(112,110,4,40);x.fillRect(156,110,4,40);T(x,'প্লাটিনাম পাত (l দূরত্ব, A ক্ষেত্রফল)',140,210,DIM,11,'center');
+   x.fillStyle='#111827';x.fillRect(300,60,200,90);T(x,R==null?'--- Ω':fx(R,1)+' Ω',400,115,'#34d399',26,'center','700');T(x,'পরিবাহিতা সেতু (AC)',400,50,DIM,12,'center');T(x,Kmeas?'কোষ ধ্রুবক: '+fx(Kmeas,3)+' cm⁻¹':'কোষ ধ্রুবক: অজানা',400,180,Kmeas?AMB:DIM,13,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ৯: লঘুকরণে মোলার পরিবাহিতা ---------- */
+(function(){
+  var L0={KCl:149.9,HCl:426.2,AcOH:390.7},A={KCl:94,HCl:156},pts={KCl:[],HCl:[],AcOH:[]},Ka=1.8e-5;
+  function Lm(k,c){if(k==='AcOH'){var a=(-Ka+Math.sqrt(Ka*Ka+4*Ka*c))/(2*c);return a*L0.AcOH;}return L0[k]-A[k]*Math.sqrt(c);}
+  function info(){var k=$('s9').value,c=Math.pow(10,+$('c9r').value),L=Lm(k,c),kap=L*c/1000;$('c9v').textContent=sci(c,2);
+    $('o9').innerHTML='C = '+sci(c,2)+' M → Λm = <b>'+fx(L,1)+' S cm² mol⁻¹</b>, κ = '+sci(kap,3)+' S cm⁻¹<br>'+(k==='AcOH'?'মৃদু তড়িৎবিশ্লেষ্য: আয়নন মাত্রা α = Λm/Λ° = '+fx(L/L0.AcOH,4)+' ('+fx(L/L0.AcOH*100,2)+'%)। লঘু করলে α বাড়ে (অস্টওয়াল্ডের লঘুকরণ সূত্র), Λm দ্রুত বাড়ে; সরলরেখায় বর্ধিত করে Λ° পাওয়া যায় না, তাই কোলরাউশের স্বাধীন আয়ন-চলন সূত্র লাগে: Λ°(CH₃COOH) = λ°(H⁺) + λ°(CH₃COO⁻) = ৩৪৯.৮ + ৪০.৯ = ৩৯০.৭।':'তীব্র তড়িৎবিশ্লেষ্য: Λm = Λ° − A√C, √C বনাম Λm সরলরেখা; C → ০-তে বর্ধিত করলে Λ° = '+fx(L0[k],1)+'। লঘুকরণে আয়নগুলোর পারস্পরিক টান কমে, তাই Λm সামান্য বাড়ে।')+'<br>💡 লঘু করলে κ কমে (প্রতি cm³-এ আয়ন কম) কিন্তু Λm বাড়ে।';}
+  ['s9','c9r'].forEach(function(id){$(id).oninput=$(id).onchange=info;});
+  $('r9').onclick=function(){var k=$('s9').value,c=Math.pow(10,+$('c9r').value);pts[k].push([Math.sqrt(c),Lm(k,c)]);};$('x9').onclick=function(){pts={KCl:[],HCl:[],AcOH:[]};};
+  var cv=$('c9'),x=cv.getContext('2d'),COL={KCl:'#60a5fa',HCl:'#f472b6',AcOH:'#34d399'};
+  loop(cv,function(){bg(x,cv);var gx=60,gy=30,gw=450,gh=210,mxs=Math.sqrt(0.32);x.strokeStyle='#3b4b63';x.strokeRect(gx,gy,gw,gh);T(x,'Λm বনাম √C',gx+4,gy-8,DIM,11);for(var v=0;v<=450;v+=100){var Y=gy+gh-v/450*gh;T(x,bn(v),gx-6,Y+4,DIM,10,'right');}T(x,'√C →',gx+gw,gy+gh+18,DIM,11,'right');
+   Object.keys(L0).forEach(function(k){x.strokeStyle=COL[k];x.lineWidth=k===$('s9').value?2.5:1;x.globalAlpha=k===$('s9').value?1:0.35;x.beginPath();for(var i=1;i<=100;i++){var s=i/100*mxs,c=s*s,X=gx+s/mxs*gw,Y=gy+gh-Lm(k,c)/450*gh;i>1?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();x.globalAlpha=1;pts[k].forEach(function(p){x.fillStyle=COL[k];x.beginPath();x.arc(gx+p[0]/mxs*gw,gy+gh-p[1]/450*gh,4,0,7);x.fill();});T(x,k==='AcOH'?'CH₃COOH':k,gx+gw-4,gy+gh-Lm(k,0.3)/450*gh-6,COL[k],11,'right');});
+   var c=Math.pow(10,+$('c9r').value),k2=$('s9').value;x.fillStyle='#fde047';x.beginPath();x.arc(gx+Math.sqrt(c)/mxs*gw,gy+gh-Lm(k2,c)/450*gh,5,0,7);x.fill();});
+  info();
+})();
+
+/* ---------- ল্যাব ১০: SHE দিয়ে E° ---------- */
+(function(){
+  var L=EO.filter(function(e){return e[1]!=='H₂';}),si=12,meas={};
+  setOpts('s10',L.map(function(e,i){return [i,e[0]];}),11);si=11;
+  $('s10').onchange=function(){si=+this.value;meas.cur=null;};
+  $('b10').onclick=function(){var e=L[si];meas[e[1]]=e[2];meas.cur=e;var neg=e[2]<0;$('o10').innerHTML='ভোল্টমিটার: <span class="big2">'+fx(Math.abs(e[2]),2)+' V</span><br>'+(neg?'ইলেকট্রন '+e[1]+' তড়িৎদ্বার থেকে SHE-এর দিকে যাচ্ছে: '+e[1]+' জারিত হচ্ছে (অ্যানোড)। তাই E°('+e[0]+') = <b>−'+fx(-e[2],2)+' V</b>।':'ইলেকট্রন SHE থেকে '+e[1]+' তড়িৎদ্বারের দিকে যাচ্ছে: '+e[0]+' বিজারিত হচ্ছে (ক্যাথোড)। তাই E° = <b>+'+fx(e[2],2)+' V</b>।')+'<br>💡 E° ঋণাত্মক মানে H⁺-এর চেয়ে সহজে ইলেকট্রন দেয় (শক্তিশালী বিজারক)।';};
+  var cv=$('c10'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var e=meas.cur;beaker(x,60,110,160,130,'rgba(220,235,255,.25)',0.8);x.fillStyle='#e5e7eb';x.fillRect(130,90,10,110);x.fillStyle='rgba(230,240,255,.8)';for(var b=0;b<6;b++){var ph=(t*0.6+b/6)%1;x.beginPath();x.arc(126+(b%2)*16,210-ph*60,3,0,7);x.fill();}T(x,'SHE: H₂ (১ atm), H⁺ (১ M), Pt',140,262,DIM,11,'center');
+   var sel=L[si];beaker(x,320,110,160,130,sel[2]>0.5&&sel[1].length<3?'rgba(220,235,255,.25)':'rgba(59,130,246,.3)',0.8);x.fillStyle=sel[1]==='Cu'?'#b45309':'#9ca3af';x.fillRect(395,90,12,110);T(x,sel[0]+' (১ M)',400,262,DIM,11,'center');
+   x.strokeStyle='#fde68a';x.lineWidth=10;x.beginPath();x.moveTo(170,140);x.quadraticCurveTo(270,60,370,140);x.stroke();T(x,'লবণ সেতু',270,92,'#fde68a',11,'center');
+   x.fillStyle='#111827';x.fillRect(220,10,100,44);T(x,e?fx(Math.abs(e[2]),2)+' V':'--- V',270,40,'#34d399',18,'center','700');wire(x,[[220,32],[135,32],[135,90]],!!e,t,e&&e[2]<0);wire(x,[[320,32],[401,32],[401,90]],!!e,t,!(e&&e[2]<0));});
+  var Q=['Mg','Zn','Fe','Ni','Cu','Ag'],ord=[];$('q10').innerHTML=shuffle(Q).map(function(m){return '<button class="btn alt" data-m="'+m+'">'+m+'</button>';}).join('');
+  $('q10').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;ord.push(b.dataset.m);b.disabled=true;b.textContent=bn(ord.length)+'. '+b.dataset.m;if(ord.length===Q.length){var ok=ord.join()===Q.join();$('f10').innerHTML=ok?'✅ ঠিক! Mg (−২.৩৭) > Zn (−০.৭৬) > Fe (−০.৪৪) > Ni (−০.২৫) > Cu (+০.৩৪) > Ag (+০.৮০)। ওপরের ধাতু নিচের ধাতুর আয়নকে প্রতিস্থাপন করে।':'❌ সঠিক ক্রম: Mg > Zn > Fe > Ni > Cu > Ag। আবার চেষ্টা করতে নিচে চাপো।';if(!ok){setTimeout(function(){ord=[];[].forEach.call($('q10').children,function(c){c.disabled=false;c.textContent=c.dataset.m;});},1800);}}};
+})();
+
+/* ---------- ল্যাব ১১: ড্যানিয়েল কোষ ---------- */
+(function(){
+  var zn=1,cu=1,cv=$('c11'),x=cv.getContext('2d'),used=0;
+  $('x11').onclick=function(){zn=1;cu=1;used=0;};
+  function E(){return 1.10-0.0591/2*Math.log10(zn/cu);}
+  loop(cv,function(t,dt){var sb=$('k11').checked,ln=$('l11').checked,on=sb&&ln&&cu>0.02,I=on?0.4:0;if(on){var d=dt*0.01;cu=Math.max(0.01,cu-d);zn+=d;used+=d;}var Ecell=sb?E():0;bg(x,cv);
+   beaker(x,40,110,170,140,'rgba(220,235,255,.25)',0.8);beaker(x,330,110,170,140,'rgba(59,130,246,'+(0.1+0.45*cu)+')',0.8);var zw=14*(1-used*0.6);x.fillStyle='#9ca3af';x.fillRect(125-zw/2,80,zw,140);x.fillStyle='#b45309';x.fillRect(408-(7+used*6),80,14+used*12,140);
+   T(x,'Zn (অ্যানোড, −)',125,74,INK,12,'center','700');T(x,'Cu (ক্যাথোড, +)',415,74,INK,12,'center','700');T(x,'ZnSO₄ '+fx(zn,2)+' M',125,268,DIM,11,'center');T(x,'CuSO₄ '+fx(cu,2)+' M',415,268,DIM,11,'center');
+   if(sb){x.strokeStyle='#fde68a';x.lineWidth=12;x.beginPath();x.moveTo(180,150);x.quadraticCurveTo(270,60,360,150);x.stroke();if(on){for(var q=0;q<6;q++){var ph=(t*0.4+q/6)%1;x.fillStyle=q%2?'#93c5fd':'#fca5a5';var P=q%2?[360-ph*180,150-Math.sin(ph*Math.PI)*70]:[180+ph*180,150-Math.sin(ph*Math.PI)*70];x.beginPath();x.arc(P[0],P[1],4,0,7);x.fill();}}T(x,'লবণ সেতু (KNO₃)',270,82,'#fde68a',11,'center');}
+   if(ln){wire(x,[[125,80],[125,30],[240,30]],on,t);wire(x,[[300,30],[415,30],[415,80]],on,t);var br=on?Math.min(1,Ecell/1.1):0;x.fillStyle='rgba(253,224,71,'+(0.15+0.8*br)+')';x.beginPath();x.arc(270,30,14,0,7);x.fill();}
+   x.fillStyle='#111827';x.fillRect(220,190,100,40);T(x,fx(Ecell,3)+' V',270,217,'#34d399',18,'center','700');
+   if(Math.round(t*20)%10===0)$('o11').innerHTML=(sb?'':'⚠️ লবণ সেতু সরানোয় দুই পাত্রে আধান জমে যায়, বর্তনী অসম্পূর্ণ: বিভব ০, কারেন্ট বন্ধ।<br>')+'কোষ: Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s)<br>অ্যানোড: Zn → Zn²⁺ + 2e⁻ · ক্যাথোড: Cu²⁺ + 2e⁻ → Cu · মোট: Zn + Cu²⁺ → Zn²⁺ + Cu<br>E = E° − (০.০৫৯১/২) log([Zn²⁺]/[Cu²⁺]) = ১.১০ − ০.০২৯৬ × log('+fx(zn,2)+'/'+fx(cu,2)+') = <b>'+fx(Ecell,3)+' V</b><br>💡 চলতে চলতে Zn ক্ষয় হয়, Cu জমে, নীল রং ফিকে হয় আর বিভব ধীরে কমে। লবণ সেতুর K⁺ ক্যাথোডের দিকে, NO₃⁻ অ্যানোডের দিকে যায়।';});
+})();
+
+/* ---------- ল্যাব ১২: যেকোনো কোষ ---------- */
+(function(){
+  setOpts('a12',EO.map(function(e,i){return [i,e[0]+' (E° = '+(e[2]>0?'+':'')+e[2].toFixed(2)+' V)'];}),6);setOpts('b12',EO.map(function(e,i){return [i,e[0]+' (E° = '+(e[2]>0?'+':'')+e[2].toFixed(2)+' V)'];}),15);
+  function gcd(a,b){return b?gcd(b,a%b):a;}
+  function info(){var a=EO[+$('a12').value],b=EO[+$('b12').value];if(a===b){$('o12').innerHTML='দুটি একই অর্ধকোষ (একই ঘনমাত্রায়) থেকে বিভব ০।';return;}var cat=a[2]>b[2]?a:b,an=cat===a?b:a,E=cat[2]-an[2],n=an[3]*cat[3]/gcd(an[3],cat[3]),dG=-n*F_*E/1000;
+    $('o12').innerHTML='ক্যাথোড (বিজারণ, +): <b>'+cat[0]+'</b> · অ্যানোড (জারণ, −): <b>'+an[0]+'</b><br>কোষ সংকেত: <span class="fm">'+an[1]+' | '+an[0].split('/')[0]+' ‖ '+cat[0].split('/')[0]+' | '+cat[1]+'</span><br>E°কোষ = E°ক্যাথোড − E°অ্যানোড = '+fx(cat[2],2)+' − ('+fx(an[2],2)+') = <span class="big2">'+fx(E,2)+' V</span><br>n = '+bn(n)+' → ΔG° = −nFE° = <b>'+fx(dG,1)+' kJ/mol</b> (ঋণাত্মক, তাই স্বতঃস্ফূর্ত)<br>💡 যার E° বেশি সে বিজারিত হয়; দুটির পার্থক্য যত বেশি, কোষের বিভব তত বেশি।';}
+  ['a12','b12'].forEach(function(id){$(id).onchange=info;});
+  var cv=$('c12'),x=cv.getContext('2d');
+  loop(cv,function(t){var a=EO[+$('a12').value],b=EO[+$('b12').value],E=Math.abs(a[2]-b[2]);bg(x,cv);[[50,a],[330,b]].forEach(function(q){beaker(x,q[0],100,160,130,'rgba(125,211,252,.25)',0.8);x.fillStyle=q[1][1].length<=2&&q[1][1]!=='H₂'?'#9ca3af':'#e5e7eb';x.fillRect(q[0]+74,80,12,110);T(x,q[1][0],q[0]+80,252,INK,12,'center','700');T(x,(q[1][2]>0?'+':'')+fx(q[1][2],2)+' V',q[0]+80,74,DIM,11,'center');});
+   x.strokeStyle='#fde68a';x.lineWidth=10;x.beginPath();x.moveTo(190,140);x.quadraticCurveTo(270,70,350,140);x.stroke();var rev=a[2]>b[2];wire(x,[[130,80],[130,30],[230,30]],a!==b,t,rev);wire(x,[[310,30],[410,30],[410,80]],a!==b,t,rev);x.fillStyle='#111827';x.fillRect(230,12,80,36);T(x,fx(E,2)+' V',270,37,'#34d399',16,'center','700');T(x,'হলুদ বিন্দু = ইলেকট্রন (অ্যানোড → ক্যাথোড)',270,62,DIM,10,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ১৩: নার্নস্ট ---------- */
+(function(){
+  var mode=0,pts=[];$('m13').innerHTML='<button class="btn on" data-m="0">ড্যানিয়েল কোষ</button><button class="btn" data-m="1">ঘনমাত্রা কোষ (Cu | Cu²⁺)</button>';
+  $('m13').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=+b.dataset.m;pick([].slice.call($('m13').children),b);info();};
+  function E(){var a=Math.pow(10,+$('a13').value),b=Math.pow(10,+$('b13').value);if(mode===0)return {E:1.10-0.0591/2*Math.log10(a/b),Q:a/b,a:a,b:b};return {E:-0.0591/2*Math.log10(a/b),Q:a/b,a:a,b:b};}
+  function info(){var o=E();$('l13a').textContent=mode?'অ্যানোডের [Cu²⁺]':'[Zn²⁺]';$('l13b').textContent=mode?'ক্যাথোডের [Cu²⁺]':'[Cu²⁺]';$('a13v').textContent=fx(o.a,o.a<0.01?4:2);$('b13v').textContent=fx(o.b,o.b<0.01?4:2);
+    $('o13').innerHTML=(mode?'কোষ: Cu | Cu²⁺(c₁) ‖ Cu²⁺(c₂) | Cu, E° = ০':'কোষ: Zn | Zn²⁺ ‖ Cu²⁺ | Cu, E° = ১.১০ V')+'<br>E = E° − (০.০৫৯১/n) log Q, n = ২, Q = '+(mode?'c₁/c₂':'[Zn²⁺]/[Cu²⁺]')+' = '+sci(o.Q,3)+'<br>E = <span class="big2">'+fx(o.E,4)+' V</span>'+(mode?(o.E>0?' (পাতলা দিক অ্যানোড; ঘনমাত্রা সমান না হওয়া পর্যন্ত চলে)':o.E<0?' (ঋণাত্মক: আসলে উল্টো দিকে চলবে)':' (ঘনমাত্রা সমান: বিভব ০)'):'')+'<br>💡 Q দশ গুণ বাড়লে E কমে ০.০২৯৬ V (n = ২)।';}
+  ['a13','b13'].forEach(function(id){$(id).oninput=info;});
+  var cv=$('c13'),x=cv.getContext('2d');
+  loop(cv,function(){var o=E();bg(x,cv);var gx=60,gy=30,gw=440,gh=200,lq0=-5,lq1=5,e0=mode?-0.2:0.9,e1=mode?0.2:1.3;x.strokeStyle='#3b4b63';x.strokeRect(gx,gy,gw,gh);T(x,'E (V) বনাম log Q',gx+4,gy-8,DIM,11);
+   x.strokeStyle='#60a5fa';x.lineWidth=2;x.beginPath();for(var i=0;i<=100;i++){var lq=lq0+(lq1-lq0)*i/100,e=(mode?0:1.10)-0.0591/2*lq,X=gx+i/100*gw,Y=gy+gh-(e-e0)/(e1-e0)*gh;i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+   var lq=Math.log10(o.Q),X2=gx+(lq-lq0)/(lq1-lq0)*gw,Y2=gy+gh-(o.E-e0)/(e1-e0)*gh;x.fillStyle='#fde047';x.beginPath();x.arc(X2,Y2,6,0,7);x.fill();for(var k=lq0;k<=lq1;k++){T(x,bn(k).replace('-','−'),gx+(k-lq0)/(lq1-lq0)*gw,gy+gh+14,DIM,10,'center');}
+   T(x,fx(e1,1),gx-4,gy+8,DIM,10,'right');T(x,fx(e0,1),gx-4,gy+gh,DIM,10,'right');T(x,'ঢাল = −০.০২৯৬ V প্রতি এককে',gx+gw-4,gy+16,DIM,11,'right');});
+  info();
+})();
+
+/* ---------- ল্যাব ১৪: pH মিটার ---------- */
+(function(){
+  var E0=18,S=56.8,cal={},sel=null,SM=[['বাফার pH ৪.০০',4,1],['বাফার pH ৭.০০',7,1],['লেবুর রস',2.3,0],['পাতিত পানি (বাতাসের CO₂ সহ)',5.7,0],['দুধ',6.6,0],['রক্ত',7.4,0],['সাবান পানি',10.1,0],['চুনের পানি',12.4,0]];
+  $('s14').innerHTML=SM.map(function(s,i){return '<button class="btn'+(s[2]?' alt':'')+'" data-i="'+i+'">'+s[0]+'</button>';}).join('')+'<button class="btn" id="cal14">🎯 এই বাফারে ক্যালিব্রেট</button><button class="btn alt" id="rs14">↺ ক্যালিব্রেশন মুছো</button>';
+  function mv(p){return E0-S*(p-7)+0;}function shown(m){if(cal[4]!=null&&cal[7]!=null){var s=(cal[4]-cal[7])/3;return 7+(cal[7]-m)/s;}return 7+(0-m)/59.16;}
+  $('s14').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='cal14'){if(!sel||!sel[2]){$('o14').innerHTML='⚠️ আগে একটি বাফার দ্রবণে তড়িৎদ্বার ডোবাও।';return;}cal[sel[1]]=mv(sel[1]);info();return;}if(b.id==='rs14'){cal={};info();return;}sel=SM[+b.dataset.i];info();};
+  function info(){if(!sel){$('o14').textContent='একটি দ্রবণ বেছে নাও।';return;}var m=mv(sel[1]),p=shown(m),done=cal[4]!=null&&cal[7]!=null;
+    $('o14').innerHTML='কাচ তড়িৎদ্বারের বিভব: <b>'+fx(m,1)+' mV</b> → মিটার দেখাচ্ছে <span class="big2">pH '+fx(p,2)+'</span>'+(done?' ✅ (ক্যালিব্রেটেড)':' ⚠️ (ক্যালিব্রেট করা হয়নি; আসল মান '+fx(sel[1],2)+')')+'<br>ক্যালিব্রেশন: pH ৪ '+(cal[4]!=null?'✓':'✗')+', pH ৭ '+(cal[7]!=null?'✓':'✗')+(done?' · মাপা ঢাল = '+fx((cal[4]-cal[7])/3,2)+' mV/pH (তত্ত্বে ৫৯.১৬)':'')+'<br>💡 বাস্তব তড়িৎদ্বারের ঢাল ও শূন্যবিন্দু আদর্শ থেকে একটু আলাদা (বয়স, তাপমাত্রা), তাই দুটি জানা বাফার দিয়ে ক্যালিব্রেট করে নিতে হয়। E = ধ্রুবক − ০.০৫৯১ × pH (২৫°C)।';}
+  var cv=$('c14'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);x.fillStyle='#111827';x.fillRect(320,40,180,110);T(x,sel?'pH '+fx(shown(mv(sel[1])),2):'pH --.--',410,100,'#34d399',28,'center','700');T(x,sel?fx(mv(sel[1]),1)+' mV':'',410,132,DIM,12,'center');T(x,(cal[4]!=null&&cal[7]!=null)?'CAL ✓':'CAL ✗',480,58,(cal[4]!=null&&cal[7]!=null)?'#86efac':'#fca5a5',11,'right');
+   beaker(x,80,130,140,110,sel?(sel[1]<5?'rgba(250,204,21,.35)':sel[1]>8?'rgba(129,140,248,.35)':'rgba(125,211,252,.3)'):null,0.7);x.fillStyle='rgba(220,235,255,.5)';x.fillRect(140,50,16,160);x.beginPath();x.arc(148,212,14,0,7);x.fill();x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(148,50);x.quadraticCurveTo(250,10,320,80);x.stroke();T(x,'কাচ তড়িৎদ্বার',148,40,DIM,11,'center');T(x,sel?sel[0]:'',150,258,INK,12,'center','700');});
+})();
+
+/* ---------- ল্যাব ১৫: ব্যাটারি ---------- */
+(function(){
+  var B=[{n:'শুষ্ক কোষ (লেকলাঞ্চে)',V:[1.5,0.9],re:0,an:'Zn → Zn²⁺ + 2e⁻',ca:'2MnO₂ + 2NH₄⁺ + 2e⁻ → Mn₂O₃ + 2NH₃ + H₂O',d:'দস্তার পাত্র অ্যানোড, মাঝের গ্রাফাইট দণ্ড ক্যাথোড, MnO₂ ও NH₄Cl-এর পেস্ট। মুখ্য কোষ: রাসায়নিক বিক্রিয়া উল্টানো যায় না, তাই চার্জ করা যায় না।'},
+   {n:'সীসা সঞ্চয়ী কোষ',V:[2.1,1.9],re:1,an:'Pb + SO₄²⁻ → PbSO₄ + 2e⁻',ca:'PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O',d:'গৌণ কোষ: চার্জ দিলে বিক্রিয়া উল্টে যায়। ডিসচার্জে দুই প্লেটেই PbSO₄ জমে, এসিডের SO₄²⁻ খরচ হয় আর পানি তৈরি হয়, তাই এসিডের আপেক্ষিক ঘনত্ব ১.২৮ থেকে ~১.১০-এ নামে; হাইড্রোমিটারে মেপে চার্জের অবস্থা বোঝা যায়। গাড়িতে ৬টি কোষ সিরিজে = ১২ V।'},
+   {n:'লিথিয়াম-আয়ন ব্যাটারি',V:[4.2,3.0],re:1,an:'LiC₆ → C₆ + Li⁺ + e⁻',ca:'CoO₂ + Li⁺ + e⁻ → LiCoO₂',d:'Li⁺ আয়ন ডিসচার্জে গ্রাফাইট থেকে ধাতব অক্সাইডে যায়, চার্জে ফিরে আসে ("রকিং চেয়ার")। হালকা, শক্তি ঘনত্ব বেশি: মোবাইল, ল্যাপটপ, বৈদ্যুতিক গাড়ি।'},
+   {n:'হাইড্রোজেন জ্বালানি কোষ',V:[1.23,0.7],re:0,fuel:1,an:'2H₂ + 4OH⁻ → 4H₂O + 4e⁻',ca:'O₂ + 2H₂O + 4e⁻ → 4OH⁻',d:'জ্বালানি (H₂) ও O₂ সরবরাহ যতক্ষণ থাকে ততক্ষণ বিদ্যুৎ দেয়; চার্জ দিতে হয় না, ট্যাংক ভরতে হয়। উপজাত শুধু পানি, দক্ষতা তাপ-ইঞ্জিনের চেয়ে বেশি। মহাকাশযানে ব্যবহৃত হয়েছে।'}],bi=1,soc=100,mode=0;
+  $('m15').innerHTML=B.map(function(b,i){return '<button class="btn'+(i===1?' on':'')+'" data-i="'+i+'">'+b.n+'</button>';}).join('');
+  $('m15').onclick=function(e){var b=e.target.closest('button');if(!b)return;bi=+b.dataset.i;soc=100;mode=0;$('q15').value=100;pick([].slice.call($('m15').children),b);info();};
+  $('q15').oninput=function(){soc=+this.value;mode=0;info();};$('d15').onclick=function(){mode=-1;};$('r15').onclick=function(){var b=B[bi];if(!b.re){$('o15').innerHTML+=(b.fuel?'<br>⛽ জ্বালানি কোষে চার্জ নয়, H₂ ট্যাংক ভরা হলো।':'<br>⚠️ শুষ্ক কোষ চার্জ করা যায় না (মুখ্য কোষ); জোর করলে ফুলে ফেটে যেতে পারে!');if(b.fuel){soc=100;$('q15').value=100;}return;}mode=1;};
+  function V(){var b=B[bi];return b.V[1]+(b.V[0]-b.V[1])*Math.pow(soc/100,0.35);}
+  function info(){var b=B[bi];$('q15v').textContent=bn(Math.round(soc));$('o15').innerHTML='<b>'+b.n+'</b> · বিভব ≈ <b>'+fx(V(),2)+' V</b>'+(bi===1?' · এসিডের আপেক্ষিক ঘনত্ব ≈ <b>'+fx(1.10+0.18*soc/100,3)+'</b>':'')+'<br>অ্যানোড (−): '+b.an+'<br>ক্যাথোড (+): '+b.ca+(bi===1?'<br>মোট (ডিসচার্জ →, চার্জ ←): Pb + PbO₂ + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O':'')+'<br>💡 '+b.d;}
+  var cv=$('c15'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){if(mode){soc=Math.max(0,Math.min(100,soc+mode*dt*12));$('q15').value=soc;if(soc===0||soc===100)mode=0;if(Math.round(t*10)%3===0)info();}var b=B[bi];bg(x,cv);
+   x.strokeStyle='#cbd5e1';x.lineWidth=2;x.strokeRect(150,60,240,180);if(bi===1){x.fillStyle='rgba(125,211,252,'+(0.15+0.3*soc/100)+')';x.fillRect(151,90,238,149);for(var p=0;p<4;p++){var X=180+p*55;x.fillStyle=p%2?'#7c2d12':'#6b7280';x.fillRect(X,70,20,160);x.fillStyle='rgba(255,255,255,'+(0.5*(1-soc/100))+')';x.fillRect(X,110,20,120);}T(x,'ধূসর = Pb · বাদামি = PbO₂ · সাদা আস্তরণ = PbSO₄',270,256,DIM,11,'center');}
+   else if(bi===0){x.fillStyle='#9ca3af';x.fillRect(170,70,200,160);x.fillStyle='#1f2937';x.fillRect(185,80,170,140);x.fillStyle='#111827';x.fillRect(262,70,16,150);T(x,'Zn পাত্র (−) · গ্রাফাইট দণ্ড (+) · MnO₂ + NH₄Cl',270,256,DIM,11,'center');}
+   else if(bi===2){x.fillStyle='#374151';x.fillRect(170,80,60,150);x.fillStyle='#1e3a8a';x.fillRect(310,80,60,150);var f=soc/100;for(var q=0;q<12;q++){var on=q/12<f;var X=on?180+(q%3)*15:320+(q%3)*15;if(mode){var ph=(t*0.5+q/12)%1;X=mode<0?190+ph*150:340-ph*150;}x.fillStyle='#fde047';x.beginPath();x.arc(X,95+Math.floor(q/3)*30,5,0,7);x.fill();}T(x,'গ্রাফাইট (−)',200,74,DIM,11,'center');T(x,'LiCoO₂ (+)',340,74,DIM,11,'center');T(x,'হলুদ = Li⁺',270,256,DIM,11,'center');}
+   else{x.fillStyle='rgba(96,165,250,.3)';x.fillRect(160,70,60,160);x.fillStyle='rgba(248,113,113,.3)';x.fillRect(320,70,60,160);x.fillStyle='#e5e7eb';x.fillRect(240,70,60,160);for(var q2=0;q2<6;q2++){var ph2=(t*0.5+q2/6)%1;x.fillStyle='#93c5fd';x.beginPath();x.arc(170+ph2*40,90+q2*24,4,0,7);x.fill();}T(x,'H₂ →',190,64,'#93c5fd',12,'center','700');T(x,'← O₂',350,64,'#fca5a5',12,'center','700');T(x,'H₂O বের হয়',270,256,DIM,11,'center');x.fillStyle='rgba(255,255,255,.1)';x.fillRect(420,70,30,160);x.fillStyle='#60a5fa';x.fillRect(420,230-160*soc/100,30,160*soc/100);T(x,'H₂ ট্যাংক',435,250,DIM,10,'center');}
+   x.fillStyle='#111827';x.fillRect(430,20,100,36);T(x,fx(V(),2)+' V',480,44,'#34d399',16,'center','700');x.fillStyle='rgba(255,255,255,.1)';x.fillRect(20,60,24,180);x.fillStyle=soc>30?'#34d399':'#f87171';x.fillRect(20,240-180*soc/100,24,180*soc/100);T(x,bn(Math.round(soc))+'%',32,256,INK,11,'center');});
+  info();
+})();
+
+/* ---------- ল্যাব ১৬: মরিচা ---------- */
+(function(){
+  var M=[{n:'শর্ত পরীক্ষা',k:[['বাতাস + পানি',1,'O₂ ও পানি দুটোই আছে: মরিচা পড়ে।'],['শুষ্ক বাতাস (অনার্দ্র CaCl₂)',0,'পানি নেই: মরিচা পড়ে না।'],['ফোটানো পানি + তেলের স্তর',0.03,'ফোটালে দ্রবীভূত O₂ বেরিয়ে যায়, তেল নতুন বাতাস ঢুকতে দেয় না: প্রায় মরিচা নেই।'],['লবণ পানি',2.2,'লবণ পানি তড়িৎবিশ্লেষ্য, আয়নের চলাচল সহজ করে: মরিচা সবচেয়ে দ্রুত (তাই উপকূলে ও সমুদ্রে বেশি)।']]},
+   {n:'প্রতিরোধ (আঁচড়সহ)',k:[['রং করা লোহা',0.4,'রং বাতাস-পানি আটকায়, কিন্তু আঁচড়ের জায়গায় মরিচা ধরে আর রঙের নিচে ছড়ায়।'],['গ্যালভানাইজড (দস্তা প্রলেপ)',0,'আঁচড় লাগলেও Zn (E° −০.৭৬) লোহার (−০.৪৪) চেয়ে সক্রিয়, তাই দস্তা নিজে ক্ষয় হয়ে লোহাকে বাঁচায়।'],['টিনের প্রলেপ',1.6,'অক্ষত থাকলে ভালো, কিন্তু আঁচড় লাগলে লোহা টিনের (−০.১৪) চেয়ে সক্রিয়, তাই লোহা অ্যানোড হয়ে আরও দ্রুত ক্ষয় হয়।'],['Mg ত্যাগী অ্যানোড যুক্ত',0,'Mg ব্লক তারে জুড়ে দিলে Mg ক্ষয় হয়, লোহা ক্যাথোড হয়ে বেঁচে যায় (জাহাজ, পাইপলাইন)।']]}],mi=0;
+  $('m16').innerHTML=M.map(function(m,i){return '<button class="btn'+(i?'':' on')+'" data-i="'+i+'">'+m.n+'</button>';}).join('');
+  $('m16').onclick=function(e){var b=e.target.closest('button');if(!b)return;mi=+b.dataset.i;pick([].slice.call($('m16').children),b);info();};$('d16').oninput=info;
+  function info(){var d=+$('d16').value;$('d16v').textContent=bn(d);$('o16').innerHTML=M[mi].k.map(function(k){return '<b>'+k[0]+'</b>: মরিচা '+(k[1]*d>4?'অনেক':k[1]*d>1?'কিছুটা':k[1]*d>0.1?'সামান্য':'নেই')+'। '+k[2];}).join('<br>')+'<br>💡 মরিচা তড়িৎ রাসায়নিক: অ্যানোড অংশে Fe → Fe²⁺ + 2e⁻, ক্যাথোড অংশে O₂ + 2H₂O + 4e⁻ → 4OH⁻; Fe(OH)₂ বাতাসে জারিত হয়ে Fe₂O₃·xH₂O (মরিচা)।';}
+  var cv=$('c16'),x=cv.getContext('2d');
+  loop(cv,function(){var d=+$('d16').value;bg(x,cv);M[mi].k.forEach(function(k,i){var X=40+i*125,r=Math.min(1,k[1]*d/14*1.6);x.strokeStyle='rgba(220,235,255,.8)';x.lineWidth=2;x.beginPath();x.moveTo(X,40);x.lineTo(X,220);x.arc(X+30,220,30,Math.PI,0,true);x.lineTo(X+60,40);x.stroke();
+    if(mi===0){if(i===0||i===3){x.fillStyle=i===3?'rgba(165,243,252,.35)':'rgba(125,211,252,.3)';x.fillRect(X+2,170,56,78);}if(i===1){x.fillStyle='#f1f5f9';for(var q=0;q<20;q++)x.fillRect(X+5+(q*7)%50,236-Math.floor(q/8)*6,5,5);}if(i===2){x.fillStyle='rgba(125,211,252,.3)';x.fillRect(X+2,110,56,138);x.fillStyle='rgba(250,204,21,.6)';x.fillRect(X+2,100,56,12);}}
+    var nx=X+30;x.fillStyle='#9ca3af';x.fillRect(nx-4,70,8,160);x.fillRect(nx-10,66,20,6);if(mi===1){x.fillStyle=['#2563eb','#cbd5e1','#e5e7eb','#9ca3af'][i];x.fillRect(nx-5,70,10,160);x.fillStyle='#4b5563';x.fillRect(nx-5,150,10,8);if(i===3){x.fillStyle='#e5e7eb';x.fillRect(nx+8,200,16,22);x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(nx,200);x.lineTo(nx+16,200);x.stroke();}}
+    x.fillStyle='rgba(180,83,9,'+(0.9*r).toFixed(2)+')';for(var p=0;p<30*r;p++)x.fillRect(nx-5+(p%3)*3,mi===1?146+(p%8)*2-p%5:80+(p*17)%140,4,4);T(x,k[0],X+30,272,INK,10,'center','700');});});
+  info();
+})();
+
+/* ---------- ল্যাব ১৭: প্রতিস্থাপন ---------- */
+(function(){
+  var MT=[['Mg',-2.37,'#d1d5db'],['Zn',-0.76,'#cbd5e1'],['Fe',-0.44,'#9ca3af'],['Pb',-0.13,'#6b7280'],['Cu',0.34,'#b45309'],['Ag',0.80,'#e5e7eb']],SL=[['MgSO₄','Mg',-2.37,'rgba(220,235,255,.25)'],['ZnSO₄','Zn',-0.76,'rgba(220,235,255,.25)'],['FeSO₄','Fe',-0.44,'rgba(134,239,172,.35)'],['Pb(NO₃)₂','Pb',-0.13,'rgba(220,235,255,.25)'],['CuSO₄','Cu',0.34,'rgba(59,130,246,.45)'],['AgNO₃','Ag',0.80,'rgba(220,235,255,.25)']],t0=-1,res=null,score=0,tries=0;
+  setOpts('a17',MT.map(function(m,i){return [i,m[0]];}),1);setOpts('b17',SL.map(function(s,i){return [i,s[0]];}),4);
+  $('go17').onclick=function(){var m=MT[+$('a17').value],s=SL[+$('b17').value],g=$('g17').value;if(!g){$('o17').innerHTML='⚠️ আগে অনুমান বেছে নাও।';return;}var r=m[0]!==s[1]&&m[1]<s[2];t0=performance.now();res={m:m,s:s,r:r};tries++;if((g==='y')===r)score++;
+    $('o17').innerHTML=(r?'✅ <b>বিক্রিয়া হয়েছে:</b> '+m[0]+' (E° '+fx(m[1],2)+' V) '+s[1]+'-এর (E° '+fx(s[2],2)+' V) চেয়ে সক্রিয়, তাই '+m[0]+' জারিত হয়ে '+s[1]+'-কে দ্রবণ থেকে সরিয়ে দেয়; পাতের গায়ে '+s[1]+' জমে। E°কোষ = '+fx(s[2]-m[1],2)+' V (ধনাত্মক)।':'❌ <b>কোনো বিক্রিয়া নেই:</b> '+(m[0]===s[1]?'একই ধাতু।':m[0]+' (E° '+fx(m[1],2)+' V) '+s[1]+'-এর (E° '+fx(s[2],2)+' V) চেয়ে কম সক্রিয়; E°কোষ = '+fx(s[2]-m[1],2)+' V ঋণাত্মক, তাই অস্বতঃস্ফূর্ত।'))+'<br>তোমার অনুমান '+((g==='y')===r?'ঠিক ✓':'ভুল ✗')+' · মোট: '+bn(score)+'/'+bn(tries);};
+  var cv=$('c17'),x=cv.getContext('2d');
+  loop(cv,function(){var m=MT[+$('a17').value],s=SL[+$('b17').value],k=res&&t0>0?Math.min(1,(performance.now()-t0)/2500):0;bg(x,cv);var liq=s[3];if(res&&res.r&&s[1]==='Cu')liq='rgba(59,130,246,'+(0.45-0.3*k)+')';beaker(x,180,70,180,150,liq,0.8);
+   x.fillStyle=m[2];x.fillRect(260,40,22,160);if(res&&res.r){x.fillStyle=res.s[1]==='Cu'?'#92400e':res.s[1]==='Ag'?'#f1f5f9':'#374151';x.globalAlpha=k;x.fillRect(256,110,30,90);x.globalAlpha=1;if(res.s[1]==='Ag'){for(var q=0;q<10*k;q++){x.fillStyle='#f8fafc';x.fillRect(250+(q%3)*14,120+q*7,8,3);}}}
+   T(x,m[0]+' পাত → '+s[0]+' দ্রবণ',270,30,AMB,15,'center','700');var ord=MT.map(function(q){return q[0];});T(x,'সক্রিয়তা: '+ord.join(' > '),270,238,DIM,12,'center');});
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['কোনটি তড়িৎবিশ্লেষ্য?','গলিত NaCl',['তামার তার','চিনির দ্রবণ','কেরোসিন'],'আয়ন চলতে পারে।'],
+ ['কঠিন NaCl বিদ্যুৎ পরিবহন করে না কেন?','আয়ন কেলাসে আটকে থাকে',['আয়ন নেই','ইলেকট্রন নেই','এটা সমযোজী'],''],
+ ['তড়িৎ বিশ্লেষণে ক্যাথোডে কী ঘটে?','বিজারণ',['জারণ','প্রশমন','অধঃক্ষেপণ'],''],
+ ['গাঢ় NaCl দ্রবণের তড়িৎ বিশ্লেষণে ক্যাথোডে কী উৎপন্ন হয়?','H₂',['Na','Cl₂','O₂'],'পানি Na⁺-এর চেয়ে সহজে বিজারিত হয়।'],
+ ['লঘু H₂SO₄-এর তড়িৎ বিশ্লেষণে H₂ ও O₂-এর আয়তনের অনুপাত?','২ : ১',['১ : ২','১ : ১','৪ : ১'],''],
+ ['CuSO₄ দ্রবণে কপার তড়িৎদ্বার ব্যবহার করলে দ্রবণের রং?','অপরিবর্তিত থাকে',['বর্ণহীন হয়','সবুজ হয়','গাঢ় হয়'],'অ্যানোড থেকে যতটা Cu²⁺ যায় ততটা ক্যাথোডে জমে।'],
+ ['১ ফ্যারাডে সমান কত কুলম্ব?','৯৬৫০০',['৬.০২২ × ১০²³','১.৬ × ১০⁻¹৯','৮৩১৪'],''],
+ ['২ A কারেন্ট ৯৬৫ s চালালে কত মোল ইলেকট্রন যায়?','০.০২',['০.০১','০.২','২'],'Q = ১৯৩০ C ÷ ৯৬৫০০'],
+ ['একই চার্জে কোনটির ভর বেশি জমবে?','Ag',['Cu','Al','Zn'],'তুল্য ভর Ag ১০৮, Cu ৩১.৭৫।'],
+ ['তড়িৎলেপনে যে বস্তুতে প্রলেপ দেওয়া হবে তা কোন তড়িৎদ্বার?','ক্যাথোড',['অ্যানোড','লবণ সেতু','যেকোনোটি'],''],
+ ['তামার বিশোধনে অ্যানোড-কাদায় কী পাওয়া যায়?','Ag ও Au',['Zn ও Fe','Na','Cl₂'],''],
+ ['কোষ ধ্রুবকের একক?','cm⁻¹',['S cm²','Ω','S cm⁻¹'],''],
+ ['লঘুকরণে মোলার পরিবাহিতা কী হয়?','বাড়ে',['কমে','অপরিবর্তিত','শূন্য হয়'],''],
+ ['SHE-এর প্রমাণ বিভব কত?','০ V',['১ V','−০.৭৬ V','১.১০ V'],''],
+ ['কোনটি সবচেয়ে শক্তিশালী বিজারক?','Li',['Cu','Ag','F₂'],'E° = −৩.০৪ V।'],
+ ['ড্যানিয়েল কোষের প্রমাণ বিভব?','১.১০ V',['০.৩৪ V','০.৭৬ V','২.২০ V'],''],
+ ['লবণ সেতুর কাজ কী?','দুই অর্ধকোষে আধান সমতা রাখা',['ইলেকট্রন বহন','বিভব বাড়ানো','তাপ দেওয়া'],''],
+ ['গ্যালভানিক কোষে অ্যানোডের চিহ্ন?','ঋণাত্মক',['ধনাত্মক','নিরপেক্ষ','পরিবর্তনশীল'],''],
+ ['E°কোষ ধনাত্মক হলে ΔG°?','ঋণাত্মক (স্বতঃস্ফূর্ত)',['ধনাত্মক','শূন্য','অসীম'],'ΔG° = −nFE°'],
+ ['নার্নস্ট সমীকরণে ২৫°C-এ ধ্রুবক ০.০৫৯১ আসে কোথা থেকে?','2.303RT/F',['RT/nF মাত্র','F/RT','nFE'],''],
+ ['ঘনমাত্রা কোষে বিভব শূন্য হয় কখন?','দুই পাশের ঘনমাত্রা সমান হলে',['ঘনমাত্রা বেশি হলে','তাপমাত্রা বাড়লে','কখনো না'],''],
+ ['pH মিটার ক্যালিব্রেট করতে কী লাগে?','জানা pH-এর বাফার দ্রবণ',['পাতিত পানি মাত্র','লবণ পানি','এসিড'],''],
+ ['সীসা সঞ্চয়ী কোষ ডিসচার্জ হলে এসিডের ঘনত্ব?','কমে',['বাড়ে','একই থাকে','দ্বিগুণ হয়'],''],
+ ['কোনটি মুখ্য (চার্জ অযোগ্য) কোষ?','শুষ্ক কোষ',['সীসা সঞ্চয়ী','লিথিয়াম-আয়ন','নিকেল-ক্যাডমিয়াম'],''],
+ ['জ্বালানি কোষের উপজাত?','পানি',['CO₂','SO₂','ধোঁয়া'],''],
+ ['মরিচা পড়ার জন্য কী লাগে?','অক্সিজেন ও পানি',['শুধু পানি','শুধু বাতাস','তাপ'],''],
+ ['গ্যালভানাইজিংয়ে লোহায় কোন ধাতুর প্রলেপ?','দস্তা',['টিন','তামা','রুপা'],''],
+ ['আঁচড় লাগা টিনের প্রলেপে লোহা দ্রুত ক্ষয় হয় কেন?','লোহা টিনের চেয়ে সক্রিয়, তাই অ্যানোড হয়',['টিন বিষাক্ত','টিন পানি টানে','লোহা ক্যাথোড হয়'],''],
+ ['Zn পাত CuSO₄ দ্রবণে দিলে?','Zn-এর গায়ে Cu জমে',['কিছুই না','Cu-এর গায়ে Zn জমে','গ্যাস বের হয়'],''],
+ ['Cu পাত ZnSO₄ দ্রবণে দিলে?','বিক্রিয়া হয় না',['Zn জমে','H₂ বের হয়','নীল হয়'],'']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. ধাতব পরিবাহী ও তড়িৎবিশ্লেষ্য পরিবাহীর পার্থক্য লেখো।','(১) ধাতব পরিবাহীতে মুক্ত ইলেকট্রন বিদ্যুৎ বহন করে, তড়িৎবিশ্লেষ্যে আয়ন। (২) ধাতব পরিবাহীতে রাসায়নিক পরিবর্তন হয় না, তড়িৎবিশ্লেষ্যে তড়িৎদ্বারে রাসায়নিক পরিবর্তন (তড়িৎ বিশ্লেষণ) ঘটে। (৩) তাপমাত্রা বাড়লে ধাতুর পরিবাহিতা কমে (পরমাণুর কম্পন বাড়ে), তড়িৎবিশ্লেষ্যের বাড়ে (আয়নের গতিশীলতা ও আয়নন বাড়ে)। (৪) ধাতুতে ভর স্থানান্তর হয় না, তড়িৎবিশ্লেষ্যে আয়নের সাথে ভরও স্থানান্তরিত হয়।'],
+ ['২. গাঢ় NaCl দ্রবণের তড়িৎ বিশ্লেষণ ব্যাখ্যা করো।','দ্রবণে Na⁺, Cl⁻, H⁺ ও OH⁻ (পানি থেকে) থাকে। ক্যাথোডে Na⁺-এর চেয়ে পানির বিজারণ সহজ: 2H₂O + 2e⁻ → H₂ + 2OH⁻, তাই H₂ গ্যাস বের হয়। অ্যানোডে গাঢ় দ্রবণে Cl⁻-এর ঘনমাত্রা বেশি হওয়ায়: 2Cl⁻ → Cl₂ + 2e⁻। দ্রবণে Na⁺ ও OH⁻ থেকে যায়, অর্থাৎ NaOH তৈরি হয়। শিল্পে এভাবে একসাথে NaOH, Cl₂ ও H₂ তৈরি হয় (ক্লোর-অ্যালকালি শিল্প)।'],
+ ['৩. ফ্যারাডের প্রথম ও দ্বিতীয় সূত্র লেখো।','প্রথম সূত্র: তড়িৎ বিশ্লেষণে কোনো তড়িৎদ্বারে জমা বা মুক্ত পদার্থের ভর প্রবাহিত চার্জের সমানুপাতিক, W = ZQ = ZIt; Z হলো তড়িৎ রাসায়নিক তুল্যাঙ্ক (১ কুলম্ব চার্জে জমা ভর)। দ্বিতীয় সূত্র: একই পরিমাণ চার্জ বিভিন্ন তড়িৎবিশ্লেষ্যের মধ্য দিয়ে চালালে মুক্ত পদার্থগুলোর ভর তাদের রাসায়নিক তুল্য ভরের (মোলার ভর ÷ যোজনী) সমানুপাতিক। দুটি মিলিয়ে W = MIt/(nF), F = ৯৬৫০০ C mol⁻¹।'],
+ ['৪. ৫ A কারেন্ট কত সময় চালালে CuSO₄ দ্রবণ থেকে ৩.১৭৫ g Cu জমবে?','W = MIt/(nF) → t = WnF/(MI) = ৩.১৭৫ × ২ × ৯৬৫০০ / (৬৩.৫ × ৫) = ১৯৩০ s ≈ ৩২.২ মিনিট।'],
+ ['৫. তড়িৎলেপন কীভাবে করা হয়? একটি উদাহরণ দাও।','যে বস্তুতে প্রলেপ দেওয়া হবে তা পরিষ্কার করে ক্যাথোড করা হয়, প্রলেপের ধাতুর পাত অ্যানোড, আর সেই ধাতুর লবণের দ্রবণ তড়িৎবিশ্লেষ্য। যেমন রুপার প্রলেপ: চামচ ক্যাথোড, রুপার পাত অ্যানোড, AgNO₃ (বা K[Ag(CN)₂]) দ্রবণ। অ্যানোডে Ag → Ag⁺ + e⁻, ক্যাথোডে Ag⁺ + e⁻ → Ag (চামচের গায়ে জমে)। কম কারেন্টে ধীরে প্রলেপ দিলে মসৃণ ও টেকসই হয়।'],
+ ['৬. আপেক্ষিক পরিবাহিতা, মোলার পরিবাহিতা ও কোষ ধ্রুবক কী?','আপেক্ষিক পরিবাহিতা (κ): ১ cm দূরত্বে রাখা ১ cm² ক্ষেত্রফলের দুটি তড়িৎদ্বারের মাঝের দ্রবণের পরিবাহিতা; একক S cm⁻¹। কোষ ধ্রুবক = l/A (cm⁻¹), তাই κ = (১/R) × কোষ ধ্রুবক। মোলার পরিবাহিতা (Λm): ১ মোল তড়িৎবিশ্লেষ্য ধারণকারী দ্রবণের পরিবাহিতা, Λm = κ × ১০০০ / C (S cm² mol⁻¹)। লঘুকরণে κ কমে কিন্তু Λm বাড়ে।'],
+ ['৭. প্রমাণ হাইড্রোজেন তড়িৎদ্বার কী? এর গঠন লেখো।','প্লাটিনাম কালো প্রলিপ্ত একটি Pt পাত ১ M H⁺ দ্রবণে ডোবানো থাকে, আর তার ওপর দিয়ে ২৫°C-এ ১ atm চাপে বিশুদ্ধ H₂ গ্যাস চালানো হয়। অর্ধবিক্রিয়া: 2H⁺ + 2e⁻ ⇌ H₂। এর বিভব নির্দিষ্টভাবে ০ V ধরা হয়; অন্য অর্ধকোষকে এর সাথে যুক্ত করে মাপা বিভবই সেই অর্ধকোষের প্রমাণ বিজারণ বিভব।'],
+ ['৮. ড্যানিয়েল কোষের গঠন, বিক্রিয়া ও বিভব লেখো।','একটি পাত্রে ZnSO₄ দ্রবণে Zn দণ্ড (অ্যানোড), অন্যটিতে CuSO₄ দ্রবণে Cu দণ্ড (ক্যাথোড), লবণ সেতু দিয়ে যুক্ত। অ্যানোড: Zn → Zn²⁺ + 2e⁻; ক্যাথোড: Cu²⁺ + 2e⁻ → Cu; মোট: Zn + Cu²⁺ → Zn²⁺ + Cu। সংকেত: Zn | Zn²⁺(1 M) ‖ Cu²⁺(1 M) | Cu। E° = E°(Cu) − E°(Zn) = ০.৩৪ − (−০.৭৬) = ১.১০ V।'],
+ ['৯. নার্নস্ট সমীকরণ লেখো। [Zn²⁺] = ০.০১ M, [Cu²⁺] = ১ M হলে ড্যানিয়েল কোষের বিভব কত?','E = E° − (০.০৫৯১/n) log Q (২৫°C)। Q = [Zn²⁺]/[Cu²⁺] = ০.০১, n = ২। E = ১.১০ − ০.০২৯৬ × log ০.০১ = ১.১০ − ০.০২৯৬ × (−২) = ১.১০ + ০.০৫৯ = ১.১৬ V।'],
+ ['১০. তড়িৎ রাসায়নিক সারির দুটি ব্যবহার লেখো।','(১) কোনো ধাতু অন্য ধাতুর লবণ দ্রবণ থেকে সেই ধাতুকে প্রতিস্থাপন করবে কি না বলা যায়: সারির ওপরের (বেশি ঋণাত্মক E°) ধাতু নিচের ধাতুর আয়নকে সরায় (Zn + CuSO₄ → ZnSO₄ + Cu)। (২) কোনো ধাতু লঘু এসিড থেকে H₂ মুক্ত করবে কি না: H-এর ওপরের ধাতু করে, Cu বা Ag করে না। (৩) গ্যালভানিক কোষে কোনটি অ্যানোড ও কোনটি ক্যাথোড হবে আর বিভব কত হবে তা হিসাব করা যায়।'],
+ ['১১. সীসা সঞ্চয়ী কোষের চার্জ ও ডিসচার্জের বিক্রিয়া লেখো।','ডিসচার্জ: অ্যানোড Pb + SO₄²⁻ → PbSO₄ + 2e⁻; ক্যাথোড PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O; মোট Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O। চার্জ করার সময় বাইরের উৎস থেকে বিদ্যুৎ দিলে বিক্রিয়া উল্টো দিকে চলে, PbSO₄ থেকে আবার Pb ও PbO₂ তৈরি হয় আর H₂SO₄-এর ঘনত্ব বাড়ে।'],
+ ['১২. লোহায় মরিচা পড়া কীভাবে রোধ করা যায়?','(১) রং, তেল, গ্রিজ বা প্লাস্টিকের আবরণ দিয়ে বাতাস ও পানি থেকে আলাদা রাখা। (২) গ্যালভানাইজিং: দস্তার প্রলেপ; আঁচড় লাগলেও দস্তা বেশি সক্রিয় বলে নিজে ক্ষয় হয়ে লোহা রক্ষা করে। (৩) ত্যাগী অ্যানোড: Mg বা Zn ব্লক লোহার সাথে যুক্ত করা, যা আগে ক্ষয় হয়। (৪) সংকর ধাতু: স্টেইনলেস স্টিল (Cr, Ni মেশানো)। (৫) তড়িৎলেপন (Cr, Ni প্রলেপ)।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
