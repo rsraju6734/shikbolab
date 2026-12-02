@@ -1,0 +1,38 @@
+/* ১১৮টি মৌলের তথ্য (advanced/js/data-elements.js)
+   প্রতিটি: প্রতীক|ইংরেজি নাম|বাংলা নাম|পারমাণবিক ভর (IUPAC ২০২১-এর আদর্শ মান; তেজস্ক্রিয় মৌলে সবচেয়ে স্থায়ী আইসোটোপের ভরসংখ্যা)
+   ইলেকট্রন বিন্যাস Aufbau (মাদেলুং) নিয়মে হিসাব করে, জানা ব্যতিক্রমগুলো আলাদা করে দেওয়া। */
+(function(){
+ var RAW='H|Hydrogen|হাইড্রোজেন|1.008;He|Helium|হিলিয়াম|4.0026;Li|Lithium|লিথিয়াম|6.94;Be|Beryllium|বেরিলিয়াম|9.0122;B|Boron|বোরন|10.81;C|Carbon|কার্বন|12.011;N|Nitrogen|নাইট্রোজেন|14.007;O|Oxygen|অক্সিজেন|15.999;F|Fluorine|ফ্লুরিন|18.998;Ne|Neon|নিয়ন|20.180;'+
+ 'Na|Sodium|সোডিয়াম|22.990;Mg|Magnesium|ম্যাগনেসিয়াম|24.305;Al|Aluminium|অ্যালুমিনিয়াম|26.982;Si|Silicon|সিলিকন|28.085;P|Phosphorus|ফসফরাস|30.974;S|Sulfur|সালফার|32.06;Cl|Chlorine|ক্লোরিন|35.45;Ar|Argon|আর্গন|39.948;K|Potassium|পটাশিয়াম|39.098;Ca|Calcium|ক্যালসিয়াম|40.078;'+
+ 'Sc|Scandium|স্ক্যান্ডিয়াম|44.956;Ti|Titanium|টাইটানিয়াম|47.867;V|Vanadium|ভ্যানাডিয়াম|50.942;Cr|Chromium|ক্রোমিয়াম|51.996;Mn|Manganese|ম্যাঙ্গানিজ|54.938;Fe|Iron|আয়রন (লোহা)|55.845;Co|Cobalt|কোবাল্ট|58.933;Ni|Nickel|নিকেল|58.693;Cu|Copper|কপার (তামা)|63.546;Zn|Zinc|জিংক (দস্তা)|65.38;'+
+ 'Ga|Gallium|গ্যালিয়াম|69.723;Ge|Germanium|জার্মেনিয়াম|72.630;As|Arsenic|আর্সেনিক|74.922;Se|Selenium|সেলেনিয়াম|78.971;Br|Bromine|ব্রোমিন|79.904;Kr|Krypton|ক্রিপ্টন|83.798;Rb|Rubidium|রুবিডিয়াম|85.468;Sr|Strontium|স্ট্রনশিয়াম|87.62;Y|Yttrium|ইট্রিয়াম|88.906;Zr|Zirconium|জিরকোনিয়াম|91.224;'+
+ 'Nb|Niobium|নাইওবিয়াম|92.906;Mo|Molybdenum|মলিবডেনাম|95.95;Tc|Technetium|টেকনেশিয়াম|98;Ru|Ruthenium|রুথেনিয়াম|101.07;Rh|Rhodium|রোডিয়াম|102.91;Pd|Palladium|প্যালাডিয়াম|106.42;Ag|Silver|সিলভার (রুপা)|107.87;Cd|Cadmium|ক্যাডমিয়াম|112.41;In|Indium|ইন্ডিয়াম|114.82;Sn|Tin|টিন|118.71;'+
+ 'Sb|Antimony|অ্যান্টিমনি|121.76;Te|Tellurium|টেলুরিয়াম|127.60;I|Iodine|আয়োডিন|126.90;Xe|Xenon|জেনন|131.29;Cs|Caesium|সিজিয়াম|132.91;Ba|Barium|বেরিয়াম|137.33;La|Lanthanum|ল্যান্থানাম|138.91;Ce|Cerium|সেরিয়াম|140.12;Pr|Praseodymium|প্রাসিওডিমিয়াম|140.91;Nd|Neodymium|নিওডিমিয়াম|144.24;'+
+ 'Pm|Promethium|প্রমিথিয়াম|145;Sm|Samarium|সামারিয়াম|150.36;Eu|Europium|ইউরোপিয়াম|151.96;Gd|Gadolinium|গ্যাডোলিনিয়াম|157.25;Tb|Terbium|টারবিয়াম|158.93;Dy|Dysprosium|ডিসপ্রোসিয়াম|162.50;Ho|Holmium|হলমিয়াম|164.93;Er|Erbium|আরবিয়াম|167.26;Tm|Thulium|থুলিয়াম|168.93;Yb|Ytterbium|ইটারবিয়াম|173.05;'+
+ 'Lu|Lutetium|লুটেশিয়াম|174.97;Hf|Hafnium|হাফনিয়াম|178.49;Ta|Tantalum|ট্যান্টালাম|180.95;W|Tungsten|টাংস্টেন|183.84;Re|Rhenium|রেনিয়াম|186.21;Os|Osmium|অসমিয়াম|190.23;Ir|Iridium|ইরিডিয়াম|192.22;Pt|Platinum|প্লাটিনাম|195.08;Au|Gold|গোল্ড (সোনা)|196.97;Hg|Mercury|মারকারি (পারদ)|200.59;'+
+ 'Tl|Thallium|থ্যালিয়াম|204.38;Pb|Lead|লেড (সীসা)|207.2;Bi|Bismuth|বিসমাথ|208.98;Po|Polonium|পোলোনিয়াম|209;At|Astatine|অ্যাস্টাটিন|210;Rn|Radon|রেডন|222;Fr|Francium|ফ্রান্সিয়াম|223;Ra|Radium|রেডিয়াম|226;Ac|Actinium|অ্যাক্টিনিয়াম|227;Th|Thorium|থোরিয়াম|232.04;'+
+ 'Pa|Protactinium|প্রোট্যাকটিনিয়াম|231.04;U|Uranium|ইউরেনিয়াম|238.03;Np|Neptunium|নেপচুনিয়াম|237;Pu|Plutonium|প্লুটোনিয়াম|244;Am|Americium|অ্যামেরিসিয়াম|243;Cm|Curium|কিউরিয়াম|247;Bk|Berkelium|বার্কেলিয়াম|247;Cf|Californium|ক্যালিফোর্নিয়াম|251;Es|Einsteinium|আইনস্টাইনিয়াম|252;Fm|Fermium|ফার্মিয়াম|257;'+
+ 'Md|Mendelevium|মেন্ডেলেভিয়াম|258;No|Nobelium|নোবেলিয়াম|259;Lr|Lawrencium|লরেনসিয়াম|266;Rf|Rutherfordium|রাদারফোর্ডিয়াম|267;Db|Dubnium|ডুবনিয়াম|268;Sg|Seaborgium|সিবোর্গিয়াম|269;Bh|Bohrium|বোরিয়াম|270;Hs|Hassium|হ্যাসিয়াম|269;Mt|Meitnerium|মাইটনেরিয়াম|278;Ds|Darmstadtium|ডার্মস্টাটিয়াম|281;'+
+ 'Rg|Roentgenium|রন্টজেনিয়াম|282;Cn|Copernicium|কোপার্নিসিয়াম|285;Nh|Nihonium|নিহোনিয়াম|286;Fl|Flerovium|ফ্লেরোভিয়াম|289;Mc|Moscovium|মস্কোভিয়াম|290;Lv|Livermorium|লিভারমোরিয়াম|293;Ts|Tennessine|টেনেসিন|294;Og|Oganesson|ওগানেসন|294';
+ /* পলিং তড়িৎ ঋণাত্মকতা (যেখানে জানা) */
+ var EN={H:2.20,Li:0.98,Be:1.57,B:2.04,C:2.55,N:3.04,O:3.44,F:3.98,Na:0.93,Mg:1.31,Al:1.61,Si:1.90,P:2.19,S:2.58,Cl:3.16,K:0.82,Ca:1.00,Sc:1.36,Ti:1.54,V:1.63,Cr:1.66,Mn:1.55,Fe:1.83,Co:1.88,Ni:1.91,Cu:1.90,Zn:1.65,Ga:1.81,Ge:2.01,As:2.18,Se:2.55,Br:2.96,Kr:3.00,Rb:0.82,Sr:0.95,Ag:1.93,Sn:1.96,Sb:2.05,Te:2.1,I:2.66,Xe:2.6,Cs:0.79,Ba:0.89,Pt:2.28,Au:2.54,Hg:2.00,Pb:2.33,Bi:2.02};
+ /* Aufbau নিয়মের ব্যতিক্রম (পরীক্ষালব্ধ বিন্যাস) */
+ var EXC={24:'[Ar] 3d5 4s1',29:'[Ar] 3d10 4s1',41:'[Kr] 4d4 5s1',42:'[Kr] 4d5 5s1',44:'[Kr] 4d7 5s1',45:'[Kr] 4d8 5s1',46:'[Kr] 4d10',47:'[Kr] 4d10 5s1',57:'[Xe] 5d1 6s2',58:'[Xe] 4f1 5d1 6s2',64:'[Xe] 4f7 5d1 6s2',78:'[Xe] 4f14 5d9 6s1',79:'[Xe] 4f14 5d10 6s1',89:'[Rn] 6d1 7s2',90:'[Rn] 6d2 7s2',91:'[Rn] 5f2 6d1 7s2',92:'[Rn] 5f3 6d1 7s2',93:'[Rn] 5f4 6d1 7s2',96:'[Rn] 5f7 6d1 7s2',103:'[Rn] 5f14 7s2 7p1'};
+ var ORD=[];for(var s=1;s<=8;s++)for(var l=Math.min(s-1,3);l>=0;l--){var n=s-l;if(n>l)ORD.push([n,l]);}
+ ORD.sort(function(a,b){return (a[0]+a[1])-(b[0]+b[1])||a[0]-b[0];});
+ var LL='spdf',NOBLE=[[2,'He'],[10,'Ne'],[18,'Ar'],[36,'Kr'],[54,'Xe'],[86,'Rn']];
+ function aufbau(z){var out=[],left=z;for(var i=0;i<ORD.length&&left>0;i++){var c=Math.min(left,2*(2*ORD[i][1]+1));out.push([ORD[i][0],ORD[i][1],c]);left-=c;}return out;}
+ function full(z){if(EXC[z]){var m=EXC[z].match(/^\[(\w+)\]\s*(.*)$/),core=NOBLE.filter(function(q){return q[1]===m[1];})[0][0],sub=aufbau(core);m[2].split(/\s+/).forEach(function(t){var mm=t.match(/^(\d)([spdf])(\d+)$/);sub.push([+mm[1],LL.indexOf(mm[2]),+mm[3]]);});return sub;}return aufbau(z);}
+ function str(sub){return sub.map(function(o){return o[0]+LL[o[1]]+o[2];}).join(' ');}
+ function short(z){if(EXC[z])return EXC[z];var core=0,cs='';NOBLE.forEach(function(q){if(q[0]<z){core=q[0];cs=q[1];}});var all=aufbau(z),c=aufbau(core);return (core?'['+cs+'] ':'')+str(all.slice(c.length));}
+ function shells(z){var sub=full(z),sh=[];sub.forEach(function(o){sh[o[0]-1]=(sh[o[0]-1]||0)+o[2];});for(var i=0;i<sh.length;i++)sh[i]=sh[i]||0;return sh;}
+ function cat(z){if([1,6,7,8,15,16,34].indexOf(z)>=0)return 'nonmetal';if([2,10,18,36,54,86,118].indexOf(z)>=0)return 'noble';if([3,11,19,37,55,87].indexOf(z)>=0)return 'alkali';if([4,12,20,38,56,88].indexOf(z)>=0)return 'alkearth';
+  if([9,17,35,53,85,117].indexOf(z)>=0)return 'halogen';if([5,14,32,33,51,52].indexOf(z)>=0)return 'metalloid';if(z>=57&&z<=71)return 'lanth';if(z>=89&&z<=103)return 'actin';if([13,31,49,50,81,82,83,84,113,114,115,116].indexOf(z)>=0)return 'post';return 'trans';}
+ function pos(z){var P=[[1,2],[3,10],[11,18],[19,36],[37,54],[55,86],[87,118]],p=0;for(var i=0;i<7;i++)if(z>=P[i][0]&&z<=P[i][1])p=i+1;var s=P[p-1][0],k=z-s;
+  if(p===1)return {p:1,g:z===1?1:18,r:1,c:z===1?1:18};if(p<=3)return {p:p,g:k<2?k+1:k+11,r:p,c:k<2?k+1:k+11};if(p<=5)return {p:p,g:k+1,r:p,c:k+1};
+  if(k<2)return {p:p,g:k+1,r:p,c:k+1};var fz=p===6?57:89;if(z>=fz&&z<=fz+14)return {p:p,g:null,r:p+3,c:z-fz+3};return {p:p,g:z-(p===6?68:100),r:p,c:z-(p===6?68:100)};}
+ var CAT={nonmetal:['অধাতু','#34d399'],noble:['নিষ্ক্রিয় গ্যাস','#a78bfa'],alkali:['ক্ষার ধাতু','#f87171'],alkearth:['মৃৎক্ষার ধাতু','#fb923c'],halogen:['হ্যালোজেন','#2dd4bf'],metalloid:['ধাতুকল্প','#a3e635'],lanth:['ল্যান্থানাইড','#f472b6'],actin:['অ্যাক্টিনাইড','#e879f9'],post:['অবস্থান্তর-পরবর্তী ধাতু','#94a3b8'],trans:['অবস্থান্তর ধাতু','#fbbf24']};
+ var STATE={1:'g',2:'g',7:'g',8:'g',9:'g',10:'g',17:'g',18:'g',36:'g',54:'g',86:'g',35:'l',80:'l'};
+ var EL=RAW.split(';').map(function(r,i){var q=r.split('|'),z=i+1,m=+q[3],ps=pos(z);return {z:z,s:q[0],en:q[1],bn:q[2],m:m,cat:cat(z),p:ps.p,g:ps.g,r:ps.r,c:ps.c,en2:EN[q[0]]||null,st:z>103?'?':(STATE[z]||'s'),syn:[43,61].indexOf(z)>=0||z>=93};});
+ window.ELEM={list:EL,bySym:function(s){return EL.filter(function(e){return e.s===s;})[0];},config:function(z){return str(full(z));},short:short,shells:shells,CAT:CAT,valence:function(z){var sh=shells(z);return sh[sh.length-1];}};
+})();

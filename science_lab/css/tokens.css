@@ -1,0 +1,76 @@
+/* ShikboLab design system (css/tokens.css)
+   ভিত্তি: shadcn/ui-এর টোকেন-নামকরণ (background/foreground/primary/muted/border/ring/radius),
+   Headless UI-এর অ্যাক্সেসিবিলিটি প্যাটার্ন, W3C WAI টিউটোরিয়াল আর web.dev রেসপনসিভ নির্দেশিকা।
+   ধারণা: "ল্যাব খাতা" — হালকা উষ্ণ কাগজ, খুব হালকা গ্রাফ-গ্রিড, কালির মতো লেখা, একটি মূল রং।
+   React বা Tailwind নেই; শুধু CSS variable আর ক্লাস, যাতে CSP ('self') ঠিক থাকে। */
+:root{
+  /* রং: প্রতিটি লেখা/পটভূমি জোড়া WCAG AA (≥ ৪.৫:১) পূরণ করে */
+  --background:#faf8f3;           /* কাগজ */
+  --foreground:#1c2a39;           /* কালি, ১৪.৩:১ */
+  --card:#ffffff;
+  --card-foreground:#1c2a39;
+  --muted:#f1eee6;               /* shadcn নাম; পুরনো পেজে এই নাম অন্য কাজে লাগলে নিচের --muted-bg ব্যবহার হয় */
+  --muted-bg:#f1eee6;
+  --muted-foreground:#4b5966;     /* ৭.১:১ */
+  --border:#e2ddd1;
+  --input:#d6d0c2;
+  --primary:#0f766e;              /* গাঢ় সবুজাভ নীল, সাদার ওপর ৫.৪:১ */
+  --primary-hover:#0b5f59;
+  --primary-foreground:#ffffff;
+  --brand:#1f3a5f;                /* পুরনো ব্র্যান্ড নেভি */
+  --accent:#b45309;               /* অ্যাম্বার, সাদার ওপর ৫.০:১ */
+  --accent-soft:#fdf1df;
+  --success:#15803d;--success-soft:#e7f6ec;
+  --danger:#b42318;--danger-soft:#fdecea;
+  --ring:#f59e0b;                 /* ফোকাস রিং: সব পটভূমিতে দৃশ্যমান */
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;
+  /* টাইপ স্কেল (১.২৫ অনুপাত, বাংলার জন্য বেশি লাইন-উচ্চতা) */
+  --font:"Hind Siliguri",system-ui,"Segoe UI",sans-serif;
+  --fs-xs:.8125rem;--fs-sm:.9375rem;--fs-base:1.0625rem;--fs-lg:1.25rem;--fs-xl:1.5625rem;--fs-2xl:1.9375rem;--fs-3xl:clamp(1.9rem,1.4rem + 2.2vw,2.75rem);--fs-4xl:clamp(2.1rem,1.5rem + 3vw,3.1rem);
+  --lh-body:1.7;--lh-head:1.3;
+  /* ৮-পয়েন্ট স্পেসিং */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --shadow-sm:0 1px 2px rgba(28,42,57,.06),0 1px 3px rgba(28,42,57,.08);
+  --shadow:0 4px 14px -4px rgba(28,42,57,.14);
+  --tap:44px;                     /* web.dev/WCAG: আঙুলে চাপার ন্যূনতম আকার */
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------- WAI: স্কিপ লিংক, স্ক্রিন-রিডার-লেখা, ফোকাস ---------- */
+.skip-link{position:absolute;left:var(--s3);top:-100px;z-index:1000;padding:var(--s2) var(--s4);border-radius:var(--radius-sm);background:var(--foreground);color:#fff;font-weight:700;text-decoration:none}
+.skip-link:focus{top:var(--s3)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* ---------- shadcn-ধাঁচের বোতাম ---------- */
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:10px 20px;border-radius:var(--radius);border:1.5px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-base);line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s var(--ease)}
+.ui-btn:active{transform:translateY(1px)}
+.ui-btn[disabled],.ui-btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.ui-btn--primary{background:var(--primary);color:var(--primary-foreground)}
+.ui-btn--primary:hover{background:var(--primary-hover)}
+.ui-btn--secondary{background:var(--card);color:var(--foreground);border-color:var(--input)}
+.ui-btn--secondary:hover{border-color:var(--foreground)}
+.ui-btn--ghost{background:transparent;color:var(--foreground)}
+.ui-btn--ghost:hover{background:var(--muted-bg)}
+.ui-btn--accent{background:var(--accent);color:#fff}
+.ui-btn--accent:hover{background:#92400e}
+.ui-btn--sm{min-height:36px;padding:6px 14px;font-size:var(--fs-sm)}
+
+/* ---------- কার্ড, ব্যাজ ---------- */
+.ui-card{background:var(--card);color:var(--card-foreground);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.ui-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:var(--muted-bg);color:var(--muted-foreground);border:1px solid var(--border)}
+
+/* ---------- Headless UI-ধাঁচের ট্যাব (role=tablist) ---------- */
+.ui-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:var(--radius);background:var(--muted-bg);border:1px solid var(--border);width:fit-content;max-width:100%}
+.ui-tabs [role=tab]{min-height:40px;padding:6px 14px;border-radius:var(--radius-sm);border:0;background:transparent;font:inherit;font-weight:600;font-size:var(--fs-sm);color:var(--muted-foreground);cursor:pointer}
+.ui-tabs [role=tab]:hover{color:var(--foreground)}
+.ui-tabs [role=tab][aria-selected=true]{background:var(--card);color:var(--foreground);box-shadow:var(--shadow-sm)}
+
+/* ---------- ফর্ম ---------- */
+.ui-input{width:100%;min-height:var(--tap);padding:8px 12px;border-radius:var(--radius);border:1.5px solid var(--input);background:var(--card);font:inherit;color:var(--foreground)}
+.ui-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.2)}
+
+/* ---------- WAI: চলমান কনটেন্ট থামানো যায়; কম অ্যানিমেশন পছন্দকারীদের জন্য সব স্থির ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
