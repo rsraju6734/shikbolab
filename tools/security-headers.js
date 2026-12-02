@@ -55,7 +55,7 @@ function policy(hashes) {
 
 function pages() {
   const out = [];
-  for (const dir of ['', 'chapters', 'deploy']) {
+  for (const dir of ['', 'chapters', 'deploy', 'advanced']) {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) continue;
     for (const f of fs.readdirSync(abs)) if (f.endsWith('.html')) out.push(path.join(abs, f));
