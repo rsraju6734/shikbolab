@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-I+usOUPUNSukFrhSoRaHj7nnslanLT/G/1dpgO7RTnM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পরিবেশ রসায়ন - ShikboLab</title>
+<meta name="description" content="⚗️ একাদশ-দ্বাদশ শ্রেণি রসায়ন ২য় পত্র অধ্যায় ১ — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}td.no{background:#fdeceb}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}.chip.sel{border-color:var(--navy);background:#eaf2f8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.ord{padding-left:22px}.ord li{background:#eaf7f5;border-radius:8px;padding:5px 10px;margin:4px 0}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#chemistry">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚗️ রসায়ন ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ১</div>
+  <h1 class="title">🌍 পরিবেশ রসায়ন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🌍 ল্যাব ১</a><a href="#lab2">🌀 ল্যাব ২</a><a href="#lab3">💉 ল্যাব ৩</a><a href="#lab4">🎈 ল্যাব ৪</a><a href="#lab5">🧮 ল্যাব ৫</a><a href="#lab6">🧩 ল্যাব ৬</a><a href="#lab7">💨 ল্যাব ৭</a><a href="#lab8">⚛️ ল্যাব ৮</a><a href="#lab9">🧱 ল্যাব ৯</a><a href="#lab10">🛢️ ল্যাব ১০</a><a href="#lab11">⚡ ল্যাব ১১</a><a href="#lab12">🏭 ল্যাব ১২</a><a href="#lab13">🌡️ ল্যাব ১৩</a><a href="#lab14">🕳️ ল্যাব ১৪</a><a href="#lab15">🌧️ ল্যাব ১৫</a><a href="#lab16">🍋 ল্যাব ১৬</a><a href="#lab17">💧 ল্যাব ১৭</a><a href="#lab18">🪨 ল্যাব ১৮</a><a href="#lab19">🐟 ল্যাব ১৯</a><a href="#lab20">🏗️ ল্যাব ২০</a><a href="#lab21">☠️ ল্যাব ২১</a><a href="#lab22">🫧 ল্যাব ২২</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> বায়ুমণ্ডলের গঠন, ঘূর্ণিঝড় ও জলোচ্ছ্বাস, বয়েল-চার্লস-গে-লুসাক-অ্যাভোগাড্রো-ডাল্টন-গ্রাহামের সূত্র, আদর্শ গ্যাস সমীকরণ, গ্যাসের গতিতত্ত্ব, আদর্শ ও বাস্তব গ্যাস, সিলিন্ডারে গ্যাস, বজ্রপাত ও নাইট্রোজেন সংবন্ধন, বায়ুদূষণ, গ্রিনহাউস প্রভাব, ওজোন স্তর ক্ষয়, এসিড বৃষ্টি, এসিড-ক্ষারক তত্ত্ব, পানির গুণমান (খরতা, pH, DO, BOD, COD, TDS), শিল্পবর্জ্য ও ETP, আর্সেনিক ও ভারী ধাতুর দূষণ।</div>
+
+    <h3>১. বায়ুমণ্ডল ⭐⭐</h3>
+    <ul>
+      <li>প্রধান উপাদান: N₂ ৭৮.০৯%, O₂ ২০.৯৫%, Ar ০.৯৩%, CO₂ ≈ ০.০৪%। বায়ুমণ্ডলের প্রায় ৭৫% গ্যাস থাকে ভূপৃষ্ঠ থেকে ১১ km-এর মধ্যে।</li>
+      <li><b>স্তর:</b> ট্রপোস্ফিয়ার (০–১৫ km): উচ্চতা বাড়লে তাপমাত্রা কমে (প্রায় −৫৫°C পর্যন্ত), আর ঝড়-বৃষ্টি এখানেই হয়। স্ট্র্যাটোস্ফিয়ার (১৫–৫০ km): ওজোন স্তর UV শোষণ করে, তাই তাপমাত্রা বাড়ে (প্রায় ২°C পর্যন্ত), আর এটা শান্ত স্তর। মেসোস্ফিয়ার (৫০–৮৫ km): সবচেয়ে ঠান্ডা স্তর (প্রায় −৯৩°C)। থার্মোস্ফিয়ার (৮৫–৫০০ km): তাপমাত্রা বাড়ে, আর এর আয়নোস্ফিয়ার অংশ রেডিও তরঙ্গ প্রতিফলিত করে।</li>
+      <li><b>ঘূর্ণিঝড়:</b> সমুদ্রপৃষ্ঠের পানি ২৬.৫°C-এর বেশি গরম হলে প্রচুর বাষ্প ওপরে ওঠে, ফলে বাতাস হালকা হয়ে নিম্নচাপ তৈরি হয়। চারপাশের বাতাস ঘুরতে ঘুরতে ছুটে আসে। কেন্দ্রের চাপ যত কম, বাতাসের বেগ আর জলোচ্ছ্বাস তত বেশি।</li>
+    </ul>
+
+    <h3>২. গ্যাসের সূত্র ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>সূত্র</th><th>স্থির রাশি</th><th>সম্পর্ক</th></tr>
+      <tr><td>বয়েল</td><td>T, n</td><td>V ∝ 1/P, অর্থাৎ P₁V₁ = P₂V₂</td></tr>
+      <tr><td>চার্লস</td><td>P, n</td><td>V ∝ T (কেলভিন), অর্থাৎ V₁/T₁ = V₂/T₂; প্রতি ১°C-এ ০°C-এর আয়তনের ১/২৭৩ অংশ বাড়ে</td></tr>
+      <tr><td>গে-লুসাক (চাপের সূত্র)</td><td>V, n</td><td>P ∝ T, অর্থাৎ P₁/T₁ = P₂/T₂</td></tr>
+      <tr><td>অ্যাভোগাড্রো</td><td>P, T</td><td>V ∝ n; STP-তে (০°C, ১ atm) এক মোল গ্যাসের আয়তন ২২.৪ L</td></tr>
+      <tr><td>সমন্বিত সূত্র</td><td>n</td><td>P₁V₁/T₁ = P₂V₂/T₂</td></tr>
+      <tr><td>আদর্শ গ্যাস সমীকরণ</td><td>—</td><td>PV = nRT; R = ০.০৮২১ L atm K⁻¹ mol⁻¹ = ৮.৩১৪ J K⁻¹ mol⁻¹</td></tr>
+      <tr><td>ডাল্টনের আংশিক চাপ</td><td>—</td><td>P<sub>মোট</sub> = P₁ + P₂ + …; Pᵢ = xᵢ × P<sub>মোট</sub></td></tr>
+      <tr><td>গ্রাহামের ব্যাপন</td><td>P, T</td><td>r₁/r₂ = √(M₂/M₁) = √(d₂/d₁) = t₂/t₁</td></tr>
+    </table>
+    <ul>
+      <li>আদর্শ গ্যাস সমীকরণ থেকে: <b>M = dRT/P</b> (ঘনত্ব থেকে মোলার ভর), আর <b>n = m/M</b>।</li>
+      <li>পানির ওপর সংগৃহীত গ্যাসের চাপ = মোট চাপ − ওই তাপমাত্রায় জলীয় বাষ্পের চাপ।</li>
+      <li>চার্লসের রেখা পেছনে টানলে −২৭৩.১৫°C-এ আয়তন শূন্য হয়। এটাই <b>পরম শূন্য তাপমাত্রা</b> (০ K)।</li>
+    </ul>
+
+    <h3>৩. গতিতত্ত্ব, আদর্শ ও বাস্তব গ্যাস ⭐⭐⭐</h3>
+    <ul>
+      <li><b>গতিতত্ত্বের স্বীকার্য:</b> (১) গ্যাস অসংখ্য ক্ষুদ্র অণু দিয়ে তৈরি, অণুর নিজের আয়তন মোট আয়তনের তুলনায় নগণ্য। (২) অণুগুলো সব দিকে সরলরেখায় অবিরাম ছুটে বেড়ায়। (৩) অণুগুলোর মধ্যে কোনো আকর্ষণ বা বিকর্ষণ নেই। (৪) সংঘর্ষ পূর্ণ স্থিতিস্থাপক। (৫) পাত্রের দেয়ালে অণুর ধাক্কা থেকেই চাপ আসে। (৬) গড় গতিশক্তি পরম তাপমাত্রার সমানুপাতিক।</li>
+      <li><b>গতিতত্ত্বের সমীকরণ:</b> PV = ⅓mnc², এক মোলের গতিশক্তি E = (৩/২)RT, আর মূল গড় বর্গবেগ <b>c<sub>rms</sub> = √(3RT/M)</b> (M kg/mol এককে)।</li>
+      <li><b>বাস্তব গ্যাস</b> উচ্চ চাপ আর নিম্ন তাপমাত্রায় আদর্শ আচরণ থেকে বিচ্যুত হয়। এর কারণ অণুর নিজের আয়তন আছে, আর অণুগুলোর মধ্যে আকর্ষণ আছে। <b>ভ্যান্ডার ওয়ালস সমীকরণ:</b> (P + an²/V²)(V − nb) = nRT। সংকোচনশীলতা গুণাঙ্ক Z = PV/nRT; আদর্শ গ্যাসে Z = ১।</li>
+      <li><b>আদর্শ আচরণের শর্ত:</b> নিম্ন চাপ আর উচ্চ তাপমাত্রা।</li>
+      <li><b>সিলিন্ডারে গ্যাস:</b> LPG (প্রোপেন-বিউটেন)-এর সংকট তাপমাত্রা কক্ষ তাপমাত্রার চেয়ে বেশি, তাই সামান্য চাপেই তরল হয়ে সিলিন্ডারে থাকে। CNG (মিথেন)-এর সংকট তাপমাত্রা −৮২°C, তাই কক্ষ তাপমাত্রায় তরল হয় না, প্রায় ২০০ atm চাপে সংকুচিত গ্যাস হিসেবে রাখা হয়।</li>
+    </ul>
+
+    <h3>৪. বায়ুদূষণ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>বজ্রপাত ও নাইট্রোজেন সংবন্ধন:</b> বিদ্যুৎ চমকের প্রচণ্ড তাপে N₂ + O₂ → 2NO; 2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃। বৃষ্টির পানির সাথে মাটিতে এসে নাইট্রেট লবণ তৈরি হয়, যা উদ্ভিদের প্রাকৃতিক সার।</li>
+      <li><b>শিল্প থেকে বায়ুদূষক:</b> SO₂ (কয়লা ও তেল), NOₓ (যানবাহন ও চুল্লি), CO (অসম্পূর্ণ দহন), সূক্ষ্ম ধূলিকণা PM₂.₅ (ইটভাটা), VOC আর সীসা। <b>FGD প্ল্যান্ট</b> চুনাপাথর দিয়ে SO₂ শোষণ করে জিপসাম বানায়: SO₂ + CaCO₃ → CaSO₃ + CO₂; 2CaSO₃ + O₂ → 2CaSO₄।</li>
+      <li><b>গ্রিনহাউস প্রভাব:</b> CO₂, CH₄, N₂O, জলীয় বাষ্প আর CFC পৃথিবী থেকে বিকিরিত অবলোহিত (IR) রশ্মি শোষণ করে বায়ুমণ্ডলকে উষ্ণ রাখে। এগুলোর মাত্রা বাড়লে বৈশ্বিক উষ্ণায়ন, বরফ গলা, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি আর উপকূলে লবণাক্ততা বাড়ে।</li>
+      <li><b>ওজোন স্তর ক্ষয়:</b> CFC (যেমন CF₂Cl₂) স্ট্র্যাটোস্ফিয়ারে UV-তে ভেঙে Cl• মুক্ত মূলক দেয়। Cl• + O₃ → ClO• + O₂, তারপর ClO• + O → Cl• + O₂। Cl• আবার ফিরে আসে, তাই একটি Cl পরমাণু প্রায় এক লক্ষ O₃ অণু ধ্বংস করতে পারে। ফলে ত্বকের ক্যান্সার আর চোখে ছানি বাড়ে। মন্ট্রিল প্রটোকল (১৯৮৭) CFC নিষিদ্ধ করেছে।</li>
+      <li><b>এসিড বৃষ্টি:</b> CO₂-এর জন্য সাধারণ বৃষ্টির pH ৫.৬। pH এর চেয়ে কম হলে তাকে এসিড বৃষ্টি বলে। কারণ: SO₂ + H₂O → H₂SO₃ (জারিত হয়ে H₂SO₄), আর NO₂ থেকে HNO₃। ফলে মার্বেল ও চুনাপাথরের স্থাপনা ক্ষয় হয় (CaCO₃ + H₂SO₄ → CaSO₄ + CO₂ + H₂O), মাছ মারা যায়, বন ও মাটির ক্ষতি হয়। প্রতিকার: কম সালফারযুক্ত জ্বালানি, FGD, গাড়িতে ক্যাটালিটিক কনভার্টার, আর জলাশয়ে চুন দেওয়া।</li>
+    </ul>
+
+    <h3>৫. এসিড-ক্ষারক তত্ত্ব ⭐⭐</h3>
+    <ul>
+      <li><b>আরহেনিয়াস:</b> জলীয় দ্রবণে যে H⁺ দেয় সে এসিড, আর যে OH⁻ দেয় সে ক্ষার। <b>ব্রনস্টেড-লাউরি:</b> প্রোটন দাতা এসিড, প্রোটন গ্রহীতা ক্ষারক, আর এভাবে অনুবন্ধী জোড়া তৈরি হয়। <b>লুইস:</b> ইলেকট্রন জোড়া গ্রহীতা এসিড, ইলেকট্রন জোড়া দাতা ক্ষারক।</li>
+    </ul>
+
+    <h3>৬. পানি দূষণ ও পানির গুণমান ⭐⭐⭐</h3>
+    <ul>
+      <li>পৃথিবীর পানির মাত্র ২.৫% মিঠা পানি, আর তার বেশিরভাগ বরফে জমা। ব্যবহারযোগ্য মিঠা পানির উৎস: নদী, হ্রদ, পুকুর আর ভূগর্ভস্থ পানি।</li>
+      <li><b>খরতা:</b> Ca²⁺ ও Mg²⁺-এর উপস্থিতি, যা CaCO₃-এর সমতুল্য mg/L (ppm) এককে প্রকাশ করা হয়। অস্থায়ী খরতা আসে বাইকার্বনেট থেকে, যা ফোটালে দূর হয়: Ca(HCO₃)₂ → CaCO₃ + CO₂ + H₂O। স্থায়ী খরতা আসে ক্লোরাইড ও সালফেট থেকে, যা দূর করতে সোডা (Na₂CO₃) বা আয়ন বিনিময় লাগে।</li>
+      <li><b>DO (দ্রবীভূত অক্সিজেন):</b> মাছের জন্য কমপক্ষে ৫ mg/L দরকার। <b>BOD:</b> ২০°C-এ ৫ দিনে জৈব পদার্থ ভাঙতে অণুজীব যত O₂ খরচ করে। <b>COD:</b> জারক (K₂Cr₂O₇) দিয়ে সব জারণযোগ্য পদার্থ জারিত করতে যত O₂-এর সমতুল্য লাগে। সাধারণত COD &gt; BOD। <b>TDS:</b> মোট দ্রবীভূত কঠিন পদার্থ।</li>
+      <li><b>শিল্পবর্জ্য</b> (ট্যানারি, টেক্সটাইল ডাইং) থেকে পানিতে আসে ক্রোমিয়াম, রং, এসিড-ক্ষার আর জৈব পদার্থ। ফলে DO কমে মাছ মারা যায়। সার ও ডিটারজেন্টের ফসফেট-নাইট্রেট জলাশয়ে শৈবালের অতিবৃদ্ধি ঘটায় (<b>ইউট্রোফিকেশন</b>)। <b>ETP</b> (বর্জ্য শোধনাগার) নিরপেক্ষীকরণ, তঞ্চন, থিতানো আর জৈব শোধনের মাধ্যমে বর্জ্য পানি পরিশোধন করে।</li>
+      <li><b>আর্সেনিক</b> ভূগর্ভস্থ শিলা থেকে প্রাকৃতিকভাবে নলকূপের পানিতে আসে। বাংলাদেশের মান ০.০৫ mg/L (WHO ০.০১)। এর ফলে আর্সেনিকোসিস (চামড়ায় দাগ, ক্যান্সার) হয়। <b>ভারী ধাতু</b> (Hg, Pb, Cd, Cr) খাদ্যশৃঙ্খলের প্রতিটি ধাপে ঘন হয় (জৈব বিবর্ধন)।</li>
+      <li><b>হাইড্রেশন শেল:</b> আয়নিক দূষক পানিতে দ্রবীভূত হলে প্রতিটি আয়নের চারপাশে পানির ডাইপোল অণু সাজানো খোলস তৈরি করে। গ্যাসের দ্রাব্যতা চাপের সমানুপাতিক (হেনরির সূত্র), আর তাপমাত্রা বাড়লে কমে। তাই গরম পানিতে DO কম থাকে।</li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: গ্যাসের হিসাবে <b>তাপমাত্রা সবসময় কেলভিনে</b> (°C + ২৭৩)। আর <b>হালকা গ্যাস দ্রুত ছড়ায়</b>: হার ∝ ১/√M।</div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির রসায়ন ২য় পত্রের ১ম অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। মানদণ্ডের সংখ্যাগুলো (যেমন পানির মান) সময়ে সময়ে হালনাগাদ হয়, তাই পরীক্ষার আগে পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🌍 ল্যাব ১: বায়ুমণ্ডলের স্তর</h2>
+    <label style="display:block;font-weight:700">উচ্চতা: <span id="h1v"></span> km<br><input type="range" id="h1" min="0" max="500" value="10" style="width:100%;max-width:440px"></label>
+    <canvas class="cv" id="c1" width="540" height="320"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🌀 ল্যাব ২: ঘূর্ণিঝড় ও জলোচ্ছ্বাস</h2>
+    <p>বঙ্গোপসাগরের পানির তাপমাত্রা বাড়াও। দেখো কীভাবে নিম্নচাপ গভীর হয়, বাতাসের বেগ বাড়ে আর উপকূলে জলোচ্ছ্বাস ওঠে।</p>
+    <div class="ctl2"><label>সমুদ্রপৃষ্ঠের তাপমাত্রা: <span id="s2v"></span>°C<br><input type="range" id="s2" min="24" max="32" step="0.1" value="29"></label><label><input type="checkbox" id="k2"> জোয়ারের সময় আঘাত</label></div>
+    <canvas class="cv" id="c2" width="540" height="300"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>💉 ল্যাব ৩: বয়েলের সূত্র (ব্যবহারিক)</h2>
+    <p>সিরিঞ্জে ৬০ mL বাতাস আটকানো আছে, তাপমাত্রা স্থির। পিস্টনে চাপ বদলাও আর "পাঠ নাও" চাপো। তারপর লেখচিত্রে P বনাম V আর P বনাম ১/V দেখো।</p>
+    <div class="ctl2"><label>চাপ: <span id="p3v"></span> atm<br><input type="range" id="p3" min="0.5" max="4" step="0.1" value="1"></label><button class="btn" id="r3">📋 পাঠ নাও</button><button class="btn alt" id="x3">🧹 মুছে ফেলো</button></div>
+    <div class="two"><canvas class="cv" id="c3" width="300" height="300" style="max-width:300px"></canvas><canvas class="cv" id="g3" width="300" height="300" style="max-width:300px;background:#fff"></canvas></div>
+    <table class="t" id="t3"><tr><th>P (atm)</th><th>V (mL)</th><th>PV</th><th>১/V</th></tr></table>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🎈 ল্যাব ৪: চার্লস ও গে-লুসাকের সূত্র</h2>
+    <div class="pr"><button class="btn on" id="m4a">চার্লস: V বনাম T (চাপ স্থির)</button><button class="btn" id="m4b">গে-লুসাক: P বনাম T (আয়তন স্থির)</button></div>
+    <div class="ctl2"><label>তাপমাত্রা: <span id="t4v"></span>°C<br><input type="range" id="t4" min="-80" max="200" value="25"></label><button class="btn" id="r4">📋 পাঠ নাও</button></div>
+    <div class="two"><canvas class="cv" id="c4" width="300" height="300" style="max-width:300px"></canvas><canvas class="cv" id="g4" width="300" height="300" style="max-width:300px;background:#fff"></canvas></div>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧮 ল্যাব ৫: গ্যাস সূত্রের হিসাবযন্ত্র</h2>
+    <div class="pr"><button class="btn on" data-m="comb">P₁V₁/T₁ = P₂V₂/T₂</button><button class="btn" data-m="ideal">PV = nRT</button><button class="btn" data-m="dens">ঘনত্ব ও মোলার ভর</button></div>
+    <div id="in5"></div>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🧩 ল্যাব ৬: ডাল্টনের আংশিক চাপের সূত্র</h2>
+    <div class="ctl2">
+      <label>N₂ (mol)<br><input type="number" id="a6" value="0.78" step="0.01" min="0"></label>
+      <label>O₂ (mol)<br><input type="number" id="b6" value="0.21" step="0.01" min="0"></label>
+      <label>CO₂ (mol)<br><input type="number" id="c6i" value="0.01" step="0.01" min="0"></label>
+      <label>H₂ (mol)<br><input type="number" id="d6" value="0" step="0.01" min="0"></label>
+      <label>আয়তন (L)<br><input type="number" id="v6" value="22.4" step="0.1" min="0.1"></label>
+      <label>T (K)<br><input type="number" id="t6" value="273" min="50"></label>
+    </div>
+    <canvas class="cv" id="c6" width="540" height="220"></canvas>
+    <div class="pcard" id="o6"></div>
+    <h3>পানির ওপর সংগৃহীত গ্যাস</h3>
+    <div class="ctl2"><label>বায়ুমণ্ডলের চাপ (mmHg)<br><input type="number" id="pw6" value="760"></label><label>পানির তাপমাত্রা<br><select id="tw6"><option value="12.8">১৫°C (১২.৮ mmHg)</option><option value="17.5">২০°C (১৭.৫ mmHg)</option><option value="23.8" selected>২৫°C (২৩.৮ mmHg)</option><option value="31.8">৩০°C (৩১.৮ mmHg)</option><option value="42.2">৩৫°C (৪২.২ mmHg)</option></select></label><label>সংগৃহীত আয়তন (mL)<br><input type="number" id="vw6" value="250"></label></div>
+    <div class="pcard" id="p6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>💨 ল্যাব ৭: গ্রাহামের ব্যাপন সূত্র — NH₃ ও HCl নল পরীক্ষা</h2>
+    <p>১০০ cm লম্বা কাচনলের দুই মাথায় একসাথে NH₃ আর HCl-এ ভেজানো তুলা বসানো হলো। যেখানে দুই গ্যাস মিলবে, সেখানে NH₄Cl-এর সাদা বলয় তৈরি হবে।</p>
+    <div class="ctl2"><label>বাম গ্যাস<br><select id="a7"></select></label><label>ডান গ্যাস<br><select id="b7"></select></label><button class="btn" id="g7">▶️ শুরু</button></div>
+    <canvas class="cv" id="c7" width="540" height="200"></canvas>
+    <div class="pcard" id="o7"></div>
+    <h3>অজানা গ্যাসের মোলার ভর</h3>
+    <div class="ctl2"><label>একই আয়তন ব্যাপনে O₂-এর সময় (s)<br><input type="number" id="ta7" value="40"></label><label>অজানা গ্যাসের সময় (s)<br><input type="number" id="tb7" value="56.6"></label></div>
+    <div class="pcard" id="p7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>⚛️ ল্যাব ৮: গ্যাসের গতিতত্ত্ব</h2>
+    <div class="ctl2"><label>গ্যাস<br><select id="g8"><option value="2">H₂ (২)</option><option value="4">He (৪)</option><option value="28" selected>N₂ (২৮)</option><option value="32">O₂ (৩২)</option><option value="44">CO₂ (৪৪)</option></select></label><label>তাপমাত্রা: <span id="t8v"></span> K<br><input type="range" id="t8" min="100" max="1000" value="300"></label></div>
+    <canvas class="cv" id="c8" width="540" height="300"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🧱 ল্যাব ৯: আদর্শ বনাম বাস্তব গ্যাস (ভ্যান্ডার ওয়ালস)</h2>
+    <div class="ctl2"><label>তাপমাত্রা: <span id="t9v"></span> K<br><input type="range" id="t9" min="320" max="1000" value="400"></label></div>
+    <canvas class="cv" id="c9" width="540" height="300" style="background:#fff"></canvas>
+    <div class="pcard" id="o9"></div>
+    <h3>ভ্যান্ডার ওয়ালস সমীকরণে চাপ</h3>
+    <div class="ctl2"><label>গ্যাস<br><select id="s9"></select></label><label>n (mol)<br><input type="number" id="n9" value="1" step="0.1"></label><label>V (L)<br><input type="number" id="v9" value="0.5" step="0.05"></label><label>T (K)<br><input type="number" id="x9" value="300"></label></div>
+    <div class="pcard" id="p9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🛢️ ল্যাব ১০: সিলিন্ডারের গ্যাস — LPG বনাম CNG</h2>
+    <div class="ctl2"><label>গ্যাস<br><select id="s10"><option value="0">LPG (প্রোপেন)</option><option value="1">CNG (মিথেন)</option><option value="2">অক্সিজেন</option><option value="3">CO₂ (অগ্নিনির্বাপক)</option></select></label><label>তাপমাত্রা: <span id="t10v"></span>°C<br><input type="range" id="t10" min="-100" max="60" value="30"></label><label>চাপ: <span id="p10v"></span> atm<br><input type="range" id="p10" min="1" max="250" value="10"></label></div>
+    <canvas class="cv" id="c10" width="540" height="240"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>⚡ ল্যাব ১১: বজ্রপাত ও নাইট্রোজেন সংবন্ধন</h2>
+    <div class="pr"><button class="btn" id="g11">⚡ বজ্রপাত ঘটাও (পরের ধাপ)</button><button class="btn alt" id="r11">🔄 আবার</button></div>
+    <canvas class="cv" id="c11" width="540" height="300"></canvas>
+    <ol class="ord" id="l11"></ol>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🏭 ল্যাব ১২: শিল্পের বায়ুদূষক ও FGD প্ল্যান্ট</h2>
+    <div class="grid2" id="b12"></div>
+    <div class="pcard" id="o12">একটি দূষক বেছে নাও।</div>
+    <h3>কয়লা বিদ্যুৎকেন্দ্রের SO₂ ও FGD হিসাব</h3>
+    <div class="ctl2"><label>দৈনিক কয়লা (টন)<br><input type="number" id="cl12" value="10000"></label><label>কয়লায় সালফার (%)<br><input type="number" id="s12" value="0.8" step="0.1"></label><label>FGD দক্ষতা (%)<br><input type="number" id="e12" value="95"></label></div>
+    <div class="pcard" id="p12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🌡️ ল্যাব ১৩: গ্রিনহাউস প্রভাব</h2>
+    <div class="ctl2"><label>বায়ুতে CO₂: <span id="c13v"></span> ppm<br><input type="range" id="c13" min="180" max="1000" value="420"></label></div>
+    <canvas class="cv" id="g13" width="540" height="280"></canvas>
+    <div class="pcard" id="o13"></div>
+    <h3>CO₂-সমতুল্য নিঃসরণ (GWP)</h3>
+    <div class="ctl2"><label>CO₂ (টন)<br><input type="number" id="e13a" value="100"></label><label>CH₄ (টন)<br><input type="number" id="e13b" value="5"></label><label>N₂O (টন)<br><input type="number" id="e13c" value="1"></label><label>CFC-12 (kg)<br><input type="number" id="e13d" value="10"></label></div>
+    <div class="pcard" id="p13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🕳️ ল্যাব ১৪: CFC ও ওজোন স্তর ক্ষয়</h2>
+    <div class="pr"><button class="btn" id="a14">☀️ UV-তে CFC ভাঙো</button><button class="btn alt" id="r14">🔄 আবার</button></div>
+    <canvas class="cv" id="c14" width="540" height="300"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🌧️ ল্যাব ১৫: এসিড বৃষ্টি</h2>
+    <div class="ctl2"><label>বাতাসে SO₂: <span id="s15v"></span> µg/m³<br><input type="range" id="s15" min="0" max="300" value="80"></label><label>বাতাসে NOₓ: <span id="n15v"></span> µg/m³<br><input type="range" id="n15" min="0" max="300" value="60"></label></div>
+    <canvas class="cv" id="c15" width="540" height="280"></canvas>
+    <div class="pcard" id="o15"></div>
+    <h3>হ্রদে চুন দেওয়া (প্রতিকার)</h3>
+    <div class="ctl2"><label>হ্রদের পানি (m³)<br><input type="number" id="v15" value="100000"></label><label>লক্ষ্য pH<br><input type="number" id="g15" value="6.5" step="0.1"></label></div>
+    <div class="pcard" id="p15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🍋 ল্যাব ১৬: এসিড-ক্ষারকের তিন তত্ত্ব</h2>
+    <div id="ab16"></div>
+    <div class="score" id="ab16s"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>💧 ল্যাব ১৭: পানির নমুনা পরীক্ষা ও মানদণ্ড</h2>
+    <div class="ctl2"><label>নমুনা<br><select id="s17" style="width:270px"></select></label><label>ব্যবহার<br><select id="u17"><option value="d">পানীয় জল</option><option value="f">মাছ চাষ</option></select></label></div>
+    <div id="t17"></div>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🪨 ল্যাব ১৮: পানির খরতা নির্ণয় (EDTA টাইট্রেশন)</h2>
+    <p>৫০ mL নমুনা পানিতে pH ১০ বাফার আর ইরিওক্রোম ব্ল্যাক-T নির্দেশক দেওয়া আছে, রং ওয়াইন-লাল। ব্যুরেট থেকে ০.০১ M EDTA দাও, যতক্ষণ না রং নীল হয়।</p>
+    <div class="two">
+      <canvas class="cv" id="c18" width="300" height="300" style="max-width:300px"></canvas>
+      <div><div class="pr"><button class="btn" data-v="1">+১ mL</button><button class="btn" data-v="0.1">+০.১ mL</button><button class="btn alt" id="n18">🔄 নতুন নমুনা</button></div><div class="pcard" id="o18"></div>
+        <div class="ctl2"><label>খরতা (ppm CaCO₃)<br><input type="text" id="u18"></label><button class="btn" id="k18">✔️ যাচাই</button></div><div class="fb" id="f18"></div></div>
+    </div>
+    <h3>Ca²⁺ ও Mg²⁺ থেকে খরতা</h3>
+    <div class="ctl2"><label>Ca²⁺ (mg/L)<br><input type="number" id="ca18" value="60"></label><label>Mg²⁺ (mg/L)<br><input type="number" id="mg18" value="18"></label><label>HCO₃⁻ (mg/L)<br><input type="number" id="hc18" value="180"></label></div>
+    <div class="pcard" id="p18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🐟 ল্যাব ১৯: DO, BOD ও নদীর অক্সিজেন</h2>
+    <h3>ক) BOD পরীক্ষার হিসাব</h3>
+    <div class="ctl2"><label>প্রথম দিনের DO (mg/L)<br><input type="number" id="d19a" value="8.5" step="0.1"></label><label>৫ দিন পর DO (mg/L)<br><input type="number" id="d19b" value="4.3" step="0.1"></label><label>নমুনার অংশ (লঘুকরণ, P)<br><input type="number" id="p19" value="0.02" step="0.01"></label></div>
+    <div class="pcard" id="o19"></div>
+    <h3>খ) কারখানার বর্জ্য নদীতে পড়লে DO কীভাবে কমে</h3>
+    <div class="ctl2"><label>বর্জ্যের BOD: <span id="b19v"></span> mg/L<br><input type="range" id="b19" min="20" max="800" value="200"></label><label>বর্জ্যের প্রবাহ (নদীর %): <span id="q19v"></span><br><input type="range" id="q19" min="1" max="30" value="4"></label><label>পানির তাপমাত্রা: <span id="w19v"></span>°C<br><input type="range" id="w19" min="10" max="35" value="28"></label></div>
+    <canvas class="cv" id="c19" width="540" height="280" style="background:#fff"></canvas>
+    <div class="pcard" id="p19o"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>🏗️ ল্যাব ২০: ETP — টেক্সটাইল বর্জ্য শোধন</h2>
+    <p>বর্জ্য পানি শোধনের ধাপগুলো সঠিক ক্রমে সাজাও। প্রতিটি ধাপের পর পানির মান কেমন হয়, আর শেষে পরিবেশ অধিদপ্তরের নির্গমন মান পূরণ হয় কি না দেখো।</p>
+    <div class="grid2" id="b20"></div>
+    <ol class="ord" id="l20"></ol>
+    <div id="t20"></div>
+    <div class="pr"><button class="btn alt" id="r20">🔄 আবার সাজাও</button></div>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>☠️ ল্যাব ২১: আর্সেনিক ও খাদ্যশৃঙ্খলে ভারী ধাতু</h2>
+    <h3>ক) নলকূপে আর্সেনিক টেস্ট কিট</h3>
+    <div class="ctl2"><label>পানিতে As: <span id="a21v"></span> mg/L<br><input type="range" id="a21" min="0" max="0.5" step="0.005" value="0.08"></label><label>দৈনিক পান (L)<br><input type="number" id="l21" value="3" step="0.5"></label></div>
+    <canvas class="cv" id="c21" width="540" height="160"></canvas>
+    <div class="pcard" id="o21"></div>
+    <h3>খ) খাদ্যশৃঙ্খলে পারদের জৈব বিবর্ধন</h3>
+    <div class="ctl2"><label>পানিতে Hg: <span id="h21v"></span> µg/L<br><input type="range" id="h21" min="0.01" max="1" step="0.01" value="0.05"></label><label>দিনে মাছ খাও (g)<br><input type="number" id="f21" value="100"></label></div>
+    <canvas class="cv" id="d21" width="540" height="220"></canvas>
+    <div class="pcard" id="p21"></div>
+  </section>
+
+  <section class="panel" id="lab22">
+    <h2>🫧 ল্যাব ২২: দূষক কীভাবে পানিতে মেশে — হাইড্রেশন শেল ও গ্যাসের দ্রাব্যতা</h2>
+    <div class="pr"><button class="btn" id="g22">🧂 NaCl পানিতে দাও</button><button class="btn alt" id="r22">🔄 আবার</button></div>
+    <canvas class="cv" id="c22" width="540" height="280"></canvas>
+    <div class="pcard" id="o22">"NaCl পানিতে দাও" চাপো।</div>
+    <h3>তাপমাত্রা ও চাপে পানিতে O₂-এর দ্রাব্যতা (হেনরির সূত্র)</h3>
+    <div class="ctl2"><label>পানির তাপমাত্রা: <span id="t22v"></span>°C<br><input type="range" id="t22" min="0" max="40" value="25"></label><label>বায়ুচাপ: <span id="p22v"></span> atm<br><input type="range" id="p22" min="0.5" max="1.2" step="0.01" value="1"></label></div>
+    <div class="pcard" id="p22o"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; পরিবেশ রসায়ন (রসায়ন ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ১)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function sci(v,d){if(v===0)return '০';if(!isFinite(v))return '∞';var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);if(+Math.abs(m).toFixed(d)>=10){m/=10;e++;}if(e>=-2&&e<=4)return fx(+v.toPrecision(d+1),Math.max(0,d-e));return fx(m,d)+'×10'+sup(e);}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a){var v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+t+'</option>';}).join('');}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif",RL=0.0821,R=8.314;
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+function axes(x,o){x.fillStyle='#fff';x.fillRect(0,0,o.W,o.H);x.strokeStyle='#e3e9ef';x.lineWidth=1;x.fillStyle='#5b6770';x.font='11px '+FONT;
+  o.xt.forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();x.fillText(o.xf?o.xf(v):fx(v,v%1?1:0),X-8,o.B+14);});
+  o.yt.forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();x.fillText(o.yf?o.yf(v):fx(v,v%1?1:0),2,Y+4);});
+  x.fillStyle='#1f3a5f';x.font='12px '+FONT;if(o.xl)x.fillText(o.xl,o.R-x.measureText(o.xl).width,o.H-4);if(o.yl)x.fillText(o.yl,o.L+4,o.T-6);}
+function plot(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=200;i++){var v=a+(b-a)*i/200,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-5,Math.min(o.B+5,o.Y(y)));if(st)x.lineTo(X,Y);else{x.moveTo(X,Y);st=true;}}x.stroke();x.setLineDash([]);}
+
+/* ---------- ল্যাব ১: বায়ুমণ্ডল ---------- */
+(function(){
+  var TP=[[0,15],[15,-55],[50,2],[85,-93],[150,500],[300,1000],[500,1200]];
+  function T(h){for(var i=1;i<TP.length;i++)if(h<=TP[i][0]){var a=TP[i-1],b=TP[i];return a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0]);}return 1200;}
+  function P(h){return 760*Math.exp(-h/7.6);}
+  var L=[[0,15,'ট্রপোস্ফিয়ার','আবহাওয়ার সব ঘটনা: মেঘ, বৃষ্টি, ঝড়। উচ্চতা বাড়লে তাপমাত্রা কমে (প্রতি km-এ প্রায় ৬.৫°C)। বেশিরভাগ বাণিজ্যিক বিমান এর ওপরের অংশে চলে।','#3b82f6'],[15,50,'স্ট্র্যাটোস্ফিয়ার','ওজোন স্তর (২০–৩৫ km) UV শোষণ করে উত্তপ্ত হয়, তাই এখানে উচ্চতা বাড়লে তাপমাত্রা বাড়ে। ঝড় নেই, শান্ত স্তর।','#8b5cf6'],[50,85,'মেসোস্ফিয়ার','সবচেয়ে ঠান্ডা স্তর (প্রায় −৯৩°C)। উল্কা এখানে জ্বলে ছাই হয়ে যায়।','#0ea5e9'],[85,500,'থার্মোস্ফিয়ার (আয়নোস্ফিয়ারসহ)','সূর্যের উচ্চ শক্তির রশ্মিতে O₂ ও N₂ আয়নিত হয়: N₂ + hν → N₂⁺ + e⁻। বাতাস খুব পাতলা, কিন্তু কণাগুলোর গতিশক্তি অনেক বেশি। রেডিও তরঙ্গ এখান থেকে প্রতিফলিত হয়, মেরুজ্যোতি দেখা যায়, আর আন্তর্জাতিক মহাকাশ স্টেশন (~৪০০ km) এখানেই ঘোরে।','#f97316']];
+  var cv=$('c1'),x=cv.getContext('2d');
+  function draw(){var h=+$('h1').value;$('h1v').textContent=bn(h);var W=540,H=320,Y=function(hh){var f=hh<=100?hh/100*0.75:0.75+(hh-100)/400*0.25;return H-20-f*(H-40);};
+    x.fillStyle='#0b1424';x.fillRect(0,0,W,H);L.forEach(function(l){x.fillStyle=l[4];x.globalAlpha=0.18;x.fillRect(0,Y(l[1]),W,Y(l[0])-Y(l[1]));x.globalAlpha=1;x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText(l[2],8,Y(l[1])+16);});
+    var X=function(t){return 220+(t+100)/1300*300;};x.strokeStyle='#ffd166';x.lineWidth=2.5;x.beginPath();for(var k=0;k<=500;k+=2){var px=X(T(k)),py=Y(k);if(k)x.lineTo(px,py);else x.moveTo(px,py);}x.stroke();
+    x.fillStyle='#9fb3c8';x.font='11px '+FONT;x.fillText('তাপমাত্রা →',W-90,H-6);[0,15,50,85,200,500].forEach(function(k){x.fillText(bn(k)+' km',170,Y(k)+4);});
+    x.strokeStyle='#fff';x.setLineDash([4,4]);x.beginPath();x.moveTo(0,Y(h));x.lineTo(W,Y(h));x.stroke();x.setLineDash([]);x.fillStyle='#fff';x.beginPath();x.arc(X(T(h)),Y(h),6,0,7);x.fill();
+    var l=L.filter(function(q){return h>=q[0]&&h<=q[1];})[0]||L[3],p=P(h);
+    $('o1').innerHTML='<span class="big2">'+l[2]+'</span><br>তাপমাত্রা ≈ <b>'+fx(T(h),0)+'°C</b> &nbsp;|&nbsp; বায়ুচাপ ≈ <b>'+(p>1?fx(p,0):sci(p,1))+' mmHg</b> ('+(p/760>0.01?fx(p/760*100,1):sci(p/760*100,1))+'% ভূপৃষ্ঠের তুলনায়)<br>'+l[3]+
+      '<br>💡 উচ্চতা বাড়লে বায়ুচাপ প্রায় সূচকীয়ভাবে কমে (প্রতি ~৫.৩ km-এ অর্ধেক), কারণ ওপরে বাতাসের ভার কম।';}
+  $('h1').oninput=draw;draw();
+})();
+
+/* ---------- ল্যাব ২: ঘূর্ণিঝড় ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),t=0;
+  function st(){var s=+$('s2').value,dp=Math.max(0,(s-26.5))*16,v=dp>0?3.4*Math.pow(dp,0.644)*3.6:15,surge=dp/100+0.0006*Math.pow(v/3.6,2)*0.9+($('k2').checked?1.5:0);
+    var cat=v<62?'নিম্নচাপ (ঘূর্ণিঝড় নয়)':v<89?'ঘূর্ণিঝড়':v<118?'প্রবল ঘূর্ণিঝড়':v<221?'অতি প্রবল ঘূর্ণিঝড়':'সুপার সাইক্লোন';return {s:s,dp:dp,v:v,surge:dp>0?surge:0,cat:cat};}
+  function draw(){if(!cv.isConnected)return;t+=0.02;var o=st(),cx=200,cy=150,W=540,H=300;$('s2v').textContent=fx(o.s,1);
+    x.fillStyle='#0b1f33';x.fillRect(0,0,W,H);var g=x.createLinearGradient(0,H-60,0,H);g.addColorStop(0,'hsl('+(220-(o.s-24)*12)+',70%,40%)');g.addColorStop(1,'#0b1f33');x.fillStyle=g;x.fillRect(0,H-60,W,60);
+    var arms=4,inten=Math.min(1,o.dp/80);for(var a=0;a<arms;a++){x.strokeStyle='rgba(230,240,255,'+(0.15+0.6*inten).toFixed(2)+')';x.lineWidth=10*inten+2;x.beginPath();for(var r=8;r<150;r+=3){var th=a*Math.PI*2/arms+r/30-t*(1+3*inten);var px=cx+Math.cos(th)*r,py=cy+Math.sin(th)*r*0.55;if(r===8)x.moveTo(px,py);else x.lineTo(px,py);}x.stroke();}
+    x.fillStyle='#0b1f33';x.beginPath();x.ellipse(cx,cy,8+10*(1-inten),5,0,0,7);x.fill();
+    var sh=Math.min(90,o.surge*12);x.fillStyle='rgba(56,140,220,.8)';x.beginPath();x.moveTo(380,H);for(var k=0;k<=160;k+=8)x.lineTo(380+k,H-30-sh*(1-k/320)+Math.sin(t*4+k/10)*3);x.lineTo(W,H);x.fill();
+    x.fillStyle='#8b5a2b';x.fillRect(470,H-55,70,55);x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('উপকূল',480,H-60);x.fillText('চোখ (eye)',cx-24,cy+26);
+    if(Math.round(t*50)%25===0){$('o2').innerHTML='<span class="big2">'+o.cat+'</span><br>কেন্দ্রে চাপ কমেছে ≈ <b>'+fx(o.dp,0)+' hPa</b> (কেন্দ্রীয় চাপ ≈ '+fx(1010-o.dp,0)+' hPa) &nbsp;|&nbsp; বাতাসের সর্বোচ্চ বেগ ≈ <b>'+fx(o.v,0)+' km/h</b> &nbsp;|&nbsp; জলোচ্ছ্বাস ≈ <b>'+fx(o.surge,1)+' m</b>'+
+      '<br>💡 ২৬.৫°C-এর বেশি গরম সমুদ্রপৃষ্ঠ থেকে প্রচুর বাষ্প ওঠে। গরম ও আর্দ্র বাতাসের ঘনত্ব কম (d = PM/RT, পানির M = ১৮, শুষ্ক বাতাসের গড় M = ২৯), তাই সে ওপরে ওঠে আর নিচে নিম্নচাপ তৈরি হয়। বাষ্প ঘনীভূত হয়ে যে সুপ্ত তাপ ছাড়ে, তা ঝড়কে আরও শক্তি দেয়। নিম্নচাপের জন্য সমুদ্রপৃষ্ঠ ফুলে ওঠে (প্রতি hPa-এ প্রায় ১ cm), আর প্রবল বাতাস পানিকে উপকূলে ঠেলে দেয়। বঙ্গোপসাগর অগভীর আর ফানেলের মতো, তাই এখানে জলোচ্ছ্বাস বেশি হয়। (আনুমানিক শিক্ষামূলক মডেল।)';}
+    requestAnimationFrame(draw);}
+  $('k2').onchange=function(){t=0;};draw();
+})();
+
+/* ---------- ল্যাব ৩: বয়েল ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),g=$('g3'),y=g.getContext('2d'),k=60,pts=[],Vd=60,P0=1;
+  function upd(){var P=+$('p3').value;$('p3v').textContent=fx(P,1);P0=P;}
+  $('p3').oninput=upd;
+  $('r3').onclick=function(){var P=+$('p3').value,V=k/P;pts.push([P,V]);var r=$('t3').insertRow();r.innerHTML='<td>'+fx(P,1)+'</td><td>'+fx(V,1)+'</td><td>'+fx(P*V,1)+'</td><td>'+fx(1/V,4)+'</td>';graph();
+    $('o3').innerHTML='প্রতিটি পাঠে PV = <b>'+fx(P*V,1)+' atm·mL</b>, অর্থাৎ ধ্রুবক। এটাই <b>বয়েলের সূত্র</b>: স্থির তাপমাত্রায় নির্দিষ্ট ভরের গ্যাসের আয়তন চাপের ব্যস্তানুপাতিক (V ∝ ১/P)।<br>💡 P বনাম V লেখচিত্র একটি পরাবৃত্ত (হাইপারবোলা), আর P বনাম ১/V লেখচিত্র মূলবিন্দুগামী সরলরেখা। চাপ বাড়ালে অণুগুলো কম জায়গায় চেপে যায়, তাই দেয়ালে ধাক্কা বেশি হয়।';};
+  $('x3').onclick=function(){pts=[];var tb=$('t3');while(tb.rows.length>1)tb.deleteRow(1);graph();};
+  function graph(){var W=300,H=300;y.fillStyle='#fff';y.fillRect(0,0,W,H);var half=[[10,10,140,130,'V (mL) →','P',function(p){return [p[1],p[0]];},130,4.2],[10,155,140,130,'১/V →','P',function(p){return [1/p[1],p[0]];},0.075,4.2]];
+    half.forEach(function(hh){var X0=hh[0]+20,Y0=hh[1],Wd=W-40,Ht=hh[3];y.strokeStyle='#5b6770';y.beginPath();y.moveTo(X0,Y0);y.lineTo(X0,Y0+Ht);y.lineTo(X0+Wd,Y0+Ht);y.stroke();y.fillStyle='#1f3a5f';y.font='11px '+FONT;y.fillText(hh[4],X0+Wd-50,Y0+Ht-4);y.fillText(hh[5],X0-16,Y0+10);
+      pts.forEach(function(p){var q=hh[6](p);y.fillStyle='#e76f51';y.beginPath();y.arc(X0+q[0]/hh[7]*Wd,Y0+Ht-q[1]/hh[8]*Ht,4,0,7);y.fill();});
+      y.strokeStyle='rgba(63,111,209,.5)';y.beginPath();for(var i=0;i<=60;i++){var P=0.5+i*3.5/60,q=hh[6]([P,k/P]);var X=X0+q[0]/hh[7]*Wd,Y=Y0+Ht-q[1]/hh[8]*Ht;if(i)y.lineTo(X,Y);else y.moveTo(X,Y);}y.stroke();});}
+  function draw(){if(!cv.isConnected)return;Vd+=(k/P0-Vd)*0.08;x.fillStyle='#0b1424';x.fillRect(0,0,300,300);var len=Vd/130*200;
+    x.fillStyle='rgba(200,225,255,.2)';x.fillRect(60,120,220,50);x.strokeStyle='#c9d6e3';x.lineWidth=2;x.strokeRect(60,120,220,50);
+    x.fillStyle='rgba(127,211,255,.35)';x.fillRect(280-len,122,len-2,46);x.fillStyle='#9aa6b2';x.fillRect(270-len,116,10,58);x.fillRect(110-(len-150)*0,140,Math.max(0,170-len),10);
+    var n=24;for(var i=0;i<n;i++){x.fillStyle='#7fd3ff';x.beginPath();x.arc(282-len+((i*37+Date.now()/20)%Math.max(4,len-6)),125+((i*53)%40),2.5,0,7);x.fill();}
+    x.fillStyle='#e76f51';var ah=10+P0*10;x.fillRect(20,140,40,10);x.beginPath();x.moveTo(60,145);x.lineTo(50,145-ah/3);x.lineTo(50,145+ah/3);x.fill();
+    x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText('P = '+fx(P0,1)+' atm',20,60);x.fillText('V = '+fx(k/P0,1)+' mL',20,80);x.fillText('তাপমাত্রা স্থির: ২৫°C',20,260);requestAnimationFrame(draw);}
+  upd();graph();draw();$('o3').textContent='চাপ বদলে কয়েকবার "পাঠ নাও" চাপো।';
+})();
+
+/* ---------- ল্যাব ৪: চার্লস ও গে-লুসাক ---------- */
+(function(){
+  var mode='v',pts=[],cv=$('c4'),x=cv.getContext('2d'),g=$('g4'),y=g.getContext('2d'),disp=1;
+  function val(t){return (273.15+t)/298.15;}
+  function txt(){var t=+$('t4').value;$('t4v').textContent=fx(t,0);}
+  $('t4').oninput=txt;
+  $('r4').onclick=function(){var t=+$('t4').value;pts.push([t,val(t)]);graph();var v=val(t);
+    $('o4').innerHTML=(mode==='v'?'আয়তন V = <b>'+fx(500*v,0)+' mL</b> (২৫°C-এ ৫০০ mL ছিল)':'চাপ P = <b>'+fx(v,3)+' atm</b> (২৫°C-এ ১ atm ছিল)')+' &nbsp;|&nbsp; '+(mode==='v'?'V/T':'P/T')+' = '+fx((mode==='v'?500*v:v)/(273.15+t),4)+' (ধ্রুবক)'+
+      '<br>💡 রেখাটি পেছনে টানলে <b>−২৭৩.১৫°C</b>-এ '+(mode==='v'?'আয়তন':'চাপ')+' শূন্য হয়। এটাই পরম শূন্য (০ K), যার নিচে তাপমাত্রা নামতে পারে না। কেলভিন স্কেলে '+(mode==='v'?'V ∝ T (চার্লস)':'P ∝ T (গে-লুসাক); প্রেসার কুকারে এ কারণেই চাপ বাড়ে')+'। বাস্তবে এর অনেক আগেই গ্যাস তরল হয়ে যায়।';};
+  $('m4a').onclick=function(){mode='v';pts=[];this.classList.add('on');$('m4b').classList.remove('on');graph();};$('m4b').onclick=function(){mode='p';pts=[];this.classList.add('on');$('m4a').classList.remove('on');graph();};
+  function graph(){var o={W:300,H:300,L:30,R:290,T:20,B:270};o.X=function(t){return o.L+(t+300)/500*(o.R-o.L);};o.Y=function(v){return o.B-v/1.7*(o.B-o.T);};o.xt=[-273,-100,0,100,200];o.yt=[];o.xl='t (°C) →';o.yl=mode==='v'?'V':'P';axes(y,o);
+    plot(y,o,function(t){return val(t);},-273,200,'rgba(63,111,209,.6)',2,[5,4]);pts.forEach(function(p){y.fillStyle='#e76f51';y.beginPath();y.arc(o.X(p[0]),o.Y(p[1]),5,0,7);y.fill();});
+    y.fillStyle='#e76f51';y.beginPath();y.arc(o.X(-273),o.Y(0),5,0,7);y.fill();y.fillStyle='#1f3a5f';y.font='11px '+FONT;y.fillText('পরম শূন্য',o.X(-273)+4,o.Y(0)-8);}
+  function draw(){if(!cv.isConnected)return;var t=+$('t4').value,v=val(t);disp+=(v-disp)*0.08;x.fillStyle='#0b1424';x.fillRect(0,0,300,300);
+    var col=t>60?'rgba(239,68,68,.35)':t<0?'rgba(147,197,253,.45)':'rgba(120,180,255,.3)';x.fillStyle=col;x.fillRect(40,150,220,130);x.strokeStyle='#c9d6e3';x.lineWidth=2;x.strokeRect(40,150,220,130);
+    if(mode==='v'){var r=45*Math.cbrt(disp);x.fillStyle='#e76f51';x.beginPath();x.ellipse(150,150-r*0.6,r,r*1.15,0,0,7);x.fill();x.strokeStyle='#c9d6e3';x.beginPath();x.moveTo(150,150+r*0.5);x.lineTo(150,200);x.stroke();}
+    else{x.fillStyle='#6b7783';x.fillRect(100,130,100,90);x.fillStyle='#fff';x.beginPath();x.arc(150,110,26,0,7);x.fill();x.strokeStyle='#e76f51';x.lineWidth=3;var a=-Math.PI*0.8+disp*Math.PI*0.5;x.beginPath();x.moveTo(150,110);x.lineTo(150+Math.cos(a)*22,110+Math.sin(a)*22);x.stroke();x.fillStyle='#c9d6e3';x.font='11px '+FONT;x.fillText('চাপমাপক',125,75);}
+    x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText(fx(t,0)+'°C = '+fx(t+273.15,0)+' K',20,24);requestAnimationFrame(draw);}
+  txt();graph();draw();$('o4').textContent='তাপমাত্রা বদলে কয়েকবার "পাঠ নাও" চাপো।';
+})();
+
+/* ---------- ল্যাব ৫: গ্যাস হিসাবযন্ত্র ---------- */
+(function(){
+  var mode='comb',PU={atm:1,mmHg:1/760,kPa:1/101.325},VU={L:1,mL:0.001};
+  function pSel(id,d){return '<select id="'+id+'u" style="width:90px">'+Object.keys(PU).map(function(k){return '<option'+(k===d?' selected':'')+'>'+k+'</option>';}).join('')+'</select>';}
+  function vSel(id,d){return '<select id="'+id+'u" style="width:80px">'+Object.keys(VU).map(function(k){return '<option'+(k===d?' selected':'')+'>'+k+'</option>';}).join('')+'</select>';}
+  function tSel(id){return '<select id="'+id+'u" style="width:70px"><option value="C">°C</option><option value="K">K</option></select>';}
+  function P(id){return num(id,0)*PU[$(id+'u').value];}function V(id){return num(id,0)*VU[$(id+'u').value];}function T(id){return num(id,0)+($(id+'u').value==='C'?273.15:0);}
+  function build(){var h='';
+    if(mode==='comb')h='<div class="ctl2"><label>অবস্থা ১: P₁<br><input id="p1" value="760">'+pSel('p1','mmHg')+'</label><label>V₁<br><input id="v1" value="500">'+vSel('v1','mL')+'</label><label>T₁<br><input id="t1" value="27">'+tSel('t1')+'</label></div>'+
+      '<div class="ctl2"><label>অবস্থা ২: P₂<br><input id="p2" value="1">'+pSel('p2','atm')+'</label><label>T₂<br><input id="t2" value="0">'+tSel('t2')+'</label><label>কী বের করবে?<br><select id="uk"><option value="V">V₂</option><option value="P">P₂ (V₂ দাও)</option><option value="T">T₂ (V₂ দাও)</option></select></label><label>V₂ (জানা থাকলে)<br><input id="v2" value="400">'+vSel('v2','mL')+'</label></div>';
+    else if(mode==='ideal')h='<div class="ctl2"><label>কী বের করবে?<br><select id="uk"><option value="n">n (মোল)</option><option value="P">P</option><option value="V">V</option><option value="T">T</option></select></label><label>P<br><input id="p1" value="2">'+pSel('p1','atm')+'</label><label>V<br><input id="v1" value="10">'+vSel('v1','L')+'</label><label>n (mol)<br><input id="n1" value="0.5"></label><label>T<br><input id="t1" value="27">'+tSel('t1')+'</label><label>মোলার ভর (g/mol, ঐচ্ছিক)<br><input id="m1" value="32"></label></div>';
+    else h='<div class="ctl2"><label>কী বের করবে?<br><select id="uk"><option value="M">মোলার ভর M</option><option value="d">ঘনত্ব d</option></select></label><label>ঘনত্ব d (g/L)<br><input id="d1" value="1.25"></label><label>মোলার ভর M (g/mol)<br><input id="m1" value="28"></label><label>P<br><input id="p1" value="1">'+pSel('p1','atm')+'</label><label>T<br><input id="t1" value="0">'+tSel('t1')+'</label></div>';
+    $('in5').innerHTML=h;$('in5').querySelectorAll('input,select').forEach(function(e){e.oninput=calc;e.onchange=calc;});calc();}
+  function calc(){var uk=$('uk').value,h='';
+    if(mode==='comb'){var P1=P('p1'),V1=V('v1'),T1=T('t1'),P2=P('p2'),T2=T('t2'),V2=V('v2'),K=P1*V1/T1;
+      h='P₁V₁/T₁ = '+sci(P1,4)+' atm × '+sci(V1,4)+' L / '+fx(T1,2)+' K = '+sci(K,4)+'<br>';
+      if(uk==='V'){var v=K*T2/P2;h+='V₂ = P₁V₁T₂ / (T₁P₂) = <span class="big2">'+sci(v,4)+' L = '+sci(v*1000,4)+' mL</span>';}
+      else if(uk==='P'){var p=K*T2/V2;h+='P₂ = P₁V₁T₂ / (T₁V₂) = <span class="big2">'+sci(p,4)+' atm = '+sci(p*760,4)+' mmHg</span>';}
+      else{var tt=P2*V2/K;h+='T₂ = P₂V₂T₁ / (P₁V₁) = <span class="big2">'+fx(tt,2)+' K = '+fx(tt-273.15,2)+'°C</span>';}}
+    else if(mode==='ideal'){var p1=P('p1'),v1=V('v1'),n1=num('n1',0),t1=T('t1'),m=num('m1',0);
+      if(uk==='n'){var n=p1*v1/(RL*t1);h='n = PV/RT = '+sci(p1,4)+' × '+sci(v1,4)+' / (০.০৮২১ × '+fx(t1,2)+') = <span class="big2">'+sci(n,4)+' mol</span>'+(m?'<br>ভর = n × M = '+sci(n*m,4)+' g; অণুর সংখ্যা = n × ৬.০২২×10²³ = '+sci(n*6.022e23,3):'');}
+      else if(uk==='P'){var pp=n1*RL*t1/v1;h='P = nRT/V = '+sci(n1,3)+' × ০.০৮২১ × '+fx(t1,2)+' / '+sci(v1,4)+' = <span class="big2">'+sci(pp,4)+' atm = '+sci(pp*101.325,4)+' kPa</span>';}
+      else if(uk==='V'){var vv=n1*RL*t1/p1;h='V = nRT/P = <span class="big2">'+sci(vv,4)+' L</span>';}
+      else{var T2=p1*v1/(n1*RL);h='T = PV/nR = <span class="big2">'+fx(T2,2)+' K = '+fx(T2-273.15,2)+'°C</span>';}
+      h+='<br>💡 STP-তে (২৭৩ K, ১ atm) এক মোল গ্যাসের আয়তন = ০.০৮২১ × ২৭৩ / ১ = ২২.৪ L।';}
+    else{var d=num('d1',0),M=num('m1',0),pd=P('p1'),td=T('t1');
+      if(uk==='M'){var MM=d*RL*td/pd;h='PV = (m/M)RT → M = dRT/P = '+fx(d,3)+' × ০.০৮২১ × '+fx(td,2)+' / '+sci(pd,4)+' = <span class="big2">'+fx(MM,2)+' g/mol</span>';}
+      else{var dd=pd*M/(RL*td);h='d = PM/RT = '+sci(pd,4)+' × '+fx(M,2)+' / (০.০৮২১ × '+fx(td,2)+') = <span class="big2">'+fx(dd,4)+' g/L</span>';}
+      h+='<br>💡 একই অবস্থায় গ্যাসের ঘনত্ব মোলার ভরের সমানুপাতিক। তাই H₂ (২) আর He (৪) হালকা আর ভাসে, কিন্তু CO₂ (৪৪) নিচে জমে।';}
+    $('o5').innerHTML=h;}
+  document.querySelectorAll('#lab5 [data-m]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lab5 [data-m]').forEach(function(y){y.classList.toggle('on',y===b);});mode=b.dataset.m;build();};});build();
+})();
+
+/* ---------- ল্যাব ৬: ডাল্টন ---------- */
+(function(){
+  var G=[['a6','N₂','#3b82f6'],['b6','O₂','#ef4444'],['c6i','CO₂','#94a3b8'],['d6','H₂','#facc15']],cv=$('c6'),x=cv.getContext('2d');
+  function calc(){var n=G.map(function(g){return Math.max(0,num(g[0],0));}),N=n.reduce(function(a,b){return a+b;},0),V=Math.max(0.01,num('v6',22.4)),T=num('t6',273),Pt=N*RL*T/V;
+    x.fillStyle='#0b1424';x.fillRect(0,0,540,220);x.strokeStyle='#c9d6e3';x.strokeRect(20,20,200,180);var k=0;
+    G.forEach(function(g,i){var c=Math.round(n[i]/Math.max(N,1e-9)*80);for(var j=0;j<c;j++){x.fillStyle=g[2];x.beginPath();x.arc(30+((k*53)%185),30+((k*29)%165),3.5,0,7);x.fill();k++;}});
+    var bx=260,w=260;G.forEach(function(g,i){var p=N?n[i]/N*Pt:0,bw=Pt?p/Pt*w:0;x.fillStyle=g[2];x.fillRect(bx,30+i*40,bw,24);x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText(g[1]+': '+sci(p,3)+' atm',bx,26+i*40+40-4);});
+    $('o6').innerHTML='মোট মোল = '+sci(N,3)+' → মোট চাপ P = nRT/V = <span class="big2">'+sci(Pt,4)+' atm</span><br>'+
+      G.map(function(g,i){var xf=N?n[i]/N:0;return g[1]+': মোল ভগ্নাংশ x = '+fx(xf,4)+', আংশিক চাপ = x × P = <b>'+sci(xf*Pt,3)+' atm</b>';}).join('<br>')+
+      '<br>💡 প্রতিটি গ্যাস এমনভাবে চাপ দেয়, যেন পুরো পাত্রে সে একাই আছে। তাই আংশিক চাপগুলোর যোগফলই মোট চাপ। ফুসফুসে O₂-এর আংশিক চাপ বেশি হলে তা রক্তে যায়, আর উঁচু পাহাড়ে আংশিক চাপ কম বলে শ্বাসকষ্ট হয়।';}
+  function wcalc(){var Pa=num('pw6',760),pv=+$('tw6').value,V=num('vw6',250),Pg=Pa-pv,Tk={'12.8':288,'17.5':293,'23.8':298,'31.8':303,'42.2':308}[$('tw6').value],Vs=Pg*V*273/(760*Tk);
+    $('p6').innerHTML='শুষ্ক গ্যাসের চাপ = মোট চাপ − জলীয় বাষ্পের চাপ = '+bn(Pa)+' − '+fx(pv,1)+' = <span class="big2">'+fx(Pg,1)+' mmHg</span>'+
+      '<br>STP-তে আয়তন: V<sub>STP</sub> = P × V × ২৭৩ / (৭৬০ × T) = '+fx(Pg,1)+' × '+bn(V)+' × ২৭৩ / (৭৬০ × '+bn(Tk)+') = <b>'+fx(Vs,1)+' mL</b>, অর্থাৎ '+sci(Vs/22400,3)+' mol। জলীয় বাষ্পের চাপ বাদ না দিলে গ্যাসের পরিমাণ বেশি ধরা হতো।';}
+  ['a6','b6','c6i','d6','v6','t6'].forEach(function(id){$(id).oninput=calc;});['pw6','tw6','vw6'].forEach(function(id){$(id).oninput=wcalc;$(id).onchange=wcalc;});calc();wcalc();
+})();
+
+/* ---------- ল্যাব ৭: গ্রাহাম ---------- */
+(function(){
+  var G=[['NH₃',17],['HCl',36.5],['H₂',2],['He',4],['O₂',32],['CO₂',44],['SO₂',64],['HBr',81]];
+  setOpts('a7',G.map(function(g,i){return [i,g[0]+' (M = '+bn(g[1])+')'];}),0);setOpts('b7',G.map(function(g,i){return [i,g[0]+' (M = '+bn(g[1])+')'];}),1);
+  var cv=$('c7'),x=cv.getContext('2d'),t=0,run=false;
+  function res(){var a=G[+$('a7').value],b=G[+$('b7').value],ra=1/Math.sqrt(a[1]),rb=1/Math.sqrt(b[1]),d=100*ra/(ra+rb);return {a:a,b:b,ra:ra,rb:rb,d:d};}
+  $('g7').onclick=function(){t=0;run=true;};
+  function draw(){if(!cv.isConnected)return;var r=res();if(run)t=Math.min(1,t+0.006);x.fillStyle='#0b1424';x.fillRect(0,0,540,200);
+    var L=40,Wt=460,y=90;x.strokeStyle='#c9d6e3';x.lineWidth=2;x.strokeRect(L,y-14,Wt,28);x.fillStyle='#e2e8f0';x.fillRect(L-14,y-12,14,24);x.fillRect(L+Wt,y-12,14,24);
+    var fa=t*r.d/100*Wt,fb=t*(100-r.d)/100*Wt;var ga=x.createLinearGradient(L,0,L+fa,0);ga.addColorStop(0,'rgba(59,130,246,.6)');ga.addColorStop(1,'rgba(59,130,246,0)');x.fillStyle=ga;x.fillRect(L,y-12,fa,24);
+    var gb=x.createLinearGradient(L+Wt,0,L+Wt-fb,0);gb.addColorStop(0,'rgba(239,68,68,.6)');gb.addColorStop(1,'rgba(239,68,68,0)');x.fillStyle=gb;x.fillRect(L+Wt-fb,y-12,fb,24);
+    if(t>=1){x.fillStyle='#fff';x.fillRect(L+r.d/100*Wt-5,y-12,10,24);x.font='12px '+FONT;x.fillText('সাদা বলয়',L+r.d/100*Wt-24,y+34);}
+    x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText(r.a[0],L-10,y-22);x.fillText(r.b[0],L+Wt-10,y-22);for(var c=0;c<=100;c+=20){x.fillText(bn(c),L+c/100*Wt-6,y+56);}
+    if(t>=1&&run){run=false;$('o7').innerHTML='সাদা বলয় তৈরি হলো <b>'+r.a[0]+'</b>-এর প্রান্ত থেকে <span class="big2">'+fx(r.d,1)+' cm</span> দূরে।'+
+      '<br>গ্রাহামের সূত্র: r<sub>'+r.a[0]+'</sub> / r<sub>'+r.b[0]+'</sub> = √(M<sub>'+r.b[0]+'</sub> / M<sub>'+r.a[0]+'</sub>) = √('+bn(r.b[1])+'/'+bn(r.a[1])+') = <b>'+fx(r.ra/r.rb,3)+'</b>'+
+      '<br>💡 হালকা গ্যাস দ্রুত ছড়ায়, তাই বলয় ভারী গ্যাসের প্রান্তের কাছে তৈরি হয়।'+(r.a[0]==='NH₃'&&r.b[0]==='HCl'?' NH₃ + HCl → NH₄Cl (সাদা কঠিন)।':'');}
+    requestAnimationFrame(draw);}
+  function unk(){var ta=num('ta7',40),tb=num('tb7',56.6),M=32*Math.pow(tb/ta,2);$('p7').innerHTML='একই আয়তনের ব্যাপনে সময় হারের ব্যস্তানুপাতিক: t₂/t₁ = r₁/r₂ = √(M₂/M₁)<br>M = ৩২ × ('+fx(tb,1)+'/'+fx(ta,1)+')² = <span class="big2">'+fx(M,1)+' g/mol</span>'+(Math.abs(M-64)<2?' (সম্ভবত SO₂)':Math.abs(M-44)<2?' (সম্ভবত CO₂)':'');}
+  $('ta7').oninput=unk;$('tb7').oninput=unk;unk();draw();$('o7').textContent='দুটি গ্যাস বেছে "শুরু" চাপো।';
+})();
+
+/* ---------- ল্যাব ৮: গতিতত্ত্ব ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),P=[],hits=0,hist=[],fr=59;
+  function gauss(){return Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());}
+  function reset(){P=[];var M=+$('g8').value,T=+$('t8').value,s=Math.sqrt(T/M)*0.35;for(var i=0;i<60;i++)P.push({x:20+Math.random()*240,y:20+Math.random()*260,vx:gauss()*s,vy:gauss()*s});}
+  function draw(){if(!cv.isConnected)return;fr++;var M=+$('g8').value,T=+$('t8').value;$('t8v').textContent=bn(T);x.fillStyle='#0b1424';x.fillRect(0,0,540,300);x.strokeStyle='#c9d6e3';x.strokeRect(10,10,260,280);
+    P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<14||p.x>266){p.vx*=-1;hits++;p.x=Math.max(14,Math.min(266,p.x));}if(p.y<14||p.y>286){p.vy*=-1;hits++;p.y=Math.max(14,Math.min(286,p.y));}var sp=Math.hypot(p.vx,p.vy);x.fillStyle='hsl('+Math.max(0,220-sp*40)+',80%,60%)';x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();});
+    var c=Math.sqrt(3*R*T/(M/1000)),ca=Math.sqrt(8*R*T/(Math.PI*M/1000)),cm=Math.sqrt(2*R*T/(M/1000)),gx=290,gw=240,gy=40,gh=180,vmax=3000;
+    x.strokeStyle='#5b6b80';x.strokeRect(gx,gy,gw,gh);x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();var Mk=M/1000,mx=0,F=[];
+    for(var i=0;i<=100;i++){var v=i/100*vmax,f=4*Math.PI*Math.pow(Mk/(2*Math.PI*R*T),1.5)*v*v*Math.exp(-Mk*v*v/(2*R*T));F.push(f);if(f>mx)mx=f;}
+    F.forEach(function(f,i){var X=gx+i/100*gw,Y=gy+gh-f/mx*(gh-10);if(i)x.lineTo(X,Y);else x.moveTo(X,Y);});x.stroke();
+    [[cm,'#22c55e','cₘₚ'],[ca,'#3b82f6','c̄'],[c,'#ef4444','c_rms']].forEach(function(q,j){var X=gx+q[0]/vmax*gw;x.strokeStyle=q[1];x.setLineDash([3,3]);x.beginPath();x.moveTo(X,gy);x.lineTo(X,gy+gh);x.stroke();x.setLineDash([]);x.fillStyle=q[1];x.font='11px system-ui';x.fillText(q[2],X+2,gy+12+j*12);});
+    x.fillStyle='#9fb3c8';x.font='11px '+FONT;x.fillText('বেগ (m/s) → ০ থেকে ৩০০০',gx,gy+gh+16);x.fillText('বেগ বণ্টন',gx,gy-6);
+    if(fr%60===0){hist.push(hits);hits=0;if(hist.length>5)hist.shift();
+      $('o8').innerHTML='c<sub>rms</sub> = √(3RT/M) = √(3 × ৮.৩১৪ × '+bn(T)+' / '+fx(M/1000,3)+') = <span class="big2">'+fx(c,0)+' m/s</span>'+
+        '<br>গড় বেগ c̄ = √(8RT/πM) = '+fx(ca,0)+' m/s &nbsp;|&nbsp; সর্বাধিক সম্ভাব্য বেগ cₘₚ = √(2RT/M) = '+fx(cm,0)+' m/s'+
+        '<br>এক মোলের গতিশক্তি E = (৩/২)RT = <b>'+fx(1.5*R*T/1000,2)+' kJ</b> (গ্যাসের প্রকৃতির ওপর নির্ভর করে না)'+
+        '<br>💡 তাপমাত্রা বাড়লে অণু দ্রুত চলে আর দেয়ালে বেশি ধাক্কা দেয়, তাই চাপ বাড়ে। একই তাপমাত্রায় হালকা অণু (H₂) ভারী অণুর (CO₂) চেয়ে অনেক দ্রুত চলে, কিন্তু সবার গড় গতিশক্তি সমান।';}
+    requestAnimationFrame(draw);}
+  $('g8').onchange=reset;$('t8').oninput=function(){var M=+$('g8').value,T=+$('t8').value,s=Math.sqrt(T/M)*0.35;P.forEach(function(p){var v=Math.hypot(p.vx,p.vy)||1,g=Math.abs(gauss())*s+0.05;p.vx=p.vx/v*g;p.vy=p.vy/v*g;});};reset();draw();
+})();
+
+/* ---------- ল্যাব ৯: বাস্তব গ্যাস ---------- */
+(function(){
+  var G=[['H₂',0.244,0.0266,'#3b82f6'],['N₂',1.39,0.0391,'#22c55e'],['CH₄',2.25,0.0428,'#e9a23b'],['CO₂',3.59,0.0427,'#ef4444'],['NH₃',4.17,0.0371,'#a855f7'],['He',0.0341,0.0237,'#0ea5e9']];
+  setOpts('s9',G.map(function(g,i){return [i,g[0]+' (a = '+bn(g[1])+', b = '+bn(g[2])+')'];}),3);var cv=$('c9'),x=cv.getContext('2d');
+  function draw(){var T=+$('t9').value;$('t9v').textContent=bn(T);var o={W:540,H:300,L:40,R:525,T:24,B:262};o.X=function(p){return o.L+p/1000*(o.R-o.L);};o.Y=function(z){return o.B-(z-0.2)/1.8*(o.B-o.T);};o.xt=[0,200,400,600,800,1000];o.yt=[0.2,0.6,1,1.4,1.8];o.xl='চাপ (atm) →';o.yl='Z = PV/nRT';axes(x,o);
+    x.strokeStyle='#1f3a5f';x.setLineDash([6,4]);x.beginPath();x.moveTo(o.L,o.Y(1));x.lineTo(o.R,o.Y(1));x.stroke();x.setLineDash([]);x.fillStyle='#1f3a5f';x.font='12px '+FONT;x.fillText('আদর্শ গ্যাস (Z = ১)',o.R-120,o.Y(1)-6);
+    G.slice(0,5).forEach(function(g,gi){var a=g[1],b=g[2],lastP=-1,lx=0,ly=0;x.strokeStyle=g[3];x.lineWidth=2.5;x.beginPath();var st=false;for(var Vm=40;Vm>b*1.05;Vm*=0.985){var p=RL*T/(Vm-b)-a/(Vm*Vm);if(p<lastP){st=false;continue;}lastP=p;if(p>1000)break;var z=p*Vm/(RL*T),X=o.X(p),Y=o.Y(Math.max(0.2,Math.min(2,z)));if(st)x.lineTo(X,Y);else{x.moveTo(X,Y);st=true;}if(p<=600+gi*60){lx=X;ly=Y;}}x.stroke();
+      x.fillStyle=g[3];x.font='bold 12px system-ui';x.fillText(g[0],lx+4,ly-4);});
+    $('o9').innerHTML='💡 <b>Z &lt; ১</b> (রেখা নিচে নামে): অণুগুলোর পারস্পরিক আকর্ষণে দেয়ালে ধাক্কা কমে, তাই গ্যাস আদর্শের চেয়ে বেশি সংকুচিত হয়। CO₂ আর NH₃-এ এটা বেশি, কারণ এদের a বড়।<br><b>Z &gt; ১</b> (উচ্চ চাপে রেখা ওঠে): অণুর নিজের আয়তন (b) আর উপেক্ষা করা যায় না। H₂-এর a খুব ছোট, তাই প্রায় শুরু থেকেই Z &gt; ১।'+
+      '<br>🌡️ তাপমাত্রা বাড়ালে সব রেখা Z = ১-এর কাছে চলে আসে। অর্থাৎ <b>উচ্চ তাপমাত্রা আর নিম্ন চাপে বাস্তব গ্যাস আদর্শ আচরণ করে।</b>';}
+  function vdw(){var g=G[+$('s9').value],n=num('n9',1),V=num('v9',0.5),T=num('x9',300),Pi=n*RL*T/V,corr=V-n*g[2];
+    if(corr<=0){$('p9').textContent='আয়তন nb-এর চেয়ে বড় হতে হবে।';return;}var Pv=n*RL*T/corr-g[1]*n*n/(V*V);
+    $('p9').innerHTML='আদর্শ: P = nRT/V = <b>'+fx(Pi,2)+' atm</b><br>ভ্যান্ডার ওয়ালস: P = nRT/(V − nb) − an²/V² = '+fx(n*RL*T/corr,2)+' − '+fx(g[1]*n*n/(V*V),2)+' = <span class="big2">'+fx(Pv,2)+' atm</span>'+
+      '<br>পার্থক্য: '+fx((Pv-Pi)/Pi*100,1)+'% &nbsp;|&nbsp; Z = '+fx(Pv*V/(n*RL*T),3)+(Pv<Pi?' (আকর্ষণের প্রভাব বেশি)':' (আয়তনের প্রভাব বেশি)');}
+  $('t9').oninput=draw;['s9','n9','v9','x9'].forEach(function(id){$(id).oninput=vdw;$(id).onchange=vdw;});draw();vdw();
+})();
+
+/* ---------- ল্যাব ১০: সিলিন্ডার ---------- */
+(function(){
+  var G=[['LPG (প্রোপেন C₃H₈)',96.7,42,44,'#f97316',[[-42,1],[0,4.7],[20,8.4],[40,13.5],[60,20.6]]],['CNG (মিথেন CH₄)',-82.6,45.4,16,'#22c55e',null],['অক্সিজেন',-118.6,49.8,32,'#3b82f6',null],['CO₂',31,72.8,44,'#94a3b8',[[-50,6.7],[-20,19.7],[0,34.4],[20,56.5],[31,72.8]]]];
+  var cv=$('c10'),x=cv.getContext('2d'),t=0;
+  function vp(tab,tc){for(var i=1;i<tab.length;i++)if(tc<=tab[i][0]){var a=tab[i-1],b=tab[i];return a[1]+(b[1]-a[1])*(tc-a[0])/(b[0]-a[0]);}return Infinity;}
+  function state(){var g=G[+$('s10').value],T=+$('t10').value,P=+$('p10').value;if(T>g[1])return {g:g,liq:false,why:'তাপমাত্রা সংকট তাপমাত্রার ('+fx(g[1],1)+'°C) বেশি, তাই যত চাপই দাও তরল হবে না। এটা "সংকুচিত গ্যাস" হিসেবেই থাকবে।'};
+    var v=g[5]?vp(g[5],T):(g[1]>T?g[2]*Math.pow(10,(T-g[1])/60):Infinity);return {g:g,liq:P>=v,vp:v,why:P>=v?'চাপ ('+bn(P)+' atm) এই তাপমাত্রার বাষ্পচাপের ('+fx(v,1)+' atm) বেশি, তাই গ্যাস তরল হয়েছে।':'চাপ বাষ্পচাপের ('+fx(v,1)+' atm) কম, তাই এখনো গ্যাস অবস্থায় আছে।'};}
+  function draw(){if(!cv.isConnected)return;t++;var s=state(),g=s.g;$('t10v').textContent=fx(+$('t10').value,0);$('p10v').textContent=bn($('p10').value);x.fillStyle='#0b1424';x.fillRect(0,0,540,240);
+    x.fillStyle=g[4];x.globalAlpha=0.25;x.beginPath();x.roundRect?x.roundRect(170,30,120,190,30):x.rect(170,30,120,190);x.fill();x.globalAlpha=1;x.strokeStyle=g[4];x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(170,30,120,190,30):x.rect(170,30,120,190);x.stroke();
+    if(s.liq){x.fillStyle=g[4];x.globalAlpha=0.6;x.fillRect(174,130,112,86);x.globalAlpha=1;}
+    var n=s.liq?18:Math.min(60,8+(+$('p10').value)/4);for(var i=0;i<n;i++){x.fillStyle='#e2e8f0';x.beginPath();x.arc(180+((i*41+t)%100),40+((i*67+t*0.7)%(s.liq?88:170)),2.5,0,7);x.fill();}
+    x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText(s.liq?'তরল + বাষ্প':'সংকুচিত গ্যাস',180,236);
+    if(t%20===0){var m=+$('p10').value*12.5/(RL*(+$('t10').value+273.15))*g[3]/1000;
+      $('o10').innerHTML='<b>'+g[0]+'</b>: সংকট তাপমাত্রা T<sub>c</sub> = '+fx(g[1],1)+'°C, সংকট চাপ = '+fx(g[2],1)+' atm<br>'+(s.liq?'✅ ':'ℹ️ ')+s.why+
+        (s.liq?'':'<br>১২.৫ L সিলিন্ডারে আদর্শ গ্যাস ধরলে ভর ≈ '+fx(m,2)+' kg (উচ্চ চাপে বাস্তবে বিচ্যুতি থাকে)।')+
+        '<br>💡 <b>সংকট তাপমাত্রা:</b> যে তাপমাত্রার ওপরে কোনো চাপেই গ্যাসকে তরল করা যায় না। LPG-র T<sub>c</sub> কক্ষ তাপমাত্রার অনেক ওপরে, তাই ৮–১০ atm-এই তরল হয়। একই সিলিন্ডারে অনেক বেশি জ্বালানি ধরে, আর চাপও নিরাপদ থাকে। মিথেনের T<sub>c</sub> −৮২°C, তাই CNG ২০০–২৫০ atm-এ শুধু সংকুচিত গ্যাস হিসেবে থাকে, যার জন্য মোটা ইস্পাতের সিলিন্ডার লাগে। LPG-তে গন্ধহীন গ্যাসের লিক ধরার জন্য ইথাইল মারক্যাপটান মেশানো থাকে, আর সিলিন্ডার কখনো রোদে বা আগুনের কাছে রাখা যাবে না।';}
+    requestAnimationFrame(draw);}
+  ['s10','t10','p10'].forEach(function(id){$(id).oninput=function(){t=19;};$(id).onchange=function(){t=19;};});draw();
+})();
+
+/* ---------- ল্যাব ১১: বজ্রপাত ---------- */
+(function(){
+  var S=[['বিদ্যুৎ চমকে প্রায় ৩০০০°C তাপ','N₂ + O₂ → 2NO','বাতাসের সবচেয়ে নিষ্ক্রিয় N₂ (N≡N, ৯৪৬ kJ/mol) শুধু এই প্রচণ্ড তাপেই ভাঙে।'],['বাতাসে জারণ','2NO + O₂ → 2NO₂','বর্ণহীন NO দ্রুত বাদামি NO₂ হয়ে যায়।'],['মেঘ ও বৃষ্টির পানিতে দ্রবীভবন','4NO₂ + O₂ + 2H₂O → 4HNO₃','লঘু নাইট্রিক এসিড বৃষ্টির সাথে মাটিতে নামে।'],['মাটিতে লবণ গঠন','CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + CO₂ + H₂O','মাটির ক্ষারীয় পদার্থের সাথে বিক্রিয়ায় নাইট্রেট লবণ তৈরি হয়, যা গাছের মূল শোষণ করে প্রোটিন বানায়। এটাই প্রাকৃতিক নাইট্রোজেন সার।']];
+  var step=0,cv=$('c11'),x=cv.getContext('2d'),flash=0,t=0;
+  function show(){$('l11').innerHTML=S.slice(0,step).map(function(s){return '<li><b>'+s[0]+':</b> <span class="fm">'+s[1]+'</span> — '+s[2]+'</li>';}).join('');
+    $('o11').innerHTML=step>=4?'🌱 <b>নাইট্রোজেন সংবন্ধন:</b> বাতাসের মুক্ত N₂-কে উদ্ভিদের ব্যবহারযোগ্য যৌগে (NO₃⁻ বা NH₄⁺) পরিণত করা। প্রতি বছর বজ্রপাত প্রায় ৫–১০% প্রাকৃতিক সংবন্ধন করে। বাকিটা করে শিম জাতীয় গাছের মূলের রাইজোবিয়াম ব্যাকটেরিয়া। শিল্পে হেবার পদ্ধতিতে NH₃ থেকে ইউরিয়া সার বানানো হয়। তাই বজ্রপাতপ্রবণ এলাকায় মাটি স্বাভাবিকভাবে কিছুটা উর্বর হয়।':'"বজ্রপাত ঘটাও" চেপে পরের ধাপ দেখো ('+bn(step)+'/৪)।';$('g11').disabled=step>=4;}
+  $('g11').onclick=function(){if(step<4){step++;flash=1;show();}};$('r11').onclick=function(){step=0;show();};
+  function draw(){if(!cv.isConnected)return;t++;flash=Math.max(0,flash-0.03);x.fillStyle='#0b1424';x.fillRect(0,0,540,300);x.fillStyle='rgba(120,130,150,.8)';[[120,50],[200,40],[280,55],[360,45]].forEach(function(c){x.beginPath();x.arc(c[0],c[1],40,0,7);x.fill();});
+    if(flash>0.3){x.strokeStyle='rgba(255,255,180,'+flash.toFixed(2)+')';x.lineWidth=4;x.beginPath();var px=240,py=80;x.moveTo(px,py);for(var i=0;i<6;i++){px+=(Math.random()-.5)*50;py+=30;x.lineTo(px,py);}x.stroke();x.fillStyle='rgba(255,255,255,'+(flash*0.25).toFixed(2)+')';x.fillRect(0,0,540,300);}
+    if(step>=2){x.fillStyle='rgba(180,90,40,.35)';x.fillRect(150,90,200,60);}
+    if(step>=3){x.fillStyle='rgba(120,180,255,.8)';for(var j=0;j<30;j++)x.fillRect((j*47+t*2)%540,(j*31+t*4)%200+90,2,8);}
+    x.fillStyle='#5b3a1a';x.fillRect(0,250,540,50);if(step>=4){x.fillStyle='#22c55e';for(var k=0;k<14;k++){x.fillRect(20+k*38,230,4,20);x.beginPath();x.ellipse(22+k*38,228,10,5,0,0,7);x.fill();}}
+    x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText(step>=2?'বাদামি NO₂':'বাতাস: N₂ ৭৮%, O₂ ২১%',380,120);requestAnimationFrame(draw);}
+  show();draw();
+})();
+
+/* ---------- ল্যাব ১২: শিল্প দূষক ও FGD ---------- */
+(function(){
+  var P=[['SO₂','কয়লা ও ফার্নেস তেল পোড়ানো, ইটভাটা','শ্বাসকষ্ট, এসিড বৃষ্টি, গাছের পাতা হলুদ হয়ে যাওয়া','FGD (চুনাপাথর দিয়ে শোষণ), কম সালফারযুক্ত জ্বালানি'],['NOₓ (NO, NO₂)','যানবাহন, উচ্চ তাপের চুল্লি','ফুসফুসের প্রদাহ, এসিড বৃষ্টি, আলোক-রাসায়নিক ধোঁয়াশা','গাড়িতে ক্যাটালিটিক কনভার্টার (2NO + 2CO → N₂ + 2CO₂)'],['CO','অসম্পূর্ণ দহন, যানজট','হিমোগ্লোবিনের সাথে যুক্ত হয়ে (কার্বক্সিহিমোগ্লোবিন) অক্সিজেন পরিবহন বন্ধ করে','পর্যাপ্ত বাতাসে পূর্ণ দহন, ক্যাটালিটিক কনভার্টার'],['PM₂.₅ (সূক্ষ্ম ধূলিকণা)','ইটভাটা, নির্মাণকাজ, ডিজেল ইঞ্জিন','ফুসফুসের গভীরে ও রক্তে ঢোকে, হৃদরোগ ও ক্যান্সার','ইলেকট্রোস্ট্যাটিক প্রিসিপিটেটর, ব্যাগ ফিল্টার, আধুনিক জিগজ্যাগ ইটভাটা'],['সীসা (Pb)','ব্যাটারি কারখানা, (আগে) সীসাযুক্ত পেট্রোল','শিশুদের মস্তিষ্কের বিকাশ ব্যাহত, রক্তশূন্যতা','সীসামুক্ত জ্বালানি, ব্যাটারির নিরাপদ পুনর্ব্যবহার'],['VOC (উদ্বায়ী জৈব যৌগ)','রং, দ্রাবক, পেট্রোল পাম্প','মাথাব্যথা, ক্যান্সার, ওজোনযুক্ত ধোঁয়াশা','বাষ্প পুনরুদ্ধার, পানিভিত্তিক রং'],['CO₂','সব জীবাশ্ম জ্বালানি','বিষাক্ত নয়, কিন্তু প্রধান গ্রিনহাউস গ্যাস','নবায়নযোগ্য শক্তি, দক্ষতা বাড়ানো, বনায়ন']];
+  $('b12').innerHTML=P.map(function(p,i){return '<button class="chip" data-i="'+i+'">'+p[0]+'</button>';}).join('');
+  $('b12').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$('b12').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('sel',c===b);});var p=P[+b.dataset.i];
+    $('o12').innerHTML='<span class="big2">'+p[0]+'</span><br>🏭 <b>উৎস:</b> '+p[1]+'<br>🫁 <b>ক্ষতি:</b> '+p[2]+'<br>🛠️ <b>নিয়ন্ত্রণ:</b> '+p[3];};
+  function calc(){var c=num('cl12',10000),s=num('s12',0.8)/100,e=num('e12',95)/100,S=c*s,SO2=S*64/32,lime=S*100/32*e,gyp=S*172/32*e;
+    $('p12').innerHTML='দৈনিক সালফার = '+bn(c)+' × '+fx(s*100,1)+'% = '+fx(S,0)+' টন'+
+      '<br>S + O₂ → SO₂: SO₂ = S × ৬৪/৩২ = <span class="big2">'+fx(SO2,0)+' টন/দিন</span> (FGD ছাড়া)'+
+      '<br>FGD-তে '+fx(e*100,0)+'% সরালে বাতাসে যাবে মাত্র <b>'+fx(SO2*(1-e),1)+' টন</b>'+
+      '<br>চুনাপাথর লাগবে = S × ১০০/৩২ × দক্ষতা = <b>'+fx(lime,0)+' টন</b>, উৎপন্ন জিপসাম (CaSO₄·2H₂O) = <b>'+fx(gyp,0)+' টন</b> (সিমেন্ট ও প্লাস্টার বোর্ডে ব্যবহার হয়)'+
+      '<br><span class="fm">SO₂ + CaCO₃ → CaSO₃ + CO₂;  2CaSO₃ + O₂ + 4H₂O → 2CaSO₄·2H₂O</span>';}
+  ['cl12','s12','e12'].forEach(function(id){$(id).oninput=calc;});calc();
+})();
+
+/* ---------- ল্যাব ১৩: গ্রিনহাউস ---------- */
+(function(){
+  var cv=$('g13'),x=cv.getContext('2d'),t=0,ph=[];
+  function draw(){if(!cv.isConnected)return;t++;var c=+$('c13').value;$('c13v').textContent=bn(c);var trap=Math.min(0.9,0.35+0.3*Math.log2(c/280)/1.5),dT=3*Math.log2(c/280);
+    x.fillStyle='#0b1424';x.fillRect(0,0,540,280);x.fillStyle='rgba(120,180,255,'+(0.08+trap*0.25).toFixed(2)+')';x.fillRect(0,60,540,130);x.fillStyle='#ffd166';x.beginPath();x.arc(500,30,22,0,7);x.fill();
+    var g=x.createLinearGradient(0,230,0,280);g.addColorStop(0,'hsl('+(120-dT*12)+',45%,35%)');g.addColorStop(1,'#0b1424');x.fillStyle=g;x.fillRect(0,230,540,50);
+    if(t%10===0)ph.push({x:480-Math.random()*300,y:40,vx:-1.2,vy:3.2,k:'s'});
+    ph=ph.filter(function(p){p.x+=p.vx;p.y+=p.vy;if(p.k==='s'&&p.y>=230){p.k='ir';p.vy=-2.4;p.vx=(Math.random()-.5)*1.5;}
+      if(p.k==='ir'&&p.y<150&&p.y>146&&Math.random()<trap){p.vy=2.2;p.k='back';}if(p.k==='back'&&p.y>=230){p.k='ir';p.vy=-2.4;}
+      x.strokeStyle=p.k==='s'?'#ffd166':'#ef4444';x.lineWidth=2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*4,p.y-p.vy*4);x.stroke();return p.y>-10&&p.x>-10;});
+    x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('হলুদ = সূর্যের দৃশ্যমান আলো, লাল = পৃথিবীর বিকিরিত তাপ (IR)',10,20);x.fillText('গ্রিনহাউস গ্যাসের স্তর',10,80);
+    if(t%20===0)$('o13').innerHTML='CO₂ '+bn(c)+' ppm (প্রাক-শিল্প যুগে ২৮০) → গড় তাপমাত্রার পরিবর্তন ≈ <span class="big2">'+(dT>=0?'+':'')+fx(dT,1)+'°C</span> (জলবায়ু সংবেদনশীলতা ≈ ৩°C ধরে)'+
+      '<br>💡 সূর্যের দৃশ্যমান আলো বায়ুমণ্ডল ভেদ করে ভূপৃষ্ঠ গরম করে। গরম পৃথিবী অবলোহিত (IR) রশ্মি বিকিরণ করে। CO₂, CH₄ আর জলীয় বাষ্পের অণু এই IR শোষণ করে কম্পিত হয়, তারপর আবার চারদিকে (পৃথিবীর দিকেও) বিকিরণ করে। ফলে তাপ আটকে যায়। গ্রিনহাউস প্রভাব না থাকলে পৃথিবীর গড় তাপমাত্রা হতো প্রায় −১৮°C।'+(dT>1.5?'<br>⚠️ ১.৫°C-এর বেশি উষ্ণায়নে সমুদ্রপৃষ্ঠের উচ্চতা বাড়বে। বাংলাদেশের উপকূলে লবণাক্ততা, বন্যা আর ঘূর্ণিঝড়ের তীব্রতাও বাড়বে।':'');
+    requestAnimationFrame(draw);}
+  function gwp(){var a=num('e13a',0),b=num('e13b',0),c=num('e13c',0),d=num('e13d',0)/1000,tot=a+b*28+c*265+d*10200;
+    $('p13').innerHTML='CO₂-সমতুল্য = '+fx(a,0)+'×১ + '+fx(b,1)+'×২৮ + '+fx(c,1)+'×২৬৫ + '+fx(d,3)+'×১০,২০০ = <span class="big2">'+fx(tot,0)+' টন CO₂e</span>'+
+      '<br>💡 GWP (বৈশ্বিক উষ্ণায়ন সম্ভাবনা): ১০০ বছরে একই ভরের CO₂-এর তুলনায় কত গুণ তাপ আটকায়। CH₄ ≈ ২৮, N₂O ≈ ২৬৫, CFC-12 ≈ ১০,২০০। ধানক্ষেত আর গবাদি পশু থেকে CH₄, আর অতিরিক্ত নাইট্রোজেন সার থেকে N₂O আসে।';}
+  ['e13a','e13b','e13c','e13d'].forEach(function(id){$(id).oninput=gwp;});gwp();draw();
+})();
+
+/* ---------- ল্যাব ১৪: ওজোন ---------- */
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d'),O=[],cl=[],killed=0,t=0;
+  function reset(){O=[];for(var i=0;i<70;i++)O.push({x:20+Math.random()*500,y:60+Math.random()*180,a:1});cl=[];killed=0;}
+  $('a14').onclick=function(){cl.push({x:270,y:280,vx:(Math.random()-.5)*3,vy:-2.5,clo:false,t:0});};$('r14').onclick=reset;
+  function draw(){if(!cv.isConnected)return;t++;x.fillStyle='#0b1424';x.fillRect(0,0,540,300);x.fillStyle='rgba(120,180,255,.08)';x.fillRect(0,50,540,200);
+    O.forEach(function(o){if(o.a>0){x.fillStyle='rgba(56,189,248,'+o.a.toFixed(2)+')';x.beginPath();x.arc(o.x,o.y,4,0,7);x.arc(o.x+6,o.y,4,0,7);x.arc(o.x+3,o.y-5,4,0,7);x.fill();}});
+    cl.forEach(function(c){c.x+=c.vx;c.y+=c.vy;if(c.x<10||c.x>530)c.vx*=-1;if(c.y<55||c.y>250){c.vy*=-1;c.y=Math.max(56,Math.min(249,c.y));}
+      O.forEach(function(o){if(o.a>0&&Math.hypot(o.x-c.x,o.y-c.y)<10){o.a=0;killed++;c.clo=true;c.t=20;}});if(c.clo){c.t--;if(c.t<=0)c.clo=false;}
+      x.fillStyle=c.clo?'#a3e635':'#22c55e';x.beginPath();x.arc(c.x,c.y,6,0,7);x.fill();x.fillStyle='#0b1424';x.font='bold 9px system-ui';x.fillText(c.clo?'ClO':'Cl',c.x-6,c.y+3);});
+    if(t%200===0)O.forEach(function(o){if(o.a===0&&Math.random()<0.05)o.a=1;});
+    x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('স্ট্র্যাটোস্ফিয়ার: নীল = O₃, সবুজ = Cl• মুক্ত মূলক',10,20);x.fillText('ধ্বংস হওয়া O₃: '+bn(killed),10,290);
+    if(t%15===0){var alive=O.filter(function(o){return o.a>0;}).length;$('o14').innerHTML='<span class="fm">CF₂Cl₂ + UV → CF₂Cl• + Cl•<br>Cl• + O₃ → ClO• + O₂<br>ClO• + O → Cl• + O₂</span><br>নিট: O₃ + O → 2O₂ (Cl• অপরিবর্তিত ফিরে আসে, তাই এটা প্রভাবকের মতো শৃঙ্খল বিক্রিয়া)'+
+      '<br>এখন O₃ আছে: <b>'+bn(alive)+'/৭০</b>। মাত্র '+bn(cl.length)+'টি Cl দিয়ে '+bn(killed)+'টি O₃ ধ্বংস হয়েছে!'+
+      '<br>💡 প্রকৃতিতে O₃ তৈরি ও ভাঙার ভারসাম্য থাকে (O₂ + UV → 2O; O + O₂ → O₃)। একটি Cl• প্রায় এক লক্ষ O₃ অণু ধ্বংস করে এই ভারসাম্য নষ্ট করে। ফলে অ্যান্টার্কটিকায় "ওজোন গর্ত" তৈরি হয়, বেশি UV-B ভূপৃষ্ঠে পৌঁছায়, আর ত্বকের ক্যান্সার, ছানি ও ফসলের ক্ষতি বাড়ে। মন্ট্রিল প্রটোকলের পর CFC-র বদলে HFC ব্যবহার হচ্ছে, আর ওজোন স্তর ধীরে ধীরে সেরে উঠছে।';}
+    requestAnimationFrame(draw);}
+  reset();draw();
+})();
+
+/* ---------- ল্যাব ১৫: এসিড বৃষ্টি ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),t=0,ero=0;
+  function pH(){var s=+$('s15').value,n=+$('n15').value,H=Math.pow(10,-5.6)+s*6e-7+n*3e-7;return -Math.log10(H);}
+  function draw(){if(!cv.isConnected)return;t++;var p=pH();$('s15v').textContent=bn($('s15').value);$('n15v').textContent=bn($('n15').value);ero=Math.min(1,ero+Math.max(0,5.6-p)*0.0004);
+    x.fillStyle='#0b1424';x.fillRect(0,0,540,280);x.fillStyle='rgba(120,130,150,.85)';x.fillRect(0,0,540,40);var col='hsl('+Math.max(0,Math.min(120,(p-3)*45))+',70%,60%)';x.fillStyle=col;for(var i=0;i<60;i++)x.fillRect((i*37+t*1.5)%540,(i*53+t*6)%200+40,2,9);
+    x.fillStyle='#e5e7eb';x.fillRect(60,170-0,60,90);x.fillStyle='#0b1424';x.globalAlpha=ero*0.8;for(var k=0;k<25;k++)x.fillRect(60+(k*13)%58,170+(k*29)%88,4+ero*6,3+ero*4);x.globalAlpha=1;x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('মার্বেল মূর্তি',58,275);
+    x.fillStyle='rgba(56,140,220,.6)';x.fillRect(200,220,300,40);var fish=p>5?6:p>4.5?3:0;for(var f=0;f<fish;f++){x.fillStyle='#fbbf24';var fx2=210+((f*61+t)%280);x.beginPath();x.ellipse(fx2,240,9,4,0,0,7);x.fill();}
+    x.fillStyle='#22c55e';var tree=p>4.6?1:0.4;for(var j=0;j<4;j++){x.globalAlpha=tree;x.beginPath();x.arc(230+j*70,190,18,0,7);x.fill();x.globalAlpha=1;x.fillStyle='#7c4a1e';x.fillRect(228+j*70,200,4,20);x.fillStyle='#22c55e';}
+    if(t%20===0)$('o15').innerHTML='বৃষ্টির pH ≈ <span class="big2">'+fx(p,2)+'</span> → '+(p>=5.5?'✅ স্বাভাবিক বৃষ্টি (CO₂ থেকে pH ≈ ৫.৬)':p>4.5?'⚠️ এসিড বৃষ্টি':'☠️ তীব্র এসিড বৃষ্টি')+
+      '<br><span class="fm">SO₂ + H₂O → H₂SO₃; 2SO₂ + O₂ → 2SO₃; SO₃ + H₂O → H₂SO₄ &nbsp;|&nbsp; 4NO₂ + O₂ + 2H₂O → 4HNO₃</span>'+
+      '<br>ক্ষতি: মার্বেল ক্ষয় (CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂), pH ৫-এর নিচে মাছের ডিম ফোটে না, মাটি থেকে Ca²⁺ ও Mg²⁺ ধুয়ে যায় আর বিষাক্ত Al³⁺ মুক্ত হয়, গাছের পাতা নষ্ট হয়। (আনুমানিক মডেল।)';requestAnimationFrame(draw);}
+  function lime(){var V=num('v15',100000),g=num('g15',6.5),p=pH();if(p>=g){$('p15').innerHTML='বৃষ্টির pH ইতিমধ্যে লক্ষ্যের বেশি, তাই চুন দরকার নেই।';return;}
+    var mol=V*1000*(Math.pow(10,-p)-Math.pow(10,-g)),kg=mol/2*100/1000;$('p15').innerHTML='হ্রদের pH '+fx(p,2)+' থেকে '+fx(g,1)+' করতে H⁺ প্রশমিত করতে হবে = '+bn(V)+' m³ × ১০০০ L × (১০<sup>−'+fx(p,2)+'</sup> − ১০<sup>−'+fx(g,1)+'</sup>) = '+sci(mol,3)+' mol'+
+    '<br>CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂, তাই চুনাপাথর লাগবে ≈ <span class="big2">'+fx(kg,1)+' kg</span><br>(বাস্তবে মাটি আর পানির বাফার প্রভাবের জন্য বেশি লাগে, তবু এ হিসাব থেকে ন্যূনতম পরিমাণ বোঝা যায়।)';}
+  ['s15','n15'].forEach(function(id){$(id).addEventListener('input',lime);});['v15','g15'].forEach(function(id){$(id).oninput=lime;});lime();draw();
+})();
+
+/* ---------- ল্যাব ১৬: এসিড-ক্ষারক তত্ত্ব ---------- */
+mcq('ab16',[
+ ['HCl পানিতে H⁺ দেয়। আরহেনিয়াস তত্ত্বে এটি কী?','এসিড',['ক্ষার','কোনোটিই নয়','লবণ'],'জলীয় দ্রবণে H⁺ (বা H₃O⁺) দেয়।'],
+ ['NH₃-এ OH⁻ নেই, তবু ক্ষারীয়। কোন তত্ত্ব এটা ব্যাখ্যা করে?','ব্রনস্টেড-লাউরি (প্রোটন গ্রহীতা)',['শুধু আরহেনিয়াস','কোনো তত্ত্বই নয়','ডাল্টনের তত্ত্ব'],'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻; এখানে NH₃ পানির কাছ থেকে প্রোটন নেয়।'],
+ ['HCO₃⁻-এর অনুবন্ধী এসিড কোনটি?','H₂CO₃',['CO₃²⁻','CO₂','OH⁻'],'একটি H⁺ যোগ হলে H₂CO₃ হয়; অনুবন্ধী ক্ষারক হলো CO₃²⁻।'],
+ ['BF₃-এ কোনো H নেই, তবু এটা এসিড। কোন তত্ত্বে?','লুইস (ইলেকট্রন জোড়া গ্রহীতা)',['আরহেনিয়াস','ব্রনস্টেড','কোনোটিই নয়'],'B-এর খালি p অরবিটাল আছে।'],
+ ['H₂O + H₂O ⇌ H₃O⁺ + OH⁻ বিক্রিয়ায় পানির ভূমিকা কী?','উভধর্মী (এসিড ও ক্ষারক দুটোই)',['শুধু এসিড','শুধু ক্ষারক','নিরপেক্ষ দর্শক'],'একটি অণু প্রোটন দেয়, অন্যটি প্রোটন নেয় (স্বআয়নীকরণ)।'],
+ ['কোন তত্ত্ব সবচেয়ে ব্যাপক (সব ব্রনস্টেড এসিডকেও অন্তর্ভুক্ত করে)?','লুইস তত্ত্ব',['আরহেনিয়াস তত্ত্ব','ব্রনস্টেড তত্ত্ব','সবই সমান'],'H⁺ নিজেই একটি লুইস এসিড (ইলেকট্রন জোড়া নেয়)।'],
+ ['আরহেনিয়াস তত্ত্বের একটি সীমাবদ্ধতা কী?','শুধু জলীয় দ্রবণে প্রযোজ্য',['লবণ ব্যাখ্যা করে না','শুধু কঠিনে প্রযোজ্য','তাপমাত্রা ধরে না'],'গ্যাসীয় NH₃ + HCl → NH₄Cl ব্যাখ্যা করতে পারে না।'],
+ ['এসিড বৃষ্টিতে SO₃ + H₂O → H₂SO₄। এখানে SO₃ লুইস তত্ত্বে কী?','লুইস এসিড',['লুইস ক্ষারক','নিরপেক্ষ','জারক নয়'],'S-এর দিকে পানির O-এর ইলেকট্রন জোড়া যায়।']
+],'ab16s');
+
+/* ---------- ল্যাব ১৭: পানির মানদণ্ড ---------- */
+(function(){
+  var K=[['pH','',[6.5,8.5],[6.5,8.5]],['TDS','mg/L',[null,1000],[null,1500]],['খরতা (CaCO₃)','mg/L',[null,500],[null,null]],['আর্সেনিক (As)','mg/L',[null,0.05],[null,0.05]],['সীসা (Pb)','mg/L',[null,0.01],[null,0.05]],['আয়রন (Fe)','mg/L',[null,1.0],[null,null]],['DO','mg/L',[6,null],[5,null]],['BOD₅','mg/L',[null,2],[null,6]],['COD','mg/L',[null,4],[null,null]],['ঘোলাত্ব','NTU',[null,10],[null,null]],['ই. কোলাই','/১০০ mL',[null,0],[null,null]]];
+  var S=[['নলকূপ (আর্সেনিকপ্রবণ এলাকা)',[7.2,450,220,0.12,0.002,2.5,null,0.5,2,3,0]],['ট্যানারির পাশের নদী',[9.5,3500,600,0.02,0.08,1.2,1.2,180,650,80,1200]],['শহরের সাপ্লাই পানি',[7.4,320,140,0.003,0.004,0.2,7,0.8,2,2,0]],['গ্রামের পুকুর',[7.8,280,120,0.004,0.003,0.6,5.5,8,25,30,350]],['মেঘনা নদী (পরিষ্কার অংশ)',[7.6,210,110,0.005,0.006,0.8,6.8,3,9,18,40]]];
+  setOpts('s17',S.map(function(s,i){return [i,s[0]];}),0);
+  function calc(){var s=S[+$('s17').value],u=$('u17').value==='d'?2:3,fails=[],h='<table class="t"><tr><th>প্যারামিটার</th><th>মান</th><th>মানদণ্ড</th><th>ফল</th></tr>';
+    K.forEach(function(k,i){var v=s[1][i],r=k[u];if(v===null||(r[0]===null&&r[1]===null))return;var ok=(r[0]===null||v>=r[0])&&(r[1]===null||v<=r[1]);if(!ok)fails.push(k[0]);
+      h+='<tr><td>'+k[0]+'</td><td>'+bn(v)+' '+k[1]+'</td><td>'+(r[0]!==null&&r[1]!==null?bn(r[0])+'–'+bn(r[1]):r[0]!==null?'≥ '+bn(r[0]):'≤ '+bn(r[1]))+'</td><td class="'+(ok?'ok':'no')+'">'+(ok?'✅':'❌')+'</td></tr>';});
+    $('t17').innerHTML=h+'</table>';
+    $('o17').innerHTML=(fails.length?'⛔ <b>'+($('u17').value==='d'?'পান করার':'মাছ চাষের')+' উপযোগী নয়।</b> সমস্যা: '+fails.join(', ')+'।':'✅ <b>মানদণ্ড পূরণ করে।</b>')+
+      '<br>💡 '+(fails.indexOf('আর্সেনিক (As)')>-1?'আর্সেনিকযুক্ত পানি ফুটালেও As দূর হয় না, বরং ঘন হয়। গভীর নলকূপ, আর্সেনিক ফিল্টার বা বৃষ্টির পানি ব্যবহার করতে হবে। ':'')+(fails.indexOf('ই. কোলাই')>-1?'ই. কোলাই মল-দূষণের লক্ষণ; ফুটিয়ে বা ক্লোরিন দিয়ে জীবাণুমুক্ত করতে হবে। ':'')+(fails.indexOf('DO')>-1||fails.indexOf('BOD₅')>-1?'DO কম আর BOD বেশি মানে জৈব দূষণ; মাছ অক্সিজেনের অভাবে মারা যাবে। ':'')+
+      '(এখানে দেখানো মানগুলো প্রধানত বাংলাদেশ ও WHO-র সুপারিশকৃত আনুমানিক সীমা; পাঠ্যবইয়ের সর্বশেষ মান দেখে নিও।)';}
+  $('s17').onchange=calc;$('u17').onchange=calc;calc();
+})();
+
+/* ---------- ল্যাব ১৮: খরতা ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),hard,ve,v=0;
+  function fresh(){hard=Math.round(60+Math.random()*390);ve=hard/20.02;v=0;$('u18').value='';$('f18').textContent='';out();}
+  function out(){var d=v-ve;$('o18').innerHTML='ব্যুরেটের পাঠ: <span class="big2">'+fx(v,1)+' mL</span><br>'+(d<-0.3?'🍷 ওয়াইন-লাল (Mg-EBT জটিল আছে)':d<0.15?'🟣 বেগুনি, প্রান্তবিন্দু খুব কাছে':'🔵 <b>নীল! প্রান্তবিন্দু।</b> সব Ca²⁺ ও Mg²⁺ EDTA-র সাথে যুক্ত হয়ে গেছে।')+'<br><small>খরতা (ppm) = V(EDTA) × M × ১০০.০৯ × ১০০০ / ৫০ mL</small>';}
+  document.querySelectorAll('#lab18 [data-v]').forEach(function(b){b.onclick=function(){v=Math.round((v+ +b.dataset.v)*10)/10;out();};});$('n18').onclick=fresh;
+  $('k18').onclick=function(){var d=v-ve;if(d<0){$('f18').textContent='আগে নীল রং (প্রান্তবিন্দু) আসা পর্যন্ত EDTA দাও।';return;}var c=v*0.01*100.09*1000/50,u=parseFloat(en($('u18').value));
+    $('f18').innerHTML=(Math.abs(u-c)<3?'🎉 সঠিক! ':'❌ মেলেনি। ')+'খরতা = '+fx(v,1)+' × ০.০১ × ১০০.০৯ × ১০০০ / ৫০ = <b>'+fx(c,0)+' ppm</b> → '+(c<75?'মৃদু পানি':c<150?'মাঝারি খর':c<300?'খর':'অতি খর')+'। (আসল মান ছিল '+bn(hard)+' ppm; পাঠের ধাপের জন্য সামান্য পার্থক্য স্বাভাবিক।)';};
+  function draw(){if(!cv.isConnected)return;var d=v-ve,col=d<-0.3?'rgba(160,30,70,.85)':d<0.15?'rgba(120,60,160,.85)':'rgba(40,90,220,.85)';x.fillStyle='#0b1424';x.fillRect(0,0,300,300);
+    x.fillStyle=col;x.beginPath();x.moveTo(95,290);x.lineTo(136,240);x.lineTo(164,240);x.lineTo(205,290);x.fill();x.strokeStyle='#c9d6e3';x.lineWidth=2;x.beginPath();x.moveTo(138,215);x.lineTo(138,238);x.lineTo(92,292);x.lineTo(208,292);x.lineTo(162,238);x.lineTo(162,215);x.stroke();
+    x.strokeRect(141,10,18,190);var lv=Math.min(188,v/25*188);x.fillStyle='rgba(200,225,255,.5)';x.fillRect(142,11+lv,16,188-lv);x.fillStyle='#c0392b';x.fillRect(138,200,24,6);
+    x.fillStyle='#c9d6e3';x.font='11px '+FONT;x.fillText('০.০১ M EDTA',165,30);x.fillText('৫০ mL নমুনা + EBT',180,270);requestAnimationFrame(draw);}
+  function hc(){var ca=num('ca18',60),mg=num('mg18',18),hc3=num('hc18',180),tot=ca*2.497+mg*4.118,temp=Math.min(tot,hc3*0.82),perm=tot-temp;
+    $('p18').innerHTML='মোট খরতা = Ca²⁺ × (১০০/৪০) + Mg²⁺ × (১০০/২৪.৩) = '+fx(ca,0)+' × ২.৫০ + '+fx(mg,0)+' × ৪.১২ = <span class="big2">'+fx(tot,0)+' ppm CaCO₃</span>'+
+      '<br>অস্থায়ী খরতা (HCO₃⁻ থেকে) ≈ '+fx(temp,0)+' ppm, স্থায়ী খরতা ≈ '+fx(perm,0)+' ppm'+
+      '<br><span class="fm">অস্থায়ী: Ca(HCO₃)₂ → (ফুটালে) CaCO₃↓ + CO₂ + H₂O; স্থায়ী: CaSO₄ + Na₂CO₃ → CaCO₃↓ + Na₂SO₄</span>'+
+      '<br>💡 খর পানিতে সাবান নষ্ট হয়, আর বয়লার ও কেটলিতে স্তর জমে জ্বালানি বেশি খরচ হয়। তবে পান করার জন্য মাঝারি খরতা ক্ষতিকর নয়।';}
+  ['ca18','mg18','hc18'].forEach(function(id){$(id).oninput=hc;});fresh();hc();draw();
+})();
+
+/* ---------- ল্যাব ১৯: DO ও BOD ---------- */
+(function(){
+  function bod(){var a=num('d19a',8.5),b=num('d19b',4.3),p=num('p19',0.02);if(p<=0){$('o19').textContent='লঘুকরণ অংশ ০-এর বেশি হতে হবে।';return;}var B=(a-b)/p;
+    $('o19').innerHTML='BOD₅ = (DO₀ − DO₅) / P = ('+fx(a,1)+' − '+fx(b,1)+') / '+fx(p,3)+' = <span class="big2">'+fx(B,0)+' mg/L</span> → '+(B<3?'পরিষ্কার পানি':B<6?'মাঝারি দূষিত':B<50?'দূষিত':'অত্যন্ত দূষিত (কাঁচা বর্জ্য)')+
+      '<br>💡 নমুনা পাতিত পানিতে লঘু করে ২০°C-এ অন্ধকারে ৫ দিন রাখা হয়। অণুজীব জৈব পদার্থ ভাঙতে যত O₂ খরচ করে, সেটাই BOD। DO₅ যেন অন্তত ১–২ mg/L থাকে, সেভাবে লঘুকরণ বাছতে হয়। COD মাপা হয় K₂Cr₂O₇ দিয়ে জারণ করে, তাই এটা দ্রুত হয় আর সাধারণত BOD-এর চেয়ে বেশি আসে।';}
+  ['d19a','d19b','p19'].forEach(function(id){$(id).oninput=bod;});bod();
+  var cv=$('c19'),x=cv.getContext('2d');
+  function sat(T){return 14.6-0.39*T+0.0072*T*T-0.00006*T*T*T;}
+  function sp(){var Lw=+$('b19').value,q=+$('q19').value/100,T=+$('w19').value;$('b19v').textContent=bn(Lw);$('q19v').textContent=bn(Math.round(q*100))+'%';$('w19v').textContent=bn(T);
+    var DOs=sat(T),L0=(q*Lw+(1-q)*2)/1*1.2,D0=(q*(DOs-1)+(1-q)*0.3),kd=0.3*Math.pow(1.047,T-20),kr=0.45*Math.pow(1.024,T-20),u=20;
+    function DO(km){var tt=km/u,D=kd*L0/(kr-kd)*(Math.exp(-kd*tt)-Math.exp(-kr*tt))+D0*Math.exp(-kr*tt);return DOs-D;}
+    var o={W:540,H:280,L:40,R:525,T:24,B:246};o.X=function(k){return o.L+k/300*(o.R-o.L);};o.Y=function(v){return o.B-v/15*(o.B-o.T);};o.xt=[0,50,100,150,200,250,300];o.yt=[0,2,4,5,8,10,15];o.xl='বর্জ্য নির্গমনের পর দূরত্ব (km) →';o.yl='DO (mg/L)';axes(x,o);
+    x.fillStyle='rgba(231,111,81,.12)';x.fillRect(o.L,o.Y(4),o.R-o.L,o.B-o.Y(4));x.fillStyle='#e76f51';x.font='12px '+FONT;x.fillText('মাছ মারা যাওয়ার অঞ্চল (DO < ৪)',o.L+6,o.B-6);
+    plot(x,o,function(){return DOs;},0,300,'#94a3b8',1.5,[5,4]);plot(x,o,DO,0,300,'#3f6fd1',3);
+    var mn=99,mk=0;for(var k=0;k<=300;k+=1){var d=DO(k);if(d<mn){mn=d;mk=k;}}x.fillStyle='#e9a23b';x.beginPath();x.arc(o.X(mk),o.Y(Math.max(0,mn)),6,0,7);x.fill();
+    $('p19o').innerHTML='সম্পৃক্ত DO ('+bn(T)+'°C) = '+fx(DOs,1)+' mg/L &nbsp;|&nbsp; সর্বনিম্ন DO = <span class="big2">'+fx(Math.max(0,mn),1)+' mg/L</span>, '+bn(mk)+' km ভাটিতে'+
+      '<br>'+(mn<0.5?'☠️ নদী প্রায় অক্সিজেনশূন্য (অ্যানারোবিক): দুর্গন্ধ (H₂S) ছড়ায় আর সব মাছ মারা যায়।':mn<4?'⚠️ মাছ মারা যাওয়ার মতো কম অক্সিজেন।':'✅ মাছ বাঁচার মতো অক্সিজেন থাকছে।')+
+      '<br>💡 "অক্সিজেন অবনমন রেখা": জৈব বর্জ্য ভাঙতে ব্যাকটেরিয়া O₂ খরচ করে, তাই DO কমে। আবার বাতাস থেকে O₂ মিশে ধীরে ধীরে নদী নিজেকে সারিয়ে তোলে। গরম পানিতে সম্পৃক্ত DO কম আর ব্যাকটেরিয়া দ্রুত কাজ করে, তাই গ্রীষ্মে মাছ বেশি মরে। (স্ট্রিটার-ফেল্পস মডেল, আনুমানিক।)';}
+  ['b19','q19','w19'].forEach(function(id){$(id).oninput=sp;});sp();
+})();
+
+/* ---------- ল্যাব ২০: ETP ---------- */
+(function(){
+  var ST=[['স্ক্রিনিং (জালি)','বড় কঠিন বর্জ্য, সুতা ও কাপড়ের টুকরা আলাদা হয়',{tss:0.85}],['ইকুয়ালাইজেশন ট্যাংক','বিভিন্ন সময়ের বর্জ্য মিশিয়ে প্রবাহ ও মান সমান করা হয়',{}],['নিরপেক্ষীকরণ (pH ঠিক করা)','H₂SO₄ বা চুন দিয়ে pH ৭–৮-এ আনা হয়',{ph:7.5}],['তঞ্চন-ঘনীভবন (ফিটকিরি বা FeSO₄)','Al(OH)₃-এর জেলির মতো ফ্লকে রং ও ভাসমান কণা আটকে যায়',{tss:0.25,cod:0.6,bod:0.7,col:0.3}],['থিতানো ট্যাংক','ভারী ফ্লক নিচে জমে স্লাজ হয়',{tss:0.4}],['জৈব শোধন (অ্যাক্টিভেটেড স্লাজ)','বাতাস দিয়ে ব্যাকটেরিয়া জৈব পদার্থ খায় (pH ৬.৫–৮.৫ দরকার)',{bod:0.08,cod:0.35,bio:1}],['ফিল্টার ও জীবাণুমুক্তকরণ','বালির ফিল্টার আর ক্লোরিন',{tss:0.4,col:0.6}]];
+  var nx=0,cur;
+  function start(){nx=0;cur={ph:11,tss:600,bod:400,cod:1200,col:800};$('l20').innerHTML='';$('b20').innerHTML=shuffle(ST.map(function(s,i){return i;})).map(function(i){return '<button class="chip" data-i="'+i+'">'+ST[i][0]+'</button>';}).join('');table();$('o20').innerHTML='প্রথম ধাপ কোনটি?';}
+  function table(){var L=[['pH',cur.ph,'৬–৯',cur.ph>=6&&cur.ph<=9],['TSS (mg/L)',cur.tss,'≤ ১৫০',cur.tss<=150],['BOD₅ (mg/L)',cur.bod,'≤ ৫০',cur.bod<=50],['COD (mg/L)',cur.cod,'≤ ২০০',cur.cod<=200],['রং (Pt-Co)',cur.col,'—',true]];
+    $('t20').innerHTML='<table class="t"><tr><th>প্যারামিটার</th><th>এখন</th><th>নির্গমন মান</th><th></th></tr>'+L.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+fx(l[1],l[0]==='pH'?1:0)+'</td><td>'+l[2]+'</td><td class="'+(l[3]?'ok':'no')+'">'+(l[3]?'✅':'❌')+'</td></tr>';}).join('')+'</table>';}
+  $('b20').onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;var i=+b.dataset.i;
+    if(i!==nx){b.classList.add('no');setTimeout(function(){b.classList.remove('no');},600);$('o20').innerHTML='❌ এটা এখন নয়।'+(i===5&&nx<2?' জৈব শোধনের আগে pH ঠিক করতে হয়, না হলে ব্যাকটেরিয়া মরে যাবে।':'')+(i===4&&nx<3?' আগে তঞ্চক দিয়ে ফ্লক বানাতে হবে, তারপর থিতাবে।':'');return;}
+    b.disabled=true;b.classList.add('ok');var f=ST[i][2];if(f.ph)cur.ph=f.ph;['tss','bod','cod','col'].forEach(function(k){if(f[k])cur[k]*=f[k];});
+    $('l20').insertAdjacentHTML('beforeend','<li><b>'+ST[i][0]+':</b> '+ST[i][1]+'</li>');nx++;table();
+    $('o20').innerHTML=nx===ST.length?'🎉 <b>শোধন সম্পূর্ণ!</b> পানি এখন পরিবেশ অধিদপ্তরের নির্গমন মান পূরণ করে নদীতে ছাড়া যাবে। স্লাজ শুকিয়ে নিরাপদে নিষ্পত্তি করতে হয়। ETP না চালালে (খরচ বাঁচাতে) রঙিন বিষাক্ত পানি সরাসরি নদীতে যায়, যা বুড়িগঙ্গা ও তুরাগ দূষণের বড় কারণ।':'✅ ঠিক। পরের ধাপ?';};
+  $('r20').onclick=start;start();
+})();
+
+/* ---------- ল্যাব ২১: আর্সেনিক ও জৈব বিবর্ধন ---------- */
+(function(){
+  var cv=$('c21'),x=cv.getContext('2d'),C=[[0,'#ffffff'],[0.01,'#fef9c3'],[0.05,'#fde047'],[0.1,'#facc15'],[0.3,'#d97706'],[0.5,'#92400e']];
+  function col(a){for(var i=1;i<C.length;i++)if(a<=C[i][0])return C[a-C[i-1][0]<C[i][0]-a?i-1:i][1];return C[5][1];}
+  function as(){var a=+$('a21').value,L=num('l21',3);$('a21v').textContent=fx(a,3);x.fillStyle='#0b1424';x.fillRect(0,0,540,160);
+    C.forEach(function(c,i){x.fillStyle=c[1];x.fillRect(30+i*80,30,60,40);x.fillStyle='#c9d6e3';x.font='11px '+FONT;x.fillText(fx(c[0],2),45+i*80,88);});
+    x.fillStyle=col(a);x.fillRect(220,105,100,40);x.strokeStyle='#fff';x.strokeRect(220,105,100,40);x.fillStyle='#c9d6e3';x.fillText('তোমার নমুনার কাগজ',100,130);
+    var d=a*L*1000;$('o21').innerHTML='As = <b>'+fx(a,3)+' mg/L</b> → '+(a<=0.01?'✅ WHO মানও পূরণ করে':a<=0.05?'⚠️ বাংলাদেশের মান (০.০৫) পূরণ করে, কিন্তু WHO মান (০.০১) নয়':'⛔ বাংলাদেশের মানের চেয়ে বেশি। নলকূপে লাল রং দাও, এই পানি পান কোরো না!')+
+      '<br>দৈনিক গ্রহণ = '+fx(a,3)+' × '+fx(L,1)+' L = <b>'+fx(d,0)+' µg</b>'+
+      '<br>💡 টেস্ট কিটে Zn আর এসিড দিয়ে As থেকে আর্সিন (AsH₃) গ্যাস তৈরি হয়, যা HgBr₂ কাগজকে হলুদ-বাদামি করে। রং যত গাঢ়, As তত বেশি। ভূগর্ভের পলিতে আয়রন অক্সাইডের সাথে লেগে থাকা আর্সেনিক অক্সিজেনহীন পরিবেশে পানিতে মুক্ত হয়। দীর্ঘদিন পান করলে হাতের তালু শক্ত হয়ে কালো দাগ পড়ে (আর্সেনিকোসিস), আর ত্বক, ফুসফুস ও মূত্রাশয়ের ক্যান্সার হয়।';}
+  $('a21').oninput=as;$('l21').oninput=as;as();
+  var dv=$('d21'),y=dv.getContext('2d'),T=[['পানি',1,'💧'],['প্লাংকটন',2000,'🦠'],['ছোট মাছ',10000,'🐟'],['বড় মাছ (বোয়াল, টুনা)',50000,'🐠'],['মানুষ / মাছখেকো পাখি',100000,'🧍']];
+  function bm(){var w=+$('h21').value,f=num('f21',100);$('h21v').textContent=fx(w,2);y.fillStyle='#0b1424';y.fillRect(0,0,540,220);var mx=Math.log10(w*100000/1000);
+    T.forEach(function(t,i){var c=w*t[1]/1000,h=Math.max(4,(Math.log10(Math.max(c,1e-4))+4)/(mx+4.5)*150);y.fillStyle='hsl('+(200-i*45)+',70%,55%)';y.fillRect(40+i*100,190-h,60,h);y.fillStyle='#c9d6e3';y.font='12px '+FONT;y.fillText(t[2]+' '+t[0],30+i*100,208);y.fillText(sci(c,2)+' mg/kg',38+i*100,182-h);});
+    var big=w*50000/1000,intake=big*f/1000*7,limit=1.3*60/1000;
+    $('p21').innerHTML='বড় মাছে Hg ≈ <b>'+sci(big,2)+' mg/kg</b> (পানির চেয়ে ৫০,০০০ গুণ বেশি) &nbsp;|&nbsp; সাপ্তাহিক গ্রহণ ≈ <b>'+fx(intake*1000,1)+' µg</b> (৬০ kg মানুষের সহনীয় সীমা প্রায় '+fx(limit*1000,0)+' µg)'+(intake>limit?' ⛔ সীমার বেশি!':' ✅')+
+      '<br>💡 <b>জৈব বিবর্ধন:</b> মিথাইল পারদ বা ক্যাডমিয়ামের মতো ভারী ধাতু চর্বিতে দ্রবণীয় আর শরীর থেকে সহজে বের হয় না। তাই খাদ্যশৃঙ্খলের প্রতিটি ধাপে জমে ঘন হতে থাকে। শীর্ষ খাদকের (বড় মাছ, মানুষ) শরীরে সবচেয়ে বেশি জমে, ফলে স্নায়ুতন্ত্র ও কিডনির ক্ষতি হয় (মিনামাটা রোগ)। (আনুমানিক বিবর্ধন গুণক।)';}
+  $('h21').oninput=bm;$('f21').oninput=bm;bm();
+})();
+
+/* ---------- ল্যাব ২২: হাইড্রেশন ও হেনরি ---------- */
+(function(){
+  var cv=$('c22'),x=cv.getContext('2d'),ions=[],W=[],t=0,run=false;
+  function reset(){ions=[];for(var r=0;r<4;r++)for(var c=0;c<4;c++)ions.push({x:220+c*22,y:200+r*20,s:(r+c)%2?'Cl':'Na',free:false,vx:0,vy:0});W=[];for(var i=0;i<70;i++)W.push({x:Math.random()*540,y:30+Math.random()*240,a:Math.random()*6.28});run=false;}
+  $('g22').onclick=function(){run=true;$('o22').innerHTML='💧 পানির ডাইপোল অণু স্ফটিকের কিনারার আয়নগুলোকে টেনে বের করছে। <b>Na⁺</b>-এর দিকে পানির ঋণাত্মক O প্রান্ত ঘোরে, আর <b>Cl⁻</b>-এর দিকে ধনাত্মক H প্রান্ত। প্রতিটি মুক্ত আয়নকে ঘিরে পানির অণু একটা খোলস (<b>হাইড্রেশন শেল</b>) তৈরি করে। আয়ন-ডাইপোল আকর্ষণ থেকে যে শক্তি (হাইড্রেশন শক্তি) বের হয়, তা জালিক শক্তিকে হারিয়ে দিলে লবণ দ্রবীভূত হয়।<br>এভাবেই শিল্পের আয়নিক দূষক (Cr³⁺, Pb²⁺, NO₃⁻) পানিতে সহজে ছড়িয়ে পড়ে আর অনেক দূর পর্যন্ত যায়। অপোলার দূষক (তেল, কীটনাশক) পানিতে কম দ্রবীভূত হয়ে ওপরে ভাসে বা তলানিতে আর মাছের চর্বিতে জমে।';};
+  $('r22').onclick=function(){reset();$('o22').textContent='"NaCl পানিতে দাও" চাপো।';};
+  function draw(){if(!cv.isConnected)return;t++;x.fillStyle='#0b1f33';x.fillRect(0,0,540,280);
+    if(run&&t%25===0){var edge=ions.filter(function(i){return !i.free;});if(edge.length){var k=edge[Math.floor(Math.random()*edge.length)];k.free=true;k.vx=(Math.random()-.5)*1.6;k.vy=-0.6-Math.random();}}
+    ions.forEach(function(i){if(i.free){i.x+=i.vx;i.y+=i.vy;i.vx*=0.995;i.vy=i.vy*0.99+(Math.random()-.5)*0.1;if(i.x<20||i.x>520)i.vx*=-1;if(i.y<30||i.y>260)i.vy*=-1;}});
+    W.forEach(function(w){var near=null,dm=60;ions.forEach(function(i){if(!i.free)return;var d=Math.hypot(i.x-w.x,i.y-w.y);if(d<dm){dm=d;near=i;}});
+      if(near){var ang=Math.atan2(near.y-w.y,near.x-w.x);w.a=near.s==='Na'?ang:ang+Math.PI;if(dm>24){w.x+=(near.x-w.x)*0.02;w.y+=(near.y-w.y)*0.02;}}else{w.x+=(Math.random()-.5);w.y+=(Math.random()-.5);w.a+=0.01;}
+      x.fillStyle='#ef4444';x.beginPath();x.arc(w.x,w.y,4,0,7);x.fill();x.fillStyle='#f1f5f9';[0.9,-0.9].forEach(function(o){x.beginPath();x.arc(w.x-Math.cos(w.a+o)*7,w.y-Math.sin(w.a+o)*7,2.5,0,7);x.fill();});});
+    ions.forEach(function(i){x.fillStyle=i.s==='Na'?'#a855f7':'#22c55e';x.beginPath();x.arc(i.x,i.y,i.s==='Na'?7:10,0,7);x.fill();x.fillStyle='#fff';x.font='bold 9px system-ui';x.fillText(i.s==='Na'?'Na⁺':'Cl⁻',i.x-8,i.y+3);});
+    x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('বেগুনি Na⁺, সবুজ Cl⁻; লাল-সাদা = পানির অণু (O ঋণাত্মক, H ধনাত্মক)',10,18);requestAnimationFrame(draw);}
+  function henry(){var T=+$('t22').value,P=+$('p22').value,s=(14.6-0.39*T+0.0072*T*T-0.00006*T*T*T)*P;$('t22v').textContent=bn(T);$('p22v').textContent=fx(P,2);
+    $('p22o').innerHTML='সম্পৃক্ত DO ≈ <span class="big2">'+fx(s,1)+' mg/L</span>'+(s<5?' ⚠️ মাছের জন্য কম':'')+
+      '<br>💡 <b>হেনরির সূত্র:</b> নির্দিষ্ট তাপমাত্রায় গ্যাসের দ্রাব্যতা তার আংশিক চাপের সমানুপাতিক (C = k<sub>H</sub>·P)। তাই উঁচু পাহাড়ে (চাপ কম) পানিতে O₂ কম থাকে। তাপমাত্রা বাড়লে অণুর গতিশক্তি বেড়ে গ্যাস পানি ছেড়ে বেরিয়ে যায়, তাই দ্রাব্যতা কমে। কারখানার গরম পানি নদীতে ফেললে (তাপীয় দূষণ) মাছ অক্সিজেনের অভাবে কষ্ট পায়। CO₂ পানিতে দ্রবীভূত হয়ে CO₂ + H₂O ⇌ H₂CO₃ তৈরি করে, তাই বিশুদ্ধ বৃষ্টির পানির pH ৫.৬।';}
+  $('t22').oninput=henry;$('p22').oninput=henry;reset();henry();draw();
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['বায়ুমণ্ডলে নাইট্রোজেনের পরিমাণ প্রায় কত?','৭৮%',['২১%','০.০৪%','৫০%'],'O₂ প্রায় ২১%, Ar প্রায় ০.৯৩%।'],
+ ['কোন স্তরে ওজোন স্তর অবস্থিত?','স্ট্র্যাটোস্ফিয়ার',['ট্রপোস্ফিয়ার','মেসোস্ফিয়ার','থার্মোস্ফিয়ার'],'২০–৩৫ km উচ্চতায়; UV শোষণ করে স্তরটি উষ্ণ হয়।'],
+ ['প্রাকৃতিক ঝড়-বৃষ্টি কোন স্তরে ঘটে?','ট্রপোস্ফিয়ার',['স্ট্র্যাটোস্ফিয়ার','মেসোস্ফিয়ার','আয়নোস্ফিয়ার'],'জলীয় বাষ্প আর পরিচলন স্রোত এখানেই থাকে।'],
+ ['স্থির তাপমাত্রায় ২ atm চাপে ১০ L গ্যাসের চাপ ৫ atm করলে আয়তন কত হবে?','৪ L',['২৫ L','১০ L','২ L'],'বয়েল: P₁V₁ = P₂V₂ → ২ × ১০ = ৫ × V₂।'],
+ ['চার্লসের সূত্রে তাপমাত্রা কোন এককে নিতে হয়?','কেলভিন',['সেলসিয়াস','ফারেনহাইট','যেকোনো একক'],'V ∝ T শুধু পরম তাপমাত্রায় সত্য।'],
+ ['STP-তে ১ মোল আদর্শ গ্যাসের আয়তন কত?','২২.৪ L',['২৪.৫ L','১ L','১১.২ L'],'২৭৩ K ও ১ atm-এ।'],
+ ['R-এর মান (L atm K⁻¹ mol⁻¹ এককে) কত?','০.০৮২১',['৮.৩১৪','১.৯৮৭','৬২.৩৬'],'৮.৩১৪ হলো J K⁻¹ mol⁻¹ এককে।'],
+ ['NH₃ ও HCl-এর ব্যাপন হারের অনুপাত কত?','√(৩৬.৫/১৭) ≈ ১.৪৭',['১৭/৩৬.৫','১','৩৬.৫/১৭'],'হালকা NH₃ প্রায় ১.৪৭ গুণ দ্রুত ছড়ায়।'],
+ ['NH₃-HCl নল পরীক্ষায় সাদা বলয় কোথায় তৈরি হয়?','HCl প্রান্তের কাছে',['NH₃ প্রান্তের কাছে','ঠিক মাঝখানে','কোথাও না'],'ভারী HCl ধীরে চলে।'],
+ ['এক মোল আদর্শ গ্যাসের গতিশক্তি কত?','(৩/২)RT',['RT','(১/২)RT','৩RT'],'এটা শুধু তাপমাত্রার ওপর নির্ভর করে।'],
+ ['মূল গড় বর্গবেগের সূত্র কোনটি?','√(3RT/M)',['√(2RT/M)','√(8RT/πM)','3RT/M'],'√(2RT/M) সর্বাধিক সম্ভাব্য বেগ, আর √(8RT/πM) গড় বেগ।'],
+ ['বাস্তব গ্যাস কখন আদর্শ গ্যাসের মতো আচরণ করে?','উচ্চ তাপমাত্রা ও নিম্ন চাপে',['নিম্ন তাপমাত্রা ও উচ্চ চাপে','সবসময়','শুধু STP-তে'],'তখন অণুর আয়তন আর আকর্ষণ নগণ্য হয়।'],
+ ['ভ্যান্ডার ওয়ালস সমীকরণে "a" কী নির্দেশ করে?','অণুগুলোর পারস্পরিক আকর্ষণ',['অণুর আয়তন','গ্যাস ধ্রুবক','তাপমাত্রা'],'b নির্দেশ করে অণুর নিজস্ব আয়তন।'],
+ ['CNG-কে কক্ষ তাপমাত্রায় তরল করা যায় না কেন?','মিথেনের সংকট তাপমাত্রা (−৮২°C) কক্ষ তাপমাত্রার নিচে',['মিথেন খুব ভারী','চাপ যথেষ্ট নয়','মিথেন আয়নিক'],'সংকট তাপমাত্রার ওপরে কোনো চাপেই গ্যাস তরল হয় না।'],
+ ['বজ্রপাতে প্রথমে কোন যৌগ তৈরি হয়?','NO',['NO₂','HNO₃','NH₃'],'N₂ + O₂ → 2NO।'],
+ ['FGD প্ল্যান্টে SO₂ শোষণে কী ব্যবহৃত হয়?','চুনাপাথর (CaCO₃)',['NaCl','কয়লা','পানি'],'উপজাত হিসেবে জিপসাম পাওয়া যায়।'],
+ ['কোনটি গ্রিনহাউস গ্যাস নয়?','N₂',['CO₂','CH₄','N₂O'],'N₂ IR রশ্মি শোষণ করে না।'],
+ ['CFC থেকে কোন মুক্ত মূলক ওজোন ধ্বংস করে?','Cl•',['F•','O•','H•'],'Cl• + O₃ → ClO• + O₂।'],
+ ['স্বাভাবিক বৃষ্টির pH ৫.৬ কেন?','বাতাসের CO₂ দ্রবীভূত হয়ে H₂CO₃ তৈরি করে',['SO₂-এর জন্য','NH₃-এর জন্য','পানি নিজেই অম্লীয়'],'৫.৬-এর কম হলে তাকে এসিড বৃষ্টি বলে।'],
+ ['এসিড বৃষ্টিতে মার্বেলের ক্ষয়ের সমীকরণ কোনটি?','CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂',['CaO + H₂O → Ca(OH)₂','CaCl₂ + H₂SO₄ → CaSO₄ + 2HCl','CaCO₃ → CaO + CO₂'],'এটাই তাজমহলের "মার্বেল ক্যান্সার"।'],
+ ['BOD বেশি হলে কী বোঝায়?','পানিতে জৈব দূষণ বেশি',['পানি খুব বিশুদ্ধ','DO বেশি','পানি খর'],'অণুজীব বেশি O₂ খরচ করছে।'],
+ ['মাছ চাষের জন্য ন্যূনতম DO কত দরকার?','৫ mg/L',['০.৫ mg/L','৫০ mg/L','১ mg/L'],'৪-এর নিচে নামলে মাছ মারা যায়।'],
+ ['অস্থায়ী খরতা দূর করার উপায় কী?','ফুটানো',['ছাঁকা','লবণ দেওয়া','ঠান্ডা করা'],'Ca(HCO₃)₂ → CaCO₃↓ + CO₂ + H₂O।'],
+ ['EDTA টাইট্রেশনে খরতা নির্ণয়ের নির্দেশক কোনটি?','ইরিওক্রোম ব্ল্যাক-T',['ফেনলফথ্যালিন','মিথাইল অরেঞ্জ','স্টার্চ'],'ওয়াইন-লাল থেকে নীল হয়।'],
+ ['পানীয় জলে আর্সেনিকের বাংলাদেশ মান কত?','০.০৫ mg/L',['০.৫ mg/L','৫ mg/L','০.০০১ mg/L'],'WHO-র মান আরও কঠোর: ০.০১ mg/L।'],
+ ['জৈব বিবর্ধন কোনটির ক্ষেত্রে সবচেয়ে বেশি ঘটে?','মিথাইল পারদ',['NaCl','গ্লুকোজ','পানি'],'চর্বিতে দ্রবণীয় আর শরীর থেকে সহজে বের হয় না।'],
+ ['তাপমাত্রা বাড়লে পানিতে O₂-এর দ্রাব্যতা কী হয়?','কমে',['বাড়ে','একই থাকে','দ্বিগুণ হয়'],'তাই তাপীয় দূষণ মাছের জন্য ক্ষতিকর।'],
+ ['ETP-তে জৈব শোধনের আগে pH ঠিক করতে হয় কেন?','অতিরিক্ত এসিড বা ক্ষারে ব্যাকটেরিয়া মারা যায়',['রং দূর করতে','ভর কমাতে','চাপ বাড়াতে'],'অ্যাক্টিভেটেড স্লাজের জন্য pH ৬.৫–৮.৫ দরকার।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. বয়েল ও চার্লসের সূত্র সমন্বয় করে আদর্শ গ্যাস সমীকরণ প্রতিপাদন করো।','বয়েলের সূত্রে স্থির T ও n-এ V ∝ ১/P। চার্লসের সূত্রে স্থির P ও n-এ V ∝ T। অ্যাভোগাড্রোর সূত্রে স্থির P ও T-তে V ∝ n। তিনটি একত্র করলে V ∝ nT/P, অর্থাৎ V = R·nT/P, বা PV = nRT। এখানে R সার্বজনীন গ্যাস ধ্রুবক = ০.০৮২১ L atm K⁻¹ mol⁻¹ = ৮.৩১৪ J K⁻¹ mol⁻¹। n স্থির থাকলে P₁V₁/T₁ = P₂V₂/T₂।'],
+ ['২. ২৭°C-এ ৭৬০ mmHg চাপে কোনো গ্যাসের আয়তন ৫০০ mL। STP-তে এর আয়তন কত?','P₁ = ৭৬০ mmHg, V₁ = ৫০০ mL, T₁ = ৩০০ K; P₂ = ৭৬০ mmHg, T₂ = ২৭৩ K। V₂ = P₁V₁T₂ / (T₁P₂) = ৭৬০ × ৫০০ × ২৭৩ / (৩০০ × ৭৬০) = ৪৫৫ mL।'],
+ ['৩. ডাল্টনের আংশিক চাপের সূত্র লেখো। পানির ওপরে সংগৃহীত গ্যাসের চাপ কীভাবে বের করা হয়?','স্থির তাপমাত্রায় পরস্পর বিক্রিয়া করে না এমন গ্যাসের মিশ্রণের মোট চাপ প্রতিটি গ্যাসের আংশিক চাপের যোগফলের সমান: P = P₁ + P₂ + …, আর Pᵢ = xᵢP। পানির ওপরে গ্যাস সংগ্রহ করলে তার সাথে জলীয় বাষ্প মিশে থাকে। তাই শুষ্ক গ্যাসের চাপ = বায়ুমণ্ডলের চাপ − ওই তাপমাত্রায় পানির বাষ্পচাপ। যেমন ২৫°C-এ ৭৬০ − ২৩.৮ = ৭৩৬.২ mmHg।'],
+ ['৪. গ্রাহামের ব্যাপন সূত্র লেখো। NH₃ ও HCl নল পরীক্ষায় সাদা বলয় কোথায় তৈরি হবে?','স্থির চাপ ও তাপমাত্রায় গ্যাসের ব্যাপন হার তার মোলার ভর বা ঘনত্বের বর্গমূলের ব্যস্তানুপাতিক: r₁/r₂ = √(M₂/M₁)। NH₃-এর M = ১৭, HCl-এর M = ৩৬.৫। তাই r(NH₃)/r(HCl) = √(৩৬.৫/১৭) = ১.৪৭। ১০০ cm নলে NH₃ প্রান্ত থেকে দূরত্ব = ১০০ × ১.৪৭/(১ + ১.৪৭) ≈ ৫৯.৫ cm। অর্থাৎ বলয় HCl প্রান্তের কাছে তৈরি হবে: NH₃ + HCl → NH₄Cl (সাদা)।'],
+ ['৫. গ্যাসের গতিতত্ত্বের স্বীকার্যগুলো লেখো।','(১) গ্যাস অসংখ্য ক্ষুদ্র কণা (অণু) দিয়ে গঠিত। মোট আয়তনের তুলনায় অণুর নিজের আয়তন নগণ্য। (২) অণুগুলো সব দিকে সরলরেখায় অবিরাম ছুটে বেড়ায়। (৩) অণুগুলোর মধ্যে কোনো আকর্ষণ বা বিকর্ষণ নেই। (৪) অণুগুলোর পরস্পরের সাথে আর দেয়ালের সাথে সংঘর্ষ পূর্ণ স্থিতিস্থাপক, তাই মোট গতিশক্তি অপরিবর্তিত থাকে। (৫) দেয়ালে অণুর ধাক্কা থেকেই চাপ তৈরি হয়। (৬) অণুগুলোর গড় গতিশক্তি পরম তাপমাত্রার সমানুপাতিক। এ থেকে PV = ⅓mnc² পাওয়া যায়।'],
+ ['৬. বাস্তব গ্যাস আদর্শ আচরণ থেকে বিচ্যুত হয় কেন? কোন অবস্থায় আদর্শ আচরণ করে?','গতিতত্ত্বের দুটি স্বীকার্য বাস্তব গ্যাসে খাটে না। (১) অণুর নিজস্ব আয়তন আছে, যা উচ্চ চাপে মোট আয়তনের তুলনায় নগণ্য থাকে না। (২) অণুগুলোর মধ্যে আকর্ষণ আছে, যা নিম্ন তাপমাত্রায় গুরুত্বপূর্ণ হয়ে ওঠে। ভ্যান্ডার ওয়ালস এগুলো সংশোধন করে লেখেন (P + an²/V²)(V − nb) = nRT। নিম্ন চাপে অণুগুলো দূরে থাকে, তাই আয়তন আর আকর্ষণ দুটোই নগণ্য হয়। উচ্চ তাপমাত্রায় গতিশক্তি আকর্ষণকে ছাড়িয়ে যায়। তাই উচ্চ তাপমাত্রা আর নিম্ন চাপে বাস্তব গ্যাস আদর্শ আচরণ করে।'],
+ ['৭. বজ্রপাতের সময় মাটিতে নাইট্রোজেন সংবন্ধন কীভাবে ঘটে?','বিদ্যুৎ চমকের প্রায় ৩০০০°C তাপে বাতাসের N₂ ও O₂ বিক্রিয়া করে: N₂ + O₂ → 2NO। NO বাতাসের O₂ দিয়ে জারিত হয়: 2NO + O₂ → 2NO₂। NO₂ বৃষ্টির পানিতে দ্রবীভূত হয়: 4NO₂ + O₂ + 2H₂O → 4HNO₃। এই লঘু HNO₃ মাটিতে এসে ক্ষারীয় লবণের সাথে বিক্রিয়ায় নাইট্রেট তৈরি করে: CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + CO₂ + H₂O। উদ্ভিদ এই নাইট্রেট শোষণ করে প্রোটিন তৈরি করে।'],
+ ['৮. CFC কীভাবে ওজোন স্তর ধ্বংস করে?','CFC (যেমন CF₂Cl₂) খুব স্থিতিশীল, তাই ভেঙে না গিয়ে স্ট্র্যাটোস্ফিয়ারে পৌঁছায়। সেখানে তীব্র UV রশ্মিতে C–Cl বন্ধন ভেঙে Cl• মুক্ত মূলক তৈরি হয়: CF₂Cl₂ → CF₂Cl• + Cl•। এরপর Cl• + O₃ → ClO• + O₂, আর ClO• + O → Cl• + O₂। Cl• আবার ফিরে আসে, তাই শৃঙ্খল বিক্রিয়া চলতে থাকে, আর একটি Cl• প্রায় এক লক্ষ O₃ অণু ধ্বংস করে। ফলে ওজোন স্তর পাতলা হয়ে বেশি UV-B ভূপৃষ্ঠে আসে, যা ত্বকের ক্যান্সার, চোখের ছানি আর ফসলের ক্ষতি বাড়ায়।'],
+ ['৯. এসিড বৃষ্টির কারণ, ক্ষতি ও প্রতিকার লেখো।','কারণ: কয়লা ও তেল পোড়ানো আর যানবাহন থেকে SO₂ ও NOₓ বাতাসে যায়। SO₂ + H₂O → H₂SO₃ (জারিত হয়ে H₂SO₄), আর 4NO₂ + O₂ + 2H₂O → 4HNO₃। এগুলো বৃষ্টির pH ৫.৬-এর নিচে নামিয়ে দেয়। ক্ষতি: মার্বেল ও চুনাপাথরের স্থাপনা ক্ষয় হয় (CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂), জলাশয় অম্লীয় হয়ে মাছ মারা যায়, মাটি থেকে পুষ্টি ধুয়ে যায়, আর গাছ ও ফসলের ক্ষতি হয়। প্রতিকার: কম সালফারযুক্ত জ্বালানি, FGD প্ল্যান্ট, গাড়িতে ক্যাটালিটিক কনভার্টার, নবায়নযোগ্য শক্তি, আর অম্লীয় জলাশয়ে চুন দেওয়া।'],
+ ['১০. BOD ও COD কী? এদের পার্থক্য লেখো।','BOD (জৈব রাসায়নিক অক্সিজেন চাহিদা): ২০°C-এ ৫ দিনে পানির জৈব পদার্থ ভাঙতে অণুজীব যে পরিমাণ O₂ (mg/L) খরচ করে। COD (রাসায়নিক অক্সিজেন চাহিদা): তীব্র জারক K₂Cr₂O₇ দিয়ে পানির সব জারণযোগ্য পদার্থ (জৈব আর কিছু অজৈব) জারিত করতে যত O₂-এর সমতুল্য লাগে। পার্থক্য: BOD শুধু জৈব বিয়োজনযোগ্য পদার্থ মাপে আর ৫ দিন লাগে। COD অজৈব ও জৈব বিয়োজন-অযোগ্য পদার্থও মাপে, আর কয়েক ঘণ্টায় হয়। তাই COD সাধারণত BOD-এর চেয়ে বেশি।'],
+ ['১১. পানির খরতা কাকে বলে? অস্থায়ী ও স্থায়ী খরতা কীভাবে দূর করা যায়?','পানিতে Ca²⁺ ও Mg²⁺ আয়নের উপস্থিতিকে খরতা বলে। খর পানিতে সাবান সহজে ফেনা তৈরি করে না। এটা CaCO₃-এর সমতুল্য mg/L (ppm) এককে প্রকাশ করা হয়। অস্থায়ী খরতা আসে Ca ও Mg-এর বাইকার্বনেট থেকে, যা ফুটালে দূর হয়: Ca(HCO₃)₂ → CaCO₃↓ + CO₂ + H₂O। চুন দিয়েও দূর করা যায় (ক্লার্কের পদ্ধতি)। স্থায়ী খরতা আসে ক্লোরাইড ও সালফেট থেকে, যা ফুটালে দূর হয় না। এর জন্য সোডা দিতে হয় (CaSO₄ + Na₂CO₃ → CaCO₃↓ + Na₂SO₄), অথবা আয়ন বিনিময় রেজিন ব্যবহার করতে হয়।'],
+ ['১২. খাদ্যশৃঙ্খলে ভারী ধাতুর জৈব বিবর্ধন ব্যাখ্যা করো।','শিল্পবর্জ্যের পারদ, ক্যাডমিয়াম বা সীসা পানিতে খুব অল্প মাত্রায় থাকে। প্লাংকটন এগুলো শোষণ করে, আর শরীর থেকে বের করতে না পারায় জমিয়ে রাখে। ছোট মাছ অনেক প্লাংকটন খায়, বড় মাছ অনেক ছোট মাছ খায়, আর মানুষ বড় মাছ খায়। ফলে প্রতিটি ধাপে ধাতুর ঘনমাত্রা কয়েক গুণ বাড়ে, আর শীর্ষ খাদকে পানির চেয়ে হাজার থেকে লক্ষ গুণ বেশি হতে পারে। মিথাইল পারদ চর্বিতে দ্রবণীয় আর সহজে বের হয় না, তাই সবচেয়ে বেশি জমে। এর ফলে স্নায়ুতন্ত্র, কিডনি আর ভ্রূণের ক্ষতি হয় (জাপানের মিনামাটা রোগ)।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>

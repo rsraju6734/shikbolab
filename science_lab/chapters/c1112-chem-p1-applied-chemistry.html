@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T2d1LucbbD22Qgk6bvbO82+k6VwzCGNumzrh+s405/U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কর্মমুখী রসায়ন - ShikboLab</title>
+<meta name="description" content="⚗️ একাদশ-দ্বাদশ শ্রেণি রসায়ন ১ম পত্র অধ্যায় ৫ — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:150px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}.chip.sel{border-color:var(--navy);background:#eaf2f8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.qcard{background:#1f3a5f;color:#fff;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:700;text-align:center;margin:8px 0}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.log{background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-height:200px;overflow:auto}.log div{padding:4px 0;border-bottom:1px dashed #dfe6ec}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#chemistry">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚗️ রসায়ন ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৫</div>
+  <h1 class="title">🧴 কর্মমুখী রসায়ন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🦠 ল্যাব ১</a><a href="#lab2">🧂 ল্যাব ২</a><a href="#lab3">🍶 ল্যাব ৩</a><a href="#lab4">⚗️ ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">⚠️ ল্যাব ৬</a><a href="#lab7">🏷️ ল্যাব ৭</a><a href="#lab8">🍓 ল্যাব ৮</a><a href="#lab9">🥛 ল্যাব ৯</a><a href="#lab10">🧼 ল্যাব ১০</a><a href="#lab11">🫧 ল্যাব ১১</a><a href="#lab12">💄 ল্যাব ১২</a><a href="#lab13">🦷 ল্যাব ১৩</a><a href="#lab14">🌸 ল্যাব ১৪</a><a href="#lab15">☣️ ল্যাব ১৫</a><a href="#lab16">💧 ল্যাব ১৬</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> খাদ্য নিরাপত্তা, খাদ্য পচনের কারণ ও সংরক্ষণ পদ্ধতি, খাদ্য সংরক্ষক ও খাদ্যে ভেজাল শনাক্তকরণ, ভিনেগার তৈরি ও এর অ্যাসিটিক এসিডের পরিমাণ নির্ণয়, জ্যাম-জেলি-আচার, পাস্তুরিকরণ, সাবান-ডিটারজেন্ট, প্রসাধনী (টয়লেট্রিজ) ও সুগন্ধি (পারফিউমারি) এবং গৃহস্থালি পরিষ্কারকের রসায়ন ও নিরাপদ ব্যবহার।</div>
+
+    <h3>১. খাদ্য পচন ও সংরক্ষণ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>খাদ্য পচনের কারণ:</b> অণুজীব (ব্যাকটেরিয়া, ইস্ট, ছত্রাক), খাদ্যের নিজের এনজাইম, বাতাসের O₂-এ জারণ (তেলের দুর্গন্ধ বা র‍্যান্সিডিটি), আর পোকামাকড়। অণুজীব বাড়ার জন্য পানি, অনুকূল তাপমাত্রা (৫–৬০°C হলো "বিপজ্জনক অঞ্চল"), উপযুক্ত pH আর পুষ্টি লাগে।</li>
+      <li><b>সংরক্ষণের নীতি:</b> অণুজীবের বাড়ার শর্তগুলোর যেকোনোটি সরিয়ে দেওয়া। <b>ভৌত পদ্ধতি:</b> ঠান্ডা করা (৪°C) বা হিমায়িত করা (−১৮°C), শুকানো, তাপ দেওয়া (পাস্তুরিকরণ, ক্যানিং), বায়ুশূন্য প্যাকেট, বিকিরণ। <b>রাসায়নিক পদ্ধতি:</b> লবণ, চিনি, ভিনেগার, অনুমোদিত সংরক্ষক।</li>
+      <li><b>লবণ ও চিনি</b> অভিস্রবণ প্রক্রিয়ায় অণুজীবের কোষ থেকে পানি টেনে নেয়, আর খাদ্যের "পানি সক্রিয়তা" (a<sub>w</sub>) কমিয়ে দেয়। বেশিরভাগ ব্যাকটেরিয়া a<sub>w</sub> &lt; ০.৯১ হলে বাড়তে পারে না।</li>
+      <li><b>অনুমোদিত সংরক্ষক:</b> সোডিয়াম বেনজয়েট (E211, সস ও জুসে), পটাসিয়াম সরবেট (E202), সোডিয়াম/পটাসিয়াম মেটাবাইসালফাইট (E223/E224, SO₂ ছাড়ে), অ্যাসিটিক এসিড (E260), সাইট্রিক এসিড (E330)। জারণরোধক হিসেবে ভিটামিন C (E300) ও BHA/BHT ব্যবহার হয়। বেনজয়েট ও সরবেট অম্লীয় খাদ্যে (pH &lt; ৪.৫) সবচেয়ে কার্যকর, কারণ তখন এরা অবিয়োজিত এসিড রূপে থাকে আর সহজে কোষে ঢোকে। সংরক্ষকের মাত্রা সাধারণত ppm-এ বেঁধে দেওয়া থাকে (যেমন বেনজয়েট ≤ ১০০০ ppm)।</li>
+      <li><b>বাধা প্রযুক্তি (hurdle technology):</b> কয়েকটি মৃদু পদ্ধতি একসাথে প্রয়োগ করলে, যেমন অম্লীয় pH + চিনি + ঠান্ডা, খাদ্যের স্বাদ ও পুষ্টি বেশি বজায় রেখে বেশি দিন সংরক্ষণ করা যায়।</li>
+    </ul>
+
+    <h3>২. খাদ্যে ক্ষতিকর রাসায়নিক ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ফরমালিন</b> (৩৭–৪০% HCHO দ্রবণ) মৃতদেহ সংরক্ষণে ব্যবহৃত হয়। অসাধু ব্যবসায়ীরা মাছ ও ফলে দেয়। এটা ক্যান্সার সৃষ্টিকারী, আর যকৃত ও কিডনির ক্ষতি করে।</li>
+      <li><b>ক্যালসিয়াম কার্বাইড</b> দিয়ে ফল পাকানো হয়: CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂। এর অপদ্রব্য আর্সেনিক ও ফসফরাস বিষাক্ত। নিরাপদ বিকল্প হলো ইথিলিন গ্যাস বা অনুমোদিত মাত্রায় ইথোফন, যা উদ্ভিদের প্রাকৃতিক পাকানোর হরমোন।</li>
+      <li>মুড়ি সাদা ও বড় করতে <b>ইউরিয়া</b> আর হলুদ বা মিষ্টিতে কাপড়ের রং <b>মেটানিল ইয়েলো</b> মেশানো হয়, যা বেআইনি। শুঁটকিতে কীটনাশক <b>DDT</b> ব্যবহারও নিষিদ্ধ।</li>
+      <li>কাঁচা মাছে ফরমালিন থাকলে ফরমালিন টেস্ট কিটের দ্রবণ গোলাপি-বেগুনি হয়। মেটানিল ইয়েলোযুক্ত খাবারে গাঢ় HCl দিলে ম্যাজেন্টা রং আসে। ইউরিয়া মেশানো মুড়িতে ইউরিয়েজ (সয়াবিন গুঁড়া) দিলে NH₃ বের হয়, যা লাল লিটমাস নীল করে।</li>
+    </ul>
+
+    <h3>৩. ভিনেগার ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ভিনেগার</b> হলো ৪–৮% অ্যাসিটিক এসিডের জলীয় দ্রবণ। <b>তৈরি:</b> (ক) চিনি বা ফলের রসে ইস্ট দিলে অবায়বীয় গাঁজন হয়: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂। (খ) এরপর অ্যাসিটোব্যাক্টর ব্যাকটেরিয়া বাতাসের O₂ দিয়ে ইথানলকে জারিত করে: C₂H₅OH + O₂ → CH₃COOH + H₂O। দ্বিতীয় ধাপে বাতাস চলাচল জরুরি, আর তাপমাত্রা ২৫–৩০°C রাখতে হয়। ঘন অ্যাসিটিক এসিড পানিতে লঘু করেও সংশ্লেষিত ভিনেগার বানানো হয়।</li>
+      <li><b>সংরক্ষণে ভূমিকা:</b> ভিনেগার খাদ্যের pH ৪.৫-এর নিচে নামিয়ে দেয়, আর অবিয়োজিত CH₃COOH অণু কোষে ঢুকে অণুজীবের বিপাক বন্ধ করে। আচার, সস, কেচাপ ও চাটনিতে এটা ব্যবহার হয়।</li>
+      <li><b>অ্যাসিটিক এসিডের পরিমাণ নির্ণয়:</b> ভিনেগারকে প্রমিত NaOH দিয়ে ফেনলফথ্যালিন নির্দেশকসহ টাইট্রেশন করা হয়: CH₃COOH + NaOH → CH₃COONa + H₂O।</li>
+    </ul>
+
+    <h3>৪. জ্যাম, জেলি ও পাস্তুরিকরণ ⭐⭐</h3>
+    <ul>
+      <li><b>জ্যাম ও জেলিতে জেল তৈরির শর্ত:</b> চিনি ৬০–৬৮%, pH ৩.০–৩.৫ আর পেকটিন ০.৫–১%। চিনি পেকটিন থেকে পানি টেনে নেয়, আর এসিড পেকটিনের ঋণাত্মক চার্জ কমিয়ে দেয়, ফলে পেকটিনের শিকলগুলো জুড়ে জালের মতো কাঠামো তৈরি করে। আচারে লবণ, তেল, ভিনেগার আর মসলা একসাথে সংরক্ষকের কাজ করে।</li>
+      <li><b>পাস্তুরিকরণ:</b> দুধ বা জুস নির্দিষ্ট তাপমাত্রায় নির্দিষ্ট সময় গরম করে রোগজীবাণু ধ্বংস করা হয়। পদ্ধতি তিনটি: নিম্ন তাপ দীর্ঘ সময় (LTLT, ৬৩°C-এ ৩০ মিনিট), উচ্চ তাপ স্বল্প সময় (HTST, ৭২°C-এ ১৫ সেকেন্ড), আর অতি উচ্চ তাপ (UHT, ১৩৫–১৪০°C-এ ২–৪ সেকেন্ড)। উচ্চ তাপে স্বল্প সময় দিলে জীবাণু বেশি মরে, কিন্তু ভিটামিন ও স্বাদ কম নষ্ট হয়।</li>
+    </ul>
+
+    <h3>৫. টয়লেট্রিজ: সাবান, ডিটারজেন্ট ও প্রসাধনী ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সাবান:</b> উচ্চতর ফ্যাটি এসিডের সোডিয়াম বা পটাসিয়াম লবণ। তেল বা চর্বির সাথে NaOH-এর সাবানীকরণে তৈরি হয়: তেল (ট্রাইগ্লিসারাইড) + 3NaOH → 3RCOONa (সাবান) + গ্লিসারিন। NaOH দিয়ে কঠিন সাবান হয়, আর KOH দিয়ে নরম বা তরল সাবান।</li>
+      <li><b>পরিষ্কারের কৌশল:</b> সাবানের অণুর একটি পানি-আকর্ষী (হাইড্রোফিলিক) –COO⁻ মাথা আর একটি তেল-আকর্ষী (হাইড্রোফোবিক) লম্বা হাইড্রোকার্বন লেজ আছে। লেজগুলো তেলের ময়লায় ঢুকে <b>মিসেল</b> তৈরি করে, আর পানি সেই মিসেল ধুয়ে নিয়ে যায়।</li>
+      <li><b>খর পানিতে</b> সাবান Ca²⁺ ও Mg²⁺-এর সাথে অদ্রবণীয় গাদ (scum) তৈরি করে। ডিটারজেন্ট (যেমন সোডিয়াম অ্যালকাইলবেনজিন সালফোনেট) খর পানিতেও কাজ করে। তবে শাখাযুক্ত ডিটারজেন্ট জৈব বিয়োজনযোগ্য নয়, আর ফসফেটযুক্ত ডিটারজেন্ট জলাশয়ে শৈবালের অতিবৃদ্ধি (ইউট্রোফিকেশন) ঘটায়।</li>
+      <li><b>প্রসাধনী উপাদান:</b> ভ্যানিশিং ক্রিমে স্টিয়ারিক এসিড, অল্প KOH, গ্লিসারিন ও পানি থাকে। ট্যালকম পাউডারে ট্যালক (Mg₃Si₄O₁₀(OH)₂), ZnO ও সুগন্ধি থাকে। টুথপেস্টে ঘর্ষক (CaCO₃), NaF, ফেনা তৈরির জন্য সোডিয়াম লরাইল সালফেট আর গ্লিসারিন বা সরবিটল থাকে। নেইল পলিশ রিমুভারের মূল উপাদান অ্যাসিটোন। শ্যাম্পুর pH ৫.৫-এর কাছাকাছি রাখা হয়।</li>
+      <li><b>ক্ষতিকর উপাদান:</b> ত্বক ফর্সা করার ক্রিমে পারদ (Hg) কিডনি ও স্নায়ুর ক্ষতি করে, আর লিপস্টিক বা সিঁদুরে সীসা (Pb) বিষক্রিয়া ঘটায়। তাই BSTI অনুমোদিত পণ্য ব্যবহার করা উচিত।</li>
+      <li><b>দাঁতের যত্নে ফ্লুরাইড:</b> দাঁতের এনামেল হাইড্রক্সিঅ্যাপাটাইট দিয়ে তৈরি, যা pH ৫.৫-এর নিচে এসিডে ক্ষয় হয়। F⁻ এনামেলকে ফ্লুরোঅ্যাপাটাইটে বদলে দেয়: Ca₁₀(PO₄)₆(OH)₂ + 2F⁻ → Ca₁₀(PO₄)₆F₂ + 2OH⁻। ফ্লুরোঅ্যাপাটাইট pH ৪.৫ পর্যন্ত টিকে থাকে।</li>
+    </ul>
+
+    <h3>৬. সুগন্ধি (পারফিউমারি) ⭐⭐</h3>
+    <ul>
+      <li>বেশিরভাগ ফলের মতো গন্ধ আসে <b>এস্টার</b> থেকে। এস্টার তৈরি হয় এসিড ও অ্যালকোহলের এস্টারিফিকেশনে, গাঢ় H₂SO₄ প্রভাবকের উপস্থিতিতে: RCOOH + R′OH ⇌ RCOOR′ + H₂O। যেমন আইসোঅ্যামাইল অ্যাসিটেটে কলার গন্ধ, ইথাইল বিউটানোয়েটে আনারসের গন্ধ, আর মিথাইল স্যালিসাইলেটে উইন্টারগ্রিনের গন্ধ।</li>
+      <li>পারফিউমে ইথানলের মধ্যে প্রাকৃতিক সুগন্ধি তেল আর এস্টার মেশানো থাকে। দ্রুত উদ্বায়ী উপাদান হলো "টপ নোট" (লেবু), মাঝারিগুলো "মিডল নোট" (গোলাপ, জুঁই), আর ধীরে উড়ে যাওয়া উপাদান "বেস নোট" (চন্দন, মাস্ক, ভ্যানিলিন)। ফিক্সেটিভ সুগন্ধকে দীর্ঘস্থায়ী করে।</li>
+    </ul>
+
+    <h3>৭. পরিষ্কারক ও নিরাপত্তা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ব্লিচিং পাউডার</b> (CaOCl₂) ও তরল ব্লিচ (NaOCl) পানিতে HOCl তৈরি করে, যা জীবাণু ধ্বংস করে আর রং নষ্ট করে। টয়লেট ক্লিনারে HCl, গ্লাস ক্লিনারে NH₃ আর আইসোপ্রোপানল, ড্রেন ক্লিনারে NaOH থাকে।</li>
+      <li><b>কখনো মেশাবে না:</b> ব্লিচ + এসিড (টয়লেট ক্লিনার বা ভিনেগার) মেশালে বিষাক্ত Cl₂ গ্যাস তৈরি হয়: NaOCl + 2HCl → NaCl + Cl₂ + H₂O। ব্লিচ + অ্যামোনিয়া মেশালে বিষাক্ত ক্লোরামিন তৈরি হয়।</li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: অণুজীবের দরকার <b>"পানি-তাপ-pH-অক্সিজেন"</b>। যেকোনো একটি কেড়ে নিলেই খাদ্য টেকে। আর <b>ব্লিচ কারও সাথে মেশাবে না</b>।</div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির রসায়ন ১ম পত্রের ৫ম অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। পরীক্ষার আগে পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🦠 ল্যাব ১: খাদ্য কত দিন নিরাপদ থাকবে? (বাধা প্রযুক্তি)</h2>
+    <p>খাদ্য আর সংরক্ষণের তাপমাত্রা বেছে নাও, তারপর এক বা একাধিক সংরক্ষণ পদ্ধতিতে টিক দাও। লেখচিত্রে প্রতি গ্রামে জীবাণুর সংখ্যা (লগ স্কেলে) দেখাবে। লাল রেখা পার হলে খাদ্য আর খাওয়ার উপযোগী থাকে না।</p>
+    <div class="ctl2">
+      <label>খাদ্য<br><select id="f1"><option value="0">কাঁচা মাছ</option><option value="1">কাঁচা দুধ</option><option value="2">ফলের রস</option><option value="3">রান্না করা ভাত</option></select></label>
+      <label>সংরক্ষণ তাপমাত্রা<br><select id="t1"><option value="30">ঘরে (৩০°C)</option><option value="4">ফ্রিজে (৪°C)</option><option value="-18">ডিপ ফ্রিজে (−১৮°C)</option></select></label>
+    </div>
+    <div class="ctl2" id="m1"></div>
+    <canvas class="cv" id="c1" width="540" height="300" style="background:#fff"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🧂 ল্যাব ২: লবণ ও চিনি কীভাবে জীবাণু মারে — অভিস্রবণ</h2>
+    <div class="ctl2">
+      <label>দ্রব<br><select id="s2"><option value="salt">লবণ (NaCl)</option><option value="sugar">চিনি</option></select></label>
+      <label>ঘনমাত্রা: <span id="p2v"></span>%<br><input type="range" id="p2" min="0" max="70" value="15"></label>
+    </div>
+    <canvas class="cv" id="c2" width="540" height="260"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🍶 ল্যাব ৩: ভিনেগার তৈরি — দুই ধাপের গাঁজন</h2>
+    <div class="ctl2">
+      <label>শুরুর চিনি: <span id="g3v"></span>%<br><input type="range" id="g3" min="6" max="20" value="12"></label>
+      <label>তাপমাত্রা: <span id="t3v"></span>°C<br><input type="range" id="t3" min="15" max="45" value="28"></label>
+      <label><input type="checkbox" id="a3" checked> দ্বিতীয় ধাপে বাতাস চলাচল</label>
+      <label>দিন: <span id="d3v"></span><br><input type="range" id="d3" min="0" max="40" value="40"></label>
+    </div>
+    <canvas class="cv" id="c3" width="540" height="300" style="background:#fff"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>⚗️ ল্যাব ৪: ভিনেগারে অ্যাসিটিক এসিডের শতকরা পরিমাণ (ব্যবহারিক)</h2>
+    <p>১০ mL ভিনেগারকে আয়তনিক ফ্লাস্কে পানি দিয়ে ১০০ mL করা হয়েছে। এর থেকে ১০ mL পিপেট দিয়ে কনিক্যাল ফ্লাস্কে নেওয়া হয়েছে, সাথে ২ ফোঁটা ফেনলফথ্যালিন। ব্যুরেটে আছে <b>০.১০০ M NaOH</b>। হালকা গোলাপি রং স্থায়ী হওয়া পর্যন্ত টাইট্রেশন করো।</p>
+    <div class="two">
+      <canvas class="cv" id="c4" width="300" height="340" style="max-width:300px"></canvas>
+      <div>
+        <div class="pr"><button class="btn" data-v="1">+১ mL</button><button class="btn" data-v="0.1">+০.১ mL</button><button class="btn" data-v="0.05">💧 ১ ফোঁটা</button><button class="btn alt" id="n4">🔄 নতুন নমুনা</button></div>
+        <div class="pcard" id="o4"></div>
+        <div class="ctl2"><label>তোমার হিসাবে অ্যাসিটিক এসিড (% w/v)<br><input type="text" id="u4"></label><button class="btn" id="k4">✔️ যাচাই</button></div>
+        <div class="fb" id="f4"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧪 ল্যাব ৫: সংরক্ষক কোন pH-এ কাজ করে, আর কতটুকু দেবে?</h2>
+    <div class="ctl2">
+      <label>সংরক্ষক<br><select id="p5"></select></label>
+      <label>খাদ্যের pH: <span id="h5v"></span><br><input type="range" id="h5" min="2" max="7" step="0.1" value="3.5"></label>
+    </div>
+    <canvas class="cv" id="c5" width="540" height="280" style="background:#fff"></canvas>
+    <div class="pcard" id="o5"></div>
+    <h3>মাত্রা হিসাব (ppm)</h3>
+    <div class="ctl2"><label>খাদ্যের ভর (kg)<br><input type="number" id="m5" value="5" min="0.1" step="0.5"></label><label>অনুমোদিত সর্বোচ্চ মাত্রা (ppm)<br><input type="number" id="l5" value="1000"></label></div>
+    <div class="pcard" id="q5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>⚠️ ল্যাব ৬: খাদ্যে ক্ষতিকর রাসায়নিক শনাক্ত করো</h2>
+    <p>বাজার থেকে আনা একটি নমুনা পরীক্ষা করো। উপযুক্ত পরীক্ষা বেছে নাও, পর্যবেক্ষণ দেখো, তারপর রায় দাও।</p>
+    <div class="qcard" id="s6"></div>
+    <div class="pr" id="b6"></div>
+    <canvas class="cv" id="c6" width="320" height="220" style="max-width:320px"></canvas>
+    <div class="log" id="l6"></div>
+    <div class="pr"><button class="btn" id="y6">✅ খাওয়া নিরাপদ</button><button class="btn alt" id="x6">⛔ ভেজাল আছে</button><button class="btn alt" id="n6">🔄 নতুন নমুনা</button></div>
+    <div class="fb" id="f6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🏷️ ল্যাব ৭: খাদ্যের মোড়কের E-নম্বর পড়ো</h2>
+    <div id="e7"></div>
+    <div class="score" id="e7s"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🍓 ল্যাব ৮: জ্যাম-জেলি তৈরির শর্ত</h2>
+    <div class="ctl2">
+      <label>চিনি: <span id="s8v"></span>%<br><input type="range" id="s8" min="30" max="80" value="65"></label>
+      <label>pH: <span id="h8v"></span><br><input type="range" id="h8" min="2.4" max="4.4" step="0.1" value="3.2"></label>
+      <label>পেকটিন: <span id="k8v"></span>%<br><input type="range" id="k8" min="0" max="2" step="0.1" value="0.8"></label>
+    </div>
+    <canvas class="cv" id="c8" width="540" height="240"></canvas>
+    <div class="pcard" id="o8"></div>
+    <h3>কতটুকু চিনি দেবে? (ব্রিক্স হিসাব)</h3>
+    <div class="ctl2"><label>ফলের মণ্ড (kg)<br><input type="number" id="m8" value="2" min="0.1" step="0.1"></label><label>মণ্ডে আগে থেকে চিনি (%)<br><input type="number" id="b8" value="10" min="0" max="60"></label><label>লক্ষ্য চিনি (%)<br><input type="number" id="g8" value="65" min="40" max="75"></label></div>
+    <div class="pcard" id="p8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🥛 ল্যাব ৯: পাস্তুরিকরণ — জীবাণু বনাম ভিটামিন</h2>
+    <div class="pr"><button class="btn on" data-m="63,1800">LTLT: ৬৩°C, ৩০ মিনিট</button><button class="btn" data-m="72,15">HTST: ৭২°C, ১৫ সেকেন্ড</button><button class="btn" data-m="138,3">UHT: ১৩৮°C, ৩ সেকেন্ড</button></div>
+    <div class="ctl2"><label>তাপমাত্রা: <span id="t9v"></span>°C<br><input type="range" id="t9" min="55" max="145" value="63"></label><label>সময়: <span id="s9v"></span> s<br><input type="range" id="s9" min="0" max="3.4" step="0.01" value="3.26"></label></div>
+    <canvas class="cv" id="c9" width="540" height="280" style="background:#fff"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🧼 ল্যাব ১০: সাবান তৈরির হিসাব (সাবানীকরণ)</h2>
+    <div class="ctl2">
+      <label>তেল<br><select id="o10"></select></label>
+      <label>তেলের ভর (g)<br><input type="number" id="w10" value="500" min="10"></label>
+      <label>সুপারফ্যাট (%)<br><input type="number" id="sf10" value="5" min="0" max="20"></label>
+      <label>ক্ষার<br><select id="k10"><option value="naoh">NaOH (কঠিন সাবান)</option><option value="koh">KOH (তরল সাবান)</option></select></label>
+    </div>
+    <canvas class="cv" id="c10" width="540" height="200"></canvas>
+    <div class="pcard" id="r10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🫧 ল্যাব ১১: মিসেল, খর পানি — সাবান বনাম ডিটারজেন্ট</h2>
+    <div class="pr"><button class="btn on" id="sp11">🧼 সাবান</button><button class="btn" id="dt11">🧴 ডিটারজেন্ট</button><button class="btn" id="sf11">💧 মৃদু পানি</button><button class="btn" id="hd11">🪨 খর পানি</button></div>
+    <canvas class="cv" id="c11" width="540" height="300"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>💄 ল্যাব ১২: প্রসাধনীর উপাদান ও তাদের কাজ</h2>
+    <div id="c12"></div>
+    <div class="score" id="c12s"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🦷 ল্যাব ১৩: দাঁতের ক্ষয় ও ফ্লুরাইড (স্টিফান রেখা)</h2>
+    <p>চিনি খেলে মুখের ব্যাকটেরিয়া চিনিকে এসিডে পরিণত করে, ফলে লালার pH কমে যায়। pH সংকট সীমার নিচে থাকলে এনামেল ক্ষয় হয়। লালা ধীরে ধীরে pH আবার স্বাভাবিকে ফিরিয়ে আনে।</p>
+    <div class="ctl2">
+      <label>দিনে কতবার মিষ্টি খাও (৩ ঘণ্টায়): <span id="n13v"></span><br><input type="range" id="n13" min="1" max="6" value="2"></label>
+      <label>চিনির পরিমাণ: <span id="a13v"></span><br><input type="range" id="a13" min="1" max="3" value="2"></label>
+      <label><input type="checkbox" id="f13"> ফ্লুরাইড টুথপেস্ট</label>
+      <label><input type="checkbox" id="g13"> চিনিমুক্ত চুইংগাম (লালা বাড়ায়)</label>
+    </div>
+    <canvas class="cv" id="c13" width="540" height="280" style="background:#fff"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🌸 ল্যাব ১৪: এস্টার ও সুগন্ধি</h2>
+    <h3>ক) এসিড + অ্যালকোহল → কোন গন্ধ?</h3>
+    <div class="ctl2"><label>কার্বক্সিলিক এসিড<br><select id="ac14" style="width:200px"></select></label><label>অ্যালকোহল<br><select id="al14" style="width:220px"></select></label></div>
+    <div class="pcard" id="o14"></div>
+    <h3>খ) সুগন্ধির নোট: সময়ের সাথে কোন গন্ধ থাকে?</h3>
+    <label style="display:block;font-weight:700">গায়ে দেওয়ার পর সময়: <span id="h14v"></span> ঘণ্টা<br><input type="range" id="h14" min="0" max="8" step="0.1" value="0" style="width:100%;max-width:440px"></label>
+    <canvas class="cv" id="c14" width="540" height="220"></canvas>
+    <div class="pcard" id="p14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>☣️ ল্যাব ১৫: গৃহস্থালি পরিষ্কারক — কোনগুলো মেশানো বিপজ্জনক?</h2>
+    <p>দুটি পরিষ্কারক বেছে নাও। এটা শুধু ভার্চুয়াল পরীক্ষা, <b>বাস্তবে কখনো পরিষ্কারক মিশিয়ে দেখবে না।</b></p>
+    <div class="grid2" id="b15"></div>
+    <canvas class="cv" id="c15" width="540" height="220"></canvas>
+    <div class="pcard" id="o15">দুটি পরিষ্কারক বেছে নাও।</div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>💧 ল্যাব ১৬: ব্লিচিং পাউডার দিয়ে পানি জীবাণুমুক্ত করা</h2>
+    <div class="ctl2">
+      <label>পানির আয়তন (L)<br><input type="number" id="v16" value="1000" min="1"></label>
+      <label>প্রয়োজনীয় ক্লোরিন মাত্রা (mg/L বা ppm)<br><input type="number" id="d16" value="2" min="0.2" step="0.1"></label>
+      <label>উৎস<br><select id="s16"><option value="0.33">ব্লিচিং পাউডার (৩৩% উপলব্ধ ক্লোরিন)</option><option value="0.25">পুরনো ব্লিচিং পাউডার (২৫%)</option><option value="0.05">তরল ব্লিচ (৫% NaOCl)</option></select></label>
+    </div>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; কর্মমুখী রসায়ন (রসায়ন ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৫)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var v=parseFloat(en($(id).value));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a){var v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+t+'</option>';}).join('');}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+function axes(x,o){x.fillStyle='#fff';x.fillRect(0,0,o.W,o.H);x.strokeStyle='#e3e9ef';x.lineWidth=1;x.fillStyle='#5b6770';x.font='11px '+FONT;
+  o.xt.forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();x.fillText(o.xf?o.xf(v):bn(v),X-8,o.B+14);});
+  o.yt.forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();x.fillText(o.yf?o.yf(v):bn(v),4,Y+4);});
+  x.fillStyle='#1f3a5f';x.font='12px '+FONT;if(o.xl)x.fillText(o.xl,o.R-x.measureText(o.xl).width,o.H-4);if(o.yl)x.fillText(o.yl,o.L+4,o.T-6);}
+function plot(x,o,fn,a,b,col,w){x.strokeStyle=col;x.lineWidth=w||2.5;x.beginPath();var st=false;for(var i=0;i<=200;i++){var v=a+(b-a)*i/200,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-5,Math.min(o.B+5,o.Y(y)));if(st)x.lineTo(X,Y);else{x.moveTo(X,Y);st=true;}}x.stroke();}
+
+/* ---------- ল্যাব ১: বাধা প্রযুক্তি ---------- */
+(function(){
+  var F=[['কাঁচা মাছ',6.8,0.99,4,4.4],['কাঁচা দুধ',6.7,0.99,3.5,4.4],['ফলের রস',3.8,0.98,3,2.6],['রান্না করা ভাত',6.5,0.97,2,4.4]];
+  var M=[['salt','লবণ ১৫%'],['sugar','চিনি ৬৫%'],['vin','ভিনেগার (pH ৩.৫)'],['heat','তাপ দিয়ে পাস্তুরিকরণ'],['can','ক্যানিং (জীবাণুমুক্ত + সিল)'],['dry','শুকানো'],['vac','বায়ুশূন্য প্যাকেট'],['pres','সোডিয়াম বেনজয়েট']];
+  $('m1').innerHTML=M.map(function(m){return '<label><input type="checkbox" data-m="'+m[0]+'"> '+m[1]+'</label>';}).join('');
+  var cv=$('c1'),x=cv.getContext('2d');
+  function on(k){var e=$('m1').querySelector('[data-m="'+k+'"]');return e&&e.checked;}
+  function model(){var f=F[+$('f1').value],T=+$('t1').value,pH=f[1],aw=f[2],N0=f[3],r0=0.7,pmin=f[4];
+    if(on('salt'))aw=Math.min(aw,0.90);if(on('sugar'))aw=Math.min(aw,0.85);if(on('dry'))aw=Math.min(aw,0.60);if(on('vin'))pH=Math.min(pH,3.5);
+    if(on('heat'))N0-=5;var canned=on('can');if(canned)N0=-6;
+    var fT=T<=-5?0:T<10?0.12*(T+5)/9:Math.min(1,Math.pow((T-5)/32,2)),fA=Math.max(0,(aw-0.90)/(0.995-0.90)),fP=Math.max(0,Math.min(1,(pH-pmin)/(6.5-pmin)));
+    var fO=on('vac')?0.6:1,fB=on('pres')?(pH<4.6?0.15:0.7):1,r=r0*fT*fA*fP*fO*fB*24;
+    return {N0:N0,r:r,canned:canned,aw:aw,pH:pH,fT:fT};}
+  function logN(m,d){if(m.canned)return -6;var K=1e10,N0=Math.pow(10,m.N0);var N=K*N0*Math.exp(m.r*d)/(K+N0*(Math.exp(m.r*d)-1));return Math.max(-6,Math.log10(N)+0);}
+  function draw(){var m=model(),G={W:540,H:300,L:40,R:525,T:24,B:262};G.X=function(d){return G.L+d/60*(G.R-G.L);};G.Y=function(v){return G.B-(v+6)/18*(G.B-G.T);};
+    G.xt=[0,10,20,30,40,50,60];G.yt=[-6,-3,0,3,6,9,12];G.yf=function(v){return '১০'+sup(v);};G.xl='দিন →';G.yl='জীবাণু / g';axes(x,G);
+    x.strokeStyle='#e76f51';x.setLineDash([5,4]);x.beginPath();x.moveTo(G.L,G.Y(7));x.lineTo(G.R,G.Y(7));x.stroke();x.setLineDash([]);x.fillStyle='#e76f51';x.font='12px '+FONT;x.fillText('অনিরাপদ (১০⁷/g)',G.R-110,G.Y(7)-6);
+    plot(x,G,function(d){return logN(m,d);},0,60,'#2a9d8f',3);
+    var day=-1;for(var d=0;d<=365;d+=0.1){if(logN(m,d)>=7){day=d;break;}}
+    var why=[];if(m.fT<0.05)why.push('নিম্ন তাপমাত্রা');if(m.aw<0.91)why.push('পানি সক্রিয়তা কম (a<sub>w</sub> = '+fx(m.aw,2)+')');if(m.pH<4.6)why.push('অম্লীয় pH ('+fx(m.pH,1)+')');if(on('heat'))why.push('তাপে ৯৯.৯৯৯% জীবাণু ধ্বংস');if(on('vac'))why.push('O₂ নেই');if(on('pres'))why.push('বেনজয়েট');
+    $('o1').innerHTML=(m.canned?'🥫 <b>ক্যান করা খাদ্য জীবাণুমুক্ত আর বায়ুরোধী সিল করা</b>, তাই না খোলা পর্যন্ত বছরের পর বছর নিরাপদ।':day<0?'✅ <b>৩৬৫ দিনেও অনিরাপদ সীমায় পৌঁছায় না।</b>':'⏳ আনুমানিক <span class="big2">'+fx(day,1)+' দিন</span> নিরাপদ থাকবে।')+
+      (why.length?'<br>কাজ করছে: '+why.join(', ')+'।':'<br>কোনো বাধা নেই, তাই জীবাণু দ্রুত বাড়ছে।')+
+      '<br>💡 <b>বাধা প্রযুক্তি:</b> কয়েকটি মৃদু বাধা একসাথে দিলে (যেমন অম্লীয় pH + ঠান্ডা + বায়ুশূন্য) প্রতিটিকে খুব কঠোর না করেও খাদ্য অনেক দিন টেকে, আর স্বাদ-পুষ্টিও ভালো থাকে। (এটা একটি সরলীকৃত শিক্ষামূলক মডেল।)';}
+  ['f1','t1'].forEach(function(id){$(id).onchange=draw;});$('m1').onchange=draw;draw();
+})();
+
+/* ---------- ল্যাব ২: অভিস্রবণ ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),W=cv.width,H=cv.height,P=[],t=0,vol=1;
+  for(var i=0;i<60;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0});
+  function aw(){var p=+$('p2').value,s=$('s2').value;return Math.max(0.6,s==='salt'?1-0.0066*p:1-0.0023*p);}
+  function txt(){var p=+$('p2').value,a=aw(),s=$('s2').value;$('p2v').textContent=bn(p);
+    if(s==='salt'&&p>26){$('o2').innerHTML='⚠️ ২৫°C-এ লবণ সর্বোচ্চ প্রায় ২৬% পর্যন্ত দ্রবীভূত হয়, এর বেশি তলায় জমে থাকে।';}
+    else $('o2').innerHTML='পানি সক্রিয়তা a<sub>w</sub> ≈ <span class="big2">'+fx(a,2)+'</span> → '+(a<0.91?'🛑 <b>বেশিরভাগ ব্যাকটেরিয়া বাড়তে পারে না।</b>':a<0.95?'⚠️ কিছু জীবাণুর বৃদ্ধি ধীর হয়।':'🦠 জীবাণু স্বাভাবিকভাবে বাড়ে।')+(a<0.8?' ছত্রাকও প্রায় থেমে যায়।':'')+
+      '<br>💡 বাইরের দ্রবণ ঘন হলে (হাইপারটনিক) অভিস্রবণে অণুজীবের কোষ থেকে পানি বেরিয়ে যায়, আর কোষ সংকুচিত হয় (প্লাজমোলাইসিস)। তাই '+(s==='salt'?'লবণে মাছ-শুঁটকি, আচার':'চিনিতে জ্যাম, জেলি, মোরব্বা')+' সংরক্ষণ করা যায়।';}
+  function draw(){if(!cv.isConnected)return;t++;var a=aw(),target=Math.max(0.45,Math.min(1,(a-0.75)/0.25));vol+=(target-vol)*0.03;
+    x.fillStyle='#0b1424';x.fillRect(0,0,W,H);var p=+$('p2').value,dots=Math.min(160,p*3);x.fillStyle=$('s2').value==='salt'?'rgba(255,255,255,.75)':'rgba(255,209,102,.8)';
+    for(var i=0;i<dots;i++){x.beginPath();x.arc((i*97+t*0.3)%W,(i*53+Math.sin(t/20+i)*5+H)%H,2,0,7);x.fill();}
+    var cx=W/2,cy=H/2,rx=120*Math.sqrt(vol)+20,ry=70*Math.sqrt(vol)+12;x.strokeStyle='#7fd3ff';x.lineWidth=3;x.fillStyle='rgba(120,200,140,.35)';x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.stroke();
+    x.strokeStyle='rgba(200,220,240,.6)';x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,150,90,0,0,7);x.stroke();
+    P.forEach(function(q,i){var out=vol<0.98;var dx=q.x-cx,dy=q.y-cy,r=Math.hypot(dx/150,dy/90);if(out&&r<1.05){q.x+=dx/Math.hypot(dx,dy+0.1)*1.4;q.y+=dy/Math.hypot(dx+0.1,dy)*1.4;}else{q.x+=(Math.random()-.5)*2;q.y+=(Math.random()-.5)*2;}
+      if(q.x<0||q.x>W||q.y<0||q.y>H){q.x=cx+(Math.random()-.5)*60;q.y=cy+(Math.random()-.5)*40;}x.fillStyle='#5ab0ff';x.beginPath();x.arc(q.x,q.y,2.5,0,7);x.fill();});
+    x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('নীল বিন্দু = পানির অণু; বাইরের বলয় = কোষপ্রাচীর; সবুজ = কোষের সাইটোপ্লাজম',12,H-10);requestAnimationFrame(draw);}
+  $('p2').oninput=txt;$('s2').onchange=txt;txt();draw();
+})();
+
+/* ---------- ল্যাব ৩: ভিনেগার তৈরি ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d');
+  function sim(S0,T,air,days){var s=S0,e=0,a=0,out=[],fT=Math.max(0,1-Math.pow((T-30)/15,2)),dt=0.1;for(var d=0;d<=days+1e-9;d+=dt){out.push([d,s,e,a]);
+      var r1=d<8?2.0*fT*s/(s+1):0,ds=Math.min(s,r1*dt);s-=ds;e+=ds*0.511*0.9;
+      var r2=(d>=6&&air)?0.25*fT*e/(e+0.5):0,de=Math.min(e,r2*dt);e-=de;a+=de*1.304*0.9;}return out;}
+  function draw(){var S0=+$('g3').value,T=+$('t3').value,air=$('a3').checked,D=+$('d3').value;$('g3v').textContent=bn(S0);$('t3v').textContent=bn(T);$('d3v').textContent=bn(D);
+    var all=sim(S0,T,air,40),G={W:540,H:300,L:40,R:525,T:24,B:262},mx=Math.max(S0,10);G.X=function(d){return G.L+d/40*(G.R-G.L);};G.Y=function(v){return G.B-v/mx*(G.B-G.T);};G.xt=[0,10,20,30,40];G.yt=[0,mx/4,mx/2,3*mx/4,mx].map(function(v){return Math.round(v);});G.xl='দিন →';G.yl='শতকরা (%)';axes(x,G);
+    [[1,'#e9a23b','চিনি'],[2,'#3f6fd1','ইথানল'],[3,'#e76f51','অ্যাসিটিক এসিড']].forEach(function(c,j){x.strokeStyle=c[1];x.lineWidth=3;x.beginPath();all.forEach(function(p,i){if(p[0]>D)return;var X=G.X(p[0]),Y=G.Y(p[c[0]]);if(i)x.lineTo(X,Y);else x.moveTo(X,Y);});x.stroke();x.fillStyle=c[1];x.font='12px '+FONT;x.fillText(c[2],G.R-110,G.T+14+j*16);});
+    x.fillStyle='rgba(233,162,59,.08)';x.fillRect(G.X(0),G.T,G.X(7)-G.X(0),G.B-G.T);x.fillStyle='#5b6770';x.fillText('ধাপ ১: ইস্ট (অবায়বীয়)',G.X(0.5),G.B-8);x.fillText('ধাপ ২: অ্যাসিটোব্যাক্টর (বায়বীয়)',G.X(12),G.B-8);
+    var p=all[Math.min(all.length-1,Math.round(D/0.1))];
+    $('o3').innerHTML='দিন '+bn(D)+': চিনি '+fx(p[1],1)+'%, ইথানল '+fx(p[2],1)+'%, অ্যাসিটিক এসিড <span class="big2">'+fx(p[3],1)+'%</span>'+
+      '<br>① C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (ইস্টের জাইমেজ) &nbsp; ② C₂H₅OH + O₂ → CH₃COOH + H₂O (অ্যাসিটোব্যাক্টর)'+
+      '<br>তত্ত্বীয়ভাবে ১০০ g চিনি থেকে ৫১.১ g ইথানল হয়, আর তা থেকে ৬৬.৭ g অ্যাসিটিক এসিড। '+(p[3]>=4?'✅ ভিনেগারের মান (≥ ৪%) পূরণ হয়েছে।':'')+
+      (!air?'<br>⚠️ বাতাস না থাকায় অ্যাসিটোব্যাক্টর ইথানলকে জারিত করতে পারছে না, তাই শুধু অ্যালকোহল জমছে।':'')+(T>38||T<20?'<br>⚠️ তাপমাত্রা অনুকূল নয় (২৫–৩০°C সবচেয়ে ভালো), তাই অণুজীব ধীরে কাজ করছে।':'');}
+  ['g3','t3','d3'].forEach(function(id){$(id).oninput=draw;});$('a3').onchange=draw;draw();
+})();
+
+/* ---------- ল্যাব ৪: ভিনেগার টাইট্রেশন ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),pct,ve,v=0,drops=[];
+  function fresh(){pct=+(4+Math.random()*2.5).toFixed(2);ve=pct/100*1/60/0.1*1000;v=0;drops=[];$('u4').value='';$('f4').textContent='';out();}
+  function out(){var d=v-ve,h='ব্যুরেটের পাঠ: <span class="big2">'+fx(v,2)+' mL</span><br>';
+    h+=d<-0.3?'⚪ বর্ণহীন।':d<-0.05?'⚪ ফোঁটা পড়লে গোলাপি হয়ে ঝাঁকালে মিলিয়ে যাচ্ছে। খুব কাছে চলে এসেছ!':d<=0.06?'🌸 <b>প্রান্তবিন্দু!</b> হালকা গোলাপি রং স্থায়ী হয়েছে। এখন হিসাব করো।':'🟣 গাঢ় গোলাপি, প্রান্তবিন্দু পার হয়ে গেছে। নতুন নমুনা নিয়ে আবার করো।';
+    h+='<br><small>সূত্র: n(NaOH) = M × V; ১০ mL লঘু দ্রবণ = ১ mL আসল ভিনেগার; % w/v = (n × ৬০ g/mol ÷ ১ mL) × ১০০</small>';$('o4').innerHTML=h;}
+  document.querySelectorAll('#lab4 [data-v]').forEach(function(b){b.onclick=function(){v=Math.round((v+ +b.dataset.v)*100)/100;drops.push({y:250});out();};});
+  $('n4').onclick=fresh;
+  $('k4').onclick=function(){var d=v-ve;if(d<-0.05||d>0.06){$('f4').textContent='আগে ঠিক প্রান্তবিন্দুতে পৌঁছাও।';return;}var calc=0.1*v/1000*60/1*100,u=parseFloat(en($('u4').value));
+    $('f4').innerHTML=(Math.abs(u-calc)<0.15?'🎉 সঠিক! ':'❌ মেলেনি। ')+'n = ০.১০০ × '+fx(v,2)+'/১০০০ = '+fx(0.1*v/1000*1e4,3)+'×10⁻⁴ mol; ভর = n × ৬০ = '+fx(0.1*v/1000*60,4)+' g (১ mL ভিনেগারে) → <b>'+fx(calc,2)+'% w/v</b>'+(calc>=4?' ✅ বাজারের ভিনেগারের মান (≥ ৪%) পূরণ করে।':' ⚠️ ৪%-এর কম, মানহীন।');};
+  function draw(){if(!cv.isConnected)return;x.fillStyle='#0b1424';x.fillRect(0,0,300,340);var bx=150,top=15,ppm=20;
+    x.fillStyle='#5b6770';x.fillRect(40,10,7,320);x.fillRect(44,100,bx-52,5);var lt=top+v*ppm*0.9;x.fillStyle='rgba(200,225,255,.5)';x.fillRect(bx-9,Math.min(top+12*ppm*0.9,lt),18,Math.max(0,top+12*ppm*0.9-lt));
+    x.strokeStyle='#5b6770';x.lineWidth=2;x.strokeRect(bx-9,top,18,12*ppm*0.9);x.fillStyle='#c0392b';x.fillRect(bx-12,top+12*ppm*0.9+4,24,6);x.fillStyle='#5b6770';x.fillRect(bx-2,top+12*ppm*0.9,4,30);
+    drops=drops.filter(function(d){d.y+=5;x.fillStyle='#bcd9ff';x.beginPath();x.arc(bx,d.y,3,0,7);x.fill();return d.y<285;});
+    var d=v-ve,col=d<-0.05?'rgba(230,235,245,.35)':d<=0.06?'rgba(255,170,200,.75)':'rgba(214,51,132,.85)';x.fillStyle=col;x.beginPath();x.moveTo(bx-55,330);x.lineTo(bx-14,280);x.lineTo(bx+14,280);x.lineTo(bx+55,330);x.fill();
+    x.strokeStyle='#c9d6e3';x.beginPath();x.moveTo(bx-12,260);x.lineTo(bx-12,275);x.lineTo(bx-58,332);x.lineTo(bx+58,332);x.lineTo(bx+12,275);x.lineTo(bx+12,260);x.stroke();
+    x.fillStyle='#c9d6e3';x.font='11px '+FONT;x.fillText('০.১ M NaOH',bx+16,40);x.fillText('১০ mL লঘু ভিনেগার',bx+20,300);requestAnimationFrame(draw);}
+  fresh();draw();
+})();
+
+/* ---------- ল্যাব ৫: সংরক্ষক ও pH ---------- */
+(function(){
+  var P=[['সোডিয়াম বেনজয়েট (E211)',4.2,1000,'সস, কেচাপ, জুস, কোমল পানীয়'],['পটাসিয়াম সরবেট (E202)',4.76,1000,'পনির, বেকারি পণ্য, জুস'],['অ্যাসিটিক এসিড / ভিনেগার (E260)',4.76,null,'আচার, সস, চাটনি'],['ক্যালসিয়াম প্রোপিওনেট (E282)',4.87,3000,'পাউরুটি (ছত্রাক রোধ)'],['সোডিয়াম মেটাবাইসালফাইট (E223)',1.8,350,'ফলের রস, স্কোয়াশ, শুকনো ফল']];
+  setOpts('p5',P.map(function(p,i){return [i,p[0]];}),0);var cv=$('c5'),x=cv.getContext('2d');
+  function draw(){var p=P[+$('p5').value],ph=+$('h5').value,G={W:540,H:280,L:44,R:525,T:24,B:242};$('h5v').textContent=fx(ph,1);
+    G.X=function(v){return G.L+(v-2)/5*(G.R-G.L);};G.Y=function(v){return G.B-v/100*(G.B-G.T);};G.xt=[2,3,4,5,6,7];G.yt=[0,25,50,75,100];G.xl='খাদ্যের pH →';G.yl='অবিয়োজিত (সক্রিয়) অংশ %';axes(x,G);
+    function fr(v){return 100/(1+Math.pow(10,v-p[1]));}plot(x,G,fr,2,7,'#2a9d8f',3);
+    x.strokeStyle='#e9a23b';x.setLineDash([4,4]);x.beginPath();x.moveTo(G.X(ph),G.T);x.lineTo(G.X(ph),G.B);x.stroke();x.setLineDash([]);x.fillStyle='#e9a23b';x.beginPath();x.arc(G.X(ph),G.Y(fr(ph)),6,0,7);x.fill();
+    x.fillStyle='#1f3a5f';x.font='12px '+FONT;x.fillText('pKa = '+fx(p[1],2),G.X(p[1])+6,G.Y(50)-6);
+    var f=fr(ph);$('o5').innerHTML='pH '+fx(ph,1)+'-এ সক্রিয় (অবিয়োজিত) অংশ = ১০০ / (১ + ১০<sup>pH − pKa</sup>) = <span class="big2">'+fx(f,1)+'%</span>'+
+      '<br>'+(f>50?'✅ এই pH-এ সংরক্ষক ভালো কাজ করবে।':f>10?'⚠️ কার্যকারিতা কম, বেশি পরিমাণ লাগবে।':'❌ প্রায় অকার্যকর, কারণ বেশিরভাগই আয়ন রূপে আছে।')+' সাধারণ ব্যবহার: '+p[3]+'।'+
+      '<br>💡 অবিয়োজিত এসিড অণু চর্বিতে দ্রবণীয়, তাই অণুজীবের কোষঝিল্লি ভেদ করে ভেতরে ঢুকতে পারে। ভেতরে গিয়ে বিয়োজিত হয়ে কোষের pH নামিয়ে দেয় আর এনজাইমের কাজ বন্ধ করে দেয়। এজন্যই এই সংরক্ষকগুলো অম্লীয় খাদ্যে বেশি কার্যকর।'+(p[0].indexOf('মেটাবাই')>-1?' মেটাবাইসালফাইট পানিতে SO₂ ছাড়ে, যা জীবাণুনাশক আর জারণরোধক।':'');
+    $('l5').value=p[2]||'';calc();}
+  function calc(){var m=num('m5',5),l=num('l5',0);if(!l){$('q5').innerHTML='ভিনেগারের নির্দিষ্ট ppm সীমা নেই; সাধারণত আচারে মোট এসিড ১.৫–২.৫% রাখা হয়।';return;}
+    var g=m*l/1000;$('q5').innerHTML='১ ppm = প্রতি kg খাদ্যে ১ mg। তাই সর্বোচ্চ পরিমাণ = '+fx(m,1)+' kg × '+bn(l)+' mg/kg = '+bn(Math.round(m*l))+' mg = <span class="big2">'+fx(g,2)+' g</span><br>⚠️ এর বেশি দিলে স্বাস্থ্যঝুঁকি (যেমন বেনজয়েটে অ্যালার্জি, সালফাইটে হাঁপানি) বাড়ে, আর আইনত দণ্ডনীয়।';}
+  $('p5').onchange=draw;$('h5').oninput=draw;['m5','l5'].forEach(function(id){$(id).oninput=calc;});draw();
+})();
+
+/* ---------- ল্যাব ৬: ভেজাল শনাক্তকরণ ---------- */
+(function(){
+  var S=[['🐟 কাঁচা মাছ','formalin','ফরমালিন'],['🥭 পাকা আম','carbide','ক্যালসিয়াম কার্বাইড'],['🍚 মুড়ি','urea','ইউরিয়া'],['🍬 হলুদ রঙের মিষ্টি / হলুদ গুঁড়া','metanil','মেটানিল ইয়েলো']];
+  var T=[['formalin','🧪 ফরমালিন টেস্ট কিট (মাছ ধোয়া পানিতে)','#c026d3','দ্রবণ গোলাপি-বেগুনি হয়ে গেল → ফরমালিন (HCHO) আছে!','দ্রবণের রং বদলায়নি → ফরমালিন নেই।'],
+    ['carbide','💧 ধোয়া পানিতে ফেনলফথ্যালিন','#f472b6','ধোয়া পানি গোলাপি হলো → ক্ষারীয় Ca(OH)₂-এর অবশেষ আছে (CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂)। খোসায় অসমান হলুদ দাগ, ভেতরটা কাঁচা।','ধোয়া পানি বর্ণহীন → কার্বাইডের ক্ষারীয় অবশেষ নেই।'],
+    ['urea','🫘 সয়াবিন গুঁড়া (ইউরিয়েজ) + পানি, ভেজা লাল লিটমাস','#3b82f6','ঝাঁঝালো গন্ধ আর লাল লিটমাস নীল হলো → NH₃ বের হয়েছে। ইউরিয়েজ ইউরিয়া ভেঙেছে: CO(NH₂)₂ + H₂O → 2NH₃ + CO₂।','লিটমাসের রং বদলায়নি → ইউরিয়া নেই।'],
+    ['metanil','⚗️ গাঢ় HCl কয়েক ফোঁটা','#db2777','হলুদ রং ম্যাজেন্টা (গোলাপি-বেগুনি) হয়ে গেল → মেটানিল ইয়েলো (কাপড়ের রং) আছে!','রং বদলায়নি → অনুমোদিত খাদ্য রং বা প্রাকৃতিক হলুদ।']];
+  var cur,bad,col=null,cv=$('c6'),x=cv.getContext('2d');
+  $('b6').innerHTML=T.map(function(t,i){return '<button class="btn alt" data-i="'+i+'">'+t[1]+'</button>';}).join('');
+  function fresh(){cur=S[Math.floor(Math.random()*S.length)];bad=Math.random()<0.6;col=null;$('s6').textContent='নমুনা: '+cur[0];$('l6').innerHTML='<div>🔍 কোন পরীক্ষা করবে বেছে নাও।</div>';$('f6').textContent='';}
+  $('b6').onclick=function(e){var b=e.target.closest('button');if(!b)return;var t=T[+b.dataset.i];
+    if(t[0]!==cur[1]){$('l6').insertAdjacentHTML('beforeend','<div>➖ <b>'+t[1]+':</b> এই নমুনার জন্য এই পরীক্ষা প্রাসঙ্গিক নয়, কোনো তথ্য পাওয়া গেল না।</div>');col='#94a3b8';return;}
+    $('l6').insertAdjacentHTML('beforeend','<div>➕ <b>'+t[1]+':</b> '+(bad?t[3]:t[4])+'</div>');col=bad?t[2]:'#e2e8f0';};
+  function verdict(v){var ok=v===bad;$('f6').innerHTML=(ok?'🎉 সঠিক রায়! ':'❌ ভুল রায়। ')+'নমুনায় '+(bad?'<b>'+cur[2]+'</b> মেশানো ছিল।':'কোনো ভেজাল ছিল না।')+
+    (bad?{formalin:' ফরমালিন প্রোটিনের সাথে বিক্রিয়া করে মাছকে শক্ত ও "টাটকা" দেখায়, কিন্তু এটা ক্যান্সার সৃষ্টিকারী।',carbide:' কার্বাইডের অপদ্রব্য আর্সেনিক ও ফসফিন স্নায়ু আর যকৃতের ক্ষতি করে। নিরাপদ বিকল্প হলো ইথিলিন বা অনুমোদিত মাত্রায় ইথোফন।',urea:' মুড়ি সাদা আর ফোলা করতে ইউরিয়া দেওয়া হয়, যা কিডনির ক্ষতি করে।',metanil:' মেটানিল ইয়েলো স্নায়ুতন্ত্র আর যকৃতের জন্য ক্ষতিকর, আর খাদ্যে নিষিদ্ধ।'}[cur[1]]:'');setTimeout(fresh,3500);}
+  $('y6').onclick=function(){verdict(false);};$('x6').onclick=function(){verdict(true);};$('n6').onclick=fresh;
+  function draw(){if(!cv.isConnected)return;x.fillStyle='#0b1424';x.fillRect(0,0,320,220);x.fillStyle=col||'rgba(220,235,255,.25)';x.globalAlpha=0.85;x.fillRect(122,80,76,110);x.globalAlpha=1;
+    x.strokeStyle='#c9d6e3';x.lineWidth=3;x.beginPath();x.moveTo(120,30);x.lineTo(120,190);x.arc(160,190,40,Math.PI,0,true);x.lineTo(200,30);x.stroke();x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText('পরীক্ষা নল',135,22);requestAnimationFrame(draw);}
+  fresh();draw();
+})();
+
+/* ---------- ল্যাব ৭: E-নম্বর ---------- */
+mcq('e7',[
+ ['E211 (সোডিয়াম বেনজয়েট)','সংরক্ষক',['রং','মিষ্টিকারক','ইমালসিফায়ার'],'অম্লীয় খাদ্যে ছত্রাক ও ব্যাকটেরিয়া রোধ করে।'],
+ ['E300 (অ্যাসকরবিক এসিড, ভিটামিন C)','জারণরোধক (অ্যান্টিঅক্সিডেন্ট)',['রং','ঘনকারক','সংরক্ষক বিষ'],'নিজে জারিত হয়ে খাদ্যকে বাদামি হওয়া আর চর্বি নষ্ট হওয়া থেকে রক্ষা করে।'],
+ ['E330 (সাইট্রিক এসিড)','অম্লকারক ও জারণরোধক সহায়ক',['মিষ্টিকারক','রং','ফেনা তৈরিকারী'],'টক স্বাদ দেয়, pH কমিয়ে সংরক্ষণে সাহায্য করে।'],
+ ['E621 (মনোসোডিয়াম গ্লুটামেট, MSG)','স্বাদবর্ধক',['সংরক্ষক','রং','ঘনকারক'],'চীনা খাবারের "টেস্টিং সল্ট"। মাত্রাতিরিক্ত খাওয়া উচিত নয়।'],
+ ['E102 (টারট্রাজিন)','কৃত্রিম রং (হলুদ)',['সংরক্ষক','জারণরোধক','মিষ্টিকারক'],'অনুমোদিত খাদ্য রং, তবে কারও কারও অ্যালার্জি হয়। মেটানিল ইয়েলো কিন্তু অনুমোদিত নয়।'],
+ ['E322 (লেসিথিন)','ইমালসিফায়ার',['রং','সংরক্ষক','অম্লকারক'],'তেল আর পানিকে মিশিয়ে রাখে, যেমন চকলেট বা মেয়োনিজে।'],
+ ['E951 (অ্যাসপারটেম)','কৃত্রিম মিষ্টিকারক',['সংরক্ষক','রং','স্বাদবর্ধক'],'চিনির চেয়ে প্রায় ২০০ গুণ মিষ্টি, ডায়েট পানীয়তে ব্যবহার হয়।'],
+ ['E250 (সোডিয়াম নাইট্রাইট)','সংরক্ষক (মাংসে)',['মিষ্টিকারক','ইমালসিফায়ার','জারণরোধক'],'মাংসের লাল রং রাখে আর বটুলিজম রোধ করে, তবে মাত্রা কঠোরভাবে নিয়ন্ত্রিত।'],
+ ['E223 (সোডিয়াম মেটাবাইসালফাইট)','সংরক্ষক ও জারণরোধক',['রং','মিষ্টিকারক','ঘনকারক'],'SO₂ ছেড়ে জুস ও শুকনো ফল সংরক্ষণ করে।'],
+ ['E440 (পেকটিন)','ঘনকারক ও জেল তৈরিকারী',['সংরক্ষক','রং','স্বাদবর্ধক'],'জ্যাম ও জেলি জমাট বাঁধতে লাগে।']
+],'e7s');
+
+/* ---------- ল্যাব ৮: জ্যাম-জেলি ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),W=cv.width,H=cv.height,t=0,firm=0.5,state='';
+  function eval8(){var s=+$('s8').value,h=+$('h8').value,k=+$('k8').value;$('s8v').textContent=bn(s);$('h8v').textContent=fx(h,1);$('k8v').textContent=fx(k,1);
+    var msg=[],f=1;if(s<55){msg.push('চিনি কম: পেকটিন থেকে যথেষ্ট পানি টানতে পারছে না, তাই জেল হয় না, আর a<sub>w</sub> বেশি থাকায় ছত্রাক জন্মাবে।');f*=0.15;}else if(s<60){f*=0.6;msg.push('চিনি একটু কম, জেল নরম।');}
+    if(s>70){msg.push('চিনি বেশি: সংরক্ষণে চিনির কেলাস জমবে (দানা বাঁধা)।');}
+    if(h>3.6){msg.push('pH বেশি: পেকটিনের ঋণাত্মক চার্জ পরস্পরকে বিকর্ষণ করে, তাই জাল তৈরি হয় না।');f*=0.15;}else if(h>3.5){f*=0.6;}
+    if(h<2.8){msg.push('pH খুব কম: জেল অতিরিক্ত শক্ত হয়ে পানি ছেড়ে দেয় (সিনেরেসিস বা "কান্না")।');f*=1.3;}
+    if(k<0.4){msg.push('পেকটিন কম: জালের শিকল যথেষ্ট নেই, তাই পাতলা সিরাপ হয়।');f*=0.2;}else if(k>1.5){msg.push('পেকটিন বেশি: রাবারের মতো শক্ত।');f*=1.5;}
+    firm=Math.max(0.05,Math.min(1.6,f));state=firm<0.3?'💧 পাতলা সিরাপ, জেল হয়নি':firm<0.7?'🍯 নরম, আধা-জমাট':firm<=1.1?'✅ চমৎকার জেল!':'🧱 অতিরিক্ত শক্ত';
+    $('o8').innerHTML='<span class="big2">'+state+'</span>'+(msg.length?'<br>'+msg.join('<br>'):'<br>চিনি ৬০–৬৮%, pH ৩.০–৩.৫ আর পেকটিন ০.৫–১%, তিনটিই আদর্শ সীমায় আছে।')+'<br>💡 ফুটিয়ে পানি কমালে চিনির ঘনমাত্রা বাড়ে। তাপমাত্রা প্রায় ১০৫°C হলে বুঝবে চিনি প্রায় ৬৫%।';}
+  function draw(){if(!cv.isConnected)return;t+=0.08;x.fillStyle='#0b1424';x.fillRect(0,0,W,H);var wob=Math.sin(t)*(1/Math.max(0.15,firm))*4,cx=W/2;
+    x.strokeStyle='#c9d6e3';x.lineWidth=3;x.strokeRect(cx-90,40,180,170);x.fillStyle='#8d99a6';x.fillRect(cx-96,28,192,14);
+    x.fillStyle='rgba(214,40,80,.85)';x.beginPath();var top=70;x.moveTo(cx-88,208);x.lineTo(cx-88,top+(firm<0.3?20:0));
+    for(var i=0;i<=20;i++){var X=cx-88+i*8.8;x.lineTo(X,top+(firm<0.3?20+Math.sin(t*2+i)*3:Math.sin(i/3+t)*wob*0.6));}x.lineTo(cx+88,208);x.fill();
+    if(+$('s8').value>70){x.fillStyle='rgba(255,255,255,.8)';for(var j=0;j<20;j++)x.fillRect(cx-80+(j*29)%160,190+(j*7)%15,4,4);}
+    if(+$('h8').value<2.8){x.fillStyle='rgba(180,220,255,.5)';x.fillRect(cx-88,200,176,8);}
+    x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText('বয়াম একটু ঝাঁকালে জেল কতটা কাঁপে, দেখো',cx-130,232);requestAnimationFrame(draw);}
+  function br(){var m=num('m8',2),b=num('b8',10)/100,g=num('g8',65)/100;if(b>=g){$('p8').textContent='মণ্ডে আগে থেকেই লক্ষ্যের চেয়ে বেশি চিনি আছে।';return;}var s=m*(g-b)/(1-g);
+    $('p8').innerHTML='চিনির ভারসাম্য: '+fx(m,1)+'×'+fx(b,2)+' + s = '+fx(g,2)+'×('+fx(m,1)+' + s) → s = m(g − b)/(1 − g)'+
+      '<br>= <span class="big2">'+fx(s,2)+' kg চিনি</span> (পানি না কমালে)। বাস্তবে ফুটিয়ে পানি কমানো হয়, তাই কিছুটা কম চিনিতেও লক্ষ্যে পৌঁছানো যায়।';}
+  ['s8','h8','k8'].forEach(function(id){$(id).oninput=eval8;});['m8','b8','g8'].forEach(function(id){$(id).oninput=br;});eval8();br();draw();
+})();
+
+/* ---------- ল্যাব ৯: পাস্তুরিকরণ ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d');
+  function Dm(T){return 3*Math.pow(10,(72-T)/7);}function Dv(T){return 60000*Math.pow(10,(72-T)/28);}
+  document.querySelectorAll('#lab9 [data-m]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lab9 [data-m]').forEach(function(y){y.classList.toggle('on',y===b);});var p=b.dataset.m.split(',');$('t9').value=p[0];$('s9').value=Math.log10(+p[1]);draw();};});
+  function draw(){var T=+$('t9').value,s=Math.pow(10,+$('s9').value),lm=-s/Dm(T),lv=-s/Dv(T);$('t9v').textContent=bn(T);$('s9v').textContent=s<100?fx(s,1):bn(Math.round(s));
+    var G={W:540,H:280,L:44,R:525,T:24,B:242};G.X=function(v){return G.L+v/3.4*(G.R-G.L);};G.Y=function(v){return G.B-(v+12)/12*(G.B-G.T);};G.xt=[0,1,2,3];G.xf=function(v){return bn(Math.pow(10,v))+'s';};G.yt=[0,-3,-5,-9,-12];G.yf=function(v){return '১০'+sup(v);};G.xl='সময় (লগ স্কেল) →';G.yl='টিকে থাকা অংশ';axes(x,G);
+    x.fillStyle='rgba(42,157,143,.1)';x.fillRect(G.L,G.Y(-5),G.R-G.L,G.B-G.Y(-5));
+    plot(x,G,function(v){return Math.max(-12,-Math.pow(10,v)/Dm(T));},0,3.4,'#e76f51',3);plot(x,G,function(v){return Math.max(-12,-Math.pow(10,v)/Dv(T));},0,3.4,'#2a9d8f',3);
+    x.fillStyle='#e76f51';x.font='12px '+FONT;x.fillText('রোগজীবাণু',G.R-80,G.T+14);x.fillStyle='#2a9d8f';x.fillText('ভিটামিন (B১, C)',G.R-100,G.T+30);
+    x.strokeStyle='#1f3a5f';x.setLineDash([4,4]);x.beginPath();x.moveTo(G.X(Math.log10(s)),G.T);x.lineTo(G.X(Math.log10(s)),G.B);x.stroke();x.setLineDash([]);
+    var red=-lm,ret=Math.pow(10,lv)*100;$('o9').innerHTML='জীবাণু হ্রাস: <span class="big2">'+(red>12?'>১২':fx(red,1))+' লগ</span> ('+(red>=5?'✅ নিরাপদ, কমপক্ষে ৫-লগ বা ৯৯.৯৯৯% ধ্বংস':'❌ যথেষ্ট নয়, কমপক্ষে ৫-লগ দরকার')+') &nbsp;|&nbsp; ভিটামিন বাকি: <b>'+fx(ret,1)+'%</b>'+
+      '<br>এই তাপমাত্রায় ৫-লগের জন্য লাগবে '+(5*Dm(T)<100?fx(5*Dm(T),2):bn(Math.round(5*Dm(T))))+' সেকেন্ড (D = '+fx(Dm(T),2)+' s)।'+
+      '<br>💡 জীবাণুর মৃত্যুহার তাপমাত্রায় খুব দ্রুত বাড়ে (z ≈ ৭°C), কিন্তু ভিটামিন নষ্টের হার ধীরে বাড়ে (z ≈ ২৮°C)। তাই <b>উচ্চ তাপমাত্রায় খুব অল্প সময়</b> (HTST বা UHT) দিলে জীবাণু মরে, অথচ পুষ্টি আর স্বাদ ভালো থাকে। (শিক্ষামূলক আনুমানিক মান।)';}
+  $('t9').oninput=draw;$('s9').oninput=draw;draw();
+})();
+
+/* ---------- ল্যাব ১০: সাবান তৈরি ---------- */
+(function(){
+  var O=[['নারকেল তেল',257,'শক্ত, প্রচুর ফেনা, তবে বেশি দিলে ত্বক শুষ্ক'],['পাম তেল',199,'শক্ত, টেকসই সাবান'],['জলপাই তেল',190,'নরম, ত্বকবান্ধব (ক্যাস্টাইল সাবান)'],['সরিষার তেল',174,'হালকা হলুদাভ সাবান'],['ক্যাস্টর তেল',180,'ঘন ফেনা, তরল সাবানে ভালো'],['গরুর চর্বি (ট্যালো)',198,'শক্ত, সাদা সাবান']];
+  setOpts('o10',O.map(function(o,i){return [i,o[0]+' (SV '+bn(o[1])+')'];}),0);var cv=$('c10'),x=cv.getContext('2d'),t=0;
+  function calc(){var o=O[+$('o10').value],m=num('w10',500),sf=num('sf10',5)/100,k=$('k10').value,koh=o[1]*m/1000,naoh=koh*40/56.1,alk=(k==='naoh'?naoh:koh)*(1-sf),tg=koh/(3*56.1),gly=tg*92,water=alk*2.6,soap=m+alk*(1-sf)-gly+0;
+    $('r10').innerHTML='সাবানীকরণ মান (SV) = ১ g তেলের জন্য '+bn(o[1])+' mg KOH'+
+      '<br>① KOH লাগবে = SV × ভর = '+bn(o[1])+' × '+bn(m)+' / ১০০০ = '+fx(koh,1)+' g'+(k==='naoh'?'<br>② NaOH-এ রূপান্তর = KOH × (৪০/৫৬.১) = '+fx(naoh,1)+' g':'')+
+      '<br>③ '+bn(Math.round(sf*100))+'% সুপারফ্যাট বাদ দিয়ে = <span class="big2">'+fx(alk,1)+' g '+(k==='naoh'?'NaOH':'KOH')+'</span>, আর পানি ≈ '+fx(water,0)+' g'+
+      '<br>উপজাত গ্লিসারিন ≈ '+fx(gly,1)+' g (ট্রাইগ্লিসারাইড '+fx(tg,3)+' mol × ৯২)'+
+      '<br>বৈশিষ্ট্য: '+o[2]+'।<br>💡 সুপারফ্যাট মানে ইচ্ছা করে কিছু তেল অবিক্রিয়ায় রাখা, যাতে সাবানে মুক্ত ক্ষার না থাকে আর ত্বক না পোড়ে। ক্ষার সবসময় <b>পানিতে</b> ঢালতে হয়, গ্লাভস ও চশমা পরে।';}
+  function draw(){if(!cv.isConnected)return;t++;x.fillStyle='#0b1424';x.fillRect(0,0,540,200);
+    x.fillStyle='rgba(240,220,140,.85)';x.fillRect(40,90,100,70);x.fillStyle='rgba(220,235,255,.6)';x.fillRect(200,90,100,70);x.fillStyle='rgba(255,250,235,.9)';x.fillRect(380,70+Math.sin(t/20)*2,120,90);
+    x.strokeStyle='#c9d6e3';x.lineWidth=2;[[40,90,100,70],[200,90,100,70]].forEach(function(r){x.strokeRect(r[0],r[1],r[2],r[3]);});
+    x.fillStyle='#fff';x.font='22px system-ui';x.fillText('+',165,130);x.fillText('→',335,130);x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText('তেল (ট্রাইগ্লিসারাইড)',30,180);x.fillText($('k10').value==='naoh'?'NaOH দ্রবণ':'KOH দ্রবণ',212,180);x.fillText('সাবান + গ্লিসারিন',388,180);
+    for(var i=0;i<6;i++){x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(395+i*18,60-((t+i*20)%40),5,0,7);x.fill();}requestAnimationFrame(draw);}
+  ['o10','w10','sf10','k10'].forEach(function(id){$(id).oninput=calc;$(id).onchange=calc;});calc();draw();
+})();
+
+/* ---------- ল্যাব ১১: মিসেল ও খর পানি ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),W=cv.width,H=cv.height,soap=true,hard=false,t=0,M=[],scum=[];
+  for(var i=0;i<26;i++){var a=i/26*6.283;M.push({a:a,r:120+Math.random()*80,ph:Math.random()*6});}
+  function txt(){$('o11').innerHTML=(soap?(hard?'❌ <b>সাবান + খর পানি:</b> Ca²⁺ আর Mg²⁺ সাবানের সাথে অদ্রবণীয় গাদ তৈরি করে। এতে সাবান নষ্ট হয়, ফেনা কম হয়, আর কাপড়ে ধূসর দাগ পড়ে।<br><span class="fm">2C₁₇H₃₅COONa + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓ + 2Na⁺</span>':'✅ <b>সাবান + মৃদু পানি:</b> সাবানের লেজগুলো তেলের ফোঁটায় ঢুকে মিসেল তৈরি করে, আর পানি-আকর্ষী মাথাগুলো বাইরে থাকে। তাই তেলের ফোঁটা পানিতে ভেসে ধুয়ে চলে যায়।'):
+      (hard?'✅ <b>ডিটারজেন্ট + খর পানি:</b> অ্যালকাইলবেনজিন সালফোনেটের Ca বা Mg লবণও পানিতে দ্রবণীয়, তাই গাদ হয় না আর ফেনা থাকে।':'✅ <b>ডিটারজেন্ট + মৃদু পানি:</b> সাবানের মতোই মিসেল তৈরি করে ময়লা তোলে।'))+
+      '<br>💡 '+(soap?'সাবান জৈব বিয়োজনযোগ্য, আর এর দ্রবণ মৃদু ক্ষারীয় (pH ৯–১০)।':'শাখাযুক্ত (ABS) ডিটারজেন্ট সহজে জৈব বিয়োজিত হয় না, তাই এখন সরলরৈখিক (LAS) ডিটারজেন্ট ব্যবহার হয়। ফসফেট মেশানো ডিটারজেন্ট জলাশয়ে শৈবালের অতিবৃদ্ধি (ইউট্রোফিকেশন) ঘটায়।');}
+  function set(){$('sp11').classList.toggle('on',soap);$('dt11').classList.toggle('on',!soap);$('sf11').classList.toggle('on',!hard);$('hd11').classList.toggle('on',hard);scum=[];txt();}
+  $('sp11').onclick=function(){soap=true;set();};$('dt11').onclick=function(){soap=false;set();};$('sf11').onclick=function(){hard=false;set();};$('hd11').onclick=function(){hard=true;set();};
+  function draw(){if(!cv.isConnected)return;t++;x.fillStyle=hard?'#14263a':'#0b1f33';x.fillRect(0,0,W,H);var cx=W/2,cy=H/2,form=!(soap&&hard);
+    x.fillStyle='rgba(233,180,60,.85)';x.beginPath();x.arc(cx,cy,48,0,7);x.fill();x.fillStyle='#3d2b00';x.font='13px '+FONT;x.fillText('তেলের ময়লা',cx-34,cy+5);
+    M.forEach(function(m,i){var target=form?58:m.r,cur=m.cur||m.r;cur+=(target-cur)*0.03;m.cur=cur;var a=m.a+t*0.004+(form?0:Math.sin(t/40+m.ph)*0.3);
+      var hx=cx+Math.cos(a)*(cur+14),hy=cy+Math.sin(a)*(cur+14),tx=cx+Math.cos(a)*(cur-12),ty=cy+Math.sin(a)*(cur-12);
+      if(soap&&hard&&i%2===0)return;
+      x.strokeStyle='#c9d6e3';x.lineWidth=2.5;x.beginPath();x.moveTo(hx,hy);for(var k=1;k<=4;k++){var f=k/4;x.lineTo(hx+(tx-hx)*f+Math.sin(k*2+t/9)*2,hy+(ty-hy)*f+Math.cos(k*2+t/9)*2);}x.stroke();
+      x.fillStyle=soap?'#ef4444':'#a855f7';x.beginPath();x.arc(hx,hy,6,0,7);x.fill();});
+    if(soap&&hard){if(scum.length<60&&t%3===0)scum.push({x:Math.random()*W,y:Math.random()*H*0.6,v:0.5+Math.random()});scum.forEach(function(s){s.y=Math.min(H-12,s.y+s.v);x.fillStyle='rgba(190,190,190,.9)';x.fillRect(s.x,s.y,6,4);});}
+    x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText((soap?'লাল':'বেগুনি')+' মাথা = পানি-আকর্ষী ('+(soap?'–COO⁻':'–SO₃⁻')+'), সাদা লেজ = তেল-আকর্ষী হাইড্রোকার্বন',12,H-10);if(soap&&hard)x.fillText('ধূসর কণা = Ca-সাবানের গাদ',12,18);
+    requestAnimationFrame(draw);}
+  set();draw();
+})();
+
+/* ---------- ল্যাব ১২: প্রসাধনী ---------- */
+mcq('c12',[
+ ['টুথপেস্টে ক্যালসিয়াম কার্বনেট (CaCO₃) কী কাজ করে?','মৃদু ঘর্ষক (দাগ ঘষে তোলে)',['ফেনা তৈরি','মিষ্টি স্বাদ','জীবাণুনাশ'],'খুব মিহি গুঁড়া, যা এনামেল না কেটে ময়লা আর দাগ তোলে।'],
+ ['টুথপেস্টে সোডিয়াম লরাইল সালফেট কেন থাকে?','ফেনা তৈরি ও পরিষ্কার করতে (সারফ্যাক্ট্যান্ট)',['দাঁত শক্ত করতে','রং দিতে','পেস্ট শুকিয়ে যাওয়া রোধে'],'এটা ডিটারজেন্টজাতীয় পদার্থ।'],
+ ['টুথপেস্টে গ্লিসারিন বা সরবিটলের কাজ কী?','আর্দ্রতা ধরে রাখা (হিউমেক্ট্যান্ট)',['ঘর্ষক','ফ্লুরাইড সরবরাহ','রং'],'পেস্ট শুকিয়ে শক্ত হতে দেয় না।'],
+ ['ভ্যানিশিং ক্রিমের মূল উপাদান কোনটি?','স্টিয়ারিক এসিড (আংশিক সাবানীকৃত)',['ট্যালক','অ্যাসিটোন','নাইট্রোসেলুলোজ'],'অল্প KOH-এ আংশিক সাবান হয়ে ত্বকে মিশে "অদৃশ্য" হয়ে যায়।'],
+ ['ট্যালকম পাউডারের প্রধান উপাদান কোনটি?','ট্যালক (Mg₃Si₄O₁₀(OH)₂)',['CaCO₃','ZnSO₄','NaCl'],'নরম খনিজ, ঘাম শোষণ করে আর ঘর্ষণ কমায়। ZnO যোগ করলে জীবাণুনাশক গুণ আসে।'],
+ ['নেইল পলিশ রিমুভারের সাধারণ দ্রাবক কোনটি?','অ্যাসিটোন (প্রোপানোন)',['ইথানল','পানি','গ্লিসারিন'],'নাইট্রোসেলুলোজের পলিশ দ্রবীভূত করে।'],
+ ['শ্যাম্পুর pH কত রাখা হয়?','প্রায় ৫.৫ (মৃদু অম্লীয়)',['প্রায় ১০','প্রায় ২','প্রায় ১৩'],'চুল ও মাথার ত্বকের স্বাভাবিক pH-এর কাছাকাছি, তাই চুলের কিউটিকল মসৃণ থাকে।'],
+ ['ত্বক ফর্সা করার কিছু অবৈধ ক্রিমে কোন বিষাক্ত ধাতু পাওয়া যায়?','পারদ (Hg)',['জিংক (Zn)','টাইটানিয়াম (Ti)','ক্যালসিয়াম (Ca)'],'মেলানিন তৈরি কমায়, কিন্তু কিডনি ও স্নায়ুর মারাত্মক ক্ষতি করে।'],
+ ['সানস্ক্রিনে জিংক অক্সাইড (ZnO) কী করে?','UV রশ্মি প্রতিফলিত ও বিক্ষিপ্ত করে',['ত্বক নরম করে','সুগন্ধি দেয়','ফেনা তৈরি করে'],'ভৌত UV ফিল্টার।'],
+ ['লিপস্টিকের আকৃতি ধরে রাখে কোনটি?','মোম (মৌমাছির মোম, কার্নাবা মোম)',['অ্যাসিটোন','গ্লিসারিন','লবণ'],'মোম আর তেলের মিশ্রণে রঞ্জক মেশানো থাকে।']
+],'c12s');
+
+/* ---------- ল্যাব ১৩: স্টিফান রেখা ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d');
+  function pH(t,n,a,gum){var p=6.8;for(var i=0;i<n;i++){var t0=i*180/n,d=t-t0;if(d<0)continue;var drop=0.6+0.55*a,k=gum?0.09:0.045;p-=drop*(1-Math.exp(-d/3))*Math.exp(-k*Math.max(0,d-4))*1.25;}return Math.max(3.8,p);}
+  function draw(){var n=+$('n13').value,a=+$('a13').value,F=$('f13').checked,g=$('g13').checked,crit=F?4.5:5.5;$('n13v').textContent=bn(n);$('a13v').textContent=['','কম','মাঝারি','বেশি'][a];
+    var G={W:540,H:280,L:40,R:525,T:24,B:242};G.X=function(v){return G.L+v/180*(G.R-G.L);};G.Y=function(v){return G.B-(v-3.5)/(7.5-3.5)*(G.B-G.T);};G.xt=[0,30,60,90,120,150,180];G.yt=[4,4.5,5,5.5,6,7];G.yf=function(v){return fx(v,1);};G.xl='মিনিট →';G.yl='দাঁতের পৃষ্ঠের pH';axes(x,G);
+    x.fillStyle='rgba(231,111,81,.15)';x.beginPath();x.moveTo(G.X(0),G.Y(crit));for(var t=0;t<=180;t+=1){var p=pH(t,n,a,g);x.lineTo(G.X(t),G.Y(Math.min(p,crit)));}x.lineTo(G.X(180),G.Y(crit));x.fill();
+    plot(x,G,function(t){return pH(t,n,a,g);},0,180,'#3f6fd1',3);x.strokeStyle='#e76f51';x.setLineDash([5,4]);x.beginPath();x.moveTo(G.L,G.Y(crit));x.lineTo(G.R,G.Y(crit));x.stroke();x.setLineDash([]);
+    x.fillStyle='#e76f51';x.font='12px '+FONT;x.fillText('সংকট pH '+fx(crit,1)+(F?' (ফ্লুরোঅ্যাপাটাইট)':' (হাইড্রক্সিঅ্যাপাটাইট)'),G.L+6,G.Y(crit)-6);
+    var below=0;for(var tt=0;tt<=180;tt+=0.5)if(pH(tt,n,a,g)<crit)below+=0.5;
+    $('o13').innerHTML='৩ ঘণ্টায় এনামেল ক্ষয়ের সময়: <span class="big2">'+bn(Math.round(below))+' মিনিট</span>'+
+      '<br>এসিডে ক্ষয়: Ca₁₀(PO₄)₆(OH)₂ + 8H⁺ → 10Ca²⁺ + 6HPO₄²⁻ + 2H₂O'+(F?'<br>✅ ফ্লুরাইড এনামেলকে ফ্লুরোঅ্যাপাটাইটে বদলায়: Ca₁₀(PO₄)₆(OH)₂ + 2F⁻ → Ca₁₀(PO₄)₆F₂ + 2OH⁻। এটা কম দ্রবণীয়, তাই সংকট pH নেমে ৪.৫ হয়।':'')+
+      '<br>💡 বারবার মিষ্টি খেলে pH ফিরে আসার সময় পায় না। চিনিমুক্ত চুইংগাম লালা বাড়ায়, আর লালার HCO₃⁻ বাফার এসিড প্রশমিত করে। তাই একবারে খেয়ে নিয়ে কুলি করা ভালো।';}
+  ['n13','a13'].forEach(function(id){$(id).oninput=draw;});['f13','g13'].forEach(function(id){$(id).onchange=draw;});draw();
+})();
+
+/* ---------- ল্যাব ১৪: এস্টার ও সুগন্ধি ---------- */
+(function(){
+  var A=[['ইথানয়িক (অ্যাসিটিক) এসিড','CH₃COOH','CH₃COO','ইথানোয়েট (অ্যাসিটেট)'],['বিউটানোয়িক এসিড','C₃H₇COOH','C₃H₇COO','বিউটানোয়েট'],['মিথানোয়িক (ফরমিক) এসিড','HCOOH','HCOO','মিথানোয়েট'],['স্যালিসাইলিক এসিড','HOC₆H₄COOH','HOC₆H₄COO','স্যালিসাইলেট']];
+  var L=[['মিথানল','CH₃OH','CH₃','মিথাইল'],['ইথানল','C₂H₅OH','C₂H₅','ইথাইল'],['পেন্টানল','C₅H₁₁OH','C₅H₁₁','পেন্টাইল'],['৩-মিথাইলবিউটানল (আইসোঅ্যামাইল)','(CH₃)₂CHCH₂CH₂OH','(CH₃)₂CHCH₂CH₂','আইসোঅ্যামাইল'],['অকটানল','C₈H₁₇OH','C₈H₁₇','অকটাইল'],['বেনজাইল অ্যালকোহল','C₆H₅CH₂OH','C₆H₅CH₂','বেনজাইল']];
+  var SM={'0,1':'🍐 মিষ্টি ফলের মতো (নেইল পলিশ রিমুভার ও আঠার দ্রাবক)','0,3':'🍌 কলা','0,4':'🍊 কমলা','0,5':'🌼 জুঁই ফুল','0,2':'🍐 নাশপাতি বা কলা','1,1':'🍍 আনারস','1,0':'🍎 আপেল','1,2':'🍑 এপ্রিকট','2,1':'🍓 রাম বা র‍্যাস্পবেরি','3,0':'🌿 উইন্টারগ্রিন (ব্যথানাশক মলমের গন্ধ)'};
+  setOpts('ac14',A.map(function(a,i){return [i,a[0]];}),0);setOpts('al14',L.map(function(a,i){return [i,a[0]];}),3);
+  function es(){var a=A[+$('ac14').value],l=L[+$('al14').value],k=$('ac14').value+','+$('al14').value;
+    $('o14').innerHTML='<span class="fm">'+a[1]+' + '+l[1]+' <span style="white-space:nowrap">⇌ (গাঢ় H₂SO₄, তাপ)</span> '+a[2]+l[2]+' + H₂O</span>'+
+      '<br>উৎপাদ: <span class="big2">'+l[3]+' '+a[3]+'</span><br>গন্ধ: <b>'+(SM[k]||'🍬 হালকা ফলের মতো মিষ্টি গন্ধ')+'</b>'+
+      '<br>💡 এস্টারিফিকেশন একটি উভমুখী বিক্রিয়া। গাঢ় H₂SO₄ প্রভাবকের কাজ করে আর উৎপন্ন পানি শুষে নেয়, ফলে লা-শাতেলিয়ার অনুযায়ী এস্টারের ফলন বাড়ে। এস্টারে H-বন্ধন নেই বলে এরা উদ্বায়ী, তাই সহজে নাকে গন্ধ পৌঁছায়।';}
+  $('ac14').onchange=es;$('al14').onchange=es;es();
+  var N=[['🍋 লেবু (লিমোনিন) — টপ নোট',0.35,'#facc15'],['🌹 গোলাপ (জেরানিয়ল) — মিডল নোট',2.2,'#f472b6'],['🪵 চন্দন ও ভ্যানিলিন — বেস নোট',14,'#a16207']],cv=$('c14'),x=cv.getContext('2d');
+  function pf(){var h=+$('h14').value;$('h14v').textContent=fx(h,1);x.fillStyle='#0b1424';x.fillRect(0,0,540,220);
+    var AMP=[1.2,1,0.35],amt=N.map(function(n,i){return AMP[i]*Math.exp(-h/n[1]);}),tot=amt.reduce(function(a,b){return a+b;},0);
+    N.forEach(function(n,i){var w=amt[i]*360;x.fillStyle=n[2];x.fillRect(150,30+i*60,w,36);x.fillStyle='#c9d6e3';x.font='12px '+FONT;x.fillText(n[0],8,22+i*60+30);x.fillText(bn(Math.round(amt[i]*100))+'%',156+w,52+i*60);});
+    var dom=amt.indexOf(Math.max.apply(null,amt));$('p14').innerHTML='এখন সবচেয়ে বেশি টের পাবে: <b>'+N[dom][0].split('—')[0]+'</b>'+
+      '<br>💡 যার স্ফুটনাঙ্ক কম, অর্থাৎ যে বেশি উদ্বায়ী, সে আগে উড়ে যায়। দেওয়ার সাথে সাথে লেবুর তাজা গন্ধ আসে, কয়েক ঘণ্টা পর ফুলের, আর সবশেষে কাঠ বা ভ্যানিলার গন্ধ থাকে। ফিক্সেটিভ (যেমন মাস্ক বা রেজিন) উদ্বায়ী উপাদানকে ধরে রেখে সুগন্ধ দীর্ঘস্থায়ী করে। ইথানল বাহক হিসেবে কাজ করে আর নিজে দ্রুত উড়ে যায়।';}
+  $('h14').oninput=pf;pf();
+})();
+
+/* ---------- ল্যাব ১৫: পরিষ্কারক মেশানো ---------- */
+(function(){
+  var C=[['🧴 ব্লিচ (NaOCl)','bleach',12.5],['🚽 টয়লেট ক্লিনার (HCl)','hcl',1],['🪟 গ্লাস ক্লিনার (NH₃)','nh3',11],['🕳️ ড্রেন ক্লিনার (NaOH)','naoh',14],['🍶 ভিনেগার (CH₃COOH)','vin',2.5],['🧁 বেকিং সোডা (NaHCO₃)','soda',8.3],['🍽️ ডিশওয়াশ তরল','dish',8],['🩹 হাইড্রোজেন পার-অক্সাইড ৩%','h2o2',6]];
+  var sel=[],cv=$('c15'),x=cv.getContext('2d'),gas=null,t=0;
+  $('b15').innerHTML=C.map(function(c,i){return '<button class="chip" data-i="'+i+'">'+c[0]+'<br><small>pH ≈ '+fx(c[2],1)+'</small></button>';}).join('');
+  function rule(a,b){var k=[a,b].sort().join('+');return {
+    'bleach+hcl':['☠️ মারাত্মক বিপজ্জনক!','NaOCl + 2HCl → NaCl + Cl₂↑ + H₂O','হলুদাভ সবুজ ক্লোরিন গ্যাস তৈরি হয়, যা ফুসফুস পুড়িয়ে দেয়। এটা মৃত্যুর কারণও হতে পারে।','#c5e86c'],
+    'bleach+vin':['☠️ বিপজ্জনক!','NaOCl + CH₃COOH → HOCl + CH₃COONa; HOCl + H⁺ + Cl⁻ → Cl₂ + H₂O','এসিড ব্লিচ থেকে ক্লোরিন গ্যাস ছাড়ায়।','#c5e86c'],
+    'bleach+nh3':['☠️ বিপজ্জনক!','NaOCl + NH₃ → NH₂Cl + NaOH','বিষাক্ত ক্লোরামিন গ্যাস তৈরি হয়, যা চোখ আর শ্বাসনালি জ্বালায়।','#e5e7eb'],
+    'bleach+h2o2':['⚠️ অকেজো ও ঝুঁকিপূর্ণ','NaOCl + H₂O₂ → NaCl + H₂O + O₂↑','তীব্রভাবে O₂ বের হয়ে ছিটকাতে পারে, আর দুটিরই জীবাণুনাশক ক্ষমতা নষ্ট হয়।','#dbeafe'],
+    'hcl+naoh':['⚠️ বিপজ্জনক তাপ!','HCl + NaOH → NaCl + H₂O, ΔH = −৫৭ kJ/mol','গাঢ় এসিড আর ক্ষার মেশালে প্রচুর তাপে দ্রবণ ফুটে ছিটকায়, আর মুখ-চোখ পুড়তে পারে।','#fca5a5'],
+    'naoh+vin':['➖ প্রশমন','CH₃COOH + NaOH → CH₃COONa + H₂O','দুটিই কাজ হারায়, সাথে কিছু তাপ বের হয়।',null],
+    'hcl+soda':['➖ ফেনা','NaHCO₃ + HCl → NaCl + H₂O + CO₂↑','ক্ষতিকর নয়, কিন্তু দুটিই অকেজো হয়ে যায়।','#f1f5f9'],
+    'soda+vin':['➖ নিরাপদ ফেনা','NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑','খুব ফেনা হয়, কিন্তু একে অপরকে প্রশমিত করে, তাই পরিষ্কারের ক্ষমতা প্রায় থাকে না। শুধু ড্রেন খোলার কৌশল হিসেবে কাজে লাগে।','#f1f5f9'],
+    'hcl+nh3':['⚠️ সাদা ধোঁয়া','NH₃ + HCl → NH₄Cl (সাদা ধোঁয়া)','বিপজ্জনক নয়, তবে ঝাঁঝালো আর শ্বাসনালি জ্বালায়।','#ffffff']}[k]||['✔️ উল্লেখযোগ্য বিক্রিয়া নেই','—','তবু পরিষ্কারক সবসময় আলাদা ব্যবহার করবে, আর একটির পর অন্যটি দেওয়ার আগে পানি দিয়ে ধুয়ে নেবে।',null];}
+  $('b15').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var i=+b.dataset.i;if(sel.indexOf(i)>-1)sel.splice(sel.indexOf(i),1);else{sel.push(i);if(sel.length>2)sel.shift();}
+    $('b15').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('sel',sel.indexOf(+c.dataset.i)>-1);c.classList.remove('ok','no');});
+    if(sel.length<2){$('o15').textContent='আরেকটি পরিষ্কারক বেছে নাও।';gas=null;return;}
+    var r=rule(C[sel[0]][1],C[sel[1]][1]);gas=r[3];t=0;$('b15').querySelectorAll('.chip.sel').forEach(function(c){c.classList.add(r[0].indexOf('☠️')>-1||r[0].indexOf('⚠️')>-1?'no':'ok');});
+    $('o15').innerHTML='<span class="big2">'+r[0]+'</span><br><span class="fm">'+r[1]+'</span><br>'+r[2]+(r[0].indexOf('☠️')>-1?'<br>🚑 ভুলে মিশে গেলে: সাথে সাথে ঘর ছেড়ে খোলা বাতাসে যাও, জানালা খুলে দাও, আর শ্বাসকষ্ট হলে দ্রুত চিকিৎসা নাও।':'');};
+  function draw(){if(!cv.isConnected)return;t++;x.fillStyle='#0b1424';x.fillRect(0,0,540,220);x.fillStyle='rgba(200,225,255,.35)';x.fillRect(200,120,140,80);
+    x.strokeStyle='#c9d6e3';x.lineWidth=3;x.beginPath();x.moveTo(200,70);x.lineTo(200,200);x.lineTo(340,200);x.lineTo(340,70);x.stroke();
+    if(gas){for(var i=0;i<18;i++){var y=110-((t*0.8+i*14)%110),a=Math.max(0,y/110);x.fillStyle=gas;x.globalAlpha=0.35*a+0.1;x.beginPath();x.arc(220+(i*37)%100+Math.sin(t/20+i)*10,y,14+(110-y)/6,0,7);x.fill();}x.globalAlpha=1;}
+    x.fillStyle='#c9d6e3';x.font='13px '+FONT;x.fillText(sel.length===2?C[sel[0]][0]+'  +  '+C[sel[1]][0]:'বালতি',150,214);requestAnimationFrame(draw);}
+  draw();
+})();
+
+/* ---------- ল্যাব ১৬: ব্লিচিং পাউডারের মাত্রা ---------- */
+(function(){
+  function calc(){var V=num('v16',1000),d=num('d16',2),f=+$('s16').value,mg=V*d,g=mg/1000/f;
+    $('o16').innerHTML='প্রয়োজনীয় সক্রিয় ক্লোরিন = '+bn(V)+' L × '+fx(d,1)+' mg/L = '+bn(Math.round(mg))+' mg = '+fx(mg/1000,2)+' g'+
+      '<br>উৎস লাগবে = '+fx(mg/1000,2)+' g ÷ '+fx(f,2)+' = <span class="big2">'+(f<0.1?fx(g,1)+' g ≈ '+fx(g,0)+' mL তরল ব্লিচ':fx(g,2)+' g ব্লিচিং পাউডার')+'</span>'+
+      '<br>⏱️ মিশিয়ে কমপক্ষে ৩০ মিনিট রেখে দিতে হবে, তারপর পান বা ব্যবহার করা যাবে।'+
+      '<br>💡 CaOCl₂ + H₂O → Ca(OH)₂ + Cl₂; Cl₂ + H₂O ⇌ HCl + <b>HOCl</b>। হাইপোক্লোরাস এসিড (HOCl) জীবাণুর কোষে ঢুকে এনজাইম জারিত করে মেরে ফেলে। খোলা রাখলে ব্লিচিং পাউডার বাতাসের CO₂ আর আর্দ্রতায় ধীরে ধীরে ক্লোরিন হারায়, তাই পুরনো পাউডার বেশি লাগে। মুখবন্ধ পাত্রে, ঠান্ডা আর অন্ধকার জায়গায় রাখতে হয়। পানের পানিতে অবশিষ্ট ক্লোরিন ০.২–০.৫ mg/L থাকা ভালো।';}
+  ['v16','d16','s16'].forEach(function(id){$(id).oninput=calc;$(id).onchange=calc;});calc();
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['খাদ্য পচনের প্রধান কারণ কোনটি?','অণুজীবের বৃদ্ধি',['আলো','লবণ','চিনি'],'ব্যাকটেরিয়া, ইস্ট ও ছত্রাক খাদ্য ভেঙে ফেলে।'],
+ ['অণুজীবের দ্রুত বৃদ্ধির "বিপজ্জনক তাপমাত্রা অঞ্চল" কোনটি?','৫–৬০°C',['০–৪°C','৬৫–১০০°C','−১৮–০°C'],'এজন্য রান্না করা খাবার হয় গরম রাখতে হয়, নয়তো দ্রুত ঠান্ডা করতে হয়।'],
+ ['লবণ দিয়ে মাছ সংরক্ষণের মূল নীতি কী?','অভিস্রবণে জীবাণুর কোষ থেকে পানি টেনে নেওয়া',['তাপ দেওয়া','pH বাড়ানো','O₂ যোগ করা'],'পানি সক্রিয়তা (aw) কমে যায়।'],
+ ['বেশিরভাগ ব্যাকটেরিয়া কোন পানি সক্রিয়তার নিচে বাড়তে পারে না?','০.৯১',['০.৯৯','১.০','০.৯৮'],'ছত্রাক আরও কম aw (≈ ০.৮)-তেও টিকতে পারে।'],
+ ['সোডিয়াম বেনজয়েট কোন ধরনের খাদ্যে সবচেয়ে কার্যকর?','অম্লীয় (pH < ৪.৫)',['ক্ষারীয়','নিরপেক্ষ','যেকোনো pH-এ সমান'],'অবিয়োজিত বেনজয়িক এসিডই কোষে ঢুকতে পারে।'],
+ ['১০ kg সসে ১০০০ ppm সোডিয়াম বেনজয়েট দিতে কত গ্রাম লাগবে?','১০ g',['১ g','১০০ g','০.১ g'],'১০ kg × ১০০০ mg/kg = ১০,০০০ mg = ১০ g।'],
+ ['ভিনেগারে অ্যাসিটিক এসিডের পরিমাণ সাধারণত কত?','৪–৮%',['২০–৩০%','০.১%','৫০%'],'ঘন বা "গ্লেসিয়াল" অ্যাসিটিক এসিড প্রায় ১০০%।'],
+ ['ইথানল থেকে অ্যাসিটিক এসিড তৈরি করে কোন অণুজীব?','অ্যাসিটোব্যাক্টর',['ইস্ট (স্যাকারোমাইসিস)','ল্যাক্টোব্যাসিলাস','পেনিসিলিয়াম'],'বায়বীয় জারণ: C₂H₅OH + O₂ → CH₃COOH + H₂O।'],
+ ['ভিনেগার তৈরির দ্বিতীয় ধাপে কোনটি অবশ্যই দরকার?','বাতাস (অক্সিজেন)',['আলো','CO₂','লবণ'],'অ্যাসিটোব্যাক্টর বায়বীয় ব্যাকটেরিয়া।'],
+ ['ভিনেগার ও NaOH-এর টাইট্রেশনে কোন নির্দেশক উপযুক্ত?','ফেনলফথ্যালিন',['মিথাইল অরেঞ্জ','স্টার্চ','লিটমাস কাগজ'],'দুর্বল এসিড ও তীব্র ক্ষার, তাই প্রান্তবিন্দু ক্ষারীয়।'],
+ ['ফরমালিন হলো কোন যৌগের জলীয় দ্রবণ?','ফরমালডিহাইড (HCHO)',['মিথানল','ফরমিক এসিড','ইথানল'],'৩৭–৪০% HCHO, সাথে কিছু মিথানল।'],
+ ['ক্যালসিয়াম কার্বাইড পানির সাথে বিক্রিয়ায় কোন গ্যাস দেয়?','অ্যাসিটিলিন (C₂H₂)',['ইথিলিন (C₂H₄)','মিথেন','CO₂'],'CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂।'],
+ ['ফল পাকানোর নিরাপদ প্রাকৃতিক হরমোন কোনটি?','ইথিলিন',['অ্যাসিটিলিন','ফরমালিন','ইউরিয়া'],'অনুমোদিত মাত্রায় ইথোফন থেকেও ইথিলিন পাওয়া যায়।'],
+ ['মেটানিল ইয়েলো শনাক্ত করতে কী যোগ করা হয়?','গাঢ় HCl',['NaOH','আয়োডিন','পানি'],'ম্যাজেন্টা রং দেখা যায়।'],
+ ['জেলি জমাট বাঁধার জন্য আদর্শ pH কত?','৩.০–৩.৫',['৫–৬','৭','২-এর কম'],'এসিড পেকটিনের চার্জ কমিয়ে শিকলগুলোকে জুড়তে দেয়।'],
+ ['HTST পাস্তুরিকরণের শর্ত কী?','৭২°C-এ ১৫ সেকেন্ড',['৬৩°C-এ ৩০ মিনিট','১৩৮°C-এ ৩ সেকেন্ড','১০০°C-এ ১০ মিনিট'],'High Temperature Short Time।'],
+ ['UHT দুধ না খুলে ঘরের তাপমাত্রায় মাসের পর মাস টেকে কেন?','প্রায় জীবাণুমুক্ত করে জীবাণুমুক্ত মোড়কে ভরা হয়',['এতে সংরক্ষক দেওয়া থাকে','এতে লবণ বেশি','এর pH খুব কম'],'১৩৫–১৪০°C-এ কয়েক সেকেন্ড গরম করা হয়।'],
+ ['সাবান রাসায়নিকভাবে কী?','উচ্চতর ফ্যাটি এসিডের সোডিয়াম বা পটাসিয়াম লবণ',['অ্যালকাইল সালফেট','এস্টার','অ্যালকোহল'],'যেমন সোডিয়াম স্টিয়ারেট C₁₇H₃₅COONa।'],
+ ['সাবানীকরণের উপজাত কোনটি?','গ্লিসারিন',['ইথানল','মিথানল','অ্যাসিটোন'],'ট্রাইগ্লিসারাইড + 3NaOH → 3RCOONa + গ্লিসারল।'],
+ ['খর পানিতে সাবান ভালো কাজ করে না কেন?','Ca²⁺/Mg²⁺ সাবানের সাথে অদ্রবণীয় গাদ তৈরি করে',['পানি খুব ক্ষারীয়','সাবান উড়ে যায়','পানিতে Na⁺ বেশি'],'ডিটারজেন্টের Ca লবণ দ্রবণীয়।'],
+ ['মিসেলে সাবানের কোন অংশ তেলের দিকে থাকে?','হাইড্রোকার্বন লেজ',['–COO⁻ মাথা','Na⁺ আয়ন','পানির অণু'],'"সদৃশ সদৃশকে দ্রবীভূত করে"।'],
+ ['টুথপেস্টে ফ্লুরাইড এনামেলকে কোন যৌগে বদলে দেয়?','ফ্লুরোঅ্যাপাটাইট',['হাইড্রক্সিঅ্যাপাটাইট','ক্যালসিয়াম কার্বনেট','ক্যালসিয়াম ফ্লুরাইড গ্যাস'],'এটা এসিডে কম দ্রবণীয়, সংকট pH ৪.৫।'],
+ ['আইসোঅ্যামাইল অ্যাসিটেটের গন্ধ কেমন?','কলার মতো',['আনারসের মতো','কমলার মতো','উইন্টারগ্রিনের মতো'],'অ্যাসিটিক এসিড ও আইসোঅ্যামাইল অ্যালকোহলের এস্টার।'],
+ ['সুগন্ধির "টপ নোট" আগে উড়ে যায় কেন?','এর উপাদান সবচেয়ে উদ্বায়ী (স্ফুটনাঙ্ক কম)',['এর ভর বেশি','এটা পানিতে দ্রবণীয়','এটা আয়নিক'],'বেস নোট ধীরে উড়ে যায়।'],
+ ['ব্লিচ আর টয়লেট ক্লিনার (HCl) মেশালে কোন বিষাক্ত গ্যাস তৈরি হয়?','ক্লোরিন (Cl₂)',['অক্সিজেন','CO₂','হাইড্রোজেন'],'NaOCl + 2HCl → NaCl + Cl₂ + H₂O।'],
+ ['ব্লিচিং পাউডারের জীবাণুনাশক উপাদান কোনটি?','হাইপোক্লোরাস এসিড (HOCl)',['HCl','Ca(OH)₂','CaCl₂'],'পানিতে Cl₂ থেকে HOCl তৈরি হয়।'],
+ ['১০০০ L পানিতে ২ mg/L ক্লোরিন দিতে ৩৩% ব্লিচিং পাউডার কত লাগবে?','প্রায় ৬ g',['২ g','৬০ g','০.৬ g'],'২০০০ mg = ২ g ক্লোরিন; ২ ÷ ০.৩৩ ≈ ৬ g।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. খাদ্য সংরক্ষণের মূলনীতি কী? ভৌত ও রাসায়নিক পদ্ধতির উদাহরণ দাও।','খাদ্য পচনের প্রধান কারণ অণুজীবের বৃদ্ধি, খাদ্যের নিজস্ব এনজাইম আর জারণ। এগুলোর জন্য পানি, অনুকূল তাপমাত্রা, pH আর অক্সিজেন লাগে। সংরক্ষণের মূলনীতি হলো এসব শর্তের এক বা একাধিক সরিয়ে দিয়ে অণুজীবকে ধ্বংস বা নিষ্ক্রিয় করা। ভৌত পদ্ধতি: ঠান্ডা ও হিমায়িত করা, শুকানো, পাস্তুরিকরণ ও ক্যানিং, বায়ুশূন্য প্যাকেট, বিকিরণ। রাসায়নিক পদ্ধতি: লবণ, চিনি, ভিনেগার, আর অনুমোদিত সংরক্ষক যেমন সোডিয়াম বেনজয়েট, পটাসিয়াম সরবেট ও মেটাবাইসালফাইট।'],
+ ['২. লবণ ও চিনি কীভাবে খাদ্য সংরক্ষণ করে?','খাদ্যে বেশি পরিমাণ লবণ বা চিনি দিলে অণুজীবের চারপাশের দ্রবণ ঘন (হাইপারটনিক) হয়ে যায়। অভিস্রবণ প্রক্রিয়ায় অণুজীবের কোষ থেকে পানি বেরিয়ে আসে, আর কোষ সংকুচিত হয়ে মারা যায় বা নিষ্ক্রিয় হয় (প্লাজমোলাইসিস)। সাথে খাদ্যে মুক্ত পানির পরিমাণ, অর্থাৎ পানি সক্রিয়তা (aw), কমে যায়। aw ০.৯১-এর নিচে নামলে বেশিরভাগ ব্যাকটেরিয়া বাড়তে পারে না। ১৫% লবণে aw প্রায় ০.৯০, আর ৬৫% চিনিতে প্রায় ০.৮৫।'],
+ ['৩. ভিনেগার তৈরির পদ্ধতি সমীকরণসহ লেখো।','ভিনেগার দুই ধাপে তৈরি হয়। (১) অবায়বীয় গাঁজন: চিনি বা ফলের রসে ইস্ট দিলে তার জাইমেজ এনজাইম গ্লুকোজকে ইথানলে পরিণত করে: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂। (২) বায়বীয় জারণ: এরপর অ্যাসিটোব্যাক্টর ব্যাকটেরিয়া বাতাসের অক্সিজেন দিয়ে ইথানলকে অ্যাসিটিক এসিডে জারিত করে: C₂H₅OH + O₂ → CH₃COOH + H₂O। এ ধাপে বাতাস চলাচল দরকার, আর তাপমাত্রা ২৫–৩০°C রাখতে হয়। শেষে ছেঁকে, দরকার হলে লঘু করে বোতলজাত করা হয়। ভিনেগারে ৪–৮% অ্যাসিটিক এসিড থাকে।'],
+ ['৪. ভিনেগার কীভাবে খাদ্য সংরক্ষণ করে?','ভিনেগার খাদ্যের pH ৪.৫-এর নিচে নামিয়ে দেয়। এই অম্লীয় পরিবেশে বেশিরভাগ রোগজীবাণু ও পচনকারী ব্যাকটেরিয়া বাড়তে পারে না। তাছাড়া অবিয়োজিত CH₃COOH অণু চর্বিতে দ্রবণীয়, তাই অণুজীবের কোষঝিল্লি ভেদ করে ভেতরে ঢোকে। ভেতরে গিয়ে বিয়োজিত হয়ে কোষের pH নামিয়ে দেয় আর এনজাইম নিষ্ক্রিয় করে। এজন্য আচার, চাটনি, সস ও কেচাপে ভিনেগার দেওয়া হয়।'],
+ ['৫. ১০ mL ভিনেগার লঘু করে ১০০ mL করা হলো। এর ১০ mL টাইট্রেশনে ০.১ M NaOH লাগল ৮.৩ mL। ভিনেগারে অ্যাসিটিক এসিডের শতকরা পরিমাণ কত?','NaOH-এর মোল = ০.১ × ৮.৩/১০০০ = ৮.৩×১০⁻⁴ mol। CH₃COOH + NaOH → CH₃COONa + H₂O, অনুপাত ১:১, তাই অ্যাসিটিক এসিডও ৮.৩×১০⁻⁴ mol। এর ভর = ৮.৩×১০⁻⁴ × ৬০ = ০.০৪৯৮ g। লঘু দ্রবণের ১০ mL-এ আছে আসল ভিনেগারের ১ mL। তাই অ্যাসিটিক এসিড = ০.০৪৯৮ g প্রতি mL = ৪.৯৮% (w/v), যা ভিনেগারের মান পূরণ করে।'],
+ ['৬. ফরমালিন ও কার্বাইড খাদ্যে কেন ক্ষতিকর? কীভাবে শনাক্ত করা যায়?','ফরমালিন (৩৭–৪০% HCHO) প্রোটিনের সাথে বিক্রিয়া করে মাছকে শক্ত আর টাটকা দেখায়। এটা ক্যান্সার সৃষ্টিকারী, আর যকৃত, কিডনি ও শ্বাসতন্ত্রের ক্ষতি করে। মাছ ধোয়া পানিতে ফরমালিন টেস্ট কিটের দ্রবণ গোলাপি-বেগুনি হলে ফরমালিন আছে বোঝা যায়। ক্যালসিয়াম কার্বাইড পানির সাথে অ্যাসিটিলিন তৈরি করে ফল কৃত্রিমভাবে পাকায়: CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂। এর অপদ্রব্য আর্সেনিক ও ফসফিন স্নায়ু আর যকৃতের ক্ষতি করে। এমন ফলের খোসা অসমান হলুদ, ভেতরটা কাঁচা আর স্বাদহীন থাকে, আর ধোয়া পানিতে ক্ষারীয় অবশেষ পাওয়া যায়।'],
+ ['৭. জ্যাম বা জেলি জমাট বাঁধার শর্তগুলো ব্যাখ্যা করো।','জেলি তৈরিতে তিনটি উপাদান সঠিক অনুপাতে লাগে। (১) পেকটিন ০.৫–১%: এটা পলিস্যাকারাইড শিকল, যা জাল তৈরি করে। (২) চিনি ৬০–৬৮%: এটা পেকটিনের চারপাশ থেকে পানি টেনে নেয়, ফলে শিকলগুলো কাছাকাছি আসে, আর একই সাথে সংরক্ষকের কাজও করে। (৩) এসিড বা pH ৩.০–৩.৫: এটা পেকটিনের –COO⁻ মূলককে –COOH-এ পরিণত করে চার্জের বিকর্ষণ কমায়, ফলে শিকলগুলো জুড়তে পারে। pH বেশি হলে জেল হয় না, আর খুব কম হলে জেল পানি ছেড়ে দেয়। চিনি ৭০%-এর বেশি হলে কেলাস জমে।'],
+ ['৮. HTST পাস্তুরিকরণ LTLT-এর চেয়ে ভালো কেন?','জীবাণু মরার হার তাপমাত্রায় খুব দ্রুত বাড়ে (প্রায় প্রতি ৭°C-এ দশগুণ), কিন্তু ভিটামিন নষ্ট হওয়া আর স্বাদ বদলের হার ধীরে বাড়ে (প্রায় প্রতি ২৫–৩০°C-এ দশগুণ)। তাই ৭২°C-এ মাত্র ১৫ সেকেন্ডে (HTST) যতটা জীবাণু ধ্বংস হয়, তা ৬৩°C-এ ৩০ মিনিটের (LTLT) সমান বা বেশি। অথচ এতে ভিটামিন ও স্বাদ কম নষ্ট হয়, আর অল্প সময়ে অনেক দুধ প্রক্রিয়াজাত করা যায়।'],
+ ['৯. সাবান কীভাবে ময়লা পরিষ্কার করে?','সাবানের অণুর (যেমন C₁₇H₃₅COO⁻Na⁺) দুটি অংশ: পানি-আকর্ষী আয়নিক মাথা (–COO⁻) আর পানি-বিকর্ষী কিন্তু তেল-আকর্ষী লম্বা হাইড্রোকার্বন লেজ। সাবান পানিতে দিলে লেজগুলো তেল বা চর্বিযুক্ত ময়লায় ঢুকে যায়, আর মাথাগুলো পানির দিকে থাকে। এভাবে ময়লাকে ঘিরে গোলাকার মিসেল তৈরি হয়। মিসেলের বাইরের পৃষ্ঠ ঋণাত্মক চার্জযুক্ত, তাই এরা পরস্পরকে বিকর্ষণ করে পানিতে ছড়িয়ে থাকে। কচলালে ও পানি দিয়ে ধুলে মিসেলসহ ময়লা চলে যায়।'],
+ ['১০. সাবান ও ডিটারজেন্টের পার্থক্য লেখো।','(১) সাবান উচ্চতর ফ্যাটি এসিডের Na বা K লবণ, আর ডিটারজেন্ট দীর্ঘ শিকল অ্যালকাইলবেনজিন সালফোনেট বা অ্যালকাইল সালফেটের লবণ। (২) সাবান খর পানির Ca²⁺ ও Mg²⁺-এর সাথে অদ্রবণীয় গাদ তৈরি করে, কিন্তু ডিটারজেন্টের Ca বা Mg লবণ দ্রবণীয়, তাই খর পানিতেও কাজ করে। (৩) সাবান প্রাকৃতিক তেল থেকে তৈরি আর সহজে জৈব বিয়োজিত হয়। ডিটারজেন্ট পেট্রোলিয়াম থেকে তৈরি, আর শাখাযুক্ত ধরনগুলো সহজে বিয়োজিত হয় না। (৪) সাবানের দ্রবণ ক্ষারীয়, আর ডিটারজেন্ট নিরপেক্ষ বা মৃদু ক্ষারীয়।'],
+ ['১১. টুথপেস্টে ফ্লুরাইড ব্যবহার করা হয় কেন?','দাঁতের এনামেল প্রধানত হাইড্রক্সিঅ্যাপাটাইট [Ca₁₀(PO₄)₆(OH)₂] দিয়ে তৈরি। মিষ্টি খাওয়ার পর মুখের ব্যাকটেরিয়া চিনিকে এসিডে পরিণত করে, আর pH ৫.৫-এর নিচে নামলে এনামেল দ্রবীভূত হয়ে ক্ষয় হয়। টুথপেস্টের F⁻ আয়ন হাইড্রক্সিঅ্যাপাটাইটের OH⁻-এর জায়গা নিয়ে ফ্লুরোঅ্যাপাটাইট তৈরি করে: Ca₁₀(PO₄)₆(OH)₂ + 2F⁻ → Ca₁₀(PO₄)₆F₂ + 2OH⁻। ফ্লুরোঅ্যাপাটাইট এসিডে কম দ্রবণীয় (সংকট pH প্রায় ৪.৫), আর ক্ষয়ে যাওয়া এনামেলের পুনর্গঠনেও সাহায্য করে।'],
+ ['১২. ব্লিচ ও এসিডযুক্ত টয়লেট ক্লিনার একসাথে ব্যবহার করা বিপজ্জনক কেন?','তরল ব্লিচে সোডিয়াম হাইপোক্লোরাইট (NaOCl) থাকে, আর টয়লেট ক্লিনারে হাইড্রোক্লোরিক এসিড (HCl)। দুটি মিশলে বিক্রিয়ায় ক্লোরিন গ্যাস তৈরি হয়: NaOCl + 2HCl → NaCl + Cl₂ + H₂O। ক্লোরিন হলুদাভ সবুজ, ঝাঁঝালো আর অত্যন্ত বিষাক্ত গ্যাস। এটা চোখ, নাক আর ফুসফুস পুড়িয়ে দেয়, আর বদ্ধ বাথরুমে মৃত্যুর কারণও হতে পারে। একইভাবে ব্লিচ আর অ্যামোনিয়া মেশালে বিষাক্ত ক্লোরামিন তৈরি হয়। তাই পরিষ্কারক কখনো মেশানো উচিত নয়, আর একটির পর অন্যটি দেওয়ার আগে ভালো করে পানি দিয়ে ধুয়ে নিতে হয়।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>

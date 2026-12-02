@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JV4iBnd8D+ZpedTxecfekHrpEHwERxrD085bJlx5jkQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তথ্য ও যোগাযোগ প্রযুক্তি সংশ্লিষ্ট যন্ত্রপাতি - ShikboLab</title>
+<meta name="description" content="💻 ষষ্ঠ শ্রেণি আইসিটি অধ্যায় ২ — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.sel{border-color:var(--teal);background:#eaf7f5}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}
+.chip.no{border-color:#e76f51;background:#fdeceb}
+.chip:disabled{opacity:.6;cursor:default}
+.pyr{max-width:520px;margin:10px auto}
+.pyr button{display:block;margin:4px auto;border:none;border-radius:8px;color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:12px 6px;cursor:pointer}
+.pyr .l4{width:34%;background:#7b5ea7}.pyr .l3{width:56%;background:#e9a23b}.pyr .l2{width:78%;background:#e76f51}.pyr .l1{width:100%;background:#2a9d8f}
+.pyr button.on{outline:4px solid var(--navy)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid #b9c7d3;padding:6px 8px;text-align:center}
+.tbl th{background:var(--navy);color:#fff}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sc button{flex:1 1 130px}
+.sc button.on{background:var(--navy)}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.exp{display:none;background:#eef6ff;border-left:4px solid #3b82c4;border-radius:8px;padding:8px 12px;margin-top:6px}
+.score{font-weight:800;font-size:20px;color:var(--navy);margin-top:10px}
+.opt.ok{background:#dff5ee;border-color:#2a9d8f}.opt.no{background:#fdeceb;border-color:#e76f51}
+
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.txt{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:150px;max-width:100%}
+.txt{width:100%;margin:6px 0}
+.flow{max-width:520px;margin:10px auto;text-align:center}
+.flow .row{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0}
+.flow .fb{display:inline-block;background:#fff;border:3px solid #cfd9e1;border-radius:12px;padding:10px 12px;font-weight:700;transition:.2s;margin:0;min-height:0}
+.flow .fb.on{background:#fff4dc;border-color:#e9a23b;transform:scale(1.07)}
+.log{background:#f4f8fb;border-radius:10px;padding:8px 12px;min-height:40px}.log div{padding:4px 0;border-bottom:1px dashed #cfd9e1}
+.fb2{font-weight:700;margin-top:8px;min-height:24px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.good{background:#dff5ee!important;border-color:#2a9d8f!important;color:#1d5f55!important}.bad{background:#fdeceb!important;border-color:#e76f51!important}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+.stack{max-width:520px;margin:10px auto}.stack button{display:block;width:100%;border:none;border-radius:10px;color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:12px;margin:5px 0;cursor:pointer}
+.why{margin-top:6px;font-weight:600}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">💻 আইসিটি &rsaquo; ষষ্ঠ শ্রেণি &rsaquo; অধ্যায় ২</div>
+  <h1 class="title">🖥️ তথ্য ও যোগাযোগ প্রযুক্তি সংশ্লিষ্ট যন্ত্রপাতি</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">⚙️ ল্যাব ১</a><a href="#lab2">🧍 ল্যাব ২</a><a href="#lab3">🔌 ল্যাব ৩</a><a href="#lab4">💾 ল্যাব ৪</a><a href="#lab5">🧱 ল্যাব ৫</a><a href="#lab6">📦 ল্যাব ৬</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> কম্পিউটার কত রকম, কম্পিউটার কীভাবে কাজ করে, ইনপুট-আউটপুট ডিভাইস, মেমোরি ও স্টোরেজ, প্রসেসর, হার্ডওয়্যার ও সফটওয়্যার এবং আরও কিছু যন্ত্র (মডেম, স্যাটেলাইট, অপটিক্যাল ফাইবার)।</div>
+
+    <h3>পাঠ ১: কম্পিউটারের ধরন ও কাজের পদ্ধতি ⭐⭐⭐</h3>
+    <ul>
+      <li>কম্পিউটার অনেক ধরনের: সুপার কম্পিউটার, মিনি কম্পিউটার, ডেস্কটপ, ল্যাপটপ, ট্যাবলেট পিসি, স্মার্টফোন।</li>
+      <li>সাধারণ যন্ত্র একটা নির্দিষ্ট কাজ করে (স্ক্রু ড্রাইভার শুধু স্ক্রু খোলে)। কিন্তু কম্পিউটার দিয়ে <b>অসংখ্য রকম কাজ</b> করা যায়, তাই এটা বিপ্লব ঘটিয়েছে।</li>
+      <li>কম্পিউটারের <b>পাঁচটি মূল অংশ:</b> ইনপুট ইউনিট, আউটপুট ইউনিট, মেমোরি, প্রসেসর ও কন্ট্রোল ইউনিট।</li>
+      <li><b>কাজের ধারা:</b> ইনপুট ইউনিট দিয়ে উপাত্ত দিলে সেটা মেমোরিতে জমা হয় → প্রসেসর মেমোরি থেকে উপাত্ত নিয়ে প্রক্রিয়াকরণ করে ফলাফল মেমোরিতে রাখে → আউটপুট ইউনিট তথ্য ফিরিয়ে দেয় → কন্ট্রোল ইউনিট পুরো প্রক্রিয়া নিয়ন্ত্রণ করে।</li>
+      <li>কী-বোর্ড ও মাউস ইনপুট মাধ্যম। মনিটর ও প্রিন্টার আউটপুট মাধ্যম। মেমোরি ও প্রসেসর ভেতরে থাকে, বাইরে থেকে দেখা যায় না।</li>
+      <li><b>হার্ডওয়্যার:</b> কম্পিউটারের যন্ত্রপাতি (যা ছোঁয়া যায়)। <b>সফটওয়্যার:</b> প্রসেসরকে দিয়ে নির্দিষ্ট কাজ করানোর নির্দেশমালা (প্রোগ্রাম)। সফটওয়্যার ছাড়া হার্ডওয়্যার কিছুই করতে পারে না।</li>
+    </ul>
+
+    <h3>পাঠ ২: কম্পিউটার কম্পিউটার খেলা ⭐</h3>
+    <ul>
+      <li>শিক্ষার্থীরা নিজেরাই ইনপুট, আউটপুট, মেমোরি ও প্রসেসর সেজে একটা ১০ ধাপের হিসাব করে কম্পিউটারের কাজ অনুকরণ করে।</li>
+      <li>ধাপগুলো ল্যাব ২-এ নিজে চালিয়ে দেখো। ধাপের ফলাফল হাতে-কলমে বুঝবে।</li>
+      <li>এই নির্দেশগুলো বাংলায় লেখা হয়েছে। আসল কম্পিউটারের ভাষায় লেখাকে বলে <b>প্রোগ্রামিং</b>।</li>
+    </ul>
+
+    <h3>পাঠ ৩: ইনপুট ডিভাইস ⭐⭐⭐</h3>
+    <ul>
+      <li>যে যন্ত্র দিয়ে কম্পিউটারে উপাত্ত ঢোকানো হয়, সেটা ইনপুট ডিভাইস।</li>
+      <li>উদাহরণ: <b>কী-বোর্ড</b> (লেখা), <b>মাউস</b> (ছবি আঁকা ও পয়েন্টার), <b>ডিজিটাল ক্যামেরা, ভিডিও ক্যামেরা, ওয়েবক্যাম</b> (ছবি/ভিডিও), <b>স্ক্যানার</b> (ছাপা ছবি), <b>জয়স্টিক</b> (গেম), <b>ওএমআর</b> (পরীক্ষার বৃত্ত ভরাট খাতা), <b>মাইক্রোফোন</b> (শব্দ), <b>বারকোড রিডার</b>।</li>
+    </ul>
+
+    <h3>পাঠ ৪: মেমোরি ও স্টোরেজ ডিভাইস ⭐⭐⭐</h3>
+    <ul>
+      <li><b>RAM (র‍্যাম, Random Access Memory):</b> কাজ চলার সময় উপাত্ত সাময়িকভাবে থাকে। কম্পিউটার বন্ধ করলে বা নতুন তথ্য এলে মুছে যায়।</li>
+      <li><b>স্টোরেজ ডিভাইস:</b> স্থায়ীভাবে তথ্য রাখে। কম্পিউটার বন্ধ করলেও মোছে না। যেমন <b>হার্ডডিস্ক ড্রাইভ</b>, <b>পেনড্রাইভ (USB Flash Drive)</b>, <b>এসএসডি (Solid State Drive)</b>।</li>
+      <li>হার্ডডিস্কের ডিস্ক প্রতি মিনিটে ৫৪০০ থেকে ৭২০০ বার ঘোরে। এক গিগাবাইট র‍্যামে প্রায় দশ লক্ষ শব্দের সমান তথ্য রাখা যায়।</li>
+      <li>পেনড্রাইভ কলমের মতো ছোট, পকেটে নেওয়া যায়, এক কম্পিউটার থেকে অন্যটায় তথ্য নেওয়ার সহজ উপায়।</li>
+      <li>এসএসডি হার্ডডিস্কের বিকল্প। এতে ফ্ল্যাশ মেমোরি থাকে। ধারণক্ষমতা ১২৮, ২৫৬, ৫১২ গিগাবাইট, ১ বা ২ টেরাবাইট, কিছু মডেলে ৪ থেকে ৮ টেরাবাইটও হয়।</li>
+    </ul>
+
+    <h3>পাঠ ৫: প্রসেসর ও মাদারবোর্ড ⭐⭐⭐</h3>
+    <ul>
+      <li><b>মাদারবোর্ড:</b> কম্পিউটারের প্রধান বোর্ড, যাতে অসংখ্য ইলেকট্রনিক্স খুঁটিনাটি লাগানো থাকে। মা যেমন সবাইকে বুকে আগলে রাখে, এটাও সবকিছু ধরে রাখে। অন্য নাম মেইন সার্কিট বোর্ড, সিস্টেম বোর্ড বা লজিক বোর্ড।</li>
+      <li><b>প্রসেসর:</b> মাদারবোর্ডের সবচেয়ে বড় ও গুরুত্বপূর্ণ ডিভাইস, যার ওপর ফ্যান লাগানো থাকে। মেমোরি থেকে তথ্য নিয়ে প্রক্রিয়া করে। তাই এটাকে কম্পিউটারের <b>মস্তিষ্ক</b> বলা হয়।</li>
+      <li>প্রসেসর প্রতি মুহূর্তে লক্ষ কোটি হিসাব করে, তাই এতে বিদ্যুৎ প্রবাহিত হয়ে অনেক গরম হয়। ফ্যান দিয়ে ঠান্ডা না করলে পুড়ে যেতে পারে।</li>
+      <li>প্রসেসর বানানো কোম্পানি: ইন্টেল (Intel), এএমডি (AMD), এনভিডিয়া (NVIDIA), এআরএম (ARM) ইত্যাদি।</li>
+    </ul>
+
+    <h3>পাঠ ৬: আউটপুট ডিভাইস ⭐⭐⭐</h3>
+    <ul>
+      <li>কম্পিউটার যে ফলাফল দেখায়/শোনায়/ছাপায়, সেই যন্ত্রগুলো আউটপুট ডিভাইস।</li>
+      <li><b>মনিটর:</b> কম্পিউটারের ভেতরের কাজ দেখায়। মনিটরের লেখা স্থায়ী নয়, নতুন কিছু এলে আগেরটা চলে যায়।</li>
+      <li><b>প্রিন্টার:</b> কাগজে স্থায়ী ছাপা (রঙিনও হতে পারে)। <b>প্লটার:</b> বড় বিজ্ঞাপন, ব্যানার, পোস্টার, বাড়ির নকশা ছাপার জন্য।</li>
+      <li><b>স্পিকার:</b> শব্দ আউটপুট। <b>মাল্টিমিডিয়া প্রজেক্টর:</b> মনিটরের দৃশ্য বড় পর্দায় দেখায়, সভা-সেমিনারে কাজে লাগে।</li>
+      <li><b>টাচস্ক্রিন:</b> একই সাথে ইনপুট ও আউটপুট ডিভাইস। স্ক্রিন দেখায় (আউটপুট) আবার স্পর্শে তথ্য নেয় (ইনপুট)। সব স্মার্টফোনে আছে।</li>
+    </ul>
+
+    <h3>পাঠ ৭: সফটওয়্যার (অপারেটিং সিস্টেম) ⭐⭐⭐</h3>
+    <ul>
+      <li>সফটওয়্যার প্রধানত দুই ভাগ: <b>অ্যাপ্লিকেশন সফটওয়্যার</b> এবং <b>অপারেটিং সিস্টেম (OS)</b>।</li>
+      <li>কম্পিউটারে অ্যাপ্লিকেশন সরাসরি চালানো যায় না। আগে <b>অপারেটিং সিস্টেম</b> দিয়ে কম্পিউটারকে সচল করতে হয়। কম্পিউটার অন করলেই OS কাজ শুরু করে: সব যন্ত্র পরীক্ষা করে, যন্ত্রগুলোকে যোগাযোগ করিয়ে দেয়, তথ্য জমা রাখার ব্যবস্থা করে।</li>
+      <li>স্তর (ওপর থেকে নিচে): ব্যবহারকারী → অ্যাপ্লিকেশন → অপারেটিং সিস্টেম → হার্ডওয়্যার।</li>
+      <li>পরিচিত OS: <b>উইন্ডোজ, ম্যাক ওএস, লিনাক্স</b> (লিনাক্স বিনামূল্যে পাওয়া যায় এমন মুক্ত OS, খুব জনপ্রিয়)।</li>
+      <li>স্মার্টফোন, ট্যাবলেটের জন্য: <b>অ্যান্ড্রয়েড, আইওএস, উইন্ডোজ, ক্রোমওএস, কাইওএস</b>।</li>
+    </ul>
+
+    <h3>পাঠ ৮: অ্যাপ্লিকেশন সফটওয়্যার ⭐⭐⭐</h3>
+    <ul>
+      <li>অ্যাপ্লিকেশন সফটওয়্যার দুই ধরনের: <b>১. প্যাকেজ সফটওয়্যার</b> এবং <b>২. কাস্টমাইজড সফটওয়্যার</b>।</li>
+      <li><b>প্যাকেজ সফটওয়্যার:</b> যে কাজ সবারই লাগে (লেখালেখি/ওয়ার্ড প্রসেসর, ছবি আঁকা, গান শোনা, ভিডিও দেখা, গেম, ইন্টারনেট ব্রাউজ), সেগুলোর জন্য কোম্পানি তৈরি করে বিক্রি করে।</li>
+      <li><b>কাস্টমাইজড সফটওয়্যার:</b> কোনো <b>বিশেষ কাজের জন্য আলাদাভাবে</b> তৈরি করা সফটওয়্যার।</li>
+      <li>অনেক প্যাকেজ সফটওয়্যার বিজ্ঞানীরা বিনামূল্যে সবার জন্য তৈরি করেছেন। বেআইনিভাবে কপি করা সফটওয়্যার ব্যবহার না করে বিনামূল্যের বৈধ বিকল্প ব্যবহার করা ভালো।</li>
+    </ul>
+
+    <h3>পাঠ ৯: আরও কিছু যন্ত্র ⭐⭐</h3>
+    <table class="tbl">
+      <tr><th>যন্ত্র</th><th>কী ও কেন</th></tr>
+      <tr><td>ল্যান্ডফোন</td><td>তারের সংযোগে চলে, বৈদ্যুতিক সংকেত তারের ভেতর দিয়ে যায়</td></tr>
+      <tr><td>মোবাইল ফোন</td><td>তার ছাড়া (বেতার/ওয়্যারলেস) সংকেত পাঠায়, পকেটে নেওয়া যায়। এখন স্মার্টফোন, যা দিয়ে প্রায় কম্পিউটারের সব কাজ হয়</td></tr>
+      <tr><td>মডেম</td><td>কম্পিউটার, স্মার্টফোন, ট্যাবলেটকে ইন্টারনেটের সাথে যুক্ত করে। ডিজিটাল সিগন্যালকে এনালগ সিগন্যালে বদলায়, যা তার বা টেলিফোন লাইন দিয়ে পাঠানো যায়</td></tr>
+      <tr><td>স্যাটেলাইট (উপগ্রহ)</td><td>এন্টেনা দিয়ে মহাকাশে তথ্য পাঠানো হয়, উপগ্রহ সংকেত ধরে আবার পাঠায়। টিভি চ্যানেল এভাবে সারা পৃথিবীতে বিতরণ হয়। ১২ মে ২০১৮ বাংলাদেশের প্রথম স্যাটেলাইট (বঙ্গবন্ধু স্যাটেলাইট-১) মহাকাশে পাঠানো হয়, নিজস্ব স্যাটেলাইটের অধিকারী ৫৭তম দেশ হয় বাংলাদেশ</td></tr>
+      <tr><td>অপটিক্যাল ফাইবার</td><td>কাচের অত্যন্ত স্বচ্ছ, চুলের মতো সরু তন্তু। ভেতর দিয়ে আলোক সংকেত (লেজারের রশ্মি) হিসেবে তথ্য যায়। একটা ফাইবারে এক কোটি টেলিফোন লাইনের সমান তথ্য পাঠানো যায়</td></tr>
+    </table>
+    <div class="say">🗣️ মনে রাখার ট্রিক: <b>ইনপুট</b> = ঢোকাও, <b>প্রসেসর</b> = ভাবো (মস্তিষ্ক), <b>আউটপুট</b> = বের করো, <b>RAM</b> = সাময়িক টেবিল, <b>হার্ডডিস্ক</b> = স্থায়ী আলমারি।</div>
+    <div class="warn">ℹ️ নোটটি NCTB-র ষষ্ঠ শ্রেণির আইসিটি বইয়ের ২য় অধ্যায় অনুসারে সংক্ষেপে নিজের ভাষায় লেখা। পরীক্ষার আগে বইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>⚙️ ল্যাব ১: কম্পিউটার কীভাবে কাজ করে</h2>
+    <p>দুটো সংখ্যা দাও। "পরের ধাপ" চেপে দেখো উপাত্ত কোন অংশ দিয়ে কীভাবে যায়।</p>
+    <div class="ctl2">
+      <label>প্রথম সংখ্যা <input type="number" id="a1" value="7"></label>
+      <label>দ্বিতীয় সংখ্যা <input type="number" id="b1" value="5"></label>
+    </div>
+    <div class="flow" id="flow">
+      <div class="fb mem" data-k="mem">🧠 মেমোরি</div>
+      <div class="row">
+        <div class="fb" data-k="in">⌨️ ইনপুট</div><span>➡️</span><div class="fb" data-k="pro">⚙️ প্রসেসর</div><span>➡️</span><div class="fb" data-k="out">🖥️ আউটপুট</div>
+      </div>
+      <div class="fb ctrl" data-k="ctrl">🎛️ কন্ট্রোল ইউনিট</div>
+    </div>
+    <div class="pcard" id="l1t">শুরু করতে "পরের ধাপ" চাপো।</div>
+    <div class="pr"><button class="btn" id="l1n">▶️ পরের ধাপ</button><button class="btn alt" id="l1r">🔄 আবার</button></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🧍 ল্যাব ২: কম্পিউটার কম্পিউটার খেলা (১০ ধাপ)</h2>
+    <p>একটা সংখ্যা বেছে নাও। তুমি আর তোমার বন্ধুরা ইনপুট, মেমোরি, প্রসেসর আর আউটপুট সেজে বইয়ের ১০ ধাপ চালালে যা হয়, এখানে কম্পিউটার সেটা চালাবে। অবাক হবে শেষ উত্তরে!</p>
+    <div class="ctl2"><label>প্রথম সংখ্যা <input type="number" id="x2" value="13"></label></div>
+    <div id="l2log" class="log"></div>
+    <div class="pr"><button class="btn" id="l2n">▶️ পরের ধাপ</button><button class="btn alt" id="l2r">🔄 আবার</button></div>
+    <div class="fb2" id="l2f"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🔌 ল্যাব ৩: ইনপুট, আউটপুট না স্টোরেজ?</h2>
+    <p>প্রতিটা যন্ত্র কোন দলের, সেটা বাছো। টাচস্ক্রিন একটু চালাক! 😉</p>
+    <div id="l3q"></div>
+    <div class="fb2" id="l3f"></div>
+    <div class="pr"><button class="btn alt" id="l3r">🔄 আবার খেলি</button></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>💾 ল্যাব ৪: RAM বনাম হার্ডডিস্ক</h2>
+    <p>একটা কিছু লেখো। তারপর RAM-এ কাজ করো, সেভ করো, আর "বিদ্যুৎ বন্ধ" চেপে দেখো কী টিকে থাকে।</p>
+    <label for="t4"><b>লেখাটা এখানে লেখো:</b></label>
+    <input type="text" id="t4" class="txt" placeholder="যেমন: আমার প্রথম কবিতা">
+    <div class="pr"><button class="btn" id="l4a">⌨️ কম্পিউটারে লিখলাম (RAM-এ)</button><button class="btn" id="l4b">💾 সেভ করো (হার্ডডিস্কে)</button><button class="btn alt" id="l4c">🔌 বিদ্যুৎ বন্ধ</button><button class="btn alt" id="l4d">⚡ আবার চালু</button></div>
+    <div class="grid2">
+      <div class="pcard"><b>🧠 RAM (সাময়িক)</b><div id="ram4" class="big2">খালি</div></div>
+      <div class="pcard"><b>🗄️ হার্ডডিস্ক (স্থায়ী)</b><div id="hdd4" class="big2">খালি</div></div>
+    </div>
+    <div class="fb2" id="l4f">কম্পিউটার চালু আছে।</div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧱 ল্যাব ৫: সফটওয়্যারের স্তর</h2>
+    <p>একটা স্তরে চাপো, দেখো সেটা কী করে।</p>
+    <div class="stack" id="stk">
+      <button style="background:#e76f51" data-i="0">👤 ব্যবহারকারী (তুমি)</button>
+      <button style="background:#2a9d8f" data-i="1">📱 অ্যাপ্লিকেশন সফটওয়্যার</button>
+      <button style="background:#3b82c4" data-i="2">🧩 অপারেটিং সিস্টেম</button>
+      <button style="background:#7b5ea7" data-i="3">🔧 হার্ডওয়্যার</button>
+    </div>
+    <div class="pcard" id="stkx">একটা স্তরে চাপো।</div>
+    <h3>কোন যন্ত্রে কোন OS?</h3>
+    <div id="l5q"></div>
+    <div class="fb2" id="l5f"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>📦 ল্যাব ৬: প্যাকেজ না কাস্টমাইজড সফটওয়্যার?</h2>
+    <p>প্রতিটা উদাহরণ কোন ধরনের, সেটা বাছো।</p>
+    <div id="l6q"></div>
+    <div class="fb2" id="l6f"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো আমার নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; তথ্য ও যোগাযোগ প্রযুক্তি সংশ্লিষ্ট যন্ত্রপাতি (আইসিটি, ষষ্ঠ শ্রেণি, অধ্যায় ২)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+
+/* ---------- ল্যাব ১: IPO ---------- */
+var s1=-1;
+function l1show(){
+  var a=num('a1',0),b=num('b1',0),sum=a+b;
+  var ST=[
+   {k:['in'],t:'⌨️ <b>ধাপ ১ (ইনপুট):</b> কী-বোর্ড দিয়ে তুমি '+bn(a)+' আর '+bn(b)+' দিলে। এগুলো কম্পিউটারের ভেতরে ঢুকছে।'},
+   {k:['mem'],t:'🧠 <b>ধাপ ২ (মেমোরি):</b> সংখ্যা দুটো মেমোরিতে জমা হলো ('+bn(a)+', '+bn(b)+')।'},
+   {k:['mem','pro'],t:'⚙️ <b>ধাপ ৩ (প্রসেসর):</b> প্রসেসর মেমোরি থেকে সংখ্যা দুটো নিয়ে যোগ করল: '+bn(a)+' + '+bn(b)+' = '+bn(sum)+'।'},
+   {k:['pro','mem'],t:'🧠 <b>ধাপ ৪:</b> ফলাফল '+bn(sum)+' আবার মেমোরিতে জমা হলো।'},
+   {k:['out'],t:'🖥️ <b>ধাপ ৫ (আউটপুট):</b> মনিটরে ফলাফল দেখা গেল: <b>'+bn(sum)+'</b>।'},
+   {k:['ctrl'],t:'🎛️ <b>সব ধাপে (কন্ট্রোল ইউনিট):</b> কে কখন কাজ করবে, সেটা পুরো সময় কন্ট্রোল ইউনিট ঠিক করে দিয়েছে। 🎉'}
+  ];
+  Array.prototype.forEach.call(document.querySelectorAll('#flow .fb'),function(e){e.classList.remove('on');});
+  if(s1>=ST.length)s1=ST.length-1;
+  var st=ST[s1];st.k.forEach(function(k){document.querySelector('#flow [data-k='+k+']').classList.add('on');});
+  $('l1t').innerHTML=st.t;
+  $('l1n').disabled=s1>=ST.length-1;
+}
+$('l1n').onclick=function(){s1++;l1show();};
+$('l1r').onclick=function(){s1=-1;Array.prototype.forEach.call(document.querySelectorAll('#flow .fb'),function(e){e.classList.remove('on');});$('l1t').textContent='শুরু করতে "পরের ধাপ" চাপো।';$('l1n').disabled=false;};
+$('a1').oninput=$('b1').oninput=function(){if(s1>=0)l1show();};
+
+/* ---------- ল্যাব ২: ১০ ধাপ ---------- */
+var s2=0,v2={};
+function l2steps(x){return [
+ ['ইনপুট','প্রথম সংখ্যা ইনপুট থেকে মেমোরিতে নেওয়া হলো: '+bn(x),x],
+ ['মেমোরি → প্রসেসর','মেমোরির সংখ্যা প্রসেসরকে দেওয়া হলো, ১০ যোগ করতে',null],
+ ['প্রসেসর → মেমোরি','যোগফল '+bn(x+10)+' মেমোরিতে নেওয়া হলো',x+10],
+ ['মেমোরি → প্রসেসর','যোগফল প্রসেসরকে দেওয়া হলো, ২ দিয়ে গুণ করতে',null],
+ ['প্রসেসর → মেমোরি','গুণফল '+bn((x+10)*2)+' মেমোরিতে নেওয়া হলো',(x+10)*2],
+ ['মেমোরি → প্রসেসর','গুণফল প্রসেসরকে দেওয়া হলো, প্রথম সংখ্যা '+bn(x)+' বিয়োগ করতে',null],
+ ['প্রসেসর → মেমোরি','বিয়োগফল '+bn((x+10)*2-x)+' মেমোরিতে নেওয়া হলো',(x+10)*2-x],
+ ['মেমোরি → প্রসেসর','বিয়োগফল প্রসেসরকে দেওয়া হলো, আবার প্রথম সংখ্যা '+bn(x)+' বিয়োগ করতে',null],
+ ['প্রসেসর → মেমোরি','বিয়োগফল '+bn((x+10)*2-x-x)+' মেমোরিতে নেওয়া হলো',(x+10)*2-x-x],
+ ['মেমোরি → আউটপুট','ফলাফল আউটপুটকে দেওয়া হলো, সে শিক্ষককে জানাল: '+bn((x+10)*2-x-x),null]
+];}
+function l2reset(){s2=0;$('l2log').innerHTML='';$('l2f').textContent='';$('l2n').disabled=false;}
+$('l2n').onclick=function(){
+  var x=Math.round(num('x2',0));var S=l2steps(x);
+  if(s2===0)$('x2').disabled=true;
+  if(s2>=S.length)return;
+  var d=document.createElement('div');d.innerHTML='<b>'+bn(s2+1)+'. '+S[s2][0]+':</b> '+S[s2][1];$('l2log').appendChild(d);s2++;
+  if(s2===S.length){$('l2n').disabled=true;$('l2f').innerHTML='🎉 তুমি যেকোনো সংখ্যা দিলেও শেষ উত্তর হবে <b>২০</b>! কারণ: (x + ১০) × ২ − x − x = ২০। কম্পিউটার নির্দেশ মেনে নিখুঁত কাজ করে, তার নিজের ভাবনা নেই।';$('x2').disabled=false;}
+};
+$('l2r').onclick=function(){$('x2').disabled=false;l2reset();};
+
+/* ---------- ল্যাব ৩: ডিভাইস দল ---------- */
+var DV=[['কী-বোর্ড','ইনপুট'],['মাউস','ইনপুট'],['স্ক্যানার','ইনপুট'],['ওয়েবক্যাম','ইনপুট'],['জয়স্টিক','ইনপুট'],['মাইক্রোফোন','ইনপুট'],['বারকোড রিডার','ইনপুট'],['ওএমআর','ইনপুট'],
+ ['মনিটর','আউটপুট'],['প্রিন্টার','আউটপুট'],['প্লটার','আউটপুট'],['স্পিকার','আউটপুট'],['মাল্টিমিডিয়া প্রজেক্টর','আউটপুট'],
+ ['টাচস্ক্রিন','দুটোই'],
+ ['হার্ডডিস্ক','স্টোরেজ'],['পেনড্রাইভ','স্টোরেজ'],['এসএসডি','স্টোরেজ']];
+var l3n=0,l3c=0,l3o=[];
+function l3draw(){
+  l3n=0;l3c=0;l3o=shuffle(DV).slice(0,10);$('l3f').textContent='';
+  var h='';l3o.forEach(function(d,i){h+='<div class="q"><p>'+bn(i+1)+'. '+d[0]+'</p><div class="sc">';['ইনপুট','আউটপুট','দুটোই','স্টোরেজ'].forEach(function(c){h+='<button class="btn alt" data-q="'+i+'" data-a="'+c+'">'+c+'</button>';});h+='</div></div>';});
+  $('l3q').innerHTML=h;
+}
+$('l3q').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var i=+b.dataset.q,ok=b.dataset.a===l3o[i][1];
+  Array.prototype.forEach.call(b.parentNode.children,function(x){x.disabled=true;if(x.dataset.a===l3o[i][1])x.classList.add('good');});
+  if(!ok)b.classList.add('bad');l3n++;if(ok)l3c++;
+  if(l3n===l3o.length)$('l3f').textContent='🎉 স্কোর: '+bn(l3c)+' / '+bn(l3o.length)+'। টাচস্ক্রিন একসাথে ইনপুট ও আউটপুট, আর হার্ডডিস্ক, পেনড্রাইভ, এসএসডি হলো স্টোরেজ।';};
+$('l3r').onclick=l3draw;l3draw();
+
+/* ---------- ল্যাব ৪: RAM বনাম HDD ---------- */
+var ram='',hdd='',pw=true;
+function l4u(msg){$('ram4').textContent=ram||'খালি';$('hdd4').textContent=hdd||'খালি';if(msg)$('l4f').textContent=msg;
+  ['l4a','l4b'].forEach(function(i){$(i).disabled=!pw;});$('l4c').disabled=!pw;$('l4d').disabled=pw;}
+$('l4a').onclick=function(){var t=$('t4').value.trim();if(!t){$('l4f').textContent='আগে ওপরের ঘরে কিছু লেখো।';return;}ram=t;l4u('✍️ লেখা এখন RAM-এ আছে। এটা সাময়িক!');};
+$('l4b').onclick=function(){if(!ram){$('l4f').textContent='আগে লেখাটা RAM-এ আনো ("কম্পিউটারে লিখলাম")।';return;}hdd=ram;l4u('💾 হার্ডডিস্কে সেভ হলো। এটা স্থায়ী।');};
+$('l4c').onclick=function(){pw=false;ram='';l4u(hdd?'🔌 বিদ্যুৎ গেছে। RAM-এর লেখা মুছে গেছে, কিন্তু হার্ডডিস্কের সেভ করা লেখা আছে।':'🔌 বিদ্যুৎ গেছে। সেভ করোনি, তাই সব লেখা হারিয়ে গেল! 😢 তাই কাজের মাঝে মাঝে সেভ করতে হয়।');};
+$('l4d').onclick=function(){pw=true;l4u(hdd?'⚡ কম্পিউটার চালু হলো। হার্ডডিস্ক থেকে লেখা ফিরে পাওয়া যাবে: "'+hdd+'"':'⚡ কম্পিউটার চালু হলো, কিন্তু কিছুই সেভ ছিল না।');};
+l4u();
+
+/* ---------- ল্যাব ৫: স্তর ও OS ---------- */
+var SX=['<b>ব্যবহারকারী:</b> তুমি। কী-বোর্ড, মাউস দিয়ে অ্যাপ্লিকেশন চালাও।','<b>অ্যাপ্লিকেশন সফটওয়্যার:</b> তোমার কাজের সফটওয়্যার (লেখালেখি, ছবি আঁকা, গান, গেম, ব্রাউজার)। সরাসরি হার্ডওয়্যারে চলে না, OS-এর ওপর চলে।','<b>অপারেটিং সিস্টেম:</b> কম্পিউটার অন হলেই শুরু হয়। সব যন্ত্র পরীক্ষা করে, যোগাযোগ করায়, তথ্য জমার ব্যবস্থা করে, অ্যাপ্লিকেশনের চলার পরিবেশ বানায়। উদাহরণ: উইন্ডোজ, ম্যাক ওএস, লিনাক্স।','<b>হার্ডওয়্যার:</b> মনিটর, কী-বোর্ড, মেমোরি, প্রসেসর, হার্ডডিস্ক সহ সব যন্ত্র।'];
+$('stk').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('stkx').innerHTML=SX[+b.dataset.i];};
+var OSQ=[['ডেস্কটপ/ল্যাপটপে বিনামূল্যের জনপ্রিয় মুক্ত OS কোনটি?','লিনাক্স',['উইন্ডোজ','অ্যান্ড্রয়েড','আইওএস']],['অ্যাপল ম্যাক কম্পিউটারের OS কোনটি?','ম্যাক ওএস',['লিনাক্স','কাইওএস','ক্রোমওএস']],['বেশিরভাগ স্মার্টফোনে চলা গুগলের OS কোনটি?','অ্যান্ড্রয়েড',['ম্যাক ওএস','লিনাক্স','উইন্ডোজ ডেস্কটপ']],['আইফোনের OS কোনটি?','আইওএস',['অ্যান্ড্রয়েড','লিনাক্স','ক্রোমওএস']]];
+(function(){var h='',n=0,c=0;OSQ.forEach(function(q,i){h+='<div class="q"><p>'+q[0]+'</p>';shuffle([q[1]].concat(q[2])).forEach(function(t){h+='<button class="opt" data-ok="'+(t===q[1]?1:0)+'">'+t+'</button>';});h+='</div>';});$('l5q').innerHTML=h;
+ $('l5q').onclick=function(e){var b=e.target.closest('.opt');if(!b||b.parentNode.dataset.d)return;b.parentNode.dataset.d=1;var ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'no');if(!ok)Array.prototype.forEach.call(b.parentNode.querySelectorAll('.opt'),function(x){if(x.dataset.ok==='1')x.classList.add('ok');});n++;if(ok)c++;if(n===OSQ.length)$('l5f').textContent='🎉 স্কোর: '+bn(c)+' / '+bn(OSQ.length);};})();
+
+/* ---------- ল্যাব ৬: প্যাকেজ/কাস্টমাইজড ---------- */
+var PK=[['ওয়ার্ড প্রসেসর (লেখালেখির সফটওয়্যার)','প্যাকেজ','সবাই লেখালেখি করে, তাই কোম্পানি তৈরি করে সবার কাছে বিক্রি করে।'],['কোনো বিশেষ স্কুলের নিজস্ব ছাত্র-হাজিরা ও ফল হিসাবের সফটওয়্যার, শুধু ওই স্কুলের নিয়ম মেনে তৈরি','কাস্টমাইজড','একটা বিশেষ কাজের জন্য আলাদাভাবে বানানো।'],['ছবি আঁকার সফটওয়্যার','প্যাকেজ','সবার জন্য প্রস্তুত, সবাই একই সফটওয়্যার ব্যবহার করতে পারে।'],['কোনো ব্যাংকের শুধু নিজস্ব হিসাব রাখার জন্য বানানো সফটওয়্যার','কাস্টমাইজড','নির্দিষ্ট প্রতিষ্ঠানের চাহিদা অনুযায়ী বানানো।'],['কম্পিউটার গেম','প্যাকেজ','সবার জন্য তৈরি করে বিক্রি বা বিতরণ হয়।'],['ইন্টারনেট ব্রাউজার','প্যাকেজ','সবার জন্য একই সফটওয়্যার।']];
+(function(){var h='',n=0,c=0;PK.forEach(function(q,i){h+='<div class="q"><p>'+q[0]+'</p><div class="sc"><button class="btn alt" data-q="'+i+'" data-a="প্যাকেজ">📦 প্যাকেজ</button><button class="btn alt" data-q="'+i+'" data-a="কাস্টমাইজড">🛠️ কাস্টমাইজড</button></div><div class="why" id="why'+i+'"></div></div>';});$('l6q').innerHTML=h;
+ $('l6q').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var i=+b.dataset.q,q=PK[i],ok=b.dataset.a===q[1];Array.prototype.forEach.call(b.parentNode.children,function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('good');});if(!ok)b.classList.add('bad');$('why'+i).textContent=(ok?'✅ ঠিক। ':'❌ উত্তর: '+q[1]+'। ')+q[2];n++;if(ok)c++;if(n===PK.length)$('l6f').textContent='🎉 স্কোর: '+bn(c)+' / '+bn(PK.length);};})();
+
+/* ---------- কুইজ ---------- */
+var QUIZ=[];function M(q,c,w,e){QUIZ.push({q:q,o:[c].concat(w),a:0,e:e});}
+M('বর্তমানে সবচেয়ে গুরুত্বপূর্ণ তারবিহীন যোগাযোগ মাধ্যম কোনটি?','মোবাইল',['রেডিও','টেলিভিশন','ল্যান্ডফোন'],'বইয়ের অনুশীলনীর প্রশ্ন ১। মোবাইল ফোন তারবিহীন, সবার কাছে আছে, আর স্মার্টফোনে প্রায় সব কাজ হয়।');
+M('প্রসেসরকে কম্পিউটারের মস্তিষ্ক বলার কারণ প্রসেসরের— i. মাদারবোর্ডের সাথে সংযুক্ত থাকে ii. তথ্য প্রক্রিয়াকরণের কাজ করে iii. তথ্য আদান-প্রদানের কাজ করে। নিচের কোনটি সঠিক?','ii ও iii',['i ও ii','i ও iii','i, ii ও iii'],'বইয়ের অনুশীলনীর প্রশ্ন ২। প্রসেসর মেমোরি থেকে তথ্য নিয়ে প্রক্রিয়া করে ও আদান-প্রদানে অংশ নেয়, এই কাজের জন্যই তাকে মস্তিষ্ক বলা হয়। শুধু মাদারবোর্ডে লাগানো থাকা কারণ নয়। (উত্তর আমার বিশ্লেষণ, শিক্ষকের সাথে মিলিয়ে নিও)');
+M('তোমার লেখা কবিতাগুলো কম্পিউটারে দীর্ঘ সময়ের জন্য সেভ করতে চাও। কোন ডিভাইস ব্যবহার করবে?','হার্ডডিস্ক ড্রাইভ',['র‍্যাম','প্রসেসর','মনিটর'],'বইয়ের অনুশীলনীর প্রশ্ন ৩। RAM সাময়িক, হার্ডডিস্ক স্থায়ী স্টোরেজ।');
+M('একই সাথে ইনপুট এবং আউটপুট ডিভাইস হিসেবে কোনটি কাজ করে?','টাচস্ক্রিন',['মনিটর','কী-বোর্ড','মাদার বোর্ড'],'বইয়ের অনুশীলনীর প্রশ্ন ৪। টাচস্ক্রিনে স্পর্শ করে তথ্য দেওয়া যায় (ইনপুট) আবার স্ক্রিনে দেখা যায় (আউটপুট)।');
+M('অপারেটিং সিস্টেমের প্রধান কাজ হচ্ছে—','প্রোগ্রাম পরিচালনার পরিবেশ সৃষ্টি',['শুধু ইনপুট-আউটপুট অপারেশন','শুধু ফাইল সিস্টেম নিয়ন্ত্রণ','শুধু ডিভাইসের ত্রুটি নির্ণয়'],'বইয়ের অনুশীলনীর প্রশ্ন ৫। OS কম্পিউটারকে সচল করে, যেন অ্যাপ্লিকেশন সফটওয়্যার চলতে পারে। (উত্তর আমার বিশ্লেষণ, শিক্ষকের সাথে মিলিয়ে নিও)');
+M('হাসান সাহেব বিজ্ঞানের কোন দিকটির উন্নয়নের কথা বলেছেন (যন্ত্রে মজার অনুষ্ঠান দেখা, রেকর্ড করা, খবর যেকোনো জায়গায় পৌঁছানো)?','তথ্য ও যোগাযোগ প্রযুক্তির উন্নয়ন',['ডাক যোগাযোগ ব্যবস্থার উন্নয়ন','মাদার বোর্ডের উন্নয়ন','স্যাটেলাইট টেলিভিশনের উন্নয়ন'],'বইয়ের অনুশীলনীর প্রশ্ন ৬। খবর, অনুষ্ঠান ও যোগাযোগের এই উন্নতি আইসিটি-র উন্নয়ন।');
+M('হাসান সাহেব যেকোনো খবর যেকোনো সময় যেকোনো স্থানে দ্রুত পাঠাতে কোন মাধ্যম ব্যবহার করবেন?','মোবাইল ফোন',['ইন্টারনেট ছাড়া ল্যান্ডফোন','রেডিও','চিঠি'],'বইয়ের অনুশীলনীর প্রশ্ন ৭। মোবাইল ফোন সঙ্গে নিয়ে ঘোরা যায়, তাই যেকোনো সময়ে যেকোনো স্থানে খবর দেওয়া যায়। (উত্তর আমার বিশ্লেষণ, শিক্ষকের সাথে মিলিয়ে নিও)');
+M('কম্পিউটারের মূল অংশ কয়টি?','পাঁচটি',['দুটি','তিনটি','আটটি'],'ইনপুট, আউটপুট, মেমোরি, প্রসেসর ও কন্ট্রোল ইউনিট।');
+M('কম্পিউটার বন্ধ করলে কোনটির তথ্য মুছে যায়?','র‍্যাম',['হার্ডডিস্ক','পেনড্রাইভ','এসএসডি'],'RAM সাময়িক মেমোরি, বাকিগুলো স্থায়ী স্টোরেজ।');
+M('নিচের কোনটি ইনপুট ডিভাইস নয়?','প্লটার',['স্ক্যানার','মাইক্রোফোন','বারকোড রিডার'],'প্লটার আউটপুট ডিভাইস, বড় ছবি ও পোস্টার ছাপার জন্য।');
+M('বড় ব্যানার, পোস্টার বা বাড়ির নকশা ছাপাতে কোনটি লাগে?','প্লটার',['সাধারণ প্রিন্টার','স্পিকার','জয়স্টিক'],'সাধারণ প্রিন্টারে বড় মাপের ছাপা হয় না, প্লটার লাগে।');
+M('হার্ডডিস্কের বিকল্প হিসেবে জনপ্রিয় ফ্ল্যাশ মেমোরির স্টোরেজ কোনটি?','এসএসডি (সলিড স্টেট ড্রাইভ)',['র‍্যাম','প্রসেসর','মাদারবোর্ড'],'এসএসডিতে ডেটা সংরক্ষণে ফ্ল্যাশ মেমোরি ব্যবহার হয়।');
+M('কম্পিউটারকে ইন্টারনেটের সাথে যুক্ত করে কোন যন্ত্র?','মডেম',['স্ক্যানার','প্লটার','ওএমআর'],'মডেম ডিজিটাল সিগন্যাল ও এনালগ সিগন্যাল বদলে ইন্টারনেটের সাথে যুক্ত করে।');
+M('বাংলাদেশের প্রথম স্যাটেলাইট কবে মহাকাশে পাঠানো হয়?','১২ মে ২০১৮',['১৬ ডিসেম্বর ২০১৮','২৬ মার্চ ২০১৮','১২ মে ২০২০'],'১২ মে ২০১৮ বাংলাদেশ নিজস্ব স্যাটেলাইটের অধিকারী ৫৭তম দেশ হয়।');
+M('অপটিক্যাল ফাইবারে তথ্য কী হিসেবে যায়?','আলোক সংকেত (লেজার রশ্মি)',['বৈদ্যুতিক তার','শব্দ তরঙ্গ','চুম্বক'],'কাচের সরু তন্তুর ভেতর দিয়ে আলোর সংকেত হিসেবে তথ্য যায়।');
+var answered=0,correct=0;
+(function(){
+  $('qn').textContent=bn(QUIZ.length);var box=$('quizbox');
+  QUIZ.forEach(function(item,qi){
+    var idx=shuffle(item.o.map(function(t,k){return k;}));
+    var div=document.createElement('div');div.className='q';
+    var html='<p>'+bn(qi+1)+'. '+item.q+'</p>';
+    idx.forEach(function(k){html+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+item.o[k]+'</button>';});
+    html+='<div class="exp" id="exp'+qi+'">💡 '+item.e+'</div>';
+    div.innerHTML=html;box.appendChild(div);
+  });
+  box.addEventListener('click',function(ev){
+    var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    b.parentNode.setAttribute('data-done','1');
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll('.opt'),function(x){if(+x.getAttribute('data-o')===QUIZ[qi].a)x.classList.add('ok');});
+    if(oi===QUIZ[qi].a)correct++;else b.classList.add('no');
+    $('exp'+qi).style.display='block';answered++;
+    if(answered===QUIZ.length)$('score').textContent='🎉 তোমার স্কোর: '+bn(correct)+' / '+bn(QUIZ.length);
+  });
+})();
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. স্যাটেলাইট কীভাবে তথ্য আদান-প্রদান করে?','এন্টেনা দিয়ে পৃথিবী থেকে তথ্য মহাকাশের উপগ্রহ বা স্যাটেলাইটে পাঠানো হয়। স্যাটেলাইট সেই সিগন্যাল গ্রহণ করে আবার অন্যদিকে (পৃথিবীর অন্য অংশে) পাঠিয়ে দেয়। এভাবে টেলিভিশনের অসংখ্য চ্যানেল সারা পৃথিবীতে বিতরণ হয়।'],
+ ['২. অপটিক্যাল ফাইবার কী?','অপটিক্যাল ফাইবার হলো কাচের অত্যন্ত স্বচ্ছ, চুলের মতো সরু তন্তু। এর ভেতর দিয়ে লেজারের আলোক সংকেত হিসেবে তথ্য ও উপাত্ত পাঠানো হয়। একটা ফাইবারে এক কোটি টেলিফোন লাইনের সমান তথ্য পাঠানো যায়।'],
+ ['৩. টাচস্ক্রিনকে একইসাথে ইনপুট ও আউটপুট ডিভাইস বলা যাবে কেন?','টাচস্ক্রিনে একটা স্ক্রিন থাকে যা মনিটরের মতো তথ্য দেখায় (আউটপুট)। আবার সেই স্ক্রিনে স্পর্শ করে কম্পিউটারের ভেতরে তথ্য পাঠানো যায় (ইনপুট)। তাই এটা একইসাথে ইনপুট ও আউটপুট ডিভাইস।'],
+ ['৪. প্রসেসরকে কম্পিউটারের সবচেয়ে গুরুত্বপূর্ণ অংশ বলা হয় কেন?','প্রসেসর মেমোরি থেকে তথ্য নিয়ে প্রক্রিয়াকরণ করে ও ফলাফল মেমোরিতে রাখে। প্রসেসর ছাড়া কম্পিউটার কোনো হিসাব বা কাজ করতে পারে না। কম্পিউটারের সব অংশের মধ্যে এটাই মূল প্রক্রিয়াকরণের কাজ করে, তাই এটা সবচেয়ে গুরুত্বপূর্ণ ও কম্পিউটারের মস্তিষ্ক।'],
+ ['৫. হার্ডওয়্যার ও সফটওয়্যার কী?','হার্ডওয়্যার হলো কম্পিউটারের যন্ত্রপাতি, যেমন মনিটর, কী-বোর্ড, মেমোরি, প্রসেসর। সফটওয়্যার হলো প্রসেসরকে দিয়ে নির্দিষ্ট কাজ করানোর নির্দেশমালা বা প্রোগ্রাম। সফটওয়্যার ছাড়া হার্ডওয়্যার কিছুই করতে পারে না।'],
+ ['৬. RAM আর হার্ডডিস্কের পার্থক্য লেখো।','RAM-এ কাজ চলার সময় উপাত্ত সাময়িকভাবে থাকে। কম্পিউটার বন্ধ করলে বা নতুন তথ্য এলে মুছে যায়। হার্ডডিস্কে তথ্য স্থায়ীভাবে থাকে, কম্পিউটার বন্ধ করলেও মোছে না।'],
+ ['৭. অপারেটিং সিস্টেম কী? তিনটি উদাহরণ দাও।','অপারেটিং সিস্টেম একটা সফটওয়্যার, যা কম্পিউটারকে সচল করে, সব যন্ত্র পরীক্ষা করে একটার সাথে অন্যটার যোগাযোগ করিয়ে দেয় এবং অ্যাপ্লিকেশন সফটওয়্যার চালানোর পরিবেশ তৈরি করে। উদাহরণ: উইন্ডোজ, ম্যাক ওএস, লিনাক্স।'],
+ ['৮. প্যাকেজ সফটওয়্যার ও কাস্টমাইজড সফটওয়্যারের পার্থক্য কী?','প্যাকেজ সফটওয়্যার সবার সাধারণ কাজের জন্য তৈরি (যেমন ওয়ার্ড প্রসেসর, ছবি আঁকা, গেম), যা কোম্পানি বানিয়ে বিক্রি করে। কাস্টমাইজড সফটওয়্যার কোনো বিশেষ কাজের জন্য আলাদাভাবে তৈরি করা হয়।'],
+ ['৯. কম্পিউটারের পাঁচটি মূল অংশের নাম লেখো।','ইনপুট ইউনিট, আউটপুট ইউনিট, মেমোরি, প্রসেসর ও কন্ট্রোল ইউনিট।'],
+ ['১০. মডেম কী কাজে লাগে?','মডেম এমন একটি যন্ত্র, যা কম্পিউটার, স্মার্টফোন, ট্যাবলেট ইত্যাদি ডিভাইসকে ইন্টারনেটের সাথে যুক্ত করে। এটা ডিজিটাল সিগন্যালকে এনালগ সিগন্যালে বদলায়, যা টেলিফোন লাইন বা তারের মাধ্যমে পাঠানো যায়।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>

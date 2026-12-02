@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-63T1v43FU2HNK5QIrPwkk9E8Z2t7rwn40VKjMUlQddY='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ব্যবহার - ShikboLab</title>
+<meta name="description" content="🛡️ ষষ্ঠ শ্রেণি আইসিটি অধ্যায় ৩ — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.sel{border-color:var(--teal);background:#eaf7f5}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}
+.chip.no{border-color:#e76f51;background:#fdeceb}
+.chip:disabled{opacity:.6;cursor:default}
+.pyr{max-width:520px;margin:10px auto}
+.pyr button{display:block;margin:4px auto;border:none;border-radius:8px;color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:12px 6px;cursor:pointer}
+.pyr .l4{width:34%;background:#7b5ea7}.pyr .l3{width:56%;background:#e9a23b}.pyr .l2{width:78%;background:#e76f51}.pyr .l1{width:100%;background:#2a9d8f}
+.pyr button.on{outline:4px solid var(--navy)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid #b9c7d3;padding:6px 8px;text-align:center}
+.tbl th{background:var(--navy);color:#fff}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sc button{flex:1 1 130px}
+.sc button.on{background:var(--navy)}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.exp{display:none;background:#eef6ff;border-left:4px solid #3b82c4;border-radius:8px;padding:8px 12px;margin-top:6px}
+.score{font-weight:800;font-size:20px;color:var(--navy);margin-top:10px}
+.opt.ok{background:#dff5ee;border-color:#2a9d8f}.opt.no{background:#fdeceb;border-color:#e76f51}
+
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.txt{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:150px;max-width:100%}
+.txt{width:100%;margin:6px 0;box-sizing:border-box}
+textarea.txt{min-height:110px;resize:vertical}
+.fb2{font-weight:700;margin-top:8px;min-height:24px}
+.good{background:#dff5ee!important;border-color:#2a9d8f!important;color:#1d5f55!important}.bad{background:#fdeceb!important;border-color:#e76f51!important}
+.big2{font-size:20px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+.why{margin-top:6px;font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.stepbox{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.stepbox .chip{width:auto;flex:1 1 230px}
+.done-list{background:#f4f8fb;border-radius:10px;padding:8px 14px;min-height:34px;margin:8px 0}
+.mini{border:2px solid #b9c7d3;border-radius:12px;overflow:hidden;margin:10px 0}
+.mini .bar{background:#e8eef4;padding:6px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini .bar .btn{padding:4px 10px;font-size:14px}
+.mini .body{padding:10px;background:#fff}
+.net{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.netc{flex:1 1 150px;border:3px solid;border-radius:12px;padding:8px;text-align:center}
+.netc .pcs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.pc{border:2px solid #b9c7d3;border-radius:8px;padding:2px 8px;font-weight:700;background:#fff}
+.pc.hl{background:#fff4dc;border-color:#e9a23b}
+.router{background:#3b82c4;color:#fff;border-radius:10px;text-align:center;padding:8px;font-weight:700;margin:6px auto;max-width:220px}
+.router.hl{background:#e9a23b}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">💻 আইসিটি &rsaquo; ষষ্ঠ শ্রেণি &rsaquo; অধ্যায় ৩</div>
+  <h1 class="title">🛡️ তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ব্যবহার</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🔌 ল্যাব ১</a><a href="#lab2">⚡ ল্যাব ২</a><a href="#lab3">🧹 ল্যাব ৩</a><a href="#lab4">🦠 ল্যাব ৪</a><a href="#lab5">🪑 ল্যাব ৫</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> কম্পিউটার নিরাপদে ব্যবহারের নিয়ম (বিদ্যুৎ ও বাতাস চলাচল), যন্ত্রপাতির যত্ন, ভাইরাস থেকে সফটওয়্যার রক্ষা এবং বেশি সময় কম্পিউটার ব্যবহারের ঝুঁকি।</div>
+
+    <h3>পাঠ ১: নিরাপদ ব্যবহার ⭐⭐⭐</h3>
+    <ul>
+      <li>আগে ছোটদের যন্ত্রপাতি থেকে দূরে রাখা হতো। এখন সেগুলো <b>নিরাপদে ও নির্ভয়ে</b> ব্যবহার করতে শেখানো হয়।</li>
+      <li>কম্পিউটারে সবচেয়ে সতর্ক থাকতে হবে <b>বৈদ্যুতিক সংযোগে</b>। ডেস্কটপকে সব সময় বিদ্যুৎ সংযোগ দিতে হয়, ল্যাপটপকে ব্যাটারি চার্জ দেওয়ার সময়।</li>
+      <li>বিদ্যুতের ভোল্টেজ ৫০ ভোল্টের বেশি হলে আমরা শক অনুভব করি। আমাদের দেশে বিদ্যুতের ভোল্টেজ <b>২২০ ভোল্ট</b>, তাই তারে হাত লাগলে ভয়ংকর শক খেতে হবে।</li>
+      <li>আমাদের শরীরে মস্তিষ্ক থেকে স্নায়ুর ভেতর দিয়ে খুব অল্প পরিমাণ বৈদ্যুতিক সংকেত যায়। শক খেলে শরীরে অনেক বেশি বিদ্যুৎ প্রবাহিত হয়, তখন হাত-পা নাড়ানো যায় না, এমনকি হৃৎস্পন্দনও থেমে যেতে পারে।</li>
+      <li>✅ করণীয়: সঠিক সকেটে সঠিক প্লাগ ব্যবহার করো। ❌ কখনো প্লাস্টিক সরিয়ে খোলা তার প্লাগে ঢুকিয়ে বিদ্যুৎ নিও না। কাউকে এমন করতে দেখলে বাধা দাও।</li>
+      <li><b>ঠান্ডা রাখা:</b> প্রসেসর ও মাদারবোর্ডের আইসি গরম হয়, তাই ফ্যান লাগানো থাকে। ঠান্ডা বাতাস ঢোকা ও গরম বাতাস বের হওয়ার পথ যেন কখনো বন্ধ না হয়। (এয়ার কন্ডিশনার লাগে না, কম্পিউটার তোমার চেয়ে বেশি তাপমাত্রা সহ্য করতে পারে।)</li>
+    </ul>
+
+    <h3>পাঠ ২: আইসিটি যন্ত্রপাতি রক্ষণাবেক্ষণ ⭐⭐⭐</h3>
+    <ul>
+      <li>⚠️ যেকোনো অংশ পরিষ্কার করার সময় আগে <b>কম্পিউটার বন্ধ করে বৈদ্যুতিক সংযোগ বিচ্ছিন্ন</b> করতে হবে।</li>
+      <li><b>মনিটর:</b> এলসিডি/এলইডি মনিটর নিজে পরিষ্কার করার চেষ্টা না করাই ভালো (দাগ পড়ে, পিক্সেল নষ্ট হয়)। নরম সুতি কাপড় দিয়ে আলতো মোছা যায়। দাগ থাকলে গ্লাস ক্লিনার বা এক গ্লাস পানিতে এক চামচ ভিনেগার ব্যবহার করা যায়। ঘষাঘষি নয়।</li>
+      <li><b>পানি বা তরল:</b> কম্পিউটারের কাছে তরল রেখো না। পড়ে গেলে শর্ট সার্কিট হতে পারে। ঘটলে সাথে সাথে বন্ধ করে দীর্ঘ সময় শুকাতে দাও।</li>
+      <li><b>ধুলোবালি:</b> ফ্যানের সাথে ধুলো টেনে আনে, বাতাসের পথ আটকালে কম্পিউটার বেশি গরম হয়। মাঝে মাঝে দেখো কোথাও ধুলো জমেছে কি না। নিজে কম্পিউটার খুলে ভেতরে কিছু করতে যেয়ো না।</li>
+      <li><b>কী-বোর্ড:</b> কাঠির মাথায় তুলা বা কটন বাড দিয়ে প্রতিটা কী-এর চারপাশ, তারপর নরম সুতি কাপড়ে মোছা। উল্টো করে হালকা ঝাঁকি দেওয়া যায়।</li>
+      <li><b>মাউস:</b> অপটিক্যাল মাউসের লেন্স অপরিষ্কার হলে ঠিক কাজ নাও করতে পারে। মাউস উল্টো করে যেখানে ময়লা জমেছে, কটন বাড দিয়ে পরিষ্কার করে নরম সুতি কাপড়ে মুছে নাও।</li>
+    </ul>
+
+    <h3>পাঠ ৩: সফটওয়্যার রক্ষণাবেক্ষণ ⭐⭐⭐</h3>
+    <ul>
+      <li>হার্ডওয়্যারের যত্ন না নিলে যে যন্ত্রণা, সফটওয়্যারের যত্ন না নিলে তার চেয়ে বেশি। কারণ <b>কম্পিউটার ভাইরাস</b>।</li>
+      <li>কম্পিউটার ভাইরাস একটা ছোট প্রোগ্রাম, যার কারণে কম্পিউটার ঠিকমতো কাজ করতে পারে না। রোগজীবাণু যেমন মানুষ থেকে মানুষে ছড়ায়, কম্পিউটার ভাইরাস তেমন এক কম্পিউটার থেকে অন্যটায় ছড়াতে পারে।</li>
+      <li>আসল ভাইরাস প্রাকৃতিক, কম্পিউটার ভাইরাস <b>অসৎ মানুষ কষ্ট দেওয়ার জন্য তৈরি করে</b>। এটা মানুষ অসুস্থ করে না।</li>
+      <li>ছড়ায় শুধু <b>তথ্য কপি</b> করার সময় বা <b>নেটওয়ার্ক</b> দিয়ে। অন্য কম্পিউটার থেকে সিডি বা পেনড্রাইভে কিছু কপি করলে নিজের অজান্তেই ভাইরাস চলে আসতে পারে।</li>
+      <li>রক্ষা: <b>অ্যান্টিভাইরাস</b> প্রোগ্রাম। নিয়মিত নতুন ভাইরাসের জন্য নতুন অ্যান্টিভাইরাস লাগে।</li>
+      <li>মুক্ত সফটওয়্যার বা ওপেন সোর্স সফটওয়্যারের জন্য ভাইরাস তৈরি করা হয় না, তাই মুক্ত অপারেটিং সিস্টেমে এই যন্ত্রণা কম।</li>
+    </ul>
+
+    <h3>পাঠ ৪ ও ৫: আইসিটি ব্যবহারে ঝুঁকি ও সতর্কতা ⭐⭐</h3>
+    <ul>
+      <li>দুধ পুষ্টিকর, কিন্তু দুধের ড্রামে শিশু ডুবে যেতে পারে। ভালো জিনিসও বাড়াবাড়ি করলে বিপদ। কম্পিউটারের বেলায়ও তাই।</li>
+      <li>ছোট শিশুদের কম্পিউটার গেমে আসক্তি হতে পারে। খেলার বয়সে দিনরাত চব্বিশ ঘণ্টা কম্পিউটারের সামনে থাকলে <b>মানসিক অসুস্থতা</b> হতে পারে, যা শারীরিক অসুস্থতার চেয়ে বেশি বিপজ্জনক।</li>
+      <li><b>বসার সঠিক ভঙ্গি:</b> চেয়ারে সোজা হয়ে বসা। বেশি সময় বসলে পিঠে ব্যথা, কোমরে ব্যথা, আঙুলে ব্যথা, চোখের সমস্যা হতে পারে।</li>
+      <li><b>সামাজিক যোগাযোগ:</b> সামাজিক নেটওয়ার্ক সহজ হলেও বাড়াবাড়ি করলে মানুষ অসামাজিক হয়ে যায়, মানুষের সাথে স্বাভাবিক সম্পর্ক ভুলে যায়।</li>
+      <li><b>পিঠ ব্যায়াম (বইয়ের কাজ):</b> বাহু সামনে প্রসারিত করে ঝাঁকানো, মুষ্টিবদ্ধ করা-খোলা, ঘাড় ডানে-বামে কাত করা, সামনে ঝুঁকে পিছনে নত হওয়া।</li>
+      <li>🧠 মনে রাখো: <b>তুমি প্রযুক্তি ব্যবহার করবে, প্রযুক্তি যেন তোমাকে ব্যবহার না করে।</b></li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: <b>বিদ্যুৎ</b> = সতর্ক, <b>বাতাস</b> = ঢোকা-বেরোনোর পথ খোলা, <b>পরিষ্কার</b> = আগে সংযোগ বিচ্ছিন্ন, <b>ভাইরাস</b> = অ্যান্টিভাইরাস, <b>বাড়াবাড়ি</b> = ক্ষতি।</div>
+    <div class="warn">ℹ️ নোটটি NCTB-র ষষ্ঠ শ্রেণির আইসিটি বইয়ের ৩য় অধ্যায় অনুসারে সংক্ষেপে নিজের ভাষায় লেখা। পরীক্ষার আগে বইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🔌 ল্যাব ১: নিরাপদ না ঝুঁকিপূর্ণ?</h2>
+    <p>প্রতিটা কাজ কি নিরাপদ, না ঝুঁকিপূর্ণ?</p>
+    <div id="l1q"></div>
+    <div class="fb2" id="l1f"></div>
+    <div class="pr"><button class="btn alt" id="l1r">🔄 আবার খেলি</button></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>⚡ ল্যাব ২: ভোল্টেজ কত ভয়ংকর?</h2>
+    <p>স্লাইডার নেড়ে ভোল্টেজ বদলাও। দেখো কোন ভোল্টেজ থেকে শক অনুভব হয়।</p>
+    <label><b>ভোল্টেজ: <span id="v2">০</span> ভোল্ট</b></label>
+    <input type="range" id="r2" min="0" max="250" step="5" value="0" style="width:100%">
+    <div class="pcard" id="o2"></div>
+    <div class="pr"><button class="btn alt" id="b2a">১.৫ ভোল্টের ব্যাটারি</button><button class="btn alt" id="b2b">৫০ ভোল্ট</button><button class="btn alt" id="b2c">২২০ ভোল্ট (আমাদের দেশের সকেট)</button></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🧹 ল্যাব ৩: কী-বোর্ড পরিষ্কারের সঠিক ক্রম</h2>
+    <p>ধাপগুলো সঠিক ক্রমে চাপো। প্রথম ধাপটাই সবচেয়ে জরুরি!</p>
+    <div id="l3q"></div>
+    <div class="done-list" id="l3d"></div>
+    <div class="fb2" id="l3f"></div>
+    <div class="pr"><button class="btn alt" id="l3r">🔄 আবার</button></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🦠 ল্যাব ৪: পেনড্রাইভ আর ভাইরাস</h2>
+    <p>তোমার বন্ধু একটা পেনড্রাইভ দিয়ে বলল, "এটাতে দারুণ গান আছে, কপি করে নাও।" এবার কী করবে? প্রতিটা ধাপে সিদ্ধান্ত নাও।</p>
+    <div class="pcard" id="s4"></div>
+    <div id="c4"></div>
+    <div class="fb2" id="f4"></div>
+    <div class="pr"><button class="btn alt" id="r4">🔄 আবার শুরু</button></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🪑 ল্যাব ৫: আমার কম্পিউটার সময় ও বসা</h2>
+    <p>নিজের দিনের হিসাব দাও। এটা শুধু একটা সাধারণ ধারণা, তোমার বাবা-মা ও শিক্ষকের কথাও শোনো।</p>
+    <div class="ctl2">
+      <label>কম্পিউটার/মোবাইল স্ক্রিন সময় (ঘণ্টা) <b id="h5v">২</b><br><input type="range" id="h5" min="0" max="12" step="1" value="2"></label>
+      <label>মাঠে খেলা/ব্যায়াম (ঘণ্টা) <b id="p5v">১</b><br><input type="range" id="p5" min="0" max="5" step="1" value="1"></label>
+    </div>
+    <p><b>বসার ভঙ্গির চেকলিস্ট</b> (যেগুলো ঠিক করো, টিক দাও):</p>
+    <div class="stepbox" id="k5"></div>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো আমার নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ব্যবহার (আইসিটি, ষষ্ঠ শ্রেণি, অধ্যায় ৩)</footer>
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+/* সাজানো: প্রতিটা আইটেম একটা দলে ফেলো */
+function sorter(box,feed,items,cats,limit){
+  var st={n:0,c:0,o:[]};
+  function draw(){
+    st.n=0;st.c=0;st.o=limit?shuffle(items).slice(0,limit):items;$(feed).textContent='';
+    var h='';st.o.forEach(function(d,i){h+='<div class="q"><p>'+bn(i+1)+'. '+d[0]+'</p><div class="sc">';cats.forEach(function(c){h+='<button class="btn alt" data-q="'+i+'" data-a="'+c+'">'+c+'</button>';});h+='</div><div class="why" id="'+box+'w'+i+'"></div></div>';});
+    $(box).innerHTML=h;
+  }
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var i=+b.dataset.q,d=st.o[i],ok=b.dataset.a===d[1];
+    Array.prototype.forEach.call(b.parentNode.children,function(x){x.disabled=true;if(x.dataset.a===d[1])x.classList.add('good');});
+    if(!ok)b.classList.add('bad');
+    $(box+'w'+i).textContent=(ok?'✅ ঠিক। ':'❌ উত্তর: '+d[1]+'। ')+(d[2]||'');
+    st.n++;if(ok)st.c++;if(st.n===st.o.length)$(feed).textContent='🎉 স্কোর: '+bn(st.c)+' / '+bn(st.o.length);};
+  draw();return draw;
+}
+/* ক্রম: সঠিক ক্রমে চাপো */
+function orderGame(box,feed,steps,done){
+  var nxt=0;
+  function draw(){nxt=0;$(feed).textContent='';$(done).innerHTML='';var h='<div class="stepbox">';
+    shuffle(steps.map(function(s,i){return i;})).forEach(function(i){h+='<button class="chip" data-i="'+i+'">'+steps[i]+'</button>';});$(box).innerHTML=h+'</div>';}
+  $(box).onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;
+    if(+b.dataset.i===nxt){b.disabled=true;b.classList.add('ok');nxt++;var d=document.createElement('div');d.textContent=bn(nxt)+'. '+steps[nxt-1];$(done).appendChild(d);
+      $(feed).textContent=nxt===steps.length?'🎉 সব ধাপ ঠিক ক্রমে হয়েছে!':'✅ ঠিক, এরপর কোনটা?';}
+    else{b.classList.add('no');$(feed).textContent='❌ এটা এখন নয়। আগে কোন কাজ হবে ভাবো।';setTimeout(function(){b.classList.remove('no');},600);}};
+  draw();return draw;
+}
+
+var l1d=sorter('l1q','l1f',[
+ ['সঠিক সকেটে সঠিক প্লাগ লাগিয়ে কম্পিউটার চালানো','নিরাপদ','সঠিক প্লাগ ও সকেট ব্যবহার নিরাপদ।'],
+ ['প্লাস্টিক সরিয়ে খোলা তার সরাসরি সকেটে ঢুকিয়ে বিদ্যুৎ নেওয়া','ঝুঁকিপূর্ণ','খোলা তারে ভয়ংকর শক খেতে পারো, কখনো করবে না।'],
+ ['কম্পিউটারের ফ্যানের বাতাস ঢোকা ও বেরোনোর পথ খোলা রাখা','নিরাপদ','গরম বাতাস বের হলে কম্পিউটার দীর্ঘদিন ভালো থাকে।'],
+ ['কম্পিউটারের গায়ে লাগিয়ে পানির গ্লাস রাখা','ঝুঁকিপূর্ণ','তরল পড়লে শর্ট সার্কিট হয়ে ক্ষতি হতে পারে।'],
+ ['কী-বোর্ড পরিষ্কারের আগে কম্পিউটার বন্ধ করে প্লাগ খোলা','নিরাপদ','পরিষ্কারের আগে সংযোগ বিচ্ছিন্ন করা জরুরি।'],
+ ['বিদ্যুৎ চালু থাকা অবস্থায় ভেজা কাপড়ে মনিটর ঘষা','ঝুঁকিপূর্ণ','চালু অবস্থায় পরিষ্কার নয়, আর ঘষাঘষিতে মনিটর নষ্ট হয়।'],
+ ['কম্পিউটারের পিছনের বাতাস বেরোনোর জায়গা দেয়ালে চেপে বন্ধ করে রাখা','ঝুঁকিপূর্ণ','গরম বাতাস বেরোতে না পারলে কম্পিউটার বেশি গরম হয়ে নষ্ট হয়।'],
+ ['কাউকে খোলা তারে বিদ্যুৎ নিতে দেখলে বাধা দেওয়া','নিরাপদ','এটাই বইয়ের পরামর্শ: কাউকে এরকম করতে দেখলে বাধা দাও।'],
+ ['অজানা কম্পিউটারের পেনড্রাইভ যাচাই না করে নিজের কম্পিউটারে কপি করা','ঝুঁকিপূর্ণ','ভাইরাস চলে আসতে পারে।'],
+ ['মাঝে মাঝে কম্পিউটারের ফ্যানে ধুলো জমেছে কি না দেখা','নিরাপদ','ধুলো জমে বাতাসের পথ আটকালে কম্পিউটার গরম হয়।']
+],['নিরাপদ','ঝুঁকিপূর্ণ'],6);
+$('l1r').onclick=l1d;
+
+function v2u(){var v=+$('r2').value;$('v2').textContent=bn(v);var m;
+ if(v===0)m='কোনো ভোল্টেজ নেই, কিছু অনুভব হবে না।';
+ else if(v<50)m='কম ভোল্টেজ: সাধারণত কিছু অনুভব হয় না (যেমন টর্চের ব্যাটারি)। তবু কখনো ঝুঁকি নিও না।';
+ else if(v<220)m='⚠️ ৫০ ভোল্টের বেশি হলে মানুষ শক অনুভব করতে পারে।';
+ else m='🚫 ২২০ ভোল্ট আমাদের দেশের সকেটের বিদ্যুৎ। তারে হাত লাগলে ভয়ংকর শক! শরীরে অনেক বিদ্যুৎ গিয়ে হাত-পা নাড়ানো যায় না, হৃৎস্পন্দন থেমে যেতে পারে। কখনো খোলা তারে হাত দেবে না।';
+ $('o2').innerHTML=m;}
+$('r2').oninput=v2u;
+$('b2a').onclick=function(){$('r2').value=0;v2u();$('o2').innerHTML='🔋 ১.৫ ভোল্টের ব্যাটারি নিরাপদ, শক অনুভব হয় না।';$('v2').textContent=bn('1.5');};
+$('b2b').onclick=function(){$('r2').value=50;v2u();};
+$('b2c').onclick=function(){$('r2').value=220;v2u();};
+v2u();
+
+var l3d=orderGame('l3q','l3f',['কম্পিউটার বন্ধ করে বৈদ্যুতিক সংযোগ বিচ্ছিন্ন করা','শুকনো নরম সুতি কাপড় বা কটন বাড দিয়ে কী-এর চারপাশ পরিষ্কার করা','কী-বোর্ড উল্টো করে হালকা ঝাঁকি দেওয়া','নরম সুতি কাপড় দিয়ে কী-বোর্ড মুছে নেওয়া'],'l3d');
+$('l3r').onclick=l3d;
+
+var S4=null;
+var T4={
+ start:{t:'বন্ধু পেনড্রাইভ দিল। তোমার কম্পিউটারে অ্যান্টিভাইরাস আছে।',o:[['সরাসরি সব ফাইল কপি করি',"bad1"],['প্রথমে অ্যান্টিভাইরাস দিয়ে স্ক্যান করে নিই','scan']]},
+ bad1:{t:'💥 পেনড্রাইভে ভাইরাস ছিল! কপির সাথে সেটা তোমার কম্পিউটারেও চলে এসেছে। কম্পিউটার ধীর হয়ে গেল।',end:1},
+ scan:{t:'স্ক্যানে একটা ভাইরাস ধরা পড়ল। অ্যান্টিভাইরাস সেটা সরিয়ে দিল। এবার?',o:[['কিছু না করে চলে যাই','nodef'],['অ্যান্টিভাইরাস নিয়মিত আপডেট রাখি, কারণ নতুন নতুন ভাইরাস তৈরি হয়','good']]},
+ nodef:{t:'😕 ভাইরাস সরেছে, কিন্তু আপডেট না করলে নতুন ভাইরাস ধরা পড়বে না। নতুন ভাইরাসের জন্য নতুন অ্যান্টিভাইরাস লাগে।',end:1},
+ good:{t:'🎉 দারুণ! সতর্ক থাকা আর অ্যান্টিভাইরাস আপডেট রাখাই ভাইরাস থেকে বাঁচার সহজ উপায়। কম্পিউটার ভাইরাস শুধু ফাইল কপি বা নেটওয়ার্কে ছড়ায়, মানুষের অসুখ করে না।',end:1}
+};
+function r4(k){var s=T4[k];$('s4').innerHTML=s.t;var h='';if(s.o){s.o.forEach(function(o){h+='<button class="opt" data-k="'+o[1]+'">'+o[0]+'</button>';});}$('c4').innerHTML=h;$('f4').textContent=s.end?'(খেলা শেষ। "আবার শুরু" চেপে অন্য পথ দেখো।)':'';}
+$('c4').onclick=function(e){var b=e.target.closest('.opt');if(b)r4(b.dataset.k);};
+$('r4').onclick=function(){r4('start');};r4('start');
+
+var K5=['পিঠ সোজা রেখে বসি','মনিটর চোখের সামনে সোজাসুজি রাখি','মাঝে মাঝে বিরতি নিয়ে ব্যায়াম করি','পা মাটিতে রেখে বসি'];
+(function(){var h='';K5.forEach(function(t,i){h+='<label class="chip" style="cursor:pointer"><input type="checkbox" data-i="'+i+'"> '+t+'</label>';});$('k5').innerHTML=h;})();
+function u5(){var h=+$('h5').value,p=+$('p5').value,k=document.querySelectorAll('#k5 input:checked').length;$('h5v').textContent=bn(h);$('p5v').textContent=bn(p);
+ var m=[];
+ if(h>=6)m.push('⚠️ স্ক্রিন সময় অনেক বেশি। চোখ, পিঠ ও মনের ওপর চাপ পড়ে। সময় কমিয়ে মাঠে খেলা ও বন্ধুদের সাথে সময় বাড়াও।');
+ else if(h>=3)m.push('🙂 একটু বেশি হতে পারে। বিরতি নিয়ে ব্যায়াম করো।');
+ else m.push('✅ স্ক্রিন সময় পরিমিত।');
+ if(p<h)m.push('🏃 মাঠে খেলা বা ব্যায়ামের সময় স্ক্রিন সময়ের চেয়ে কম। সম্ভব হলে বাড়াও।');
+ else m.push('👍 মাঠে খেলার সময় ভালো।');
+ m.push('🪑 বসার ভঙ্গির ৪টার মধ্যে '+bn(k)+'টা ঠিক আছে।');
+ m.push('<b>মনে রাখো:</b> তুমি প্রযুক্তি ব্যবহার করবে, প্রযুক্তি যেন তোমাকে ব্যবহার না করে।');
+ $('o5').innerHTML=m.join('<br>');}
+$('h5').oninput=$('p5').oninput=u5;$('k5').onchange=u5;u5();
+
+var QUIZ=[];function M(q,c,w,e){QUIZ.push({q:q,o:[c].concat(w),a:0,e:e});}
+M('আমাদের দেশে বিদ্যুৎপ্রবাহের ভোল্টেজ কত?','২২০',['২০০','২৪০','২৬০'],'বইয়ের অনুশীলনীর প্রশ্ন ১। আমাদের দেশে ২২০ ভোল্ট।');
+M('কম্পিউটার ব্যবহারের ক্ষেত্রে সবাইকে কোন বিষয়ে বেশি সতর্ক থাকা উচিত?','বৈদ্যুতিক সংযোগ',['সময়ের','মানসিক ক্লান্তি','দুর্যোগপূর্ণ আবহাওয়া'],'বইয়ের অনুশীলনীর প্রশ্ন ২। কম্পিউটারের সবচেয়ে সতর্ক থাকার বিষয় বৈদ্যুতিক সংযোগ।');
+M('সিআরটি মনিটর পরিষ্কার করার জন্য প্রথমে কী ব্যবহার করা উচিত?','নরম সুতি কাপড়',['মোটা সুতি কাপড়','ভেজা সুতি কাপড়','গ্লাস ক্লিনার'],'বইয়ের অনুশীলনীর প্রশ্ন ৩। প্রথমে নরম সুতি কাপড়ে মুছতে হয়, দরকারে পরে গ্লাস ক্লিনার।');
+M('আইসিটি যন্ত্রপাতির নিরাপদ ব্যবহার বলতে বোঝায়— i. আইসিটি যন্ত্রপাতির রক্ষণাবেক্ষণ ii. স্বাস্থ্যঝুঁকি এড়িয়ে আইসিটির নিরাপদ ব্যবহার iii. আইসিটি যন্ত্রপাতির ক্ষতির প্রতিরোধমূলক ব্যবস্থা গ্রহণ। নিচের কোনটি সঠিক?','i, ii ও iii',['i ও ii','i ও iii','ii ও iii'],'বইয়ের অনুশীলনীর প্রশ্ন ৪। তিনটি বাক্যই নিরাপদ ব্যবহারের অংশ। (উত্তর আমার বিশ্লেষণ, শিক্ষকের সাথে মিলিয়ে নিও)');
+M('কম্পিউটার পরিষ্কার করার সময় শুরুতে কোন কাজটি করতে হয়?','কম্পিউটারের বৈদ্যুতিক সংযোগ বিচ্ছিন্ন করা',['কক্ষের বৈদ্যুতিক সংযোগ বিচ্ছিন্ন করা','অগ্নিনির্বাপক যন্ত্রের ব্যবস্থা নিশ্চিত করা','কম্পিউটার বন্ধ করে দেওয়া'],'বইয়ের অনুশীলনীর প্রশ্ন ৫। পরিষ্কারের আগে কম্পিউটারের বৈদ্যুতিক সংযোগ বিচ্ছিন্ন করতে হবে।');
+M('সালমার কম্পিউটারের কী-বোর্ড ও মাউস ঠিকমতো কাজ না করার কারণ— i. কক্ষটিতে অতিরিক্ত ধুলোবালির প্রবেশ ii. কম্পিউটার কক্ষে এয়ারকন্ডিশনার ব্যবহার না করা iii. কম্পিউটার রক্ষণাবেক্ষণে অসতর্কতা। নিচের কোনটি সঠিক?','i ও iii',['i ও ii','ii ও iii','i, ii ও iii'],'বইয়ের অনুশীলনীর প্রশ্ন ৬। জানালা খোলা থাকায় ধুলো ঢুকেছে, আর যত্নে অসতর্কতা ছিল। এয়ারকন্ডিশনার কম্পিউটারের জন্য লাগে না। (উত্তর আমার বিশ্লেষণ, শিক্ষকের সাথে মিলিয়ে নিও)');
+M('সালমা তার মাউসটি পরিষ্কার করতে প্রথমে কী ব্যবহার করতে পারে?','কটন বাড',['গ্লাস ক্লিনার','ভেজা নরম কাপড়','সুতি কাপড়'],'বইয়ের অনুশীলনীর প্রশ্ন ৭। মাউসের ময়লা কটন বাড দিয়ে পরিষ্কার করে নরম সুতি কাপড়ে মোছা হয়। (উত্তর আমার বিশ্লেষণ, শিক্ষকের সাথে মিলিয়ে নিও)');
+M('কত ভোল্টের বেশি হলে মানুষ বৈদ্যুতিক শক অনুভব করতে পারে?','৫০ ভোল্ট',['১ ভোল্ট','৫ ভোল্ট','১০ ভোল্ট'],'বইয়ে আছে: ৫০ ভোল্টের বেশি হলে আমরা শক অনুভব করি।');
+M('কম্পিউটারের ভেতরের গরম বাতাস বের করে দিতে কী লাগানো হয়?','ফ্যান',['তালা','ছাতা','রেডিও'],'ফ্যান বাইরে থেকে বাতাস টেনে ভেতরের গরম বাতাস ঠেলে বের করে দেয়।');
+M('কম্পিউটার ভাইরাস কীভাবে ছড়ায়?','তথ্য কপি করার সময় বা নেটওয়ার্ক দিয়ে',['কথা বললে','হাত মেলালে','খাবার খেলে'],'কম্পিউটার ভাইরাস মানুষের অসুখ করে না, শুধু কপি বা নেটওয়ার্কের মাধ্যমে এক কম্পিউটার থেকে অন্যটায় যায়।');
+M('কম্পিউটার ভাইরাস থেকে রক্ষা পেতে কী ব্যবহার করা হয়?','অ্যান্টিভাইরাস প্রোগ্রাম',['অ্যান্টেনা','মাউস','মডেম'],'নিয়মিত নতুন অ্যান্টিভাইরাস প্রোগ্রাম ব্যবহার করতে হয়।');
+M('কীসের জন্য সাধারণত ভাইরাস তৈরি করা হয় না?','মুক্ত বা ওপেন সোর্স সফটওয়্যার',['প্যাকেজ সফটওয়্যার শুধু','সব সফটওয়্যার','ওয়ার্ড প্রসেসর শুধু'],'বইয়ে আছে মুক্ত সফটওয়্যারের জন্য ভাইরাস তৈরি করা হয় না। এটা বইয়ের তথ্য, সব মুক্ত সফটওয়্যার শতভাগ নিরাপদ এমন নয়, তাই সতর্ক থাকা উচিত।');
+M('কম্পিউটার গেমে বেশি আসক্ত হলে কী ক্ষতি হতে পারে?','শারীরিক ও মানসিক অসুস্থতা',['পড়ায় উন্নতি','দৃষ্টিশক্তি বাড়ে','কোনো ক্ষতি নেই'],'দিনরাত গেম খেললে শরীর ও মন দুটোই অসুস্থ হতে পারে, বিশেষ করে মানসিক অসুস্থতা বেশি বিপজ্জনক।');
+var QA=[
+['১. কম্পিউটার দীর্ঘদিন ব্যবহার করার জন্য কম্পিউটার স্থাপনের স্থান গুরুত্বপূর্ণ কেন?','কম্পিউটারের ফ্যান ঠান্ডা বাতাস টেনে ভেতরের গরম বাতাস বের করে দেয়। স্থানটায় বাতাস ঢোকা ও বের হওয়ার পথ খোলা না থাকলে বা ধুলোবালি জমলে কম্পিউটার বেশি গরম হয়ে নষ্ট হতে পারে। আবার তরল পদার্থ বা ধুলো থেকে দূরে নিরাপদ জায়গায় থাকলে বৈদ্যুতিক শর্ট সার্কিটের ঝুঁকি কমে। তাই দীর্ঘদিন ব্যবহারের জন্য স্থান গুরুত্বপূর্ণ।'],
+['২. কম্পিউটার ভাইরাস কী? এটি কীভাবে ছড়ায়?','কম্পিউটার ভাইরাস একটা ছোট কম্পিউটার প্রোগ্রাম, যার কারণে কম্পিউটার ঠিকমতো কাজ করতে পারে না। এটা অসৎ মানুষ কষ্ট দেওয়ার জন্য তৈরি করে। এক কম্পিউটার থেকে সিডি বা পেনড্রাইভে তথ্য কপি করার সময় অথবা নেটওয়ার্কের মাধ্যমে এটা অন্য কম্পিউটারে ছড়িয়ে পড়ে।'],
+['৩. "প্রযুক্তি যেন কখনই আমাদের ব্যবহার করতে না পারে।"—কথাটির অর্থ ব্যাখ্যা করো।','এর অর্থ হলো আমরা যেন প্রযুক্তিকে নিজেদের কাজ ও প্রয়োজনে ব্যবহার করি, কিন্তু প্রযুক্তির প্রতি আসক্ত হয়ে নিজেদের জীবন ও সময় তার হাতে ছেড়ে না দিই। যেমন সারাক্ষণ গেম বা সামাজিক যোগাযোগে ডুবে থাকলে আমরা প্রযুক্তির নিয়ন্ত্রণে চলে যাই, যা শরীর ও মনের জন্য ক্ষতিকর।'],
+['৪. কম্পিউটারভিত্তিক সামাজিক যোগাযোগ আমাদের কীভাবে অসামাজিক মানুষ করে তোলে?','সামাজিক যোগাযোগ মাধ্যমে বাড়াবাড়ি করলে অনেকে মনে করে এটাই সত্যিকারের সামাজিক সম্পর্ক। তখন মানুষের সাথে মানুষের স্বাভাবিক সম্পর্কের কথা তারা ভুলে যায়, বাস্তবে মানুষের সাথে মেশা ও কথা বলা কমে যায়। এভাবে অনেকেই অসামাজিক হয়ে ওঠে।'],
+['৫. কী-বোর্ড কীভাবে পরিষ্কার করতে হয়?','প্রথমে কম্পিউটার বন্ধ করে বৈদ্যুতিক সংযোগ বিচ্ছিন্ন করতে হবে। কাঠিতে তুলা লাগিয়ে বা কটন বাড দিয়ে প্রতিটা কী-এর চারপাশ পরিষ্কার করতে হয়। তারপর নরম সুতি কাপড় দিয়ে মুছে কী-বোর্ড উল্টো করে কয়েকবার হালকা ঝাঁকি দিলে মোটামুটি পরিষ্কার হয়ে যায়।'],
+['৬. বৈদ্যুতিক শক কেন বিপজ্জনক?','আমাদের শরীরে মস্তিষ্ক থেকে স্নায়ু দিয়ে খুব অল্প পরিমাণ বৈদ্যুতিক সংকেত যায়। শক খেলে শরীরের ভেতর দিয়ে অনেক বেশি বিদ্যুৎ প্রবাহিত হয়, তখন সেই সংকেত চাপা পড়ে যায়। ফলে হাত-পা নাড়ানো যায় না এবং হৃৎস্পন্দনও থেমে যেতে পারে।'],
+['৭. মনিটর পরিষ্কারের সময় কী কী সতর্কতা নেবে?','আগে কম্পিউটার বন্ধ করে বৈদ্যুতিক সংযোগ খুলে নেব। এলসিডি/এলইডি মনিটরের পিছনে কাচ নয় বলে ঘষাঘষি করব না, কারণ পিক্সেল নষ্ট হতে পারে। নরম সুতি কাপড় দিয়ে আলতো করে মুছব। দরকার হলে গ্লাস ক্লিনার বা পানিতে ভিনেগার মিশিয়ে ব্যবহার করব।'],
+['৮. ভালো কম্পিউটার বসার ভঙ্গি না থাকলে কী কী সমস্যা হতে পারে?','অনেক বেশি সময় ভুল ভঙ্গিতে কম্পিউটারের সামনে বসে থাকলে পিঠে ব্যথা, কোমরে ব্যথা, আঙুলে ব্যথা এবং চোখের সমস্যা হতে পারে।']
+];
+
+var answered=0,correct=0;
+(function(){
+  $('qn').textContent=bn(QUIZ.length);var box=$('quizbox');
+  QUIZ.forEach(function(item,qi){
+    var idx=shuffle(item.o.map(function(t,k){return k;}));
+    var div=document.createElement('div');div.className='q';
+    var html='<p>'+bn(qi+1)+'. '+item.q+'</p>';
+    idx.forEach(function(k){html+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+item.o[k]+'</button>';});
+    html+='<div class="exp" id="exp'+qi+'">💡 '+item.e+'</div>';
+    div.innerHTML=html;box.appendChild(div);
+  });
+  box.addEventListener('click',function(ev){
+    var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    b.parentNode.setAttribute('data-done','1');
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll('.opt'),function(x){if(+x.getAttribute('data-o')===QUIZ[qi].a)x.classList.add('ok');});
+    if(oi===QUIZ[qi].a)correct++;else b.classList.add('no');
+    $('exp'+qi).style.display='block';answered++;
+    if(answered===QUIZ.length)$('score').textContent='🎉 তোমার স্কোর: '+bn(correct)+' / '+bn(QUIZ.length);
+  });
+})();
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
