@@ -46,7 +46,9 @@ function fresh() {
     CacheService: { getScriptCache: () => ({
       get: k => { const e = cache.get(k); return e && e.exp > now ? e.v : null; },
       put: (k, v, sec) => cache.set(k, { v: String(v), exp: now + Math.min(sec || 600, 21600) * 1000 }),
-      remove: k => cache.delete(k) }) },
+      remove: k => cache.delete(k),
+      getAll: ks => { const o = {}; ks.forEach(k => { const e = cache.get(k); if (e && e.exp > now) o[k] = e.v; }); return o; },
+      putAll: (o, sec) => Object.keys(o).forEach(k => cache.set(k, { v: String(o[k]), exp: now + Math.min(sec || 600, 21600) * 1000 })) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = String(v); } }) },
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = makeSheet()) }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
@@ -146,6 +148,36 @@ r = call({ a: 'login', email: 'p@t.test', hash: ch('Secret123'), dev });
 check('ভেতরের ভুলে গ্রাহক শুধু সাধারণ বার্তা + কোড পায়', r.ok === false && /কোড [0-9a-f]{8}/.test(r.err) && !/PEPPER|stack|Error/.test(r.err), r);
 check('বিস্তারিত শুধু সার্ভার log এ', logs.some(l => /PASSWORD_PEPPER/.test(l)));
 check('অনেক বড় অনুরোধ বাতিল', JSON.parse(G.doPost({ postData: { contents: 'x'.repeat(300001) } }).text).ok === false);
+
+console.log('\n৭. লাইভ কনটেন্ট (অ্যাডমিন প্যানেল → সাইট)');
+G = fresh(); G.setupSecurity();
+const get = q => JSON.parse(G.doGet({ parameter: q }).text);
+check('কিছু প্রকাশ না হলে v=0 (সাইট content.js চালায়)', get({ a: 'content' }).v === 0);
+const AS3 = call({ a: 'adm_login', k: props.ADMIN_TOKEN, otp: totp(props.ADMIN_TOTP_SECRET) }).as;
+const big = { v: 1, classes: [], subjects: [{ k: 'x', name: 'বিষয় 🧪' }], chapters: {}, questions: Array.from({ length: 900 }, (_, i) => ({ id: 'q' + i, q: 'প্রশ্ন ' + i + ' 🔬 '.repeat(90) })), announcements: [{ id: 'a1', title: 'নোটিশ' }] };
+check('লগইন ছাড়া প্রকাশ করা যায় না', call({ a: 'adm_content', c: big }).ok === false);
+check('শুধু টোকেন দিয়ে প্রকাশ করা যায় না', call({ a: 'adm_content', k: props.ADMIN_TOKEN, c: big }).ok === false);
+check('ভুল গঠন বাতিল', call({ a: 'adm_content', as: AS3, c: { subjects: 'x' } }).ok === false && call({ a: 'adm_content', as: AS3, c: [1] }).ok === false);
+r = call({ a: 'adm_content', as: AS3, c: big });
+check('অ্যাডমিন সেশনে বড় কনটেন্ট (৩০০KB+, ইমোজিসহ) প্রকাশ হয়', r.ok && r.v > 0 && JSON.stringify(big).length > 300000, r);
+const v1c = r.v;
+let g = get({ a: 'content' });
+check('সাইট নতুন কনটেন্ট হুবহু পায় (টুকরো জোড়া ঠিক)', g.ok && g.v === v1c && JSON.stringify(g.c) === JSON.stringify(big));
+check('শিটে কয়েক টুকরোয় রাখা, কোনো ঘর ৫০,০০০ অক্ষরের বেশি নয়', sheets.cms.rows.length > 1 && sheets.cms.rows.every(x => String(x[1]).length <= 50000));
+check('একই ভার্সন থাকলে শুধু same=true (ডেটা আবার পাঠায় না)', (g = get({ a: 'content', v: String(v1c) })).same === true && !g.c);
+cache.clear();
+check('Cache মুছে গেলেও শিট থেকে পড়ে', JSON.stringify(get({ a: 'content' }).c) === JSON.stringify(big));
+now += 30000;
+const as4 = call({ a: 'adm_login', k: props.ADMIN_TOKEN, otp: totp(props.ADMIN_TOTP_SECRET) }).as;
+const small = { v: 1, subjects: [{ k: 'y', name: 'নতুন' }] };
+now += 1000; r = call({ a: 'adm_content', as: as4, c: small });
+check('দ্বিতীয় প্রকাশে ভার্সন বাড়ে', r.ok && r.v > v1c && get({ a: 'content' }).c.subjects[0].k === 'y');
+r = call({ a: 'adm_content_undo', as: as4 });
+check('আগের ভার্সনে ফেরো: পুরনোটা লাইভ হয়', r.ok && get({ a: 'content' }).c.subjects[0].k === 'x' && r.c.subjects[0].k === 'x');
+r = call({ a: 'adm_content_undo', as: as4 });
+check('আবার চাপলে এখনকারটায় ফেরে (redo)', r.ok && get({ a: 'content' }).c.subjects[0].k === 'y');
+check('সাধারণ অনুরোধ ৩০০KB এর বেশি হলে বাতিল', call({ a: 'login', email: 'z@t.test', hash: 'x'.repeat(310000) }).err === 'অনুরোধ অনেক বড়');
+check('প্রকাশের লগ শিটে থাকে', sheets.log.rows.some(x => x[1] === 'adm_content') && sheets.log.rows.some(x => x[1] === 'adm_content_undo'));
 
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);

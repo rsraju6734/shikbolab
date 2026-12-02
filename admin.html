@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XiSyVbCKbKcdM11SPBuTSTieTZ8aXBe4mol+4R6mcmE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qty0WxWs8dTtaxXaTeM/bapIL9B4XPxKajyIRl9HRT0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="js/content.js"></script>
+<script src="js/live-content.js"></script>
 <script src="js/chapters.js"></script>
 <script src="js/demo-saas.js?v=4"></script>
 <script src="js/lesson-view.js"></script>
@@ -288,7 +289,7 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   if(CLOUD&&(tab==='ov'||tab==='ac'||tab==='pm')&&!window.__fresh){window.__fresh=1;dbLoad().then(function(){window.__fresh=0;});}
   var V={ov:function(){vOv();q('body').insertAdjacentHTML('afterbegin',vPlat());bindNav();},ac:vAc,nw:vNw,pm:vPm,pr:vPr,st:vSt,sbj:function(){ADC('sbj');},chp:function(){ADC('chp');},cls:function(){ADC('cls');},qb:function(){ADC('qb');},qz:function(){ADC('qz');},lab:function(){ADC('lab');},les:function(){ADC('les');},sec:vSec,
    s_biology:function(){ADC('bio');},s_physics:function(){ADC('sub','physics');},s_chemistry:function(){ADC('sub','chemistry');},s_math:function(){ADC('sub','math');}};
-  function ADC(n,sub){if(!window.ADC)return q('body').innerHTML='<div class="sl-box">js/admin-content.js পাওয়া যাচ্ছে না। ফাইলটা js ফোল্ডারে আপলোড করো।</div>';window.ADC.view(n,{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,cfg:C,list:list,legacy:vPr},sub);}
+  function ADC(n,sub){if(!window.ADC)return q('body').innerHTML='<div class="sl-box">js/admin-content.js পাওয়া যাচ্ছে না। ফাইলটা js ফোল্ডারে আপলোড করো।</div>';window.ADC.view(n,{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,cfg:C,list:list,legacy:vPr,cloud:CLOUD,pub:function(c){return SL.api(ac({a:'adm_content',c:c}));},undo:function(){return SL.api(ac({a:'adm_content_undo'}));}},sub);}
   V.pr=function(){ADC('plans');};V.pm=function(){if(!window.ADB)return q('body').innerHTML='<div class="sl-box">js/admin-billing.js পাওয়া যাচ্ছে না।</div>';window.ADB.view('pm',{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,list:list,mut:mut,fd:fd,money:money,cfg:C,approve:approveReq,reject:rejectReq});};
   V.ntf=function(){ADC('ntf');};V.web=function(){ADC('web');};
   V.an=function(){ADOv('an');};V.aud=function(){ADOv('aud');};V.st=function(){ADOv('st');};

@@ -3,7 +3,7 @@
 (function(){
  if(window.SL)return;
  var d=document,inCh=/\/chapters\/[^\/]*$/.test(location.pathname),B=inCh?'../':'';
- if(!window.SL_CONTENT&&d.readyState==='loading')d.write('<script src="'+B+'js/content.js"><\/script>');
+ if(!window.SL_CONTENT&&d.readyState==='loading')d.write('<script src="'+B+'js/content.js"><\/script><script src="'+B+'js/live-content.js"><\/script>');
  /* ====== এখানে দাম, লিমিট, ফ্রি অধ্যায় বদলাতে পারবে ====== */
  var CFG={
   TRIAL_DAYS:7,
@@ -257,7 +257,7 @@ SL.api=function(b){return api(b);};
  try{if(CLOUD)usePay(JSON.parse(localStorage.getItem('sl_pay')||'null'));}catch(e){}
  SL.loadCfg=function(){if(!CLOUD)return Promise.resolve();return api({a:'cfg'}).then(function(r){if(r&&r.ok&&r.pay){usePay(r.pay);try{localStorage.setItem('sl_pay',JSON.stringify(r.pay));}catch(e){}}return r;}).catch(function(){});};
  SL.noPay=function(){return /X/i.test(CFG.PAY.bkash||'')&&/X/i.test(CFG.PAY.nagad||'');};
- SL.cloud=!!CLOUD;SL.cloudSync=cloudSync;
+ SL.cloud=!!CLOUD;SL.CLOUD_URL=CLOUD;SL.cloudSync=cloudSync;
  SL.subOf=subOf;SL.SUBJ=CFG.SUBJECTS;
  SL.payReq=function(plan,period,trx,method,from,seats,subs,bands){var x=get(),a=x.ses&&x.acc[x.ses];if(!a)return Promise.resolve({ok:false,err:'আগে লগইন করো।'});return api(Object.assign({a:'pay',dev:dev(),email:a.email},cred(a),{plan:plan,period:period,price:quote(plan,period,{bands:bands,seats:seats,subs:subs}).eff,trx:trx,method:method,from:from,seats:seats,subs:subs,bands:sortBands(bands)})).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});};
  ['addMember','removeMember'].forEach(function(k){var f=SL[k];SL[k]=function(){var r=f.apply(SL,arguments);if(r&&r.ok)schedSync(300);return r;};});

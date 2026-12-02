@@ -32,6 +32,8 @@ var ADMIN_SES_SEC = 21600;    /* অ্যাডমিন লগইন ৬ ঘ�
 var RESET_MIN = 15;            /* রিসেট কোড কত মিনিট চলে */
 var RESET_MAIL_PER_DAY = 80;   /* দিনে সর্বোচ্চ কয়টা রিসেট ইমেইল (Gmail-এর সীমা ১০০) */
 var MAX_BODY = 300000;        /* একটা অনুরোধের সর্বোচ্চ আকার */
+var MAX_BODY_ADMIN = 2000000; /* অ্যাডমিনের কনটেন্ট প্রকাশের সর্বোচ্চ আকার */
+var CMS_CHUNK = 30000;        /* কনটেন্ট এই মাপে টুকরো করে রাখা হয় (শিটের ঘর ও Cache-এর সীমার নিচে) */
 var BAD_CRED = 'ইমেইল বা পাসওয়ার্ড ভুল';   /* অ্যাকাউন্ট আছে কিনা বোঝা না যায়, তাই দুই ক্ষেত্রেই একই বার্তা */
 
 function prop(k) {
@@ -217,15 +219,118 @@ function trialAdd(devId) {
   if (r) s.getRange(r, 1, 1, 4).setValues([row]); else s.appendRow(row);
 }
 
-function doGet() { return out({ ok:true, msg:'ShikboLab cloud চালু আছে' }); }
+/* সাইট কনটেন্ট পড়া (সবাই পারে, লক ছাড়া, দ্রুত): ?a=content&v=<ব্রাউজারের ভার্সন> */
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.a === 'content') {
+    try {
+      var m = cmsGet('cur');
+      if (!m) return out({ ok:true, v:0 });
+      if (String(p.v || '') === String(m.v)) return out({ ok:true, v:m.v, same:true });
+      return ContentService.createTextOutput('{"ok":true,"v":' + m.v + ',"c":' + m.c + '}').setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      try { Logger.log('CMS GET ERR ' + (err && err.stack || err)); } catch (x) {}
+      return out({ ok:false });
+    }
+  }
+  return out({ ok:true, msg:'ShikboLab cloud চালু আছে' });
+}
+
+/* ---------- সাইট কনটেন্ট (অ্যাডমিন প্যানেলের ক্লাস, বিষয়, অধ্যায়, লেসন, প্রশ্ন, প্ল্যান, ঘোষণা, সেটিং) ----------
+   শিট 'cms': প্রতি সারি [স্লট, টুকরো, ক্রম, ভার্সন]; স্লট 'cur' = লাইভ, 'prev' = আগেরটা (এক ধাপ undo)।
+   Cache-এ ভার্সন-সহ চাবিতে রাখি, তাই লেখার মাঝে পড়লেও পুরনো বা নতুন পুরোটাই পাওয়া যায়, মিশ্র নয়। */
+function cmsCacheGet(slot) {
+  try {
+    var c = CacheService.getScriptCache(), meta = c.get('cms|' + slot);
+    if (!meta) return null;
+    meta = JSON.parse(meta);
+    var keys = [], i;
+    for (i = 0; i < meta.n; i++) keys.push('cms|' + meta.v + '|' + i);
+    var got = c.getAll(keys), s = '';
+    for (i = 0; i < meta.n; i++) { if (got[keys[i]] == null) return null; s += got[keys[i]]; }
+    return { v:meta.v, c:s };
+  } catch (e) { return null; }
+}
+function cmsSplit(s) {               /* টুকরো করি, কিন্তু ইমোজির মতো দুই-অংশের অক্ষর মাঝখানে কাটি না */
+  var out = [], i = 0;
+  while (i < s.length) {
+    var j = Math.min(s.length, i + CMS_CHUNK), code = s.charCodeAt(j - 1);
+    if (j < s.length && code >= 0xD800 && code <= 0xDBFF) j--;
+    out.push(s.slice(i, j)); i = j;
+  }
+  return out;
+}
+function cmsCachePut(slot, v, s) {
+  try {
+    var c = CacheService.getScriptCache(), parts = {}, n = 0;
+    cmsSplit(s).forEach(function (x) { parts['cms|' + v + '|' + (n++)] = x; });
+    c.putAll(parts, 21600);
+    c.put('cms|' + slot, JSON.stringify({ v:v, n:n }), 21600);
+  } catch (e) {}
+}
+function cmsSheetGet(slot) {
+  var v = readAll(sh('cms')), rows = v.filter(function (x) { return x[0] === slot; });
+  if (!rows.length) return null;
+  rows.sort(function (a, b) { return a[2] - b[2]; });
+  var ver = rows[0][3];
+  if (rows.some(function (x) { return String(x[3]) !== String(ver); })) return null;
+  return { v:Number(ver), c:rows.map(function (x) { return String(x[1]); }).join('') };
+}
+function cmsGet(slot) {
+  var m = cmsCacheGet(slot);
+  if (m) return m;
+  m = cmsSheetGet(slot);
+  if (m) cmsCachePut(slot, m.v, m.c);
+  return m;
+}
+function cmsWrite(cur, prev) {        /* cur/prev = {v, c} বা null */
+  var s = sh('cms'), n = s.getLastRow();
+  if (n) s.deleteRows(1, n);
+  [['cur', cur], ['prev', prev]].forEach(function (p) {
+    if (!p[1]) return;
+    cmsSplit(p[1].c).forEach(function (x, k) { s.appendRow([p[0], x, k, p[1].v]); });
+  });
+  if (cur) cmsCachePut('cur', cur.v, cur.c); else cacheDel('cms|cur');
+  if (prev) cmsCachePut('prev', prev.v, prev.c); else cacheDel('cms|prev');
+}
+function okContent(c) {
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return false;
+  var arr = ['classes', 'subjects', 'lessons', 'labs', 'questions', 'quizzes', 'plans', 'announcements'];
+  for (var i = 0; i < arr.length; i++) if (c[arr[i]] != null && !Array.isArray(c[arr[i]])) return false;
+  if (c.chapters != null && (typeof c.chapters !== 'object' || Array.isArray(c.chapters))) return false;
+  return true;
+}
+function admContent(b) {
+  if (!okContent(b.c)) return { ok:false, err:'কনটেন্টের গঠন ঠিক নেই' };
+  var s = JSON.stringify(b.c);
+  if (s.length > MAX_BODY_ADMIN - 1000) return { ok:false, err:'কনটেন্ট অনেক বড়' };
+  var cur = cmsSheetGet('cur'), v = Date.now();
+  if (cur && v <= cur.v) v = cur.v + 1;
+  if (cur && cur.c === s) return { ok:true, v:cur.v, same:true };
+  cmsWrite({ v:v, c:s }, cur);
+  audit('adm_content', '', 'v' + v + ' · ' + Math.round(s.length / 1024) + 'KB');
+  return { ok:true, v:v };
+}
+function admContentUndo() {
+  var cur = cmsSheetGet('cur'), prev = cmsSheetGet('prev');
+  if (!prev) return { ok:false, err:'ফেরার মতো আগের ভার্সন নেই' };
+  var v = Math.max(Date.now(), (cur ? cur.v : 0) + 1);
+  cmsWrite({ v:v, c:prev.c }, cur);           /* আগেরটা লাইভ হয়, এখনকারটা prev-এ থাকে (আবার undo = redo) */
+  audit('adm_content_undo', '', 'v' + v);
+  return { ok:true, v:v, c:JSON.parse(prev.c) };
+}
 
 function doPost(e) {
   var lock = LockService.getScriptLock(), r;
   try {
     lock.waitLock(25000);
     var raw = (e && e.postData && e.postData.contents) || '';
-    if (raw.length > MAX_BODY) { r = { ok:false, err:'অনুরোধ অনেক বড়' }; }
-    else { var b = JSON.parse(raw); r = route(b); }
+    if (raw.length > MAX_BODY_ADMIN) { r = { ok:false, err:'অনুরোধ অনেক বড়' }; }
+    else {
+      var b = JSON.parse(raw);
+      if (raw.length > MAX_BODY && String(b && b.a).indexOf('adm_') !== 0) r = { ok:false, err:'অনুরোধ অনেক বড়' };
+      else r = route(b);
+    }
   } catch (err) {
     var id = rnd().slice(0, 8);
     try { Logger.log('ERR ' + id + ' ' + (err && err.stack || err)); } catch (x) {}
@@ -392,10 +497,12 @@ function route(b) {
   if (a === 'setrem')  return setRem(b);
   if (a === 'adm_login')  return admLogin(b);
   if (a === 'adm_logout') return admLogout(b);
-  if (a === 'adm_list' || a === 'adm_put' || a === 'adm_del' || a === 'adm_cfg') {
+  if (a === 'adm_list' || a === 'adm_put' || a === 'adm_del' || a === 'adm_cfg' || a === 'adm_content' || a === 'adm_content_undo') {
     var deny = adminCheck(b, a);
     if (deny) return deny;
     if (a === 'adm_list') return admList();
+    if (a === 'adm_content') return admContent(b);
+    if (a === 'adm_content_undo') return admContentUndo();
     if (a === 'adm_put')  { audit('adm_put', b.rec && b.rec.email, ''); return admPut(b); }
     if (a === 'adm_cfg')  { audit('adm_cfg', '', ''); return setCfg(b); }
     audit('adm_del', b.email, '');

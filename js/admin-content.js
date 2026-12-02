@@ -14,11 +14,33 @@
  function cf(c){return String(c.file||'').split('/').pop().replace(/\.html.*$/,'');}
  function E(s){return X.esc(s);}
  function rr(){X.rerender();}
- function chg(){save();rr();}
+ function chg(){save();if(cloud())schedule();rr();}
+ /* ---------- লাইভ প্রকাশ: ক্লাউড মোডে প্রতিটি পরিবর্তন ১ সেকেন্ড পরে নিজে থেকে সার্ভারে যায়, সাইট সেখান থেকে পড়ে ---------- */
+ var PUB={st:'',err:'',t:null};
+ function cloud(){return !!(X&&X.cloud&&X.pub);}
+ function schedule(){PUB.st='wait';clearTimeout(PUB.t);PUB.t=setTimeout(publish,1200);}
+ function setLive(v,c){window.SL_CONTENT=clone(c);window.SL_CONTENT_V=v;try{localStorage.setItem('sl_live_c',JSON.stringify({v:v,c:c}));localStorage.removeItem(KEY);}catch(e){}}
+ function publish(){
+  clearTimeout(PUB.t);if(!cloud())return;var snap=clone(load());PUB.st='wait';PUB.err='';upBar();
+  X.pub(snap).then(function(r){
+   if(r&&r.ok){setLive(r.v,snap);if(JSON.stringify(load())!==JSON.stringify(snap)){save();schedule();}else PUB.st='ok';if(!r.same)X.toast('🌐 সাইটে লাইভ হয়েছে');}
+   else{PUB.st='err';PUB.err=(r&&r.err)||'সার্ভারে পাঠানো যায়নি';}
+   upBar();
+  },function(){PUB.st='err';PUB.err='ইন্টারনেট/সার্ভারে সমস্যা';upBar();});
+ }
+ function upBar(){var b=document.getElementById('adc-bar');if(!b)return;var t=document.createElement('div');t.innerHTML=bar().slice(pre.length);var n=t.firstChild;b.parentNode.replaceChild(n,b);bindG(n);}
+ window.addEventListener('sl-content',function(e){ /* অ্যাডমিন পেজ খোলার সময় সার্ভারের সর্বশেষ কনটেন্ট এলে, অপ্রকাশিত ড্রাফট না থাকলে সেটাই দেখাই */
+  var dr=null;try{dr=localStorage.getItem(KEY);}catch(x){}if(dr||PUB.st==='wait'||!e.detail)return;window.SL_CONTENT=e.detail.c;window.SL_CONTENT_V=e.detail.v;D=null;if(X)rr();
+ });
  function sName(k){var s=load().subjects.filter(function(x){return x.k===k;})[0];return s?s.name:k;}
  function cName(id){var c=load().classes.filter(function(x){return x.id===id;})[0];return c?c.name:'';}
  function bar(){
   var c=changed();
+  if(cloud()){
+   var st=PUB.st==='wait'?['#fff6e0','#e9a23b','⏳ সাইটে পাঠানো হচ্ছে...']:PUB.st==='err'?['#fde8e6','#c0392b','❌ সাইটে যায়নি: '+E(String(PUB.err).replace(/[।.]\s*$/,''))+'। ইন্টারনেট দেখে "এখনই লাইভ করো" চাপো।']:c?['#fff6e0','#e9a23b','✏️ এই পরিবর্তন এখনো সাইটে যায়নি।']:['#e1f5ee','#2a9d8f','✅ সব পরিবর্তন সাইটে লাইভ। এখানে যা বদলাবে, কয়েক সেকেন্ডে সবার জন্য দেখাবে।'];
+   return pre+'<div id="adc-bar" class="sl-note" style="background:'+st[0]+';border-left-color:'+st[1]+'">'+st[2]
+   +'<div class="ad-inl" style="margin-top:8px"><button class="slb o ad-sm" data-g="pub"'+(c||PUB.st==='err'?'':' disabled')+'>🌐 এখনই লাইভ করো</button><button class="slb s ad-sm" data-g="undo">↩️ আগের ভার্সনে ফেরো</button><button class="slb s ad-sm" data-g="dl">⬇️ ব্যাকআপ (content.js)</button></div></div>';
+  }
   return pre+'<div class="sl-note" style="'+(c?'':'background:#e1f5ee;border-left-color:#2a9d8f')+'">'+(c?'✏️ <b>অপ্রকাশিত পরিবর্তন আছে।</b> সবার জন্য লাইভ করতে নিচের বাটনে <code>content.js</code> নামিয়ে <b>js</b> ফোল্ডারে বসাও, তারপর git push করো।':'✅ ড্রাফট আর লাইভ একই আছে।')
   +'<div class="ad-inl" style="margin-top:8px"><button class="slb o ad-sm" data-g="dl"'+(c?'':' disabled')+'>⬇️ content.js নামাও</button><button class="slb s ad-sm" data-g="rs"'+(c?'':' disabled')+'>↩️ ড্রাফট বাতিল (লাইভে ফেরো)</button></div></div>';
  }
@@ -26,7 +48,10 @@
   [].forEach.call(body.querySelectorAll('[data-bt]'),function(b){b.onclick=function(){ed.bt=b.dataset.bt;rr();};});
   [].forEach.call(body.querySelectorAll('[data-g]'),function(b){b.onclick=function(){
    if(b.dataset.g==='dl'){var t='/* ShikboLab কনটেন্ট ডাটা (js/content.js) */\nwindow.SL_CONTENT='+JSON.stringify(load(),null,1)+';\n',bl=new Blob([t],{type:'text/javascript'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='content.js';a.click();X.toast('✅ content.js নেমেছে। js/ ফোল্ডারে বসাও');}
-   else if(confirm('ড্রাফটের সব পরিবর্তন বাতিল করে লাইভ ডাটায় ফিরবে। নিশ্চিত?')){try{localStorage.removeItem(KEY);}catch(e){}D=null;ed={};LW=null;rr();}
+   else if(b.dataset.g==='pub')publish();
+   else if(b.dataset.g==='undo'){if(!confirm('সাইট আগের প্রকাশিত ভার্সনে ফিরে যাবে (আবার চাপলে এখনকারটায় ফিরবে)। নিশ্চিত?'))return;b.disabled=true;
+    X.undo().then(function(r){if(r&&r.ok){clearTimeout(PUB.t);setLive(r.v,norm(r.c));D=null;ed={};LW=null;PUB.st='ok';X.toast('↩️ আগের ভার্সন লাইভ হয়েছে');}else X.toast('❌ '+((r&&r.err)||'ফেরানো যায়নি'));rr();},function(){X.toast('❌ ইন্টারনেট/সার্ভারে সমস্যা');rr();});}
+   else if(b.dataset.g==='rs'&&confirm('ড্রাফটের সব পরিবর্তন বাতিল করে লাইভ ডাটায় ফিরবে। নিশ্চিত?')){try{localStorage.removeItem(KEY);}catch(e){}D=null;ed={};LW=null;rr();}
   };});
  }
  function mv(arr,i,d,key){arr.sort(function(a,b){return (a[key]||0)-(b[key]||0);});var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;arr.forEach(function(x,n){x[key]=(n+1)*10;});}
