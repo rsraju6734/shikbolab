@@ -25,3 +25,30 @@
 .abt{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .abt>div{padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.dbar i,.clsrow button{transition:none}}
+/* v3: হিরোর ভেতরের শ্রেণি বাছাই */
+.h2box h2{font-size:var(--fs-xl,1.5rem);color:var(--brand,#1f3a5f);margin-bottom:4px}
+.h2box .sub{margin:0 0 12px!important;font-size:var(--fs-sm,.95rem)}
+.clsrow button{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+.clsrow button.on{background:var(--primary,#0f766e);border-color:var(--primary,#0f766e);transform:none}
+.lvl div.on{background:#e6f4f2;border-color:var(--primary,#0f766e)}
+.cgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cgo a{text-decoration:none}
+/* v5: গাঢ় কাচের কার্ডে হালকা লেখা (index.html-এর পরে লোড হয় বলে এখানে) */
+.h2box{--brand:#eef2ff}
+.h2box h2{color:#eef2ff}.h2box h2 .sli{color:#5eead4}.h2box .sub{color:#c3cde6}
+.clsrow button{background:rgba(255,255,255,.06);color:#eef2ff;border-color:rgba(255,255,255,.22)}
+.clsrow button.on{background:#2dd4bf;border-color:#2dd4bf;color:#062a26}
+.lvl div{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#c3cde6}.lvl div b{color:#eef2ff}
+.lvl div.on{background:rgba(45,212,191,.14);border-color:#2dd4bf}
+.cmsg{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde9b8}
+.cmsg.ok{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.4);color:#d5fbf4}
+.dg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}.dg small{color:#c3cde6}.dg b{color:#eef2ff}
+.rec a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#eef2ff}
+.why div,.faq details,.abt>div{background:rgba(17,25,58,.74);border-color:rgba(255,255,255,.13);color:#eef2ff}
+.why h4,.faq summary,.abt h4{color:#eef2ff}.why p,.faq p{color:#c3cde6}
+.sli{width:1.05em;height:1.05em;vertical-align:-.16em}
+
+/* মসৃণতা: চলমান মহাকাশ-ক্যানভাসের ওপর blur প্রতি ফ্রেমে নতুন করে হিসাব হয়, তাই বাদ; বদলে প্রায়-অস্বচ্ছ গাঢ় কাচ */
+.nav,.step,.h2box,.dg,.play,.why>div,.faq details,.abt>div,.empty,.ch,.card,.scard,.sl-top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.h2box,.dg,.play,.step,.why>div,.faq details,.abt>div,.empty{background:rgba(14,21,50,.9)!important}
+body *:not(.sl-gate){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

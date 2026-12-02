@@ -6,7 +6,7 @@
  var file=decodeURIComponent(location.pathname.split('/').pop()||'');
  var sub=/^phy/.test(file)?'physics':/^math/.test(file)?'math':/^bio/.test(file)?'biology':'chemistry';
  h.setAttribute('data-sub',sub);h.classList.add('th-on');
- var ICON={physics:'⚛️',chemistry:'🧪',math:'📐',biology:'🧬'};
+ var ICON={physics:'',chemistry:'',math:'',biology:''};
  var BD='০১২৩৪৫৬৭৮৯';
  function en(s){return s.replace(/[০-৯]/g,function(c){return BD.indexOf(c);});}
  function ready(f){d.readyState==='loading'?d.addEventListener('DOMContentLoaded',f):f();}
@@ -91,9 +91,96 @@
   /* ভার্চুয়াল ল্যাব স্টেজ (css/stage.css + js/lab-stage.js) */
   try{
    var base=(thisScript&&thisScript.src?thisScript.src.replace(/js\/theme\.js.*$/,''):'../');
-   var lk=d.createElement('link');lk.rel='stylesheet';lk.href=base+'css/stage.css?v=3';d.head.appendChild(lk);
-   var ls=d.createElement('script');ls.src=base+'js/lab-stage.js?v=6';d.head.appendChild(ls);
+   var lk=d.createElement('link');lk.rel='stylesheet';lk.href=base+'css/stage.css?v=4';d.head.appendChild(lk);
+   var ls=d.createElement('script');ls.src=base+'js/lab-stage.js?v=8';d.head.appendChild(ls);
   }catch(e){}
+  /* মহাকাশ থিম: প্রতিটি পেজের নিজস্ব হালকা বাক্স গাঢ় করা (রঙের আভা রেখে), আর গাঢ় লেখা উজ্জ্বল করা।
+     ল্যাবের ক্যানভাস/SVG ছোঁয়া হয় না। হালকা রাখতে: একবারে সব মাপা হয় (একটাই reflow), ব্রাউজার ফাঁকা থাকলে চলে,
+     আর শুধু আসল অবস্থা-বদলে (ঠিক/ভুল/চালু) আবার হিসাব হয়; অ্যানিমেশনের ক্লাস বদলে নয়। */
+  (function(){
+   var root=d.querySelector('.wrap')||b,SKIP='canvas,svg,img,video,.lbv,.th-hero,input[type=range]';
+   var css=d.createElement('style');css.textContent='html.sl-dkm .wrap *{transition:none!important}';d.head.appendChild(css);
+   var idle=window.requestIdleCallback||function(f){return setTimeout(f,60);};
+   function rgba(c){var m=c&&c.match(/[\d.]+/g);if(!m||/^color\(/.test(c))return null;return [+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]];}
+   function L(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]);}
+   function hsl(c){var r=c[0]/255,g=c[1]/255,bb=c[2]/255,mx=Math.max(r,g,bb),mn=Math.min(r,g,bb),h=0,s=0,l=(mx+mn)/2,k=mx-mn;
+    if(k){s=l>.5?k/(2-mx-mn):k/(mx+mn);h=mx===r?(g-bb)/k+(g<bb?6:0):mx===g?(bb-r)/k+2:(r-g)/k+4;h*=60;}return [Math.round(h),s,l];}
+   function bgPass(e){
+    var st=e.style;
+    if(e.__dk){st.removeProperty('background-color');st.removeProperty('background-image');st.removeProperty('border-color');e.__dk=0;}
+    var cs=getComputedStyle(e),c=rgba(cs.backgroundColor),img=cs.backgroundImage,light=c&&c[3]>.3&&L(c)>.55;
+    if(!light&&img&&img!=='none'&&img.indexOf('url(')<0&&img.indexOf('gradient')>=0){
+     var cols=img.match(/rgba?\([^)]+\)/g)||[],n=0,first=null;
+     cols.forEach(function(x){var q=rgba(x);if(q&&q[3]>.3&&L(q)>.55){n++;if(!first)first=q;}});
+     if(cols.length&&n>=cols.length/2){light=true;c=first;}
+    }
+    if(!light)return;
+    var h=hsl(c);
+    st.setProperty('background-image','none','important');
+    st.setProperty('background-color',h[1]>.2?'hsla('+h[0]+',70%,55%,.16)':'rgba(255,255,255,.06)','important');
+    var bc=rgba(cs.borderTopColor);if(bc&&parseFloat(cs.borderTopWidth)>0&&L(bc)>.45&&hsl(bc)[1]<.35)st.setProperty('border-color','rgba(255,255,255,.16)','important');
+    e.__dk=1;
+   }
+   function txtPass(e,cache){
+    var own=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&/\S/.test(n.nodeValue)){own=true;break;}
+    if(!own)return;
+    if(e.__dkc){e.style.removeProperty('color');e.__dkc=0;}
+    var c=rgba(getComputedStyle(e).color);if(!c||L(c)>.3)return;
+    var u=0;for(var p=e;p&&p!==d.documentElement;p=p.parentElement){if(cache.has(p)){u=cache.get(p);break;}var q=rgba(getComputedStyle(p).backgroundColor);if(q&&q[3]>.5){u=L(q);cache.set(p,u);break;}}
+    if(u>.2)return;
+    var h=hsl(c);e.style.setProperty('color','hsl('+h[0]+','+Math.round(Math.min(h[1],.7)*100)+'%,84%)','important');e.__dkc=1;
+   }
+   function run(list){
+    var els=[];list.forEach(function(e){if(e.nodeType===1&&e.isConnected&&!e.closest(SKIP))els.push(e);});
+    if(!els.length)return;
+    h.classList.add('sl-dkm');
+    els.forEach(bgPass);var cache=new Map();els.forEach(function(e){txtPass(e,cache);});
+    void root.offsetWidth;h.classList.remove('sl-dkm');
+   }
+   function all(){run([].slice.call(root.querySelectorAll('*')));}
+   all();addEventListener('load',function(){idle(all);});
+   if(!window.MutationObserver)return;
+   /* শুধু অ্যানিমেশনের ক্লাস (th-, mo-, lb-) বদলালে কিছু করার দরকার নেই */
+   var ANIM=/^(th-|mo-|lb|is-|in$|show$)/;
+   function onlyAnim(m){var a=(m.oldValue||'').split(/\s+/),bb=(m.target.getAttribute('class')||'').split(/\s+/),diff=a.filter(function(x){return bb.indexOf(x)<0;}).concat(bb.filter(function(x){return a.indexOf(x)<0;}));
+    return diff.every(function(x){return !x||ANIM.test(x);});}
+   var pend=new Set(),sch=0;
+   function add(e){if(e.nodeType!==1||(e.closest&&e.closest(SKIP)))return;pend.add(e);var q=e.getElementsByTagName('*');for(var i=0;i<q.length;i++)pend.add(q[i]);}
+   new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes'){if(!onlyAnim(m))add(m.target);}else for(var j=0;j<m.addedNodes.length;j++)add(m.addedNodes[j]);}
+    if(pend.size&&!sch){sch=1;setTimeout(function(){idle(function(){sch=0;var l=Array.from(pend);pend.clear();run(l);},{timeout:300});},120);}
+   }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+  })();
+  /* ইমোজির বদলে রেখা-আইকন (js/icons.js): ট্যাব, প্যানেলের শিরোনাম, হিরো */
+  function iconize(){
+   if(!window.SLI)return;
+   var LAB={physics:'atom',chemistry:'flask',math:'chart',biology:'sprout'};
+   function pick(t){
+    if(/নোট|সারাংশ|সারসংক্ষেপ/.test(t))return 'book';
+    if(/কুইজ|MCQ|বহুনির্বাচনি/i.test(t))return 'quiz';
+    if(/প্রশ্ন|সৃজনশীল|অনুশীলন/.test(t))return 'pen';
+    if(/সূত্র|গাণিতিক|হিসাব/.test(t))return 'calc';
+    if(/খেলা|গেম/.test(t))return 'play';
+    if(/নিরাপত্তা|সতর্ক/.test(t))return 'shield';
+    if(/মনে রাখ|টিপস|কৌশল/.test(t))return 'bulb';
+    if(/ল্যাব/.test(t))return LAB[sub]||'flask';
+    return 'star';
+   }
+   var EM=/^[^\p{L}\p{N}(]+/u;
+   function fix(el){
+    if(el.querySelector('svg.sli'))return;
+    var n=el.firstChild;if(!n||n.nodeType!==3)return;
+    var m=EM.exec(n.nodeValue);if(!m||!/[^\s]/.test(m[0]))return;
+    n.nodeValue=n.nodeValue.slice(m[0].length);
+    el.insertAdjacentHTML('afterbegin',SLI(pick(el.textContent))+' ');
+   }
+   [].forEach.call(d.querySelectorAll('.tabs a,.panel>h2'),fix);
+   var t1=d.querySelector('.title h1, h1.title');if(t1){var n=t1.firstChild;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(EM,'');}
+   var ico=d.querySelector('.th-hero .ico');if(ico)ico.innerHTML=SLI({physics:'atom',chemistry:'flask',math:'pi',biology:'dna'}[sub]);
+  }
+  if(window.SLI)iconize();
+  else{var si=d.createElement('script');si.src=base0()+'js/icons.js';si.onload=iconize;d.head.appendChild(si);}
+  function base0(){return thisScript&&thisScript.src?thisScript.src.replace(/js\/theme\.js.*$/,''):'../';}
   if(window.CHAPTERS)buildNav();
   else{var s=d.createElement('script');s.src='../js/chapters.js';s.onload=buildNav;d.head.appendChild(s);}
  });

@@ -82,13 +82,7 @@
     if(a==='p'){setPause(!paused);}
     else if(a==='s'){snap(S);}
     else if(a==='f'){full(S,!p.classList.contains('lbfull'));}});
-   /* টিল্ট ও গ্লেয়ার */
-   if(fine&&!rm){
-    st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-     st.style.setProperty('--gx',(px*100)+'%');st.style.setProperty('--gy',(py*100)+'%');
-     if(!p.classList.contains('lbfull'))st.style.transform='perspective(1000px) rotateY('+((px-.5)*7)+'deg) rotateX('+((.5-py)*7)+'deg)';});
-    st.addEventListener('pointerleave',function(){st.style.transform='';});
-   }
+   /* ত্রিমাত্রিক হেলানো (টিল্ট) বন্ধ: মাউস নাড়ালে ল্যাবের ফ্রেম আর ঘোরে না */
    fit(S);
    });
   });
@@ -151,7 +145,7 @@
  }
  function hero(){
   var hr=d.querySelector('.th-hero');if(!hr||!panels.length)return;
-  var q=d.createElement('div');q.className='lbq';q.innerHTML='<span>🏅 ল্যাব সম্পন্ন <b>০</b>/'+bn(panels.length)+'</span><i><u></u></i><span>⭐ <b class="xq">০</b> XP</span>';hr.appendChild(q);
+  var q=d.createElement('div');q.className='lbq';var I=window.SLI||function(){return '';};q.innerHTML='<span>'+I('check')+' ল্যাব সম্পন্ন <b>০</b>/'+bn(panels.length)+'</span><i><u></u></i><span>'+I('star')+' <b class="xq">০</b> XP</span>';hr.appendChild(q);
  }
  /* ভাসমান কণা ও স্পার্ক */
  function loop(){

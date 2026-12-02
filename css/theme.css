@@ -100,3 +100,70 @@ input[type=range]{accent-color:var(--th)!important}
 .th-conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
 footer.site{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.th-on .th-rv{opacity:1;transform:none}}
+/* v3: সব অধ্যায় পেজে দৃশ্যমান কিবোর্ড ফোকাস (WCAG 2.4.7) */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
+
+/* ===================== v5: অধ্যায় পেজে মহাকাশ থিম =====================
+html.th-on স্থির তারাভরা আকাশ (শুধু CSS,html.th-on কোনো অ্যানিমেশন নেই,html.th-on তাই ল্যাবের গতিতে প্রভাব নেই),html.th-on গাঢ় কাচের প্যানেল,html.th-on হালকা লেখা। ল্যাবের ক্যানভাস নিজের রঙেই থাকে। */
+html{--navy:#eef2ff;--text:#e6ebf7;--muted:#c3cde6;--line:rgba(255,255,255,.14);--card:rgba(17,25,58,.84);--bg:#070b1d;--soft:rgba(255,255,255,.08)}
+html.th-on,html.th-on body{background-color:#070b1d!important}
+html.th-on body{color:#e6ebf7!important;background:#070b1d!important}
+html.th-on .th-bg{display:block!important;background:radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 27% 72%,#dfe8ff 60%,transparent),radial-gradient(1.4px 1.4px at 44% 33%,#fff 60%,transparent),
+ radial-gradient(1px 1px at 58% 84%,#fff3d6 60%,transparent),radial-gradient(1.2px 1.2px at 71% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 86% 58%,#dfe8ff 60%,transparent),
+ radial-gradient(1.6px 1.6px at 93% 27%,#fff 60%,transparent),radial-gradient(1px 1px at 6% 91%,#fff 60%,transparent),radial-gradient(1px 1px at 36% 8%,#fff 60%,transparent),
+ radial-gradient(1px 1px at 64% 48%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 19% 46%,#fff3d6 60%,transparent),radial-gradient(1px 1px at 79% 93%,#fff 60%,transparent),
+ radial-gradient(ellipse at 20% 10%,rgba(90,70,200,.22),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(20,120,160,.18),transparent 55%),
+ radial-gradient(ellipse at 50% -10%,#1a2350 0%,#0b1030 45%,#070b1d 100%);background-size:240px 240px,310px 310px,270px 270px,360px 360px,290px 290px,330px 330px,410px 410px,380px 380px,260px 260px,300px 300px,350px 350px,400px 400px,100% 100%,100% 100%,100% 100%;transform:translateZ(0);contain:strict}
+html.th-on .th-bg i{display:none}
+html.th-on header.site{background:rgba(7,11,29,.82)!important;color:#eef2ff!important;border-bottom-color:rgba(255,255,255,.08)!important}
+html.th-on header.site .brand{color:#eef2ff!important}
+html.th-on header.site a.back{background:rgba(255,255,255,.06)!important;color:#eef2ff!important;border-color:rgba(255,255,255,.25)!important}
+html.th-on .tabs{background:rgba(7,11,29,.82)!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important}
+html.th-on .tabs a{color:#c3cde6!important}html.th-on .tabs a:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+html.th-on .panel{background:rgba(15,22,52,.93)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 14px 36px -14px rgba(0,0,0,.7)!important;color:#e6ebf7}
+html.th-on .panel h2{color:#eef2ff!important}
+html.th-on .panel h3{color:color-mix(in srgb,var(--th) 45%,white)!important}
+html.th-on .panel>h2:first-child{border-bottom-color:rgba(255,255,255,.12)!important}
+html.th-on .panel p,html.th-on .panel li,html.th-on .panel td,html.th-on .panel label{color:inherit}
+html.th-on .panel b,html.th-on .panel strong{color:#fff}
+html.th-on .key{background:color-mix(in srgb,var(--th) 18%,transparent)!important;color:#e6ebf7}
+html.th-on .say{background:rgba(251,191,36,.12)!important;color:#fde9b8!important}
+html.th-on .warn{background:rgba(231,111,81,.14)!important;color:#fbd5cc!important}
+html.th-on .star{background:rgba(255,255,255,.06)!important}
+html.th-on .box,html.th-on .log,html.th-on .hyrow,html.th-on .eqrow,html.th-on .ord li,html.th-on .rcv span,html.th-on .cnt span{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;color:#e6ebf7!important}
+html.th-on .pcard{background:rgba(45,212,191,.1)!important;color:#e6ebf7}
+html.th-on .status{background:rgba(251,191,36,.12)!important;color:#fde9b8!important}
+html.th-on .eq{background:rgba(255,255,255,.08)!important;color:#eef2ff!important}
+html.th-on .big,html.th-on .big2,html.th-on .score{color:#fff!important}
+html.th-on .fb{color:#eef2ff}
+html.th-on .q{border-color:rgba(255,255,255,.14)!important;background:rgba(255,255,255,.03)}
+html.th-on .q p{color:#eef2ff}
+html.th-on .opt,html.th-on .chip,html.th-on .bins button,html.th-on .wt{background:rgba(255,255,255,.06)!important;color:#eef2ff!important;border-color:rgba(255,255,255,.2)!important}
+html.th-on .opt:hover,html.th-on .chip:hover{border-color:color-mix(in srgb,var(--th) 60%,white)!important}
+html.th-on .opt.ok,html.th-on .chip.ok,html.th-on .good{background:rgba(34,197,94,.18)!important;border-color:#22c55e!important;color:#dcfce7!important}
+html.th-on .opt.no,html.th-on .chip.no,html.th-on .bad{background:rgba(239,68,68,.16)!important;border-color:#ef4444!important;color:#fee2e2!important}
+html.th-on .chip.sel,html.th-on .wt.on{background:rgba(45,212,191,.2)!important;border-color:#2dd4bf!important}
+html.th-on .exp,html.th-on .ans{background:rgba(255,255,255,.07)!important;color:#e6ebf7!important}
+html.th-on table.t td{background:rgba(255,255,255,.03)!important;color:#e6ebf7;border-color:rgba(255,255,255,.12)!important}
+html.th-on table.t tr:nth-child(even) td{background:rgba(255,255,255,.06)!important}
+html.th-on table.t td.ok{background:rgba(34,197,94,.18)!important}html.th-on table.t td.no{background:rgba(239,68,68,.16)!important}
+html.th-on .btn.alt{background:rgba(255,255,255,.06)!important;color:#eef2ff!important;border-color:rgba(255,255,255,.4)!important}
+html.th-on select,html.th-on input[type=number],html.th-on input[type=text],html.th-on .ctl2 input,html.th-on .ctl2 select,html.th-on .txt{background:rgba(255,255,255,.08)!important;color:#eef2ff!important;border-color:rgba(255,255,255,.25)!important}
+html.th-on select option{background:#111936;color:#eef2ff}
+html.th-on .panel a{color:#7dd3fc}
+html.th-on footer.site{color:#c3cde6!important;background:transparent!important}
+html.th-on .th-nav a{background:rgba(17,25,58,.84)!important;color:#eef2ff!important;border-color:rgba(255,255,255,.14)!important}
+html.th-on .th-nav small{color:#c3cde6!important}
+/* আইকন (theme.js ইমোজির বদলে বসায়) */
+html.th-on .sli{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}
+html.th-on .tabs a .sli{margin-right:4px}
+html.th-on .panel>h2 .sli{color:color-mix(in srgb,var(--th) 45%,white)}
+html.th-on .th-hero .ico .sli{width:1em;height:1em;color:#fff;stroke-width:1.4}
+html.th-on .th-live{color:color-mix(in srgb,var(--th) 40%,white)!important;background:rgba(255,255,255,.08)!important}
+html.th-on .dg-chip.on small{color:#e6fffb!important}html.th-on .dg-steps li.on .n{color:#3b2a00!important}
+html.th-on .tb,html.th-on .tb small{color:#fff!important}
+html.th-on .panel small{color:#c3cde6}
+
+/* মসৃণ স্ক্রল: স্টিকি ট্যাব ও হেডারে blur বাদ (প্রতি ফ্রেমে নতুন করে আঁকতে হয়) */
+html.th-on header.site,html.th-on .tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.th-on .tabs{background:rgba(9,14,36,.95)!important}html.th-on header.site{background:rgba(7,11,29,.95)!important}

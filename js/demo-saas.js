@@ -75,6 +75,8 @@
  function days(k,per){var p=CFG.PLANS[k],d=(p&&p.days)||{};return per==='week'?(+d.week||7):(+d.month||30);}
  function maxDisc(){var m=0;Object.keys(CFG.PLANS).forEach(function(k){m=Math.max(m,price(k,'month').disc);});return m;}
  var K='sl_demo_v1',DAY=864e5;
+ var NOCRYPTO={ok:false,err:'এই ব্রাউজারে নিরাপদ সংযোগ (HTTPS) পাওয়া যায়নি, তাই পাসওয়ার্ড পাঠানো হলো না। https:// দিয়ে সাইট খোলো।'};
+ function safe(p){return p.catch(function(){return NOCRYPTO;});}
  function bn(n){return String(n).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'.charAt(c);});}
  function en(s){return String(s).replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);});}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -87,6 +89,7 @@
   if(/^1[3-9]\d{8}$/.test(d))d='0'+d;
   return /^01[3-9]\d{8}$/.test(d)?d+'@phone.sl':'';
  }
+ function okLogo(u){return /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(String(u||''))&&String(u).length<400000;}
  function isPhoneId(e){return /@phone\.sl$/.test(String(e||''));}
  function disp(e){return isPhoneId(e)?String(e).replace('@phone.sl',''):String(e||'');}
  function get(){try{var x=JSON.parse(localStorage.getItem(K));if(x&&x.acc)return x;}catch(e){}return {acc:{},ses:null,prog:{}};}
@@ -112,7 +115,8 @@
   if(window.crypto&&crypto.subtle&&window.TextEncoder){
    return crypto.subtle.digest('SHA-256',new TextEncoder().encode('sl|'+s)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');});
   }
-  var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve('x'+h);
+  /* নিরাপত্তা: আগে এখানে দুর্বল djb2 hash ছিল (crypto.subtle না থাকলে, অর্থাৎ HTTPS ছাড়া)। এখন সোজা প্রত্যাখ্যান */
+  return Promise.reject(new Error('nocrypto'));
  }
 function pwWeak(p,em){
   p=String(p);
@@ -177,30 +181,30 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   if(!a)a=x.acc[o.e]={email:o.e,hash:o.h,name:o.n,kind:o.k,school:o.s||'',logo:'',created:o.c||Date.now(),trialEnd:o.te,paidUntil:o.pu,compUntil:o.cu||0,suspended:false,members:[],active:'owner',pays:[]};
   a.hash=o.h;a.name=o.n;a.kind=CFG.PLANS[o.k]?o.k:a.kind;a.school=o.s||'';a.trialEnd=o.te;a.paidUntil=o.pu;a.compUntil=o.cu||0;a.suspended=!!o.su;if(o.b&&o.b.length)a.bands=o.b;if(useMem&&o.m)a.members=o.m;
   put(x);return {ok:true,isNew:nw,acc:a};}
- var SL={days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
+ var SL={okLogo:okLogo,days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
   signup:function(o){
    var em=normId(o.email);
    if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।'});
    var pwE=pwWeak(o.pass||'',em);if(pwE)return Promise.resolve({ok:false,err:pwE});
    if(!(o.name||'').trim())return Promise.resolve({ok:false,err:'নাম লেখো।'});
    if((CFG.PLANS[o.kind]||{}).isSchool&&!(o.school||'').trim())return Promise.resolve({ok:false,err:'স্কুলের নাম লেখো।'});
-   if(CLOUD)return cloudSignup(o,em);
+   if(CLOUD)return safe(cloudSignup(o,em));
    var x=get();if(x.acc[em])return Promise.resolve({ok:false,err:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করো।'});
-   return hash(o.pass).then(function(h){
+   return safe(hash(o.pass).then(function(h){
     var n=Date.now();
     x.acc[em]={email:em,hash:h,name:o.name.trim(),kind:CFG.PLANS[o.kind]?o.kind:'student',school:(o.school||'').trim(),logo:o.logo||'',created:n,trialEnd:n+CFG.TRIAL_DAYS*DAY,paidUntil:0,members:[],active:'owner',pays:[]};
     x.ses=em;put(x);return {ok:true};
-   });
+   }));
   },
   login:function(em,pw){
-   em=normId(em);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});if(CLOUD)return cloudLogin(em,pw);var x=get(),a=x.acc[em];
+   em=normId(em);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});if(CLOUD)return safe(cloudLogin(em,pw));var x=get(),a=x.acc[em];
    if(!a)return Promise.resolve({ok:false,err:'এই ইমেইলে অ্যাকাউন্ট নেই।'});
-   return hash(pw).then(function(h){if(h!==a.hash)return {ok:false,err:'পাসওয়ার্ড ভুল।'};x.ses=em;put(x);return {ok:true};});
+   return safe(hash(pw).then(function(h){if(h!==a.hash)return {ok:false,err:'পাসওয়ার্ড ভুল।'};x.ses=em;put(x);return {ok:true};}));
   },
   logout:function(){try{Object.keys(sessionStorage).forEach(function(k){if(k.indexOf('sl_ck_')===0)sessionStorage.removeItem(k);});}catch(e){}var x=get(),a=x.ses&&x.acc[x.ses],p=null;if(CLOUD&&a&&(a.tok||a.hash))p=Promise.race([api(Object.assign({a:'devout',email:a.email,dev:{id:devId()}},cred(a)),true),new Promise(function(r){setTimeout(r,2500);})]);x.ses=null;put(x);return p||Promise.resolve();},
-  devRemove:function(em,pw,id){return hash(pw).then(function(h){return api({a:'devrm',email:normId(em),hash:h,rm:id});});},
+  devRemove:function(em,pw,id){return safe(hash(pw).then(function(h){return api({a:'devrm',email:normId(em),hash:h,rm:id});}));},
   resetRequest:function(id){var em=normId(id);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});return api({a:'rst_req',email:em});},
-  resetDo:function(id,code,pass){var em=normId(id),e=pwWeak(pass,em);if(!em)return Promise.resolve({ok:false,err:'ইমেইল/মোবাইল ঠিক নেই।'});if(e)return Promise.resolve({ok:false,err:e});if(!/^\d{6}$/.test(en(String(code||'')).trim()))return Promise.resolve({ok:false,err:'৬ অঙ্কের কোড লেখো।'});return hash(pass).then(function(h){return api({a:'rst_do',email:em,code:en(String(code)).trim(),hash:h});});},
+  resetDo:function(id,code,pass){var em=normId(id),e=pwWeak(pass,em);if(!em)return Promise.resolve({ok:false,err:'ইমেইল/মোবাইল ঠিক নেই।'});if(e)return Promise.resolve({ok:false,err:e});if(!/^\d{6}$/.test(en(String(code||'')).trim()))return Promise.resolve({ok:false,err:'৬ অঙ্কের কোড লেখো।'});return safe(hash(pass).then(function(h){return api({a:'rst_do',email:em,code:en(String(code)).trim(),hash:h});}));},
   setRecovery:function(rem){var a=acc();rem=normId(rem);if(!a)return Promise.resolve({ok:false,err:'আগে লগইন করো।'});if(!rem||isPhoneId(rem))return Promise.resolve({ok:false,err:'সঠিক ইমেইল লেখো।'});return api(Object.assign({a:'setrem',email:a.email,rem:rem},cred(a))).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});},
   devRemoveMine:function(id){var x=get(),a=x.ses&&x.acc[x.ses];if(!a)return Promise.resolve({ok:false});return api(Object.assign({a:'devrm',email:a.email,rm:id},cred(a))).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});},
   addMember:function(name,role){return mut(function(a){
@@ -232,7 +236,8 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
    put(x);if(CLOUD)schedSync(1500);
   },
   logoFromFile:function(f,cb){
-   if(!f)return cb('');var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=d.createElement('canvas'),m=Math.min(1,128/Math.max(im.width,im.height));c.width=Math.max(1,im.width*m);c.height=Math.max(1,im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/png'));};im.onerror=function(){cb('');};im.src=r.result;};r.onerror=function(){cb('');};r.readAsDataURL(f);
+   /* আপলোড যাচাই: শুধু ছবি, সর্বোচ্চ ২ MB। ছবিটা canvas এ নতুন করে আঁকা হয়, তাই ফাইলের ভেতরের লুকানো কোড/metadata বাদ পড়ে */
+   if(!f||!/^image\/(png|jpeg|gif|webp)$/.test(f.type||'')||!(f.size>0&&f.size<=2*1024*1024))return cb('');var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=d.createElement('canvas'),m=Math.min(1,128/Math.max(im.width,im.height));c.width=Math.max(1,im.width*m);c.height=Math.max(1,im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/png'));};im.onerror=function(){cb('');};im.src=r.result;};r.onerror=function(){cb('');};r.readAsDataURL(f);
   }
  };
  window.SL=SL;
@@ -265,18 +270,18 @@ SL.api=function(b){return api(b);};
   var a=acc(),s=status(a),b=d.createElement('div');b.className='sl-bar';
   var h='';
   if(isAdmin()){
-   h+='<div class="who"><b>👑 সুপার অ্যাডমিন</b></div><span class="bd">সব ফ্রি, কোনো লিমিট নেই</span><span class="sp"></span><a href="'+B+'admin.html">অ্যাডমিন প্যানেল</a><a href="'+B+'index.html" class="hide-m">হোম</a>';
+   h+='<div class="who"><b>সুপার অ্যাডমিন</b></div><span class="bd">সব ফ্রি, কোনো লিমিট নেই</span><span class="sp"></span><a href="'+B+'admin.html">অ্যাডমিন প্যানেল</a><a href="'+B+'index.html" class="hide-m">হোম</a>';
   }else if(a){
    var title=limits(a).isSchool&&a.school?a.school:'ShikboLab',pl=profiles(a),cur=a.active||'owner';
-   h+='<div class="who">'+(a.logo?'<img alt="" src="'+esc(a.logo)+'">':'')+'<b>'+esc(title)+'</b></div>';
+   h+='<div class="who">'+(okLogo(a.logo)?'<img alt="" src="'+esc(a.logo)+'">':'')+'<b>'+esc(title)+'</b></div>';
    var cls=s.state==='active'?'':s.state==='trial'?' w':' x';
    if(s.state==='suspended')cls=' x';
-   var tx=s.state==='active'?'✅ '+CFG.PLANS[a.kind].name+' · '+bn(s.left)+' দিন বাকি':s.state==='trial'?(CFG.TRIAL_CH.length?'🎁 ফ্রি ট্রায়াল · '+bn(s.left)+' দিন বাকি':'🆓 ফ্রি অ্যাকাউন্ট (শুধু ফ্রি অধ্যায়)'):s.state==='suspended'?'🚫 অ্যাকাউন্ট বন্ধ':'⛔ মেয়াদ শেষ';
+   var tx=s.state==='active'?''+CFG.PLANS[a.kind].name+' · '+bn(s.left)+' দিন বাকি':s.state==='trial'?(CFG.TRIAL_CH.length?'ফ্রি ট্রায়াল · '+bn(s.left)+' দিন বাকি':'ফ্রি অ্যাকাউন্ট (শুধু ফ্রি অধ্যায়)'):s.state==='suspended'?'অ্যাকাউন্ট বন্ধ':'মেয়াদ শেষ';
    h+='<span class="bd'+cls+'">'+tx+'</span><span class="sp"></span>';
-   if(pl.length>1)h+='<select id="slwho" aria-label="কে পড়ছে">'+pl.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>👤 '+esc(p.name)+'</option>';}).join('')+'</select>';
+   if(pl.length>1)h+='<select id="slwho" aria-label="কে পড়ছে">'+pl.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select>';
    h+='<a href="'+B+'account.html">অ্যাকাউন্ট</a><a href="'+B+'plans.html" class="hide-m">প্ল্যান</a><button id="sllo">লগআউট</button>';
   }else{
-   h+='<div class="who"><b>ShikboLab</b></div><span class="bd w">'+(CFG.TRIAL_CH.length?'🎁 '+bn(CFG.TRIAL_DAYS)+' দিনের ফ্রি ট্রায়াল':'🆓 কিছু অধ্যায় ফ্রি')+'</span>'+(maxDisc()?'<a class="bd x" href="'+B+'plans.html" style="text-decoration:none">🔥 '+bn(maxDisc())+'% পর্যন্ত ছাড়</a>':'')+'<span class="sp"></span><a href="'+B+'plans.html">প্ল্যান</a><a href="'+B+'account.html#login">লগইন</a><a class="cta" href="'+B+'account.html#signup">ফ্রি শুরু করো</a>';
+   h+='<div class="who"><b>ShikboLab</b></div><span class="bd w">'+(CFG.TRIAL_CH.length?''+bn(CFG.TRIAL_DAYS)+' দিনের ফ্রি ট্রায়াল':'কিছু অধ্যায় ফ্রি')+'</span>'+(maxDisc()?'<a class="bd x" href="'+B+'plans.html" style="text-decoration:none">'+bn(maxDisc())+'% পর্যন্ত ছাড়</a>':'')+'<span class="sp"></span><a href="'+B+'plans.html">প্ল্যান</a><a href="'+B+'account.html#login">লগইন</a><a class="cta" href="'+B+'account.html#signup">ফ্রি শুরু করো</a>';
   }
   b.innerHTML=h;d.body.insertBefore(b,d.body.firstChild);
   var lo=b.querySelector('#sllo');if(lo)lo.onclick=function(){SL.logout().then(function(){location.reload();});};
@@ -290,13 +295,13 @@ SL.api=function(b){return api(b);};
   if(canOpen(f))return;
   var g=d.createElement('div');g.className='sl-gate';
   var msg,btns;
-  if(!a){msg=CFG.TRIAL_CH.length?'এই অধ্যায় দেখতে একটা ফ্রি অ্যাকাউন্ট খুলে '+bn(CFG.TRIAL_DAYS)+' দিনের ফ্রি ট্রায়াল শুরু করো। ট্রায়ালে বাছাই করা '+bn(CFG.TRIAL_CH.length)+'টি অধ্যায় খোলা থাকে।':'এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত। প্ল্যান নিলে সব অধ্যায় ও ল্যাব খুলবে। ফ্রি অধ্যায়গুলো সবার জন্য খোলা আছে।';btns='<a class="slb o" href="'+B+'plans.html">💳 প্ল্যান দেখো</a><a class="slb s" href="'+B+'account.html#login">লগইন</a>';}
-  else if(s.state==='active'&&!s.comp&&myBands(a).indexOf(bandOf(f))<0){msg='এই অধ্যায়টি '+bandsLabel([bandOf(f)])+'-এর। তোমার প্ল্যানে আছে '+bandsLabel(myBands(a))+'। এই ক্লাসের অধ্যায় খুলতে প্ল্যানে ক্লাসটা যোগ করো।';btns='<a class="slb o" href="'+B+'account.html#pay">➕ ক্লাস যোগ করো</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
-  else if(s.state==='active'&&a.kind==='custom'){msg='এই বিষয়টি ('+(CFG.SUBJECTS[subOf(f)]||'')+') তোমার কাস্টম প্ল্যানে নেই। বিষয় যোগ করতে আবার প্ল্যান নাও।';btns='<a class="slb o" href="'+B+'account.html#pay">➕ বিষয় যোগ করো</a><a class="slb s" href="'+B+'account.html">অ্যাকাউন্ট দেখো</a>';}
-  else if(s.state==='trial'){msg=CFG.TRIAL_CH.length?'এই অধ্যায়টি ফ্রি ট্রায়ালে খোলা নেই (ট্রায়ালে শুধু বাছাই করা '+bn(CFG.TRIAL_CH.length)+'টি অধ্যায় পাওয়া যায়)। সব অধ্যায়ের জন্য প্ল্যান নাও।':'এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত। ফ্রি অ্যাকাউন্টে শুধু ফ্রি অধ্যায়গুলো খোলা থাকে। প্ল্যান নিলে সব অধ্যায় খুলবে।';btns='<a class="slb o" href="'+B+'account.html#pay">💳 প্ল্যান নাও</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
+  if(!a){msg=CFG.TRIAL_CH.length?'এই অধ্যায় দেখতে একটা ফ্রি অ্যাকাউন্ট খুলে '+bn(CFG.TRIAL_DAYS)+' দিনের ফ্রি ট্রায়াল শুরু করো। ট্রায়ালে বাছাই করা '+bn(CFG.TRIAL_CH.length)+'টি অধ্যায় খোলা থাকে।':'এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত। প্ল্যান নিলে সব অধ্যায় ও ল্যাব খুলবে। ফ্রি অধ্যায়গুলো সবার জন্য খোলা আছে।';btns='<a class="slb o" href="'+B+'plans.html">প্ল্যান দেখো</a><a class="slb s" href="'+B+'account.html#login">লগইন</a>';}
+  else if(s.state==='active'&&!s.comp&&myBands(a).indexOf(bandOf(f))<0){msg='এই অধ্যায়টি '+bandsLabel([bandOf(f)])+'-এর। তোমার প্ল্যানে আছে '+bandsLabel(myBands(a))+'। এই ক্লাসের অধ্যায় খুলতে প্ল্যানে ক্লাসটা যোগ করো।';btns='<a class="slb o" href="'+B+'account.html#pay">+ ক্লাস যোগ করো</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
+  else if(s.state==='active'&&a.kind==='custom'){msg='এই বিষয়টি ('+(CFG.SUBJECTS[subOf(f)]||'')+') তোমার কাস্টম প্ল্যানে নেই। বিষয় যোগ করতে আবার প্ল্যান নাও।';btns='<a class="slb o" href="'+B+'account.html#pay">+ বিষয় যোগ করো</a><a class="slb s" href="'+B+'account.html">অ্যাকাউন্ট দেখো</a>';}
+  else if(s.state==='trial'){msg=CFG.TRIAL_CH.length?'এই অধ্যায়টি ফ্রি ট্রায়ালে খোলা নেই (ট্রায়ালে শুধু বাছাই করা '+bn(CFG.TRIAL_CH.length)+'টি অধ্যায় পাওয়া যায়)। সব অধ্যায়ের জন্য প্ল্যান নাও।':'এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত। ফ্রি অ্যাকাউন্টে শুধু ফ্রি অধ্যায়গুলো খোলা থাকে। প্ল্যান নিলে সব অধ্যায় খুলবে।';btns='<a class="slb o" href="'+B+'account.html#pay">প্ল্যান নাও</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
   else if(s.state==='suspended'){msg='তোমার অ্যাকাউন্ট সাময়িক বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করো।';btns='<a class="slb s" href="'+B+'account.html">অ্যাকাউন্ট দেখো</a>';}
-  else{msg='তোমার ট্রায়াল/প্ল্যানের মেয়াদ শেষ। প্ল্যান নিলে আবার সব অধ্যায় খুলবে।';btns='<a class="slb o" href="'+B+'account.html#pay">💳 প্ল্যান নাও</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
-  g.innerHTML='<div class="card"><span class="lk">🔒</span><h2>এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত</h2><p>'+msg+'</p><div class="row">'+btns+'</div><p style="margin:16px 0 0"><a href="'+B+'index.html" style="color:#1f3a5f;font-weight:600">← সব অধ্যায়</a></p></div>';
+  else{msg='তোমার ট্রায়াল/প্ল্যানের মেয়াদ শেষ। প্ল্যান নিলে আবার সব অধ্যায় খুলবে।';btns='<a class="slb o" href="'+B+'account.html#pay">প্ল্যান নাও</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
+  g.innerHTML='<div class="card"><span class="lk"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.15em"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h2>এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত</h2><p>'+msg+'</p><div class="row">'+btns+'</div><p style="margin:16px 0 0"><a href="'+B+'index.html" style="color:#1f3a5f;font-weight:600">← সব অধ্যায়</a></p></div>';
   d.body.appendChild(g);d.documentElement.style.overflow='hidden';d.body.style.overflow='hidden';
  }
  /* কুইজ স্কোর ট্র্যাক */
@@ -313,7 +318,7 @@ SL.api=function(b){return api(b);};
     var f=decodeURIComponent((el.getAttribute('href')||'').split('/').pop()).replace(/\.html.*$/,'');
     el.setAttribute('data-sl','1');
     var s=d.createElement('span');
-    if(isFree(f)){s.className='sl-lock f';s.textContent='ফ্রি';}else if(canOpen(f)){return;}else{s.className='sl-lock';s.textContent='🔒 প্ল্যান';}
+    if(isFree(f)){s.className='sl-lock f';s.textContent='ফ্রি';}else if(canOpen(f)){return;}else{s.className='sl-lock';s.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.15em"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> প্ল্যান';}
     el.appendChild(s);
    });
   }

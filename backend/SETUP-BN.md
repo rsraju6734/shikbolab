@@ -18,7 +18,8 @@
 3. তারপর `02_security.sql` → **Run**।
 4. তারপর `03_functions.sql` → **Run**।
 5. তারপর `04_hardening.sql` → **Run** (স্টাফের MFA বাধ্যতামূলক, রেট-লিমিট, বাড়তি অডিট)।
-6. প্রতিবার নিচে "Success" দেখাবে। লাল error এলে স্ক্রিনশট দাও, আমি ঠিক করব।
+6. তারপর `05_integrity.sql` → **Run** (পেমেন্টের দাম/সময় সার্ভার ঠিক করে, অগ্রগতি যাচাই, private স্টোরেজ bucket `user-uploads`)।
+7. প্রতিবার নিচে "Success" দেখাবে। লাল error এলে স্ক্রিনশট দাও, আমি ঠিক করব।
 
 > 🔐 **MFA বাধ্যতামূলক:** `04_hardening.sql` এর পর অ্যাডমিন/শিক্ষক/এডিটর শুধু পাসওয়ার্ডে লগইন করলে
 > কোনো স্টাফ-অধিকার পাবে না। Supabase → **Authentication → Multi-Factor** এ **TOTP** চালু করো,
@@ -47,7 +48,7 @@ where id = (select id from auth.users where email = 'তোমার-ইমে�
 `backend/config.example.js` কপি করে `js/backend-config.js` বানাবে। অ্যাডমিন প্যানেলের "সিকিউরিটি" পেজ service_role key বসালে লাল সতর্কতা দেখাবে।
 
 ## ধাপ ৬: নিরাপত্তা নিজে যাচাই করো
-স্বয়ংক্রিয় টেস্ট (৪৮টি চেক, Supabase ছাড়াই কম্পিউটারে চলে):
+স্বয়ংক্রিয় টেস্ট (৬৭টি চেক, Supabase ছাড়াই কম্পিউটারে চলে):
 ```
 npm i @electric-sql/pglite --prefix %TEMP%\pgtest
 $env:PGLITE="$env:TEMP\pgtest\node_modules\@electric-sql\pglite\dist\index.js"; node tools/rls-test.mjs

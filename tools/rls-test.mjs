@@ -22,11 +22,22 @@ await db.exec(`
   grant usage on schema auth, public to anon, authenticated;
   grant execute on all functions in schema auth to anon, authenticated;
   -- Supabase নতুন টেবিলে anon/authenticated কে ডিফল্টে সব দেয়; 02_security.sql সেটা কেড়ে নেয় কিনা টেস্ট হবে
+  -- Supabase Storage এর ন্যূনতম নকল (storage.buckets/objects + foldername())
+  create schema storage;
+  create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id), name text, owner uuid default auth.uid());
+  create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+  alter table storage.objects enable row level security;
+  grant usage on schema storage to anon, authenticated;
+  grant select, insert, update, delete on storage.objects to anon, authenticated;
+  grant select on storage.buckets to anon, authenticated;
   alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant all on functions to anon, authenticated;
 `);
 // gen_random_uuid() PG13+ এ built-in; PGlite এ pgcrypto নেই, তাই সেই লাইন বাদ
-for (const f of ['01_schema.sql', '02_security.sql', '03_functions.sql', '04_hardening.sql']) {
+// RLS_SKIP=05_integrity.sql দিলে সেই ফাইল বাদ দিয়ে চালায় (টেস্টগুলো সত্যিই ধরছে কিনা দেখতে)
+const skip = (process.env.RLS_SKIP || '').split(',').filter(Boolean);
+for (const f of ['01_schema.sql', '02_security.sql', '03_functions.sql', '04_hardening.sql', '05_integrity.sql'].filter(f => !skip.includes(f))) {
   const sql = fs.readFileSync(path.join(here, '..', 'backend', f), 'utf8').replace(/create extension if not exists pgcrypto;/i, '');
   try { await db.exec(sql); } catch (e) { console.error('❌ ' + f + ': ' + e.message + (e.where ? ' @ ' + e.where : '')); process.exit(2); }
 }
@@ -178,7 +189,51 @@ check('profiles টেবিল অক্ষত', r.rows[0].c === 6, r.rows);
 r = await as('stu', 'aal1', `select admin_refund_payment((select id from payments limit 1), 'x', true)`);
 check('শিক্ষার্থী রিফান্ড করতে পারে না', denied(r), r);
 
-console.log('\n৭. RLS সব টেবিলে চালু');
+console.log('\n৭. ডেটা-সততা (05_integrity.sql)');
+await db.exec(`update plans set price_week = 35 where key = 'student'`);
+r = await as('stu2', 'aal1', `insert into payment_requests (owner, plan_key, period, amount, method, txn_ref) values ('${U.stu2}', 'student', 'month', 1, 'bkash', 'CHEAP0001') returning amount`);
+check('গ্রাহক ৳১ লিখলেও সার্ভার প্ল্যানের আসল দাম (৳৯৯) বসায়', n(r) === 1 && Number(r.rows[0].amount) === 99, r);
+r = await as('stu2', 'aal1', `insert into payment_requests (owner, plan_key, period, amount, method, txn_ref, created_at) values ('${U.stu2}', 'student', 'week', 0, 'nagad', 'OLDDATE01', now() - interval '2 days') returning created_at > now() - interval '1 minute' as fresh, amount`);
+check('পুরোনো created_at বসিয়ে রেট-লিমিট এড়ানো যায় না (সময় সার্ভার বসায়)', n(r) === 1 && r.rows[0].fresh === true && Number(r.rows[0].amount) === 35, r);
+r = await as('stu2', 'aal1', `insert into payment_requests (owner, plan_key, period, amount, method, txn_ref) values ('${U.stu2}', 'old', 'month', 50, 'bkash', 'OLDPLAN01')`);
+check('বন্ধ প্ল্যানের জন্য অনুরোধ দেওয়া যায় না', denied(r), r);
+r = await as('stu12', 'aal1', `insert into payment_requests (owner, plan_key, period, amount, method, txn_ref) values ('${U.stu12}', 'student', 'month', 99, 'bkash', '<img src=x>')`);
+check('TrxID এ HTML/চিহ্ন আটকায়', denied(r), r);
+r = await as('stu', 'aal1', `insert into progress (user_id, slot, chapter_file, score, total, pct, updated_at) values ('${U.stu}', 'owner', 'phy-1', 1, 10, 100, '2000-01-01') returning pct, updated_at > now() - interval '1 minute' as fresh`);
+check('অগ্রগতিতে pct ও সময় সার্ভার হিসাব করে (১/১০ = ১০%)', n(r) === 1 && r.rows[0].pct === 10 && r.rows[0].fresh === true, r);
+r = await as('stu', 'aal1', `insert into progress (user_id, slot, chapter_file, score, total, pct) values ('${U.stu}', 'owner', 'phy-2', 50, 10, 100)`);
+check('score > total আটকায়', denied(r), r);
+r = await as('stu', 'aal1', `insert into progress (user_id, slot, chapter_file, score, total, pct) values ('${U.stu2}', 'owner', 'phy-1', 1, 1, 100)`);
+check('অন্যের অগ্রগতি লেখা যায় না (IDOR)', denied(r), r);
+r = await as('stu', 'aal1', `select log_denied('spam')`);
+check('ইউজার সরাসরি log_denied() ডাকতে পারে না', denied(r), r);
+r = await as('sup', 'aal2', `select require_perm('payments.manage', 'x')`);
+check('require_perm() সরাসরি ডাকা যায় না (সুপার অ্যাডমিনও না)', denied(r), r);
+await as('sup', 'aal2', `select admin_set_suspended('${U.stu12}', true)`);
+r = await as('stu12', 'aal1', `insert into progress (user_id, slot, chapter_file, score, total, pct) values ('${U.stu12}', 'owner', 'phy-1', 1, 1, 100)`);
+check('সাসপেন্ড হওয়া ইউজার অগ্রগতি লিখতে পারে না', denied(r), r);
+r = await as('sup', 'aal2', `select actor, actor_role, at from audit_log where entity = 'profiles' and detail->>'suspended' = 'true'`);
+check('সাসপেন্ড অডিট লগে actor ID, রোল ও সময়সহ আছে', n(r) >= 1 && r.rows[0].actor === U.sup && r.rows[0].actor_role === 'super_admin' && !!r.rows[0].at, r);
+
+console.log('\n৮. স্টোরেজ (private bucket)');
+r = await db.query(`select public, file_size_limit from storage.buckets where id = 'user-uploads'`);
+check('user-uploads bucket পাবলিক নয়, ২ MB সীমা', r.rows.length === 1 && r.rows[0].public === false && Number(r.rows[0].file_size_limit) === 2097152, r.rows);
+r = await as('stu', 'aal1', `insert into storage.objects (bucket_id, name) values ('user-uploads', '${U.stu}/logo.png') returning id`);
+check('নিজের ফোল্ডারে ছবি আপলোড করা যায়', n(r) === 1, r);
+r = await as('stu', 'aal1', `insert into storage.objects (bucket_id, name) values ('user-uploads', '${U.stu2}/logo.png')`);
+check('অন্যের ফোল্ডারে আপলোড করা যায় না', denied(r), r);
+r = await as('stu', 'aal1', `insert into storage.objects (bucket_id, name) values ('user-uploads', '${U.stu}/x.html')`);
+check('ছবি ছাড়া অন্য এক্সটেনশন (.html) আটকায়', denied(r), r);
+r = await as('stu2', 'aal1', `select id from storage.objects`);
+check('অন্যের ফাইল পড়া যায় না', n(r) === 0, r);
+r = await as('stu2', 'aal1', `delete from storage.objects returning id`);
+check('অন্যের ফাইল মোছা যায় না', n(r) === 0, r);
+r = await as(null, null, `select id from storage.objects`);
+check('লগইন ছাড়া (anon) কোনো ফাইল দেখা যায় না', n(r) === 0 || denied(r), r);
+r = await as('admin', 'aal2', `select id from storage.objects`);
+check('students.manage সহ অ্যাডমিন (MFA) সব ফাইল দেখে', n(r) === 1, r);
+
+console.log('\n৯. RLS সব টেবিলে চালু');
 r = await db.query(`select relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity`);
 check('public স্কিমার প্রতিটা টেবিলে RLS চালু', r.rows.length === 0, r.rows);
 

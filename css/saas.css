@@ -93,3 +93,6 @@ details.sl-q summary{cursor:pointer;font-weight:700;color:#1f3a5f}details.sl-q p
 .sl-until{display:block;color:#b5391f;font-weight:600;font-size:13.5px;margin-top:4px}
 .sl-plan .sl-off{align-self:flex-start;animation:slpulse 2s ease-in-out infinite;margin:2px 0 10px}
 @keyframes slpulse{50%{transform:scale(1.06)}}
+/* v3: প্ল্যান/অ্যাকাউন্ট পেজে দৃশ্যমান কিবোর্ড ফোকাস (WCAG 2.4.7) */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
+.sl-top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

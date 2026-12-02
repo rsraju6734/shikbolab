@@ -17,11 +17,19 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 
 // যেসব বাইরের সার্ভার সাইট আসলেই ব্যবহার করে, শুধু সেগুলো।
+// Supabase: wildcard (*.supabase.co) নয়। js/backend-config.js এ যে প্রজেক্ট বসানো আছে শুধু সেটা।
+// wildcard থাকলে XSS হলে আক্রমণকারী নিজের Supabase প্রজেক্টে ডেটা পাঠাতে পারত।
+function supabaseOrigin() {
+  try {
+    const m = /url\s*:\s*['"](https:\/\/[a-z0-9-]+\.supabase\.co)\/?['"]/.exec(fs.readFileSync(path.join(ROOT, 'js', 'backend-config.js'), 'utf8'));
+    return m ? [m[1]] : [];
+  } catch (e) { return []; }
+}
 const CONNECT = [
   "'self'",
   'https://script.google.com',             // ক্লাউড API (Apps Script)
   'https://script.googleusercontent.com',  // Apps Script এর redirect
-  'https://*.supabase.co'                  // ভবিষ্যতের Supabase ব্যাকএন্ড
+  ...supabaseOrigin()                      // Supabase (কনফিগ করা থাকলে তবেই)
 ];
 
 function policy(hashes) {
