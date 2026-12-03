@@ -43,6 +43,9 @@
    ['name','emoji','desc','color'].forEach(function(f){if(typeof o[f]==='string'&&o[f])p[f]=o[f];});['students','teachers','devices'].forEach(function(f){if(+o[f]>=0&&o[f]!=null)p[f]=+o[f];});
    p.isSchool=!!o.isSchool;if(o.price){p.price={month:Math.max(0,+o.price.month||0),week:Math.max(0,+o.price.week||0)};}p.days={month:Math.max(1,+(o.days&&o.days.month)||30),week:Math.max(1,+(o.days&&o.days.week)||7)};
    p.disc=Math.min(90,Math.max(0,+o.disc||0));p.dlabel=o.label||'';p.duntil=+o.until||0;p.off=o.active===false;p.features=Array.isArray(o.features)?o.features.map(String):[];});
+  /* অ্যাডমিনের "প্ল্যান" ট্যাব থেকে প্রকাশ করা ক্লাসভিত্তিক স্টুডেন্ট দাম ও ফ্যামিলির বাড়তি ক্লাসের দাম */
+  if(c.classPrices&&typeof c.classPrices==='object')CFG.CLASSES.forEach(function(k){var o=c.classPrices[k.id];if(!o)return;if(o.month!=null&&+o.month>=0)k.price.month=+o.month;if(o.week!=null&&+o.week>=0)k.price.week=+o.week;});
+  if(c.familyExtra&&typeof c.familyExtra==='object'){if(c.familyExtra.month!=null&&+c.familyExtra.month>=0)CFG.FAMILY_EXTRA.month=+c.familyExtra.month;if(c.familyExtra.week!=null&&+c.familyExtra.week>=0)CFG.FAMILY_EXTRA.week=+c.familyExtra.week;}
   if(Array.isArray(c.plans)&&c.plans.length){var have={};c.plans.forEach(function(o){if(o&&o.key)have[o.key]=1;});Object.keys(CFG.PLANS).forEach(function(k){if(!have[k])CFG.PLANS[k].off=true;});}}
  applyContent();
  if(!window.SL_CONTENT)d.addEventListener('DOMContentLoaded',applyContent);
