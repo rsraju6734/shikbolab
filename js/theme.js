@@ -4,7 +4,7 @@
  var thisScript=document.currentScript;
  var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var file=decodeURIComponent(location.pathname.split('/').pop()||'');
- var sub=/^phy/.test(file)?'physics':/^math/.test(file)?'math':/^bio/.test(file)?'biology':'chemistry';
+ var sf=file.replace(/^c\d+-/,''),sub=/^phy/.test(sf)?'physics':/^math/.test(sf)?'math':/^bio/.test(sf)?'biology':'chemistry';
  h.setAttribute('data-sub',sub);h.classList.add('th-on');
  var ICON={physics:'',chemistry:'',math:'',biology:''};
  var BD='০১২৩৪৫৬৭৮৯';

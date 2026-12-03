@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-citLqY5F2BaoJ4O1KHAqkTf5aBthI70vaTW1gOPBhiU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কোষ ও এর গঠন - ShikboLab</title>
+<meta name="description" content="🧬 একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ১ম পত্র অধ্যায় ১ (কোষ ও এর গঠন) — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}td.no{background:#fdeceb}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}.chip.sel{border-color:var(--navy);background:#eaf2f8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+.ord{padding-left:22px}.ord li{background:#eaf7f5;border-radius:8px;padding:5px 10px;margin:4px 0}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=5"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ১</div>
+  <h1 class="title">🔬 কোষ ও এর গঠন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> কোষ ও কোষতত্ত্ব, আদি ও প্রকৃত কোষ, কোষপ্রাচীর ও প্লাজমামেমব্রেনের গঠন-কাজ, সাইটোপ্লাজম ও অঙ্গাণু (রাইবোজোম, এন্ডোপ্লাজমিক রেটিকুলাম, গলজি বস্তু, লাইসোজোম, মাইটোকন্ড্রিয়া, ক্লোরোপ্লাস্ট, সেন্ট্রিওল, নিউক্লিয়াস), ক্রোমোজোমের গঠন ও ভূমিকা, DNA ও RNA-র গঠন, DNA রেপ্লিকেশন, ট্রান্সক্রিপশন, ট্রান্সলেশন, জিন ও জেনেটিক কোড।</div>
+
+    <h3>১. কোষ ও কোষের প্রকার ⭐⭐⭐</h3>
+    <ul>
+      <li><b>কোষ:</b> বৈষম্যভেদ্য পর্দায় ঘেরা প্রোটোপ্লাজম দিয়ে গঠিত, স্ব-প্রজননশীল, জীবদেহের গঠন ও কাজের একক। রবার্ট হুক (১৬৬৫) কর্কে প্রথম "cell" নাম দেন; শ্লাইডেন ও শোয়ান (১৮৩৮–৩৯) কোষতত্ত্ব দেন, আর ভারশো (১৮৫৫) বলেন সব কোষ পূর্ববর্তী কোষ থেকে আসে।</li>
+      <li><b>আদিকোষ (প্রোক্যারিওটিক):</b> সুগঠিত নিউক্লিয়াস নেই (নিউক্লিয়ার পর্দা ও নিউক্লিওলাস নেই, DNA নিউক্লিওয়েড অঞ্চলে), পর্দাবেষ্টিত অঙ্গাণু নেই, রাইবোজোম 70S; যেমন ব্যাকটেরিয়া, সায়ানোব্যাকটেরিয়া।</li>
+      <li><b>প্রকৃতকোষ (ইউক্যারিওটিক):</b> সুগঠিত নিউক্লিয়াস ও পর্দাবেষ্টিত অঙ্গাণু, রাইবোজোম 80S (মাইটোকন্ড্রিয়া ও ক্লোরোপ্লাস্টে 70S)। <b>উদ্ভিদকোষে</b> কোষপ্রাচীর, প্লাস্টিড, বড় কেন্দ্রীয় গহ্বর থাকে, সেন্ট্রিওল সাধারণত থাকে না। <b>প্রাণিকোষে</b> কোষপ্রাচীর ও প্লাস্টিড নেই, সেন্ট্রিওল থাকে, গহ্বর ছোট।</li>
+    </ul>
+
+    <h3>২. কোষপ্রাচীর ও প্লাজমামেমব্রেন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>কোষপ্রাচীর</b> (উদ্ভিদকোষ): তিন স্তর: <b>মধ্যপর্দা</b> (ক্যালসিয়াম ও ম্যাগনেসিয়াম পেক্টেট, দুই কোষকে জোড়া দেয়, কোষ বিভাজনের সময় কোষপাত থেকে তৈরি), <b>প্রাথমিক প্রাচীর</b> (সেলুলোজ, হেমিসেলুলোজ, পেকটিন; পাতলা ও স্থিতিস্থাপক, বৃদ্ধিশীল কোষে), <b>গৌণ প্রাচীর</b> (প্রাথমিক প্রাচীরের ভেতরের দিকে জমে; সেলুলোজের সাথে লিগনিন, সুবেরিন; পুরু ও শক্ত, পরিণত কোষে)। প্লাজমোডেজমাটা সূক্ষ্ম ছিদ্র দিয়ে পাশের কোষের সাইটোপ্লাজম যুক্ত থাকে। ছত্রাকে কাইটিন, ব্যাকটেরিয়ায় পেপটিডোগ্লাইকান।</li>
+      <li><b>প্লাজমামেমব্রেন:</b> সিঙ্গার ও নিকলসনের (১৯৭২) <b>ফ্লুইড মোজাইক মডেল</b>: ফসফোলিপিডের দ্বিস্তর (জলাকর্ষী মাথা বাইরে, জলবিকর্ষী লেজ ভেতরে), তাতে ভাসমান প্রোটিন (অবিচ্ছেদ্য ও প্রান্তীয়), কোলেস্টেরল (প্রাণিকোষে), আর বাইরে গ্লাইকোপ্রোটিন-গ্লাইকোলিপিড। পর্দাটি <b>বৈষম্যভেদ্য</b>।</li>
+      <li><b>পরিবহন:</b> ব্যাপন (O₂, CO₂: ঘনত্বের ঢাল বরাবর, শক্তি লাগে না), অভিস্রবণ (পানি, অ্যাকোয়াপোরিনসহ), সুসাধ্য ব্যাপন (গ্লুকোজ: বাহক প্রোটিন, শক্তি লাগে না), সক্রিয় পরিবহন (Na⁺-K⁺ পাম্প: ঢালের বিপরীতে, ATP লাগে), এন্ডোসাইটোসিস ও এক্সোসাইটোসিস (বড় কণা, থলিতে)।</li>
+    </ul>
+
+    <h3>৩. সাইটোপ্লাজম ও অঙ্গাণু ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সাইটোপ্লাজম:</b> প্লাজমামেমব্রেন ও নিউক্লিয়াসের মাঝের অর্ধতরল অংশ; মূলত পানি (৭০–৯০%), প্রোটিন, এনজাইম, লবণ; কলয়েডীয়, সাইক্লোসিস (প্রবাহ) দেখায়। এর মাঝে সাইটোস্কেলিটন (মাইক্রোটিউবিউল, মাইক্রোফিলামেন্ট)।</li>
+      <li><b>রাইবোজোম:</b> পর্দাহীন, rRNA ও প্রোটিন দিয়ে গঠিত, দুটি উপএকক; আদিকোষে 70S (50S + 30S), প্রকৃতকোষে 80S (60S + 40S)। Mg²⁺ উপএকক দুটিকে জোড়া রাখে। কাজ: প্রোটিন সংশ্লেষণ ("প্রোটিন ফ্যাক্টরি")। অনেকগুলো একসাথে mRNA-তে থাকলে পলিরাইবোজোম।</li>
+      <li><b>এন্ডোপ্লাজমিক রেটিকুলাম (ER):</b> সাইটোপ্লাজমে জালের মতো দ্বিস্তরী পর্দার নালি। <b>অমসৃণ ER</b> (গায়ে রাইবোজোম): প্রোটিন সংশ্লেষণ ও পরিবহন। <b>মসৃণ ER</b> (রাইবোজোম নেই): লিপিড, স্টেরয়েড হরমোন সংশ্লেষণ, বিষাক্ত পদার্থ নিষ্ক্রিয়করণ (যকৃৎ), পেশিতে Ca²⁺ সঞ্চয় (সারকোপ্লাজমিক রেটিকুলাম)।</li>
+      <li><b>গলজি বস্তু</b> (ক্যামিলো গলজি, ১৮৯৮): চ্যাপ্টা থলির স্তূপ (সিস্টার্নি), ভেসিকল ও ভ্যাকুওল। ER থেকে আসা প্রোটিন ও লিপিডকে পরিবর্তন (গ্লাইকোসাইলেশন), বাছাই ও প্যাকেট করে নিঃসরণ; লাইসোজোম তৈরি; উদ্ভিদে কোষপাত গঠন। শুক্রাণুর অ্যাক্রোজোম এখান থেকেই হয়।</li>
+      <li><b>লাইসোজোম</b> (দ্য দুভে, ১৯৫৫): একস্তরী পর্দার থলি, ভেতরে প্রায় ৪০ ধরনের পরিপাকী (হাইড্রোলাইটিক) এনজাইম, অম্লীয় pH (~৫)। কাজ: ফ্যাগোসাইটোসিসে ধরা জীবাণু পরিপাক, পুরনো অঙ্গাণু ভাঙা (অটোফ্যাজি), প্রয়োজনে কোষ নিজেই ধ্বংস (অটোলাইসিস), তাই "আত্মঘাতী থলি"।</li>
+      <li><b>মাইটোকন্ড্রিয়া:</b> দ্বিস্তরী পর্দা; ভেতরের পর্দা ভাঁজ হয়ে ক্রিস্টি, তার গায়ে F₁ কণা (ATP সিন্থেজ); ভেতরে ম্যাট্রিক্স। নিজস্ব বৃত্তাকার DNA ও 70S রাইবোজোম আছে (আধা-স্বায়ত্তশাসিত)। ক্রেবস চক্র (ম্যাট্রিক্সে) আর ইলেকট্রন পরিবহন ও অক্সিডেটিভ ফসফোরাইলেশন (ক্রিস্টিতে) ঘটে: "কোষের শক্তিঘর"।</li>
+      <li><b>প্লাস্টিড:</b> ক্লোরোপ্লাস্ট (সবুজ, সালোকসংশ্লেষণ), ক্রোমোপ্লাস্ট (রঙিন, ফুল-ফলে), লিউকোপ্লাস্ট (বর্ণহীন, খাদ্য সঞ্চয়: অ্যামাইলোপ্লাস্ট)। <b>ক্লোরোপ্লাস্ট:</b> দ্বিস্তরী আবরণ, ভেতরে স্ট্রোমা আর থাইলাকয়েডের স্তূপ (গ্রানা); থাইলাকয়েডে আলোক বিক্রিয়া (পানি বিভাজন, ATP ও NADPH), স্ট্রোমায় ক্যালভিন চক্র (CO₂ থেকে শর্করা)। নিজস্ব DNA ও 70S রাইবোজোম আছে।</li>
+      <li><b>সেন্ট্রিওল:</b> পর্দাহীন, নয়টি ত্রয়ী মাইক্রোটিউবিউলের (৯ + ০) নলাকার গঠন, প্রাণিকোষে নিউক্লিয়াসের কাছে জোড়ায় থাকে; কোষ বিভাজনে মাকু তৈরি করে, সিলিয়া-ফ্ল্যাজেলার ভিত্তিদেহ গঠন করে।</li>
+      <li><b>এন্ডোসিমবায়োসিস তত্ত্ব:</b> মাইটোকন্ড্রিয়া ও ক্লোরোপ্লাস্ট সম্ভবত একসময় মুক্তজীবী ব্যাকটেরিয়া ছিল; প্রমাণ: দ্বিস্তরী পর্দা, নিজস্ব বৃত্তাকার DNA, 70S রাইবোজোম, দ্বিভাজনে বিভক্ত হয়।</li>
+    </ul>
+
+    <h3>৪. নিউক্লিয়াস ও ক্রোমোজোম ⭐⭐⭐</h3>
+    <ul>
+      <li><b>নিউক্লিয়াস</b> (রবার্ট ব্রাউন, ১৮৩১): দ্বিস্তরী নিউক্লিয়ার পর্দা (নিউক্লিয়ার রন্ধ্রসহ, যা দিয়ে mRNA ও রাইবোজোম উপএকক বের হয়), নিউক্লিওপ্লাজম, নিউক্লিওলাস (rRNA সংশ্লেষণ ও রাইবোজোম উপএকক তৈরি), আর ক্রোমাটিন। ক্রোমাটিনের হালকা রঞ্জিত, ঢিলা অংশ <b>ইউক্রোমাটিন</b> (সক্রিয় জিন), গাঢ় রঞ্জিত, ঘন অংশ <b>হেটারোক্রোমাটিন</b> (প্রায় নিষ্ক্রিয়)। কোষের সব কাজ নিয়ন্ত্রণ করে বলে একে "কোষের মস্তিষ্ক" বলা হয়।</li>
+      <li><b>ক্রোমোজোম:</b> কোষ বিভাজনের মেটাফেজে স্পষ্ট দেখা যায়। দুটি <b>ক্রোমাটিড</b> একটি <b>সেন্ট্রোমিয়ারে</b> (প্রাথমিক খাঁজ) যুক্ত; প্রান্তে <b>টেলোমিয়ার</b>; কোনোটিতে গৌণ খাঁজ ও <b>স্যাটেলাইট</b>। সেন্ট্রোমিয়ারের অবস্থান অনুযায়ী মেটাসেন্ট্রিক (মাঝে, V আকৃতি), সাবমেটাসেন্ট্রিক (মাঝ থেকে একটু সরে, L), অ্যাক্রোসেন্ট্রিক (প্রান্তের খুব কাছে, J), টেলোসেন্ট্রিক (একদম প্রান্তে, I)।</li>
+      <li><b>রাসায়নিক গঠন:</b> DNA (~৪০%), হিস্টোন প্রোটিন (~৫০%), অহিস্টোন প্রোটিন ও সামান্য RNA। DNA হিস্টোন অক্টামারকে প্রায় দুই পাক ঘুরে <b>নিউক্লিওজোম</b> গঠন করে ("সুতায় পুঁতি"), তারপর আরও পেঁচিয়ে ক্রোমাটিন তন্তু ও ক্রোমোজোম। মানুষের একটি কোষের প্রায় ২ মিটার DNA এভাবে কয়েক মাইক্রোমিটারে জায়গা পায়।</li>
+      <li><b>কোষ বিভাজনে ভূমিকা:</b> সেন্ট্রোমিয়ারের কাইনেটোকোরে মাকুতন্তু যুক্ত হয়ে ক্রোমাটিডগুলোকে দুই মেরুতে টানে, ফলে প্রতিটি অপত্য কোষ হুবহু একই জিনগত তথ্য পায়। মানুষের দেহকোষে ৪৬টি (২৩ জোড়া) ক্রোমোজোম।</li>
+    </ul>
+
+    <h3>৫. নিউক্লিক এসিড ⭐⭐⭐</h3>
+    <ul>
+      <li><b>নিউক্লিওটাইড</b> = পেন্টোজ শর্করা + নাইট্রোজেন ক্ষারক + ফসফেট। পিউরিন: অ্যাডেনিন (A), গুয়ানিন (G); পাইরিমিডিন: সাইটোসিন (C), থাইমিন (T, শুধু DNA-তে), ইউরাসিল (U, শুধু RNA-তে)। ফ্রেডরিখ মিশার (১৮৬৯) পুঁজকোষ থেকে প্রথম "নিউক্লিন" আবিষ্কার করেন।</li>
+      <li><b>DNA</b> (ওয়াটসন ও ক্রিক, ১৯৫৩): দুটি বিপরীতমুখী (৫′→৩′ ও ৩′→৫′) পলিনিউক্লিওটাইড সূত্রকের ডানাবর্তী দ্বি-হেলিক্স; শর্করা ডিঅক্সিরাইবোজ; A=T (২টি হাইড্রোজেন বন্ধন), G≡C (৩টি); প্রতি পাকে ১০ জোড়া ক্ষারক, পাকের দৈর্ঘ্য ৩.৪ nm, ব্যাস ২ nm। <b>শারগাফের সূত্র:</b> A = T, G = C, তাই পিউরিন = পাইরিমিডিন।</li>
+      <li><b>RNA:</b> সাধারণত একসূত্রক, শর্করা রাইবোজ, T-এর বদলে U। <b>mRNA</b> (~৫%): DNA-র বার্তা রাইবোজোমে নেয়; <b>tRNA</b> (~১৫%): ক্লোভারপাতা আকৃতি, অ্যান্টিকোডন দিয়ে কোডন চেনে আর ৩′ CCA প্রান্তে অ্যামিনো এসিড বয়ে আনে; <b>rRNA</b> (~৮০%): রাইবোজোমের গঠন।</li>
+      <li><b>DNA রেপ্লিকেশন:</b> অর্ধসংরক্ষণশীল (মেসেলসন ও স্টাল, ১৯৫৮: ¹⁵N থেকে ¹⁴N মাধ্যমে নিলে প্রথম প্রজন্মে সব DNA মাঝারি ঘনত্বের)। হেলিকেজ দুই সূত্রক খোলে, প্রাইমেজ RNA প্রাইমার বসায়, DNA পলিমারেজ শুধু ৫′→৩′ দিকে নতুন সূত্রক বানায়: অগ্রগামী সূত্রক একটানা, পশ্চাদগামী সূত্রক টুকরো টুকরো (ওকাজাকি খণ্ড), যা লাইগেজ জোড়া দেয়।</li>
+      <li><b>ট্রান্সক্রিপশন:</b> নিউক্লিয়াসে RNA পলিমারেজ DNA-র একটি সূত্রককে (টেমপ্লেট) পড়ে পরিপূরক mRNA বানায় (A-র বদলে U)। <b>ট্রান্সলেশন:</b> সাইটোপ্লাজমে রাইবোজোমে mRNA-র প্রতি তিনটি ক্ষারক (কোডন) অনুযায়ী tRNA নির্দিষ্ট অ্যামিনো এসিড এনে পেপটাইড বন্ধনে জোড়া দেয়; AUG থেকে শুরু, UAA/UAG/UGA-তে থামে। DNA → RNA → প্রোটিন: এটাই <b>কেন্দ্রীয় মতবাদ</b>।</li>
+      <li><b>জিন ও জেনেটিক কোড:</b> জিন হলো DNA-র নির্দিষ্ট অংশ, যা একটি পলিপেপটাইড বা RNA-র সংকেত বহন করে। জেনেটিক কোড ত্রয়ী (৬৪টি কোডন, ৬১টি অ্যামিনো এসিডের, ৩টি থামার), অধিক্রমণহীন, কমাহীন, প্রায় সর্বজনীন, আর অপভ্রষ্ট (একটি অ্যামিনো এসিডের একাধিক কোডন), কিন্তু দ্ব্যর্থহীন (একটি কোডন মানে একটিই অ্যামিনো এসিড)।</li>
+    </ul>
+    <div class="say">🗣️ মনে রাখার ট্রিক: <b>"৭০ আদি, ৮০ প্রকৃত"</b> (রাইবোজোম)। <b>"আটো-দুই, গোল্ড-তিন"</b>: A–T-এ ২টি, G–C-তে ৩টি হাইড্রোজেন বন্ধন। <b>DNA পলিমারেজ শুধু ৫′ থেকে ৩′-এ লেখে।</b></div>
+    <div class="warn">ℹ️ নোটটি একাদশ-দ্বাদশ শ্রেণির জীববিজ্ঞান ১ম পত্রের ১ম অধ্যায়ের সিলেবাস অনুসারে নিজের ভাষায় সংক্ষেপে লেখা। কিছু সংখ্যা (যেমন অঙ্গাণুর সংখ্যা, Mg²⁺ ঘনমাত্রা) বই ভেদে সামান্য আলাদা হতে পারে, তাই পরীক্ষার আগে পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🦠 ল্যাব ১: আদিকোষ, উদ্ভিদকোষ ও প্রাণিকোষ</h2>
+    <div class="pr" id="m1"></div>
+    <div class="two"><canvas class="cv" id="c1" width="300" height="280" style="max-width:300px"></canvas><div><table class="t" id="t1"></table></div></div>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🔎 ল্যাব ২: অঙ্গাণু এক্সপ্লোরার</h2>
+    <p>কোষের যেকোনো অংশে চাপ দাও। অথবা "খুঁজে বের করো" খেলায় নাম দেখে ঠিক অঙ্গাণুটি খুঁজে নাও।</p>
+    <div class="pr"><button class="btn on" data-k="a">প্রাণিকোষ</button><button class="btn" data-k="p">উদ্ভিদকোষ</button><button class="btn alt" data-k="g">🎯 খুঁজে বের করো</button></div>
+    <canvas class="cv" id="c2" width="540" height="340"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🧱 ল্যাব ৩: কোষপ্রাচীরের স্তর তৈরি</h2>
+    <div class="ctl2"><label>কোষের বয়স: <span id="a3v"></span><br><input type="range" id="a3" min="0" max="100" value="30" style="width:280px"></label></div>
+    <canvas class="cv" id="c3" width="540" height="260"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🚪 ল্যাব ৪: প্লাজমামেমব্রেন পার হওয়া</h2>
+    <p>একটি অণু বেছে নাও। দেখো সেটি কোন পথে পর্দা পার হয় আর শক্তি লাগে কি না।</p>
+    <div class="pr" id="m4"></div>
+    <canvas class="cv" id="c4" width="540" height="280"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>💧 ল্যাব ৫: অভিস্রবণ ও প্লাজমোলাইসিস</h2>
+    <div class="ctl2"><label>কোষ:<br><select id="s5"><option value="p">পেঁয়াজের ত্বকের কোষ (উদ্ভিদ)</option><option value="r">লোহিত রক্তকণিকা (প্রাণী)</option></select></label><label>বাইরের দ্রবণে NaCl: <span id="n5v"></span>%<br><input type="range" id="n5" min="0" max="5" step="0.05" value="0.9" style="width:260px"></label></div>
+    <canvas class="cv" id="c5" width="540" height="260"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>📦 ল্যাব ৬: প্রোটিন নিঃসরণের পথ (এন্ডোমেমব্রেন তন্ত্র)</h2>
+    <div class="pr"><button class="btn" id="b6">▶️ ইনসুলিন তৈরি শুরু</button><button class="btn alt" id="p6">⏸️ থামাও</button></div>
+    <canvas class="cv" id="c6" width="540" height="300"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>⚡ ল্যাব ৭: মাইটোকন্ড্রিয়া: কোষের শক্তিঘর</h2>
+    <div class="ctl2"><label>কোষের ধরন:<br><select id="s7"></select></label><label>ক্রিস্টির ভাঁজ: <span id="k7v"></span><br><input type="range" id="k7" min="2" max="14" value="8"></label></div>
+    <canvas class="cv" id="c7" width="540" height="280"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🌿 ল্যাব ৮: ক্লোরোপ্লাস্ট ও সালোকসংশ্লেষণের স্থান</h2>
+    <div class="ctl2"><label>আলোর তীব্রতা: <span id="l8v"></span>%<br><input type="range" id="l8" min="0" max="100" value="70"></label><label>CO₂: <span id="c8v"></span>%<br><input type="range" id="c8r" min="0" max="0.2" step="0.005" value="0.04"></label></div>
+    <canvas class="cv" id="c8" width="540" height="290"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🧩 ল্যাব ৯: রাইবোজোম ও Mg²⁺</h2>
+    <div class="ctl2"><label>রাইবোজোম:<br><select id="s9"><option value="70">70S (আদিকোষ, মাইটোকন্ড্রিয়া, ক্লোরোপ্লাস্ট)</option><option value="80">80S (প্রকৃতকোষের সাইটোপ্লাজম)</option></select></label><label>Mg²⁺ ঘনমাত্রা: <span id="m9v"></span> M<br><input type="range" id="m9" min="-5" max="-1.5" step="0.05" value="-3"></label></div>
+    <canvas class="cv" id="c9" width="540" height="240"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>💀 ল্যাব ১০: লাইসোজোম: আত্মঘাতী থলি</h2>
+    <div class="pr" id="m10"></div>
+    <canvas class="cv" id="c10" width="540" height="260"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🧠 ল্যাব ১১: নিউক্লিয়াসের ভেতরে</h2>
+    <p>নিউক্লিয়াসের অংশে চাপ দাও। "mRNA পাঠাও" চাপলে দেখবে বার্তা কীভাবে রন্ধ্র দিয়ে বাইরে যায়।</p>
+    <div class="pr"><button class="btn" id="b11">📤 mRNA পাঠাও</button></div>
+    <canvas class="cv" id="c11" width="540" height="300"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🧬 ল্যাব ১২: ক্রোমোজোমের গঠন ও প্রকার</h2>
+    <div class="ctl2"><label>সেন্ট্রোমিয়ারের অবস্থান: <span id="p12v"></span><br><input type="range" id="p12" min="0" max="50" value="50" style="width:240px"></label><label>DNA প্যাকিংয়ের স্তর: <span id="z12v"></span><br><input type="range" id="z12" min="0" max="4" value="4" style="width:200px"></label></div>
+    <canvas class="cv" id="c12" width="540" height="300"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🪜 ল্যাব ১৩: DNA দ্বি-হেলিক্স তৈরি</h2>
+    <div class="ctl2"><label>একটি সূত্রকের ক্ষারক ক্রম (৫′→৩′):<br><input type="text" id="i13" value="ATGCGTACCTAG" style="width:280px"></label><button class="btn alt" id="r13">🎲 এলোমেলো ক্রম</button></div>
+    <canvas class="cv" id="c13" width="540" height="300"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>📜 ল্যাব ১৪: RNA-র প্রকার ও DNA–RNA তুলনা</h2>
+    <div class="pr" id="m14"></div>
+    <canvas class="cv" id="c14" width="540" height="290"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🔁 ল্যাব ১৫: DNA রেপ্লিকেশন ও মেসেলসন-স্টাল পরীক্ষা</h2>
+    <div class="pr"><button class="btn" id="b15">▶️ রেপ্লিকেশন চালাও</button><button class="btn alt" id="x15">↺ আবার</button></div>
+    <canvas class="cv" id="c15" width="540" height="270"></canvas>
+    <div class="ctl2"><label>¹⁴N মাধ্যমে প্রজন্ম: <span id="g15v"></span><br><input type="range" id="g15" min="0" max="4" value="1"></label><label>মডেল:<br><select id="m15"><option value="s">অর্ধসংরক্ষণশীল (সঠিক)</option><option value="c">সংরক্ষণশীল</option><option value="d">বিচ্ছুরিত (ডিসপারসিভ)</option></select></label></div>
+    <canvas class="cv" id="t15" width="540" height="220"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>✍️ ল্যাব ১৬: ট্রান্সক্রিপশন</h2>
+    <div class="ctl2"><label>DNA টেমপ্লেট সূত্রক (৩′→৫′):<br><input type="text" id="i16" value="TACGGATCCAAGTGAATT" style="width:300px"></label><button class="btn" id="b16">▶️ RNA পলিমারেজ চালাও</button></div>
+    <canvas class="cv" id="c16" width="540" height="240"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>🏭 ল্যাব ১৭: ট্রান্সলেশন ও মিউটেশনের প্রভাব</h2>
+    <div class="ctl2"><label>mRNA (৫′→৩′):<br><input type="text" id="i17" value="AUGGCCUUUGGAAAGUGGUAA" style="width:300px"></label><button class="btn" id="b17">▶️ রাইবোজোম চালাও</button></div>
+    <div class="pr"><button class="btn alt" data-m="sub">🔄 একটি ক্ষারক বদলাও</button><button class="btn alt" data-m="ins">➕ একটি ক্ষারক ঢোকাও</button><button class="btn alt" data-m="del">➖ একটি ক্ষারক মুছো</button><button class="btn alt" data-m="non">🛑 থামা-কোডন তৈরি করো</button><button class="btn alt" data-m="rst">↺ আসলটি</button></div>
+    <canvas class="cv" id="c17" width="540" height="270"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🔤 ল্যাব ১৮: জেনেটিক কোড টেবিল</h2>
+    <p>যেকোনো ঘরে চাপ দাও, অথবা অ্যামিনো এসিড বেছে নিয়ে দেখো তার কয়টি কোডন।</p>
+    <div class="ctl2"><label>অ্যামিনো এসিড:<br><select id="s18"></select></label></div>
+    <canvas class="cv" id="c18" width="540" height="380"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; কোষ ও এর গঠন (জীববিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ১)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function sci(v,d){if(v===0)return '০';if(!isFinite(v))return '∞';var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);if(+Math.abs(m).toFixed(d)>=10){m/=10;e++;}if(e>=-2&&e<=4)return fx(+v.toPrecision(d+1),Math.max(0,d-e));return fx(m,d)+'×10'+sup(e);}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a){var v=Array.isArray(a)?a[0]:a,t=Array.isArray(a)?a[1]:a;return '<option value="'+v+'"'+(String(v)===String(sel)?' selected':'')+'>'+t+'</option>';}).join('');}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif",RL=0.0821,R=8.314;
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+function axes(x,o){x.fillStyle='#fff';x.fillRect(0,0,o.W,o.H);x.strokeStyle='#e3e9ef';x.lineWidth=1;x.fillStyle='#5b6770';x.font='11px '+FONT;
+  o.xt.forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();x.fillText(o.xf?o.xf(v):fx(v,v%1?1:0),X-8,o.B+14);});
+  o.yt.forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();x.fillText(o.yf?o.yf(v):fx(v,v%1?1:0),2,Y+4);});
+  x.fillStyle='#1f3a5f';x.font='12px '+FONT;if(o.xl)x.fillText(o.xl,o.R-x.measureText(o.xl).width,o.H-4);if(o.yl)x.fillText(o.yl,o.L+4,o.T-6);}
+function plot(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=200;i++){var v=a+(b-a)*i/200,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-5,Math.min(o.B+5,o.Y(y)));if(st)x.lineTo(X,Y);else{x.moveTo(X,Y);st=true;}}x.stroke();x.setLineDash([]);}
+
+
+/* ---------- সাধারণ সরঞ্জাম ---------- */
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function pick(btns,el){btns.forEach(function(b){b.classList.toggle('on',b===el);});}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function tube(x,X,Y,w,h,liq,lvl,opts){opts=opts||{};x.save();x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+h-w/2);x.arc(X+w/2,Y+h-w/2,w/2,Math.PI,0,true);x.lineTo(X+w,Y);x.closePath();x.save();x.clip();
+  if(liq){x.fillStyle=liq;x.fillRect(X,Y+h*(1-lvl),w,h);}if(opts.ppt){x.fillStyle=opts.ppt;x.beginPath();x.ellipse(X+w/2,Y+h-w/2+2,w/2,opts.pptH||10,0,0,7);x.fill();}
+  x.restore();x.strokeStyle='rgba(220,235,255,.8)';x.lineWidth=2;x.stroke();x.restore();}
+function bubbles(x,X,Y,w,h,n,t,col){x.fillStyle=col||'rgba(220,240,255,.8)';for(var i=0;i<n;i++){var ph=(t*0.6+i*0.37)%1;x.beginPath();x.arc(X+6+((i*29)%(w-12)),Y+h-8-ph*h*0.8,1.5+((i*7)%3),0,7);x.fill();}}
+function flask(x,cx,by,s,liq,lvl,opt){opt=opt||{};x.save();x.beginPath();x.moveTo(cx-10*s,by-110*s);x.lineTo(cx-10*s,by-70*s);x.lineTo(cx-48*s,by-6*s);x.quadraticCurveTo(cx-50*s,by,cx-42*s,by);x.lineTo(cx+42*s,by);x.quadraticCurveTo(cx+50*s,by,cx+48*s,by-6*s);x.lineTo(cx+10*s,by-70*s);x.lineTo(cx+10*s,by-110*s);x.closePath();
+  x.save();x.clip();if(liq){x.fillStyle=liq;x.fillRect(cx-60*s,by-lvl*70*s,120*s,lvl*70*s);}if(opt.ppt){x.fillStyle=opt.ppt;x.fillRect(cx-60*s,by-8*s,120*s,8*s);}x.restore();x.strokeStyle='rgba(220,235,255,.85)';x.lineWidth=2;x.stroke();x.restore();}
+var SUB='₀₁₂₃₄₅₆₇₈₉';function sb(n){return String(n).replace(/\d/g,function(d){return SUB[d];});}
+function pf(s){return String(s).replace(/\^(\d*)([+-])$/,function(m,d,g){return sup((d||'')+g);}).replace(/([A-Za-z)\]])(\d+)/g,function(m,a,d){return a+sb(d);}).replace(/[.*](\d*)/g,function(m,d){return '·'+d;});}
+function norm(s){s=String(s).replace(/\s/g,'').replace(/[₀-₉]/g,function(c){return c.charCodeAt(0)-8320;}).replace(/·/g,'.');
+  var m=s.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])$/);if(m){var d=m[1].replace(/./g,function(c){return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c);});s=s.slice(0,m.index)+'^'+d+(m[2]==='⁺'?'+':'-');}return s;}
+var AM={H:1,He:4,Li:7,B:11,C:12,N:14,O:16,F:19,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,K:39,Ca:40,Cr:52,Mn:55,Fe:56,Co:59,Ni:58.7,Cu:63.5,Zn:65,Br:80,Ag:108,Sn:119,I:127,Ba:137,Au:197,Hg:200.6,Pb:207};
+function parseF(s){s=norm(s);var q=0,m=s.match(/\^(\d*)([+-])$/);if(m){q=(m[1]?+m[1]:1)*(m[2]==='-'?-1:1);s=s.slice(0,m.index);}
+  var parts=s.split('.'),tot={},order=[];parts.forEach(function(p,pi){var k=1,mm=p.match(/^(\d+)(.+)$/);if(pi>0&&mm){k=+mm[1];p=mm[2];}var c=grp(p,order);for(var e in c)tot[e]=(tot[e]||0)+c[e]*k;});
+  for(var e in tot)if(!AM[e])throw new Error('অজানা মৌল: '+e);return {c:tot,q:q,order:order};}
+function grp(s,order){var st=[{}],i=0;function num(){var m=s.slice(i).match(/^\d+/);if(m){i+=m[0].length;return +m[0];}return 1;}
+  while(i<s.length){var ch=s[i];if(ch==='('||ch==='['){st.push({});i++;}else if(ch===')'||ch===']'){i++;var n=num(),top=st.pop();if(!st.length)throw new Error('বন্ধনী মেলেনি');for(var e in top)st[st.length-1][e]=(st[st.length-1][e]||0)+top[e]*n;}
+    else{var m=s.slice(i).match(/^([A-Z][a-z]?)/);if(!m)throw new Error('সংকেত বোঝা যায়নি');i+=m[1].length;var n2=num();if(order.indexOf(m[1])<0)order.push(m[1]);st[st.length-1][m[1]]=(st[st.length-1][m[1]]||0)+n2;}}
+  if(st.length!==1)throw new Error('বন্ধনী মেলেনি');return st[0];}
+function molarMass(c){var M=0;for(var e in c)M+=AM[e]*c[e];return M;}
+function pn(s){s=en(String(s)).replace(/\s/g,'').replace(/[×x]10\^?/i,'e').replace(/,/g,'');var v=parseFloat(s);return isNaN(v)?null:v;}
+function shortNum(v){if(v===0)return '0';var a=Math.abs(v);if(a>=1e5||a<1e-3){var e=Math.floor(Math.log10(a)),m=v/Math.pow(10,e);return (+m.toFixed(3))+'×10^'+e;}return String(+v.toPrecision(4));}
+function arrow(x,x1,y1,x2,y2,c){x.strokeStyle=c;x.fillStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();var a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-8*Math.cos(a-0.45),y2-8*Math.sin(a-0.45));x.lineTo(x2-8*Math.cos(a+0.45),y2-8*Math.sin(a+0.45));x.fill();}
+
+
+function mix(a,b,k){return [0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*k);});}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+/* ---------- অঙ্গাণু আঁকার সরঞ্জাম ---------- */
+var ORG={
+ mito:function(x,X,Y,s,a){x.save();x.translate(X,Y);x.rotate(a||0);x.fillStyle='#fb923c';x.strokeStyle='#fed7aa';x.lineWidth=1.5;x.beginPath();x.ellipse(0,0,26*s,12*s,0,0,7);x.fill();x.stroke();x.strokeStyle='#7c2d12';x.lineWidth=1.5;x.beginPath();for(var i=-3;i<=3;i++){x.moveTo(i*7*s,-9*s);x.lineTo(i*7*s+3*s,(i%2?4:-1)*s);}x.stroke();x.restore();},
+ chloro:function(x,X,Y,s,a){x.save();x.translate(X,Y);x.rotate(a||0);x.fillStyle='#22c55e';x.strokeStyle='#bbf7d0';x.lineWidth=1.5;x.beginPath();x.ellipse(0,0,24*s,13*s,0,0,7);x.fill();x.stroke();x.fillStyle='#14532d';for(var i=-2;i<=2;i++)for(var j=0;j<3;j++)x.fillRect(i*8*s-3*s,-6*s+j*4*s,6*s,2.5*s);x.restore();},
+ nuc:function(x,X,Y,r,nl){x.fillStyle='rgba(167,139,250,.35)';x.strokeStyle='#c4b5fd';x.lineWidth=3;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.stroke();x.setLineDash([3,5]);x.strokeStyle='#0b1424';x.lineWidth=2;x.beginPath();x.arc(X,Y,r,0,7);x.stroke();x.setLineDash([]);
+   x.strokeStyle='rgba(221,214,254,.6)';x.lineWidth=1;for(var i=0;i<6;i++){x.beginPath();x.moveTo(X-r*0.6+i*9,Y-r*0.4);x.quadraticCurveTo(X-r*0.3+i*7,Y+r*0.2,X-r*0.5+i*11,Y+r*0.5);x.stroke();}if(nl!==false){x.fillStyle='#7c3aed';x.beginPath();x.arc(X+r*0.25,Y-r*0.15,r*0.25,0,7);x.fill();}},
+ golgi:function(x,X,Y,s){x.strokeStyle='#f472b6';x.lineWidth=4*s;for(var i=0;i<4;i++){x.beginPath();x.arc(X,Y+40*s,(30+i*7)*s,-2.3,-0.85);x.stroke();}x.fillStyle='#f9a8d4';for(var j=0;j<4;j++){x.beginPath();x.arc(X+(j%2?28:-28)*s,Y-(j*4)*s,3.5*s,0,7);x.fill();}},
+ rer:function(x,X,Y,s){x.strokeStyle='#60a5fa';x.lineWidth=3*s;for(var i=0;i<3;i++){x.beginPath();for(var k=0;k<=40;k++){var px=X-40*s+k*2*s,py=Y+i*11*s+Math.sin(k/4)*4*s;k?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();x.fillStyle='#1e3a8a';for(var k2=0;k2<=40;k2+=4){x.beginPath();x.arc(X-40*s+k2*2*s,Y+i*11*s+Math.sin(k2/4)*4*s-3*s,1.8*s,0,7);x.fill();}}},
+ ser:function(x,X,Y,s){x.strokeStyle='#38bdf8';x.lineWidth=3*s;for(var i=0;i<3;i++){x.beginPath();for(var k=0;k<=30;k++){var px=X-30*s+k*2*s,py=Y+i*9*s+Math.sin(k/3+i)*5*s;k?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();}},
+ lyso:function(x,X,Y,s){x.fillStyle='#facc15';x.strokeStyle='#fef08a';x.lineWidth=1.5;x.beginPath();x.arc(X,Y,8*s,0,7);x.fill();x.stroke();x.fillStyle='#a16207';for(var i=0;i<4;i++){x.beginPath();x.arc(X+Math.cos(i*1.6)*4*s,Y+Math.sin(i*1.6)*4*s,1.4*s,0,7);x.fill();}},
+ centri:function(x,X,Y,s){x.fillStyle='#e5e7eb';x.fillRect(X-10*s,Y-4*s,20*s,8*s);x.fillRect(X-4*s+14*s,Y-10*s,8*s,20*s);x.strokeStyle='#6b7280';x.lineWidth=1;x.strokeRect(X-10*s,Y-4*s,20*s,8*s);x.strokeRect(X+10*s,Y-10*s,8*s,20*s);},
+ ribo:function(x,X,Y,n,sp){x.fillStyle='#1d4ed8';for(var i=0;i<n;i++){x.beginPath();x.arc(X+(i*13)%(sp||40),Y+Math.floor(i*13/(sp||40))*7,2,0,7);x.fill();}}
+};
+
+/* ---------- ল্যাব ১: কোষের প্রকার ---------- */
+(function(){
+  var K=[['আদিকোষ (ব্যাকটেরিয়া)','b'],['উদ্ভিদকোষ','p'],['প্রাণিকোষ','a']],m=0;
+  var R=[['কোষপ্রাচীর','✓ (পেপটিডোগ্লাইকান)','✓ (সেলুলোজ)','✗'],['নিউক্লিয়ার পর্দা','✗ (নিউক্লিওয়েড)','✓','✓'],['DNA-র আকার','বৃত্তাকার, হিস্টোনবিহীন','রৈখিক, হিস্টোনসহ','রৈখিক, হিস্টোনসহ'],['রাইবোজোম','70S','80S','80S'],['মাইটোকন্ড্রিয়া','✗','✓','✓'],['ক্লোরোপ্লাস্ট','✗','✓','✗'],['ER, গলজি','✗','✓','✓'],['কেন্দ্রীয় গহ্বর','✗','✓ (বড়)','✗ (ছোট গহ্বর)'],['সেন্ট্রিওল','✗','সাধারণত ✗','✓'],['প্লাসমিড','✓','✗','✗'],['আকার (সাধারণ)','১–১০ μm','১০–১০০ μm','১০–৩০ μm']];
+  $('m1').innerHTML=K.map(function(k,i){return '<button class="btn'+(i?'':' on')+'" data-i="'+i+'">'+k[0]+'</button>';}).join('');
+  $('m1').onclick=function(e){var b=e.target.closest('button');if(!b)return;pick([].slice.call($('m1').children),b);m=+b.dataset.i;tbl();};
+  function tbl(){var h='<tr><th>বৈশিষ্ট্য</th>'+K.map(function(k,i){return '<th'+(i===m?' style="color:#ffd166"':'')+'>'+k[0].split(' ')[0]+'</th>';}).join('')+'</tr>';R.forEach(function(r){h+='<tr><td>'+r[0]+'</td>'+[1,2,3].map(function(j){return '<td'+(j-1===m?' class="ok"':'')+'>'+r[j]+'</td>';}).join('')+'</tr>';});$('t1').innerHTML=h;
+    $('o1').innerHTML=['<b>আদিকোষ:</b> সুগঠিত নিউক্লিয়াস নেই, DNA সাইটোপ্লাজমের নিউক্লিওয়েড অঞ্চলে। কোনো পর্দাবেষ্টিত অঙ্গাণু নেই। শ্বসন হয় কোষঝিল্লির ভাঁজে (মেসোজোম)। ফ্ল্যাজেলা দিয়ে চলে।','<b>উদ্ভিদকোষ:</b> কোষপ্রাচীর আকার ঠিক রাখে, বড় কেন্দ্রীয় গহ্বর রসস্ফীতি (টার্গর) দেয়, ক্লোরোপ্লাস্টে খাদ্য তৈরি হয়। নিউক্লিয়াস প্রায়ই একপাশে সরে থাকে।','<b>প্রাণিকোষ:</b> কোষপ্রাচীর নেই বলে আকার নমনীয়। সেন্ট্রিওল কোষ বিভাজনে মাকু তৈরি করে, লাইসোজোম বেশি। খাদ্য তৈরি করতে পারে না (পরভোজী)।'][m];}
+  var cv=$('c1'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var k=K[m][1],cx=150,cy=140;
+    if(k==='b'){x.strokeStyle='#a3e635';x.lineWidth=6;x.fillStyle='rgba(163,230,53,.12)';x.beginPath();x.ellipse(cx,cy,110,55,0,0,7);x.fill();x.stroke();x.strokeStyle='#4d7c0f';x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,103,48,0,0,7);x.stroke();
+      x.strokeStyle='#fde047';x.lineWidth=2;x.beginPath();for(var i=0;i<60;i++){var a=i/60*12,px=cx-20+Math.cos(a)*30*Math.sin(i/9),py=cy+Math.sin(a*1.3)*20;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();x.beginPath();x.arc(cx+60,cy+15,8,0,7);x.stroke();
+      ORG.ribo(x,cx-80,cy-25,14,50);x.strokeStyle='#a3e635';x.lineWidth=2;x.beginPath();x.moveTo(cx+110,cy);for(var j=0;j<40;j++)x.lineTo(cx+110+j*3,cy+Math.sin(j/3+t*6)*8);x.stroke();
+      T(x,'নিউক্লিওয়েড',cx-20,cy+48,'#fde047',11,'center');T(x,'প্লাসমিড',cx+60,cy-2,'#fde047',10,'center');T(x,'ফ্ল্যাজেলাম',260,cy-20,'#a3e635',10,'center');}
+    else if(k==='p'){x.fillStyle='rgba(34,197,94,.12)';x.strokeStyle='#86efac';x.lineWidth=8;x.fillRect(30,30,240,220);x.strokeRect(30,30,240,220);x.fillStyle='rgba(125,211,252,.25)';x.fillRect(80,70,170,150);x.strokeStyle='#7dd3fc';x.lineWidth=2;x.strokeRect(80,70,170,150);T(x,'কেন্দ্রীয় গহ্বর',165,150,'#7dd3fc',12,'center');
+      ORG.nuc(x,55,70,20);[[60,140,1],[60,200,0.3],[150,240,0],[230,50,0.4],[120,50,0]].forEach(function(p){ORG.chloro(x,p[0],p[1],0.7,p[2]);});ORG.mito(x,60,230,0.55,0.5);T(x,'কোষপ্রাচীর',150,22,'#86efac',11,'center');}
+    else{x.fillStyle='rgba(244,114,182,.1)';x.strokeStyle='#f9a8d4';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,125+Math.sin(t)*3,105-Math.sin(t)*3,0,0,7);x.fill();x.stroke();ORG.nuc(x,cx,cy,35);ORG.mito(x,70,110,0.6,0.4);ORG.mito(x,220,190,0.6,-0.4);ORG.golgi(x,215,100,0.5);ORG.lyso(x,90,190,1);ORG.lyso(x,200,230,0.8);ORG.centri(x,110,70,0.8);ORG.rer(x,150,205,0.6);T(x,'সেন্ট্রিওল',110,55,'#e5e7eb',10,'center');}
+    T(x,K[m][0],150,272,AMB,14,'center','700');});
+  tbl();
+})();
+
+/* ---------- ল্যাব ২: অঙ্গাণু এক্সপ্লোরার ---------- */
+(function(){
+  var INFO={nuc:['নিউক্লিয়াস','কোষের কেন্দ্রে (উদ্ভিদকোষে একপাশে)','দ্বিস্তরী নিউক্লিয়ার পর্দা (রন্ধ্রসহ), নিউক্লিওপ্লাজম, ক্রোমাটিন, নিউক্লিওলাস','বংশগতির তথ্য (DNA) ধারণ করে, প্রোটিন সংশ্লেষণসহ কোষের সব কাজ নিয়ন্ত্রণ করে।'],
+    nl:['নিউক্লিওলাস','নিউক্লিয়াসের ভেতরে','পর্দাহীন, ঘন গোলাকার; rRNA ও প্রোটিন','rRNA সংশ্লেষণ আর রাইবোজোম উপএকক তৈরি।'],
+    mito:['মাইটোকন্ড্রিয়া','সাইটোপ্লাজমে ছড়ানো','দ্বিস্তরী পর্দা, ভেতরে ক্রিস্টি ও ম্যাট্রিক্স, নিজস্ব DNA ও 70S রাইবোজোম','সবাত শ্বসনের ক্রেবস চক্র ও ইলেকট্রন পরিবহনে ATP তৈরি: কোষের শক্তিঘর।'],
+    chl:['ক্লোরোপ্লাস্ট','উদ্ভিদকোষের সাইটোপ্লাজমে','দ্বিস্তরী আবরণ, গ্রানা (থাইলাকয়েড স্তূপ), স্ট্রোমা, নিজস্ব DNA','সালোকসংশ্লেষণে আলোক শক্তিকে খাদ্যে (রাসায়নিক শক্তি) রূপান্তর।'],
+    golgi:['গলজি বস্তু','সাধারণত নিউক্লিয়াসের কাছে','চ্যাপ্টা থলির (সিস্টার্নি) স্তূপ, ভেসিকল, ভ্যাকুওল','প্রোটিন ও লিপিড পরিবর্তন, বাছাই ও প্যাকেট করে নিঃসরণ; লাইসোজোম ও কোষপাত তৈরি।'],
+    rer:['অমসৃণ এন্ডোপ্লাজমিক রেটিকুলাম','নিউক্লিয়ার পর্দার সাথে যুক্ত হয়ে সাইটোপ্লাজমে','পর্দাবেষ্টিত চ্যাপ্টা নালি, গায়ে রাইবোজোম','নিঃসরণযোগ্য ও পর্দার প্রোটিন সংশ্লেষণ ও পরিবহন।'],
+    ser:['মসৃণ এন্ডোপ্লাজমিক রেটিকুলাম','সাইটোপ্লাজমে','রাইবোজোমহীন নলাকার জাল','লিপিড ও স্টেরয়েড সংশ্লেষণ, বিষ নিষ্ক্রিয়করণ, Ca²⁺ সঞ্চয়।'],
+    lyso:['লাইসোজোম','প্রধানত প্রাণিকোষের সাইটোপ্লাজমে','একস্তরী পর্দার থলি, ভেতরে পরিপাকী এনজাইম (pH ~৫)','জীবাণু ও পুরনো অঙ্গাণু পরিপাক; প্রয়োজনে কোষ ধ্বংস (আত্মঘাতী থলি)।'],
+    cen:['সেন্ট্রিওল','প্রাণিকোষে নিউক্লিয়াসের কাছে, জোড়ায়','পর্দাহীন, ৯টি ত্রয়ী মাইক্রোটিউবিউলের নল','কোষ বিভাজনে মাকু গঠন, সিলিয়া-ফ্ল্যাজেলার ভিত্তি।'],
+    rib:['রাইবোজোম','সাইটোপ্লাজমে মুক্ত বা ER-এর গায়ে','পর্দাহীন, rRNA ও প্রোটিন; 80S (60S + 40S)','প্রোটিন সংশ্লেষণ।'],
+    vac:['কেন্দ্রীয় গহ্বর','উদ্ভিদকোষের মাঝখানে বড় জায়গা জুড়ে','একস্তরী পর্দা (টোনোপ্লাস্ট), ভেতরে কোষরস','পানি ও খনিজ সঞ্চয়, রসস্ফীতি (টার্গর) বজায় রেখে কোষকে শক্ত রাখে।'],
+    wall:['কোষপ্রাচীর','উদ্ভিদকোষের একদম বাইরে','সেলুলোজ, হেমিসেলুলোজ, পেকটিন (পরিণত কোষে লিগনিন)','আকার দেয়, রক্ষা করে, অতিরিক্ত পানি ঢুকে ফেটে যাওয়া থেকে বাঁচায়। জড় ও সম্পূর্ণ ভেদ্য।'],
+    mem:['প্লাজমামেমব্রেন','সাইটোপ্লাজমের চারপাশে (উদ্ভিদে প্রাচীরের ঠিক ভেতরে)','ফসফোলিপিড দ্বিস্তর ও প্রোটিন (ফ্লুইড মোজাইক)','বৈষম্যভেদ্য: কোন পদার্থ ঢুকবে বা বের হবে তা নিয়ন্ত্রণ করে।'],
+    cyto:['সাইটোপ্লাজম','প্লাজমামেমব্রেন ও নিউক্লিয়াসের মাঝে','অর্ধতরল জেলির মতো, পানি, প্রোটিন, এনজাইম','অঙ্গাণুদের ধারণ করে, গ্লাইকোলাইসিসসহ অনেক বিক্রিয়ার স্থান।']};
+  var A={a:[['nl',285,155,13],['nuc',270,170,55],['cen',165,95,18],['lyso',150,250,13],['lyso',345,285,13],['golgi',390,195,30],['mito',120,130,26],['mito',420,265,26],['rer',190,250,40],['ser',380,105,32],['rib',455,145,22]],
+    p:[['nl',120,95,10],['nuc',110,105,40],['vac',300,180,95],['chl',90,230,24],['chl',470,90,24],['chl',470,270,24],['chl',220,55,24],['mito',140,295,22],['golgi',420,180,26],['rer',90,175,30],['rib',380,300,20]]};
+  var md='a',hl=null,game=null,cv=$('c2'),x=cv.getContext('2d');
+  function draw(){bg(x,cv);var sp=md==='a'?'a':'p';if(md==='p'){x.fillStyle='rgba(34,197,94,.08)';x.fillRect(20,15,500,310);x.strokeStyle='#86efac';x.lineWidth=10;x.strokeRect(20,15,500,310);x.strokeStyle='#f9a8d4';x.lineWidth=2;x.strokeRect(30,25,480,290);
+      x.fillStyle='rgba(125,211,252,.22)';x.beginPath();x.ellipse(300,180,150,105,0,0,7);x.fill();x.strokeStyle='#7dd3fc';x.stroke();}
+    else{x.fillStyle='rgba(244,114,182,.08)';x.strokeStyle='#f9a8d4';x.lineWidth=3;x.beginPath();x.ellipse(270,170,250,155,0,0,7);x.fill();x.stroke();}
+    A[sp].forEach(function(o){var k=o[0],X=o[1],Y=o[2];if(k==='nuc')ORG.nuc(x,X,Y,o[3],false);else if(k==='nl'){x.fillStyle='#7c3aed';x.beginPath();x.arc(X,Y,o[3],0,7);x.fill();}else if(k==='mito')ORG.mito(x,X,Y,1,0.3);else if(k==='chl')ORG.chloro(x,X,Y,1,0.2);else if(k==='golgi')ORG.golgi(x,X,Y-15,0.8);else if(k==='rer')ORG.rer(x,X,Y-10,0.9);else if(k==='ser')ORG.ser(x,X,Y-10,0.9);else if(k==='lyso')ORG.lyso(x,X,Y,1.2);else if(k==='cen')ORG.centri(x,X-4,Y,1);else if(k==='rib')ORG.ribo(x,X-20,Y-10,12,40);});
+    if(hl){x.strokeStyle=AMB;x.lineWidth=3;x.setLineDash([6,4]);x.beginPath();if(hl[0]==='wall'||hl[0]==='mem')x.strokeRect(md==='p'?(hl[0]==='wall'?20:30):30,md==='p'?(hl[0]==='wall'?15:25):20,md==='p'?(hl[0]==='wall'?500:480):480,md==='p'?(hl[0]==='wall'?310:290):300);else if(hl[0]!=='cyto'){x.arc(hl[1],hl[2],hl[3]+8,0,7);}x.stroke();x.setLineDash([]);}
+    if(game)T(x,'খুঁজে বের করো: '+INFO[game.k][0],270,336,AMB,14,'center','700');}
+  function hit(px,py){var sp=md==='a'?'a':'p',L=A[sp];for(var i=0;i<L.length;i++){var o=L[i];if(Math.hypot(px-o[1],py-o[2])<o[3]+6)return o;}
+    if(md==='p'){if(px<30||px>510||py<25||py>315)return ['wall',0,0,0];if(px<38||px>502||py<33||py>307)return ['mem',0,0,0];}else{var d=Math.pow((px-270)/250,2)+Math.pow((py-170)/155,2);if(d>1.06)return null;if(d>0.88)return ['mem',0,0,0];}return ['cyto',0,0,0];}
+  cv.onclick=function(e){var p=cxy(cv,e),o=hit(p[0],p[1]);if(!o)return;hl=o;var I=INFO[o[0]];
+    if(game){game.n++;var ok=o[0]===game.k;if(ok)game.s++;$('o2').innerHTML=(ok?'✅ ঠিক! ':'❌ এটা '+I[0]+'। ')+'স্কোর: '+bn(game.s)+'/'+bn(game.n);nxt();}else $('o2').innerHTML='<span class="big2">'+I[0]+'</span><br><b>অবস্থান:</b> '+I[1]+'<br><b>গঠন:</b> '+I[2]+'<br><b>কাজ:</b> '+I[3];draw();};
+  function nxt(){var sp=md==='a'?'a':'p',ks=A[sp].map(function(o){return o[0];}).concat(['mem','cyto'],sp==='p'?['wall']:[]);game.k=ks[Math.floor(Math.random()*ks.length)];draw();}
+  [].forEach.call(document.querySelectorAll('#lab2 [data-k]'),function(b){b.onclick=function(){var k=b.dataset.k;if(k==='g'){game={s:0,n:0};$('o2').textContent='নাম দেখে কোষের ঠিক জায়গায় চাপ দাও।';nxt();return;}game=null;md=k;hl=null;pick([].slice.call(document.querySelectorAll('#lab2 [data-k]')).slice(0,2),b);$('o2').textContent='কোষের যেকোনো অংশে চাপ দাও।';draw();};});
+  $('o2').textContent='কোষের যেকোনো অংশে চাপ দাও।';draw();
+})();
+
+/* ---------- ল্যাব ৩: কোষপ্রাচীর ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d');
+  function run(){var a=+$('a3').value,st=a<15?0:a<55?1:2;$('a3v').textContent=['নতুন বিভাজিত','বৃদ্ধিশীল','পরিণত (যেমন জাইলেম তন্তু)'][st];bg(x,cv);var ml=Math.min(1,a/10),pw=Math.min(1,Math.max(0,(a-10)/40)),sw=Math.max(0,(a-55)/45);
+    [[40,250],[290,500]].forEach(function(c,i){x.fillStyle='rgba(34,197,94,.12)';var inset=8+pw*10+sw*24;x.fillRect(c[0]+(i?inset:0),40,c[1]-c[0]-inset,180);});
+    x.fillStyle=rgba([253,224,71],0.85*ml);x.fillRect(266,40,8,180);
+    [[266,-1],[274,1]].forEach(function(e){var X=e[0],d=e[1];if(pw>0){x.fillStyle=rgba([134,239,172],0.85);x.fillRect(d<0?X-10*pw:X,40,10*pw,180);}
+      if(sw>0){var base=d<0?X-10*pw:X+10*pw,cols=['#a16207','#854d0e','#713f12'];for(var k=0;k<3;k++){var w=8*Math.min(1,Math.max(0,sw*3-k));x.fillStyle=cols[k];x.fillRect(d<0?base-(k+1)*8:base+k*8,40,w,180);}}});
+    if(pw>0.3){for(var y=70;y<210;y+=45){x.fillStyle=BG;x.fillRect(250,y,40,5);x.strokeStyle='#4ade80';x.lineWidth=1.5;x.beginPath();x.moveTo(240,y+2);x.lineTo(300,y+2);x.stroke();}T(x,'প্লাজমোডেজমাটা',360,68,'#4ade80',11);}
+    T(x,'কোষ ১',120,130,DIM,13,'center');T(x,'কোষ ২',420,130,DIM,13,'center');T(x,'মধ্যপর্দা',270,240,'#fde047',11,'center');if(pw>0)T(x,'প্রাথমিক প্রাচীর',150,240,'#86efac',11,'center');if(sw>0)T(x,'গৌণ প্রাচীর (S১, S২, S৩)',420,240,'#d97706',11,'center');
+    $('o3').innerHTML=(st===0?'কোষ বিভাজনের শেষে দুই অপত্য কোষের মাঝে কোষপাত থেকে <b>মধ্যপর্দা</b> তৈরি হলো: ক্যালসিয়াম ও ম্যাগনেসিয়াম পেক্টেট, যা আঠার মতো দুই কোষকে জোড়া রাখে।':st===1?'বৃদ্ধিশীল কোষ মধ্যপর্দার দুই পাশে <b>প্রাথমিক প্রাচীর</b> জমায়: সেলুলোজ তন্তু, হেমিসেলুলোজ, পেকটিন। পাতলা ও প্রসারণশীল, তাই কোষ বড় হতে পারে।':'কোষের বৃদ্ধি থামলে প্রাথমিক প্রাচীরের <b>ভেতরের দিকে</b> গৌণ প্রাচীর জমে (তিনটি উপস্তর)। সেলুলোজের সাথে লিগনিন যুক্ত হয়ে খুব শক্ত হয়; অনেক কোষ (জাইলেম ভেসেল, স্ক্লেরেনকাইমা) পরে মৃত হয়ে যায়।')+
+      '<br>💡 গৌণ প্রাচীরে কিছু জায়গা পাতলা থাকে (কূপ বা পিট), যেখান দিয়ে প্লাজমোডেজমাটা পাশের কোষের সাথে যোগাযোগ রাখে। কাগজ আর সুতি কাপড় মূলত কোষপ্রাচীরের সেলুলোজ।';}
+  $('a3').oninput=run;run();
+})();
+
+/* ---------- ল্যাব ৪: পর্দা পার হওয়া ---------- */
+(function(){
+  var M=[['O₂ / CO₂','sd',0,'সরল ব্যাপন: ছোট অপোলার অণু সরাসরি লিপিড স্তর ভেদ করে, ঘনত্বের বেশি থেকে কম দিকে। শক্তি লাগে না।','#e0f2fe'],['পানি (H₂O)','aq',0,'অভিস্রবণ: পানি কিছুটা সরাসরি, বেশিটা অ্যাকোয়াপোরিন নামের প্রোটিন চ্যানেল দিয়ে যায়। শক্তি লাগে না।','#7dd3fc'],['গ্লুকোজ','fd',0,'সুসাধ্য ব্যাপন: বড় পোলার অণু, লিপিড স্তর ভেদ করতে পারে না। বাহক প্রোটিন আকার বদলে পার করে, ঢাল বরাবর, তাই ATP লাগে না।','#fde047'],['Na⁺ ও K⁺','ac',1,'সক্রিয় পরিবহন: Na⁺-K⁺ পাম্প প্রতিটি ATP খরচ করে ৩টি Na⁺ বাইরে আর ২টি K⁺ ভেতরে নেয়, ঘনত্বের ঢালের বিপরীতে। স্নায়ু ও পেশির জন্য অপরিহার্য।','#f87171'],['ব্যাকটেরিয়া (বড় কণা)','en',1,'এন্ডোসাইটোসিস (ফ্যাগোসাইটোসিস): পর্দা ভাঁজ হয়ে কণাকে ঘিরে থলি (ভেসিকল) বানিয়ে ভেতরে নেয়। শক্তি লাগে। উল্টো প্রক্রিয়া এক্সোসাইটোসিস।','#a3e635']],m=0,t0=0;
+  $('m4').innerHTML=M.map(function(o,i){return '<button class="btn'+(i?'':' on')+'" data-i="'+i+'">'+o[0]+'</button>';}).join('');
+  $('m4').onclick=function(e){var b=e.target.closest('button');if(!b)return;pick([].slice.call($('m4').children),b);m=+b.dataset.i;t0=performance.now();info();};
+  function info(){var o=M[m];$('o4').innerHTML='<b>'+o[0]+'</b>: '+o[3]+'<br>শক্তি (ATP) লাগে? <b>'+(o[1]?'হ্যাঁ ⚡':'না')+'</b>';}
+  var cv=$('c4'),x=cv.getContext('2d');
+  loop(cv,function(t){var o=M[m],ph=((performance.now()-t0)/1000)%4/4;bg(x,cv);var y0=115,y1=165;T(x,'কোষের বাইরে',20,30,DIM,12);T(x,'কোষের ভেতরে (সাইটোপ্লাজম)',20,265,DIM,12);
+    for(var X=8;X<540;X+=14){if(Math.abs(X-150)<22||Math.abs(X-300)<26||Math.abs(X-440)<26)continue;[y0,y1].forEach(function(y,i){x.fillStyle='#f9a8d4';x.beginPath();x.arc(X,y,5,0,7);x.fill();x.strokeStyle='#fbcfe8';x.lineWidth=1.5;x.beginPath();x.moveTo(X-2,y+(i?-5:5));x.lineTo(X-2,y+(i?-21:21));x.moveTo(X+2,y+(i?-5:5));x.lineTo(X+2,y+(i?-21:21));x.stroke();});}
+    x.fillStyle='rgba(96,165,250,.6)';x.fillRect(136,105,28,70);x.fillStyle=BG;x.fillRect(146,105,8,70);T(x,'অ্যাকোয়াপোরিন',150,98,'#93c5fd',10,'center');
+    var open=Math.sin(ph*Math.PI);x.fillStyle='rgba(250,204,21,.55)';x.beginPath();x.moveTo(276,105);x.lineTo(324,105);x.lineTo(324-10*open,175);x.lineTo(276+10*open,175);x.fill();T(x,'বাহক প্রোটিন',300,98,'#fde047',10,'center');
+    x.fillStyle='rgba(248,113,113,.55)';x.fillRect(416,105,48,70);T(x,'Na⁺-K⁺ পাম্প',440,98,'#fca5a5',10,'center');
+    var col=o[4];function dot(X,Y,r,c){x.fillStyle=c||col;x.beginPath();x.arc(X,Y,r||5,0,7);x.fill();}
+    var outN=o[1]==='ac'?4:9,inN=o[1]==='ac'?9:3;
+    if(o[1]==='sd'){for(var i=0;i<8;i++){var p=(ph+i/8)%1;dot(60+i*55,40+p*200,4);}}
+    else if(o[1]==='aq'){for(var i=0;i<6;i++){var p=(ph+i/6)%1;dot(150,40+p*200,4);}}
+    else if(o[1]==='fd'){var p=ph;dot(300,40+p*200,7);dot(300,40+((p+0.5)%1)*200,7);}
+    else if(o[1]==='ac'){var p=ph;dot(432,230-p*190,5,'#f87171');dot(448,40+p*190,5,'#60a5fa');T(x,'Na⁺ ↑',400,60,'#f87171',11);T(x,'K⁺ ↓',470,230,'#60a5fa',11);if(p>0.45&&p<0.6)T(x,'ATP → ADP + Pi',440,200,AMB,12,'center','700');}
+    else{var p=ph,X=220,r=26;if(p<0.5){dot(X,60+p*80,10,col);x.strokeStyle='#f9a8d4';x.lineWidth=3;x.beginPath();x.arc(X,y0+10,r*p*2,Math.PI,0);x.stroke();}else{x.strokeStyle='#f9a8d4';x.lineWidth=3;x.beginPath();x.arc(X,140+(p-0.5)*150,16,0,7);x.stroke();dot(X,140+(p-0.5)*150,10,col);T(x,'ভেসিকল',X+24,145+(p-0.5)*150,'#f9a8d4',10);}}
+    for(var j=0;j<outN;j++)dot(30+j*20,70,3,'rgba(255,255,255,.25)');for(var j2=0;j2<inN;j2++)dot(30+j2*20,215,3,'rgba(255,255,255,.25)');T(x,o[1]==='ac'?'ঢালের বিপরীতে ↑':'ঢাল বরাবর ↓',520,140,o[1]==='ac'?'#f87171':'#5eead4',12,'right','700');});
+  info();
+})();
+
+/* ---------- ল্যাব ৫: অভিস্রবণ ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),vol=1;
+  loop(cv,function(t,dt){var c=+$('n5').value,pl=$('s5').value==='p';$('n5v').textContent=fx(c,2);var iso=0.9,tgt=Math.max(0.35,Math.min(pl?1.08:1.6,1+(iso-c)*0.55));if(pl&&c<iso)tgt=1.05;vol+=(tgt-vol)*Math.min(1,dt*1.5);bg(x,cv);
+    x.fillStyle=rgba([125,211,252],0.1+c*0.08);x.fillRect(20,20,500,220);x.strokeStyle='#3b4b63';x.strokeRect(20,20,500,220);
+    if(pl){x.strokeStyle='#86efac';x.lineWidth=6;x.strokeRect(170,50,200,160);var s=Math.sqrt(Math.min(1,vol)),w=190*s,h=150*s;x.fillStyle='rgba(168,85,247,.45)';x.strokeStyle='#d8b4fe';x.lineWidth=2;x.beginPath();x.ellipse(270,130,w/2,h/2,0,0,7);if(vol>0.97){x.rect(175,55,190,150);}x.fill();x.stroke();
+      ORG.nuc(x,270-w*0.3,130,10,false);T(x,'কোষপ্রাচীর',270,44,'#86efac',11,'center');}
+    else{var r=55*Math.cbrt(vol),k=vol<0.8?(0.8-vol)*3:0;x.fillStyle='rgba(239,68,68,.75)';x.strokeStyle='#fecaca';x.lineWidth=2;x.beginPath();for(var i=0;i<=60;i++){var a=i/60*6.283,rr=r*(1+k*0.18*Math.sin(a*9));var px=270+Math.cos(a)*rr*1.3,py=130+Math.sin(a)*rr*0.75;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();
+      if(vol>1.45){x.fillStyle=BG;x.beginPath();x.arc(270+r*1.2,130,10,0,7);x.fill();T(x,'ফেটে যাচ্ছে!',270,230,'#f87171',13,'center','700');}}
+    var st=c<iso-0.05?'হাইপোটনিক':c>iso+0.05?'হাইপারটনিক':'আইসোটনিক';T(x,st+' দ্রবণ',270,252,AMB,14,'center','700');
+    for(var j=0;j<6;j++){var ph=(t*0.5+j/6)%1,inw=c<iso-0.05,outw=c>iso+0.05;if(!inw&&!outw)continue;var a2=j/6*6.283,R0=150,R1=70,rr=inw?R0-(R0-R1)*ph:R1+(R0-R1)*ph;x.fillStyle='#7dd3fc';x.beginPath();x.arc(270+Math.cos(a2)*rr*1.4,130+Math.sin(a2)*rr*0.7,3,0,7);x.fill();}
+    if(Math.round(t*4)%4===0)$('o5').innerHTML=(pl?(c<iso-0.05?'<b>রসস্ফীতি (টার্গর):</b> পানি ভেতরে ঢোকে, গহ্বর ফুলে প্রাচীরে চাপ দেয়। কোষপ্রাচীর থাকায় ফাটে না, বরং শক্ত হয়: তাই গাছ খাড়া থাকে।':c>iso+0.05?'<b>প্লাজমোলাইসিস:</b> পানি বেরিয়ে যায়, প্রোটোপ্লাজম সংকুচিত হয়ে প্রাচীর থেকে আলাদা হয়ে যায়। দীর্ঘক্ষণ থাকলে কোষ মারা যায়। (আচারে লবণ দিলে বা গাছে বেশি সার দিলে এমন হয়।) পানিতে ফিরিয়ে দিলে ফিরে আসা: ডিপ্লাজমোলাইসিস।':'ভেতর-বাইরে পানির চলাচল সমান, কোষ স্বাভাবিক।'):
+      (c<iso-0.05?'<b>হিমোলাইসিস:</b> কোষপ্রাচীর না থাকায় পানি ঢুকে লোহিত রক্তকণিকা ফুলে ফেটে যেতে পারে। তাই শিরায় কখনো বিশুদ্ধ পানি দেওয়া হয় না।':c>iso+0.05?'<b>ক্রিনেশন:</b> পানি বেরিয়ে কোষ কুঁচকে কাঁটাওয়ালা হয়ে যায়।':'০.৯% NaCl (স্যালাইন) রক্তের সাথে আইসোটনিক, তাই শিরায় এটা দেওয়া নিরাপদ।'))+'<br>💡 অভিস্রবণ: বৈষম্যভেদ্য পর্দার মধ্য দিয়ে পানির অণু কম ঘনত্বের দ্রবণ থেকে বেশি ঘনত্বের দ্রবণের দিকে যায়।';});
+})();
+
+/* ---------- ল্যাব ৬: প্রোটিন নিঃসরণের পথ ---------- */
+(function(){
+  var ST=[['নিউক্লিয়াসে ইনসুলিন জিন থেকে mRNA তৈরি (ট্রান্সক্রিপশন)',70,150],['mRNA নিউক্লিয়ার রন্ধ্র দিয়ে বাইরে আসে',140,150],['অমসৃণ ER-এর রাইবোজোমে প্রোটিন তৈরি হয়ে ER-এর ভেতরে ঢোকে',220,200],['ER থেকে পরিবহন ভেসিকলে করে গলজির সিস প্রান্তে',300,170],['গলজিতে প্রোটিনের পরিবর্তন (শর্করা যোগ, কাটা) ও প্যাকেটজাত',370,140],['ট্রান্স প্রান্ত থেকে নিঃসরণ ভেসিকল বের হয়',430,110],['এক্সোসাইটোসিসে কোষের বাইরে (রক্তে) ইনসুলিন',505,80]],run=false,t0=0,el=0;
+  $('b6').onclick=function(){run=true;t0=performance.now()-el*1000;};$('p6').onclick=function(){run=false;};
+  var cv=$('c6'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){if(run)el+=dt;bg(x,cv);x.fillStyle='rgba(244,114,182,.07)';x.strokeStyle='#f9a8d4';x.lineWidth=3;x.beginPath();x.moveTo(520,20);x.lineTo(520,285);x.stroke();T(x,'প্লাজমামেমব্রেন',515,295,'#f9a8d4',10,'right');
+    ORG.nuc(x,70,150,55);ORG.rer(x,210,200,1.1);ORG.golgi(x,350,150,1.1);T(x,'নিউক্লিয়াস',70,225,DIM,11,'center');T(x,'অমসৃণ ER',210,250,'#93c5fd',11,'center');T(x,'গলজি বস্তু',350,225,'#f9a8d4',11,'center');
+    var k=Math.min(ST.length-1,Math.floor(el/1.6)),f=(el/1.6)%1;if(el>=ST.length*1.6){k=ST.length-1;f=1;}
+    x.strokeStyle='rgba(255,209,102,.3)';x.setLineDash([4,4]);x.beginPath();ST.forEach(function(s,i){i?x.lineTo(s[1],s[2]):x.moveTo(s[1],s[2]);});x.stroke();x.setLineDash([]);
+    var a=ST[k],b=ST[Math.min(ST.length-1,k+1)],X=a[1]+(b[1]-a[1])*f,Y=a[2]+(b[2]-a[2])*f;if(el>0){x.fillStyle=k<2?'#fde047':'#a3e635';if(k>=3){x.strokeStyle='#f9a8d4';x.lineWidth=2;x.beginPath();x.arc(X,Y,10,0,7);x.stroke();}x.beginPath();x.arc(X,Y,k<2?4:6,0,7);x.fill();}
+    if(el>=ST.length*1.6){for(var i=0;i<5;i++){x.fillStyle='#a3e635';x.beginPath();x.arc(528+((t*20+i*7)%12),60+i*12,3,0,7);x.fill();}}
+    T(x,el>0?'ধাপ '+bn(k+1)+': '+ST[k][0]:'"ইনসুলিন তৈরি শুরু" চাপো',270,22,AMB,13,'center','700');
+    if(Math.round(t*4)%4===0)$('o6').innerHTML='অগ্ন্যাশয়ের β-কোষ ইনসুলিন হরমোন নিঃসরণ করে। এর যাত্রাপথ: <b>নিউক্লিয়াস → নিউক্লিয়ার রন্ধ্র → অমসৃণ ER (রাইবোজোম) → পরিবহন ভেসিকল → গলজি (সিস → ট্রান্স) → নিঃসরণ ভেসিকল → প্লাজমামেমব্রেন (এক্সোসাইটোসিস)</b>।<br>💡 এই পর্দাগুলো একে অপরের সাথে থলির মাধ্যমে যুক্ত, তাই একসাথে এন্ডোমেমব্রেন তন্ত্র বলে। নিঃসরণকারী কোষে (অগ্ন্যাশয়, লালাগ্রন্থি) অমসৃণ ER আর গলজি খুব উন্নত।';});
+})();
+
+/* ---------- ল্যাব ৭: মাইটোকন্ড্রিয়া ---------- */
+(function(){
+  var C=[['যকৃৎ কোষ',1500,'বিপাক, বিষমুক্তকরণ ও সংশ্লেষণে প্রচুর শক্তি লাগে।'],['হৃৎপেশি কোষ',5000,'সারাজীবন বিরামহীন সংকোচনের জন্য সবচেয়ে বেশি মাইটোকন্ড্রিয়া (কোষ আয়তনের প্রায় ৩০–৪০%)।'],['শুক্রাণু',75,'মধ্যখণ্ডে সর্পিলভাবে সাজানো মাইটোকন্ড্রিয়া লেজ নাড়ানোর শক্তি দেয়।'],['স্নায়ুকোষ',1000,'সংকেত পাঠাতে Na⁺-K⁺ পাম্প চালু রাখতে অনেক ATP লাগে।'],['স্তন্যপায়ীর লোহিত রক্তকণিকা',0,'পরিণত অবস্থায় মাইটোকন্ড্রিয়া নেই, তাই বহন করা O₂ নিজে খরচ করে না; শুধু গ্লাইকোলাইসিসে শক্তি পায়।'],['ব্যাকটেরিয়া',0,'আদিকোষে মাইটোকন্ড্রিয়া নেই, শ্বসন হয় কোষঝিল্লিতে।']];
+  setOpts('s7',C.map(function(c,i){return [i,c[0]];}),0);var cv=$('c7'),x=cv.getContext('2d');
+  loop(cv,function(t){var c=C[+$('s7').value],k=+$('k7').value;$('k7v').textContent=bn(k)+'টি';bg(x,cv);var cx=200,cy=140;
+    x.fillStyle='#fb923c';x.strokeStyle='#fed7aa';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,170,90,0,0,7);x.fill();x.stroke();x.fillStyle='#fdba74';x.beginPath();x.ellipse(cx,cy,158,78,0,0,7);x.fill();
+    x.strokeStyle='#9a3412';x.lineWidth=4;for(var i=0;i<k;i++){var X=cx-140+i*(280/(k-1)),up=i%2===0,top=up?cy-76:cy+76,len=40+20*Math.sin(i);x.beginPath();x.moveTo(X,top);x.lineTo(X,top+(up?len:-len));x.stroke();for(var j=0;j<len;j+=8){x.fillStyle='#fef3c7';x.beginPath();x.arc(X+4,top+(up?j:-j),2,0,7);x.fill();}}
+    for(var d=0;d<3;d++){x.strokeStyle='#1e3a8a';x.lineWidth=1.5;x.beginPath();x.arc(cx-40+d*40,cy+Math.sin(t+d)*5,6,0,7);x.stroke();}T(x,'DNA',cx,cy+30,'#1e3a8a',10,'center');
+    var area=k*55,rate=Math.round(area*0.6);T(x,'বাইরের পর্দা',cx,40,'#fed7aa',11,'center');T(x,'ক্রিস্টি (ভেতরের পর্দা, F₁ কণাসহ)',cx,250,'#fef3c7',11,'center');T(x,'ম্যাট্রিক্স',cx+90,cy+5,'#7c2d12',11,'center');
+    T(x,'ATP উৎপাদন',460,60,DIM,12,'center');x.fillStyle='rgba(255,255,255,.08)';x.fillRect(430,70,60,170);x.fillStyle='#fde047';var h=Math.min(170,rate/6);x.fillRect(430,240-h,60,h);T(x,'আপেক্ষিক '+bn(rate),460,258,AMB,12,'center','700');
+    if(Math.round(t*4)%4===0)$('o7').innerHTML='<b>'+c[0]+'</b>: প্রতি কোষে মাইটোকন্ড্রিয়া ≈ <b>'+(c[1]?bn(c[1]):'০')+'টি</b>। '+c[2]+'<br>ক্রিস্টির ভাঁজ বেশি হলে ভেতরের পর্দার ক্ষেত্রফল বাড়ে, তাই ইলেকট্রন পরিবহন শৃঙ্খল আর ATP সিন্থেজ বেশি জায়গা পায়: বেশি ATP। সক্রিয় কোষের মাইটোকন্ড্রিয়ায় ক্রিস্টি বেশি ঘন।<br>💡 ক্রেবস চক্র ঘটে ম্যাট্রিক্সে, ইলেকট্রন পরিবহন ও ATP তৈরি ক্রিস্টিতে। এক অণু গ্লুকোজের সবাত শ্বসনে প্রায় ৩০–৩২ (পুরনো হিসাবে ৩৮) ATP।';});
+})();
+
+/* ---------- ল্যাব ৮: ক্লোরোপ্লাস্ট ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),P=[];
+  loop(cv,function(t,dt){var L=+$('l8').value/100,C=+$('c8r').value;$('l8v').textContent=bn(Math.round(L*100));$('c8v').textContent=fx(C,3);var lr=L,dr=Math.min(lr,C/(C+0.03)*1.2),rate=Math.min(lr,C/(C+0.03))*100;bg(x,cv);
+    x.fillStyle='rgba(34,197,94,.25)';x.strokeStyle='#86efac';x.lineWidth=3;x.beginPath();x.ellipse(250,150,220,110,0,0,7);x.fill();x.stroke();x.strokeStyle='#bbf7d0';x.lineWidth=1;x.beginPath();x.ellipse(250,150,210,100,0,0,7);x.stroke();T(x,'স্ট্রোমা (ক্যালভিন চক্র)',250,240,'#bbf7d0',11,'center');
+    [[130,130],[200,175],[300,120],[370,170]].forEach(function(g){for(var i=0;i<5;i++){x.fillStyle=rgba([21,128,61],0.6+0.4*L);x.fillRect(g[0]-22,g[1]-25+i*10,44,7);}x.strokeStyle='#14532d';x.strokeRect(g[0]-22,g[1]-25,44,48);});x.strokeStyle='#166534';x.lineWidth=2;x.beginPath();x.moveTo(152,130);x.lineTo(178,170);x.moveTo(222,170);x.lineTo(278,125);x.moveTo(322,125);x.lineTo(348,170);x.stroke();T(x,'গ্রানা (থাইলাকয়েড: আলোক বিক্রিয়া)',250,40,'#86efac',11,'center');
+    if(L>0){for(var i=0;i<6;i++){var ph=(t*0.8+i/6)%1;x.strokeStyle=rgba([253,224,71],0.7*L);x.lineWidth=2;x.beginPath();x.moveTo(40+i*80,-10+ph*90);x.lineTo(50+i*80,ph*90);x.stroke();}}
+    if(Math.random()<dr*0.3)P.push({x:200+Math.random()*100,y:150,v:Math.random()<0.5?'O₂':'ATP'});if(Math.random()<dr*0.15)P.push({x:450,y:150,v:'CO₂'});
+    P.forEach(function(p){if(p.v==='O₂'){p.y-=1.2;p.x+=0.3;}else if(p.v==='ATP'){p.x+=1;p.y+=0.6;}else{p.x-=1.5;}});P=P.filter(function(p){return p.y>0&&p.x<470&&p.x>200&&p.y<280;});
+    P.forEach(function(p){T(x,p.v,p.x,p.y,p.v==='O₂'?'#7dd3fc':p.v==='ATP'?AMB:'#e5e7eb',11,'center','700');});
+    T(x,'সালোকসংশ্লেষণের হার: '+fx(rate,0)+'%',490,280,AMB,13,'right','700');
+    if(Math.round(t*4)%4===0)$('o8').innerHTML='<b>আলোক বিক্রিয়া</b> (থাইলাকয়েড পর্দায়): ক্লোরোফিল আলো শোষণ করে, পানি ভেঙে O₂ বের হয়, তৈরি হয় ATP ও NADPH। <b>অন্ধকার বিক্রিয়া/ক্যালভিন চক্র</b> (স্ট্রোমায়): ATP ও NADPH দিয়ে CO₂ থেকে শর্করা।<br>'+(L<0.05?'🌑 আলো নেই, তাই ATP-NADPH নেই, ক্যালভিন চক্রও থেমে যায়।':C<0.01?'⚠️ CO₂ খুব কম: আলো থাকলেও শর্করা তৈরি সীমিত (CO₂ সীমিতকারী উপাদান)।':'যে উপাদান সবচেয়ে কম, হার সেটাই ঠিক করে (ব্ল্যাকম্যানের সীমিতকারী উপাদান নীতি)।')+
+      '<br>💡 ক্লোরোপ্লাস্ট আর মাইটোকন্ড্রিয়া দুটোরই দ্বিস্তরী পর্দা, নিজস্ব বৃত্তাকার DNA আর 70S রাইবোজোম আছে: এন্ডোসিমবায়োসিস তত্ত্বের প্রমাণ।';});
+})();
+
+/* ---------- ল্যাব ৯: রাইবোজোম ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),d=0;
+  loop(cv,function(t,dt){var s=+$('s9').value,lm=+$('m9').value,mg=Math.pow(10,lm),st=lm<-3.7?0:lm<-2.3?1:2;$('m9v').textContent=sci(mg,1);d+=((st===0?1:0)-d)*Math.min(1,dt*3);bg(x,cv);
+    var big=s===70?'50S':'60S',sm=s===70?'30S':'40S',ful=s===70?'70S':'80S',dim=s===70?'100S':'120S';
+    function rib(X,Y,sep){x.fillStyle='#3b82f6';x.beginPath();x.ellipse(X,Y-sep,48,30,0,Math.PI,0);x.lineTo(X+48,Y-sep+8);x.lineTo(X-48,Y-sep+8);x.fill();x.fillStyle='#93c5fd';x.beginPath();x.ellipse(X,Y+18+sep,36,18,0,0,7);x.fill();T(x,big,X,Y-sep-6,'#fff',13,'center','700');T(x,sm,X,Y+23+sep,'#0b1424',12,'center','700');}
+    if(st<2){rib(st===0?270:270,110,d*45);T(x,st===0?'উপএকক বিচ্ছিন্ন':ful+' রাইবোজোম',270,215,AMB,15,'center','700');}else{rib(200,110,0);rib(340,110,0);T(x,'দুটি জুড়ে '+dim+' (ডাইমার)',270,215,AMB,15,'center','700');}
+    x.fillStyle='#a855f7';for(var i=0;i<14;i++){x.beginPath();x.arc(40+i*36,232,3,0,7);x.fill();}T(x,'Mg²⁺',20,236,'#c4b5fd',11);
+    if(Math.round(t*4)%4===0)$('o9').innerHTML='Mg²⁺ ≈ '+sci(mg,1)+' M → <b>'+(st===0?'উপএকক দুটি আলাদা ('+big+' + '+sm+')':st===1?'জুড়ে পূর্ণ '+ful+' রাইবোজোম':'দুটি '+ful+' জুড়ে '+dim+'')+'</b><br>💡 সাধারণত Mg²⁺ ~০.০০১ M-এ রাইবোজোম পূর্ণ থাকে; খুব কম হলে উপএকক আলাদা হয়, খুব বেশি হলে দুটো জুড়ে ডাইমার হয়। '+
+      (s===70?'৫০S + ৩০S = ৭০S, যোগফল ৮০ নয়!':'৬০S + ৪০S = ৮০S, যোগফল ১০০ নয়!')+' S (স্ভেডবার্গ) একক হলো সেন্ট্রিফিউজে থিতানোর হার, যা ভর আর আকৃতি দুটোর ওপর নির্ভর করে, তাই সরল যোগ হয় না।';});
+})();
+
+/* ---------- জেনেটিক কোড ---------- */
+var CODE='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',BASES='UCAG';
+var AA={F:['Phe','ফিনাইলঅ্যালানিন'],L:['Leu','লিউসিন'],S:['Ser','সেরিন'],Y:['Tyr','টাইরোসিন'],'*':['Stop','থামা'],C:['Cys','সিস্টেইন'],W:['Trp','ট্রিপটোফ্যান'],P:['Pro','প্রোলিন'],H:['His','হিস্টিডিন'],Q:['Gln','গ্লুটামিন'],R:['Arg','আর্জিনিন'],I:['Ile','আইসোলিউসিন'],M:['Met','মিথিওনিন'],T:['Thr','থ্রিওনিন'],N:['Asn','অ্যাসপারাজিন'],K:['Lys','লাইসিন'],V:['Val','ভ্যালিন'],A:['Ala','অ্যালানিন'],D:['Asp','অ্যাসপার্টিক এসিড'],E:['Glu','গ্লুটামিক এসিড'],G:['Gly','গ্লাইসিন']};
+function aaOf(c){if(!/^[UCAG]{3}$/.test(c))return null;return CODE[16*BASES.indexOf(c[0])+4*BASES.indexOf(c[1])+BASES.indexOf(c[2])];}
+var BC={A:'#f87171',T:'#fbbf24',U:'#fbbf24',G:'#34d399',C:'#60a5fa'};
+function translate(m){var s=m.indexOf('AUG'),out=[],stop=false;if(s<0)return {s:-1,p:[],stop:false};for(var i=s;i+3<=m.length;i+=3){var a=aaOf(m.substr(i,3));if(a==='*'){stop=true;break;}out.push(a);}return {s:s,p:out,stop:stop};}
+
+/* ---------- ল্যাব ১০: লাইসোজোম ---------- */
+(function(){
+  var S=[['ফ্যাগোসাইটোসিস','শ্বেত রক্তকণিকা জীবাণুকে পর্দায় ঘিরে ভেতরে নেয় (ফ্যাগোজোম)। লাইসোজোম এর সাথে মিশে (ফ্যাগোলাইসোজোম) এনজাইম ঢেলে জীবাণু হজম করে। এটাই দেহের প্রতিরক্ষা।'],['অটোফ্যাজি','পুরনো বা নষ্ট অঙ্গাণু (যেমন মাইটোকন্ড্রিয়া) পর্দায় মুড়ে অটোফ্যাগোজোম হয়, লাইসোজোম তা ভেঙে কাঁচামাল কোষকে ফেরত দেয়: কোষের নিজস্ব পুনর্ব্যবহার ব্যবস্থা। (২০১৬ সালে এ গবেষণায় ওশুমি নোবেল পান।)'],['অটোলাইসিস (ব্যাঙাচির লেজ)','রূপান্তরের সময় ব্যাঙাচির লেজের কোষের লাইসোজোম ফেটে এনজাইম বের হয়, কোষগুলো নিজেই হজম হয়ে লেজ মিলিয়ে যায়। এজন্য লাইসোজোমকে "আত্মঘাতী থলি" বলা হয়।'],['অ্যাক্রোজোম (নিষেক)','শুক্রাণুর মাথার অ্যাক্রোজোম একটি বিশেষ লাইসোজোম। এর এনজাইম (হায়ালুরোনিডেজ) ডিম্বাণুর আবরণ গলিয়ে শুক্রাণুকে ঢুকতে সাহায্য করে।']],m=0,t0=performance.now();
+  $('m10').innerHTML=S.map(function(s,i){return '<button class="btn'+(i?'':' on')+'" data-i="'+i+'">'+s[0]+'</button>';}).join('');
+  $('m10').onclick=function(e){var b=e.target.closest('button');if(!b)return;pick([].slice.call($('m10').children),b);m=+b.dataset.i;t0=performance.now();$('o10').innerHTML='<b>'+S[m][0]+':</b> '+S[m][1]+'<br>💡 লাইসোজোমের ভেতরে অম্লীয় pH (~৫) থাকে; এনজাইম বেরিয়ে সাইটোপ্লাজমের নিরপেক্ষ pH-এ গেলে কম সক্রিয় হয়, এভাবে কোষ নিজেকে কিছুটা রক্ষা করে।';};
+  var cv=$('c10'),x=cv.getContext('2d');
+  loop(cv,function(t){var p=((performance.now()-t0)/1000%7)/6;if(p>1)p=1;bg(x,cv);
+    if(m===0||m===1){x.fillStyle='rgba(244,114,182,.08)';x.strokeStyle='#f9a8d4';x.lineWidth=3;x.beginPath();x.arc(270,300,230,Math.PI*1.08,Math.PI*1.92);x.stroke();
+      var tx=270,ty=150,lx=430-160*Math.min(1,Math.max(0,(p-0.35)/0.3)),ly=150,dg=Math.max(0,(p-0.65)/0.35);
+      if(m===0){var by=p<0.3?40+p/0.3*90:ty;x.strokeStyle='#f9a8d4';x.lineWidth=2;if(p>0.25){x.beginPath();x.arc(tx,by,26,0,7);x.stroke();}x.fillStyle=rgba([163,230,53],1-dg);x.beginPath();x.ellipse(tx,by,16,9,0.4,0,7);x.fill();T(x,p<0.3?'ব্যাকটেরিয়া':'ফ্যাগোজোম',tx,by-34,'#a3e635',11,'center');}
+      else{x.strokeStyle='#f9a8d4';x.lineWidth=2;x.setLineDash(p<0.25?[4,4]:[]);x.beginPath();x.arc(tx,ty,32,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1-dg;ORG.mito(x,tx,ty,0.9,0.3);x.globalAlpha=1;T(x,'নষ্ট মাইটোকন্ড্রিয়া',tx,ty-42,'#fdba74',11,'center');}
+      if(p<0.65)ORG.lyso(x,lx,ly,1.8);else{x.fillStyle=rgba([250,204,21],0.25);x.beginPath();x.arc(tx,ty,30,0,7);x.fill();for(var i=0;i<10;i++){x.fillStyle='#a16207';x.beginPath();x.arc(tx+Math.cos(i+t*3)*20*dg,ty+Math.sin(i*1.7+t*3)*20*dg,2,0,7);x.fill();}}
+      T(x,'লাইসোজোম',lx,ly+26,'#fde047',11,'center');T(x,p<0.35?'ধাপ ১: ঘিরে ফেলা':p<0.65?'ধাপ ২: লাইসোজোম মিশে যাচ্ছে':'ধাপ ৩: এনজাইমে পরিপাক',270,240,AMB,14,'center','700');}
+    else if(m===2){var L=180*(1-p);x.fillStyle='#57534e';x.beginPath();x.ellipse(140,130,60,45,0,0,7);x.fill();x.fillStyle='#78716c';x.beginPath();x.moveTo(195,110);x.quadraticCurveTo(195+L*0.6,110+Math.sin(t*4)*10,195+L,130);x.quadraticCurveTo(195+L*0.6,150+Math.sin(t*4)*10,195,150);x.fill();
+      for(var j=0;j<6;j++){var X=205+j*L/6;if(X>195+L-5)continue;ORG.lyso(x,X,130,0.7);if(p>0.2){x.fillStyle='rgba(250,204,21,.35)';x.beginPath();x.arc(X,130,8+6*p,0,7);x.fill();}}
+      ORG.mito;x.fillStyle='#16a34a';x.beginPath();x.ellipse(110,175,14,8,0.5,0,7);x.ellipse(110,85,14,8,-0.5,0,7);x.fill();T(x,p<0.9?'লেজ ছোট হচ্ছে…':'ছোট ব্যাঙ!',270,230,AMB,14,'center','700');}
+    else{var sx=60+p*230;x.fillStyle='rgba(253,230,138,.25)';x.strokeStyle='#fde68a';x.lineWidth=6*(1-Math.max(0,(p-0.6)/0.4))+1;x.beginPath();x.arc(400,130,95,0,7);x.stroke();x.fillStyle='rgba(253,230,138,.15)';x.fill();ORG.nuc(x,400,130,25,false);
+      x.fillStyle='#e5e7eb';x.beginPath();x.ellipse(sx,130,18,11,0,0,7);x.fill();x.fillStyle='#facc15';x.beginPath();x.ellipse(sx+10,130,10,10,0,-1.2,1.2);x.fill();x.strokeStyle='#e5e7eb';x.lineWidth=2;x.beginPath();x.moveTo(sx-18,130);for(var k=0;k<50;k++)x.lineTo(sx-18-k*2,130+Math.sin(k/4+t*10)*5);x.stroke();
+      if(p>0.6){x.fillStyle='rgba(250,204,21,.4)';x.beginPath();x.arc(sx+20,130,20,0,7);x.fill();}T(x,'অ্যাক্রোজোম',sx+10,108,'#facc15',11,'center');T(x,p<0.6?'শুক্রাণু এগোচ্ছে':'অ্যাক্রোজোমের এনজাইমে আবরণ গলছে',270,240,AMB,14,'center','700');}});
+  $('m10').children[0].click();
+})();
+
+/* ---------- ল্যাব ১১: নিউক্লিয়াস ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),cx=220,cy=150,R=120,PO=[0.3,1.1,1.9,2.7,3.5,4.3,5.1,5.9],HC=[[140,90],[300,210],[130,220],[300,85],[220,255]],sel=null,t0=-1;
+  var I={env:['নিউক্লিয়ার পর্দা','দুই স্তরের পর্দা, বাইরের স্তর অমসৃণ ER-এর সাথে যুক্ত। নিউক্লিয়াসকে সাইটোপ্লাজম থেকে আলাদা রাখে।'],pore:['নিউক্লিয়ার রন্ধ্র','প্রোটিন দিয়ে তৈরি জটিল ছিদ্র। এখান দিয়ে mRNA ও রাইবোজোম উপএকক বাইরে যায়, আর প্রোটিন (যেমন DNA পলিমারেজ) ভেতরে আসে।'],nl:['নিউক্লিওলাস','পর্দাহীন ঘন অঞ্চল; rRNA তৈরি হয় আর প্রোটিন জুড়ে রাইবোজোম উপএকক বানানো হয়। প্রোটিন সংশ্লেষণে ব্যস্ত কোষে বড়।'],hc:['হেটারোক্রোমাটিন','গাঢ় রঞ্জিত, ঘনভাবে পেঁচানো ক্রোমাটিন, সাধারণত পর্দার কাছে; এর জিনগুলো প্রায় নিষ্ক্রিয়।'],ec:['ইউক্রোমাটিন','হালকা রঞ্জিত, ঢিলাভাবে ছড়ানো ক্রোমাটিন; এখানকার জিন থেকে সক্রিয়ভাবে ট্রান্সক্রিপশন হয়।'],np:['নিউক্লিওপ্লাজম','নিউক্লিয়াসের ভেতরের তরল; এতে নিউক্লিওটাইড, এনজাইম ও আয়ন থাকে, যা DNA ও RNA তৈরিতে লাগে।']};
+  function hit(px,py){var d=Math.hypot(px-cx,py-cy);if(Math.abs(d-R)<10){var a=(Math.atan2(py-cy,px-cx)+6.283)%6.283;for(var i=0;i<PO.length;i++)if(Math.abs(a-PO[i])<0.08)return 'pore';return 'env';}if(d>R)return null;if(Math.hypot(px-(cx+30),py-(cy-20))<28)return 'nl';for(var j=0;j<HC.length;j++)if(Math.hypot(px-HC[j][0],py-HC[j][1])<18)return 'hc';return Math.abs(Math.sin((px-cx)/14)*12-(py-cy)%30)<10?'ec':'np';}
+  cv.onclick=function(e){var p=cxy(cv,e),k=hit(p[0],p[1]);if(!k)return;sel=k;$('o11').innerHTML='<span class="big2">'+I[k][0]+'</span><br>'+I[k][1];};
+  $('b11').onclick=function(){t0=performance.now();$('o11').innerHTML='📤 ইউক্রোমাটিনের একটি জিন থেকে mRNA তৈরি হলো, প্রক্রিয়াজাত হয়ে নিউক্লিয়ার রন্ধ্র দিয়ে সাইটোপ্লাজমের রাইবোজোমে গেল। DNA নিজে কখনো নিউক্লিয়াস ছাড়ে না, শুধু তার বার্তার কপি (mRNA) যায়।';};
+  loop(cv,function(t){bg(x,cv);x.fillStyle='rgba(167,139,250,.18)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle=sel==='env'?AMB:'#c4b5fd';x.lineWidth=5;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.strokeStyle='#a78bfa';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R+7,0,7);x.stroke();
+    PO.forEach(function(a){x.fillStyle=sel==='pore'?AMB:BG;x.beginPath();x.arc(cx+Math.cos(a)*(R+3),cy+Math.sin(a)*(R+3),6,0,7);x.fill();});
+    x.strokeStyle=sel==='ec'?AMB:'rgba(221,214,254,.55)';x.lineWidth=1.3;for(var r=0;r<7;r++){x.beginPath();for(var k=0;k<=40;k++){var px=cx-95+k*4.7,py=cy-80+r*27+Math.sin(k/3+r)*7;if(Math.hypot(px-cx,py-cy)>R-8){x.moveTo(px,py);continue;}x.lineTo(px,py);}x.stroke();}
+    HC.forEach(function(h){x.fillStyle=sel==='hc'?AMB:'#6d28d9';x.beginPath();x.arc(h[0],h[1],13,0,7);x.fill();});x.fillStyle=sel==='nl'?AMB:'#7c3aed';x.beginPath();x.arc(cx+30,cy-20,26,0,7);x.fill();
+    T(x,'নিউক্লিওলাস',cx+30,cy+18,'#ede9fe',10,'center');ORG.ribo(x,420,140,10,40);T(x,'রাইবোজোম (সাইটোপ্লাজম)',440,180,'#93c5fd',10,'center');
+    if(t0>=0){var p=Math.min(1,(performance.now()-t0)/4000),A=[cx-40,cy+30],B=[cx+Math.cos(PO[0])*(R+3),cy+Math.sin(PO[0])*(R+3)],C=[430,150],X,Y;if(p<0.5){var q=p/0.5;X=A[0]+(B[0]-A[0])*q;Y=A[1]+(B[1]-A[1])*q;}else{var q2=(p-0.5)/0.5;X=B[0]+(C[0]-B[0])*q2;Y=B[1]+(C[1]-B[1])*q2;}
+      x.strokeStyle='#fbbf24';x.lineWidth=3;x.beginPath();for(var k2=0;k2<14;k2++)x.lineTo(X-k2*3,Y+Math.sin(k2+t*8)*3);x.stroke();T(x,'mRNA',X,Y-10,'#fbbf24',11,'center','700');}
+    T(x,'নিউক্লিয়াসের যেকোনো অংশে চাপ দাও',cx,292,DIM,11,'center');});
+  $('o11').textContent='নিউক্লিয়াসের যেকোনো অংশে চাপ দাও।';
+})();
+
+/* ---------- ল্যাব ১২: ক্রোমোজোম ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),LV=[['DNA দ্বি-হেলিক্স','২ nm'],['নিউক্লিওজোম ("সুতায় পুঁতি")','১১ nm'],['৩০ nm ক্রোমাটিন তন্তু (সোলেনয়েড)','৩০ nm'],['লুপযুক্ত ক্রোমাটিন','৩০০ nm'],['মেটাফেজ ক্রোমোজোম','১৪০০ nm (১.৪ μm)']];
+  function run(){var p=+$('p12').value,z=+$('z12').value,tp=p>=38?['মেটাসেন্ট্রিক','V','সেন্ট্রোমিয়ার মাঝখানে, দুই বাহু সমান। অ্যানাফেজে V আকৃতি।']:p>=25?['সাবমেটাসেন্ট্রিক','L','সেন্ট্রোমিয়ার মাঝ থেকে একটু সরে, এক বাহু একটু বড়। অ্যানাফেজে L আকৃতি।']:p>=4?['অ্যাক্রোসেন্ট্রিক','J','সেন্ট্রোমিয়ার প্রান্তের খুব কাছে, এক বাহু খুব ছোট। অ্যানাফেজে J আকৃতি।']:['টেলোসেন্ট্রিক','I','সেন্ট্রোমিয়ার একদম প্রান্তে, একটিই বাহু। অ্যানাফেজে I (দণ্ড) আকৃতি। মানুষে নেই।'];
+    $('p12v').textContent=tp[0];$('z12v').textContent=LV[z][0];bg(x,cv);var top=30,L=220,cy=top+L*(p/100);
+    [-14,14].forEach(function(dx,i){x.fillStyle='#a78bfa';x.beginPath();x.moveTo(110+dx-11,top);x.lineTo(110+dx+11,top);x.quadraticCurveTo(110+dx+(i?3:12),cy,110+dx+11,top+L);x.lineTo(110+dx-11,top+L);x.quadraticCurveTo(110+dx-(i?12:3),cy,110+dx-11,top);x.fill();x.fillStyle='#fde047';x.fillRect(110+dx-11,top,22,6);x.fillRect(110+dx-11,top+L-6,22,6);});
+    x.fillStyle='#f87171';x.beginPath();x.arc(110,cy,9,0,7);x.fill();T(x,'সেন্ট্রোমিয়ার',150,cy+4,'#f87171',11);T(x,'টেলোমিয়ার',150,top+6,'#fde047',11);T(x,'ক্রোমাটিড ×২',110,top+L+18,'#c4b5fd',11,'center');
+    var ax=270,ay=60,armA=60*(p/50),armB=60*((100-p)/50);x.strokeStyle='#a78bfa';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(ax-armA*0.7,ay+armA*0.7+10);x.lineTo(ax,ay);x.lineTo(ax+armB*0.7,ay+armB*0.7+10);x.stroke();x.lineCap='butt';x.fillStyle='#f87171';x.beginPath();x.arc(ax,ay,6,0,7);x.fill();T(x,'অ্যানাফেজে: '+tp[1],ax,ay+120,AMB,14,'center','700');
+    var bx=400,by=150;T(x,LV[z][0],bx+20,26,AMB,12,'center','700');T(x,'ব্যাস ≈ '+LV[z][1],bx+20,282,DIM,12,'center');
+    if(z===0){for(var k=0;k<2;k++){x.strokeStyle=k?'#60a5fa':'#f87171';x.lineWidth=3;x.beginPath();for(var i=0;i<=60;i++){var yy=45+i*3.6,xx=bx+20+Math.sin(i/5+k*3.14)*25;i?x.lineTo(xx,yy):x.moveTo(xx,yy);}x.stroke();}}
+    else if(z===1){x.strokeStyle='#e5e7eb';x.lineWidth=2;x.beginPath();x.moveTo(bx-60,150);x.lineTo(bx+100,150);x.stroke();for(var j=0;j<6;j++){x.fillStyle='#f472b6';x.beginPath();x.arc(bx-50+j*30,150,11,0,7);x.fill();}T(x,'হিস্টোন অক্টামার + ~১৪৭ bp DNA',bx+20,185,'#f9a8d4',11,'center');}
+    else if(z===2){for(var j=0;j<24;j++){var a=j*0.9;x.fillStyle='#f472b6';x.beginPath();x.arc(bx+20+Math.cos(a)*30,60+j*8.5,7,0,7);x.fill();}}
+    else if(z===3){x.strokeStyle='#f472b6';x.lineWidth=5;for(var j=0;j<7;j++){x.beginPath();x.ellipse(bx+20+(j%2?28:-28),60+j*30,32,13,0,0,7);x.stroke();}x.strokeStyle='#9ca3af';x.lineWidth=3;x.beginPath();x.moveTo(bx+20,45);x.lineTo(bx+20,255);x.stroke();}
+    else{[-10,10].forEach(function(dx){x.fillStyle='#a78bfa';x.fillRect(bx+20+dx-9,50,18,210);});x.fillStyle='#f87171';x.beginPath();x.arc(bx+20,130,8,0,7);x.fill();}
+    $('o12').innerHTML='<b>'+tp[0]+'</b> ('+tp[1]+' আকৃতি): '+tp[2]+'<br>প্যাকিং স্তর: <b>'+LV[z][0]+'</b> (ব্যাস '+LV[z][1]+')<br>💡 প্রায় ২ মিটার লম্বা DNA হিস্টোনের চারপাশে পেঁচিয়ে নিউক্লিওজোম, তারপর ৩০ nm তন্তু, লুপ আর শেষে মেটাফেজ ক্রোমোজোম হয়ে প্রায় ১০,০০০ গুণ ছোট হয়। কোষ বিভাজনের সময় এভাবে ঘন হয় বলে ক্রোমাটিড সহজে দুই মেরুতে ভাগ হতে পারে, জট পাকায় না।';}
+  ['p12','z12'].forEach(function(id){$(id).oninput=run;});run();
+})();
+
+/* ---------- ল্যাব ১৩: DNA দ্বি-হেলিক্স ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),seq='',CP={A:'T',T:'A',G:'C',C:'G'};
+  function clean(){var s=$('i13').value.toUpperCase().replace(/[^ACGT]/g,'').slice(0,24);return s;}
+  function info(){seq=clean();if(!seq){$('o13').textContent='শুধু A, T, G, C অক্ষর লেখো।';return;}var comp=seq.split('').map(function(b){return CP[b];}).join(''),n={A:0,T:0,G:0,C:0};seq.split('').forEach(function(b){n[b]++;});comp.split('').forEach(function(b){n[b]++;});
+    var at=0,gc=0;seq.split('').forEach(function(b){if(b==='A'||b==='T')at++;else gc++;});var hb=2*at+3*gc,tm=2*at+4*gc;
+    $('o13').innerHTML='৫′-<span class="fm">'+seq+'</span>-৩′<br>৩′-<span class="fm">'+comp+'</span>-৫′ (পরিপূরক, বিপরীতমুখী)<br>ক্ষারক জোড়া: <b>'+bn(seq.length)+'</b> (A–T '+bn(at)+', G–C '+bn(gc)+') &nbsp;|&nbsp; হাইড্রোজেন বন্ধন = ২×'+bn(at)+' + ৩×'+bn(gc)+' = <b>'+bn(hb)+'</b> &nbsp;|&nbsp; GC = '+fx(gc/seq.length*100,1)+'%'+
+      '<br>শারগাফ যাচাই (দুই সূত্রক মিলে): A = '+bn(n.A)+', T = '+bn(n.T)+', G = '+bn(n.G)+', C = '+bn(n.C)+' → A = T, G = C ✓, পিউরিন = পাইরিমিডিন = '+bn(n.A+n.G)+
+      '<br>আনুমানিক গলন তাপমাত্রা Tm ≈ ২(A+T) + ৪(G+C) = <b>'+bn(tm)+'°C</b> (ছোট অলিগোর জন্য ওয়ালেসের নিয়ম)। GC বেশি হলে তিনটি বন্ধনের জন্য DNA বেশি স্থিতিশীল। দৈর্ঘ্য ≈ '+fx(seq.length*0.34,2)+' nm (প্রতি জোড়া ০.৩৪ nm), প্রায় '+fx(seq.length/10,1)+' পাক।';}
+  $('i13').oninput=info;$('r13').onclick=function(){var s='';for(var i=0;i<12;i++)s+='ACGT'[Math.floor(Math.random()*4)];$('i13').value=s;info();};
+  info();
+  loop(cv,function(t){bg(x,cv);if(!seq)return;var n=seq.length,sp=Math.min(36,480/n),x0=270-(n-1)*sp/2,cy=150,A=60;
+    var pts=[];for(var i=0;i<n;i++){var ph=i*0.628+t*0.8,z=Math.cos(ph);pts.push({X:x0+i*sp,y1:cy+Math.sin(ph)*A,y2:cy-Math.sin(ph)*A,z:z,b:seq[i]});}
+    pts.forEach(function(p){var hb=(p.b==='A'||p.b==='T')?2:3,c1=BC[p.b],c2=BC[CP[p.b]],ym=(p.y1+p.y2)/2;x.globalAlpha=0.5+0.5*Math.abs(p.z);x.strokeStyle=c1;x.lineWidth=5;x.beginPath();x.moveTo(p.X,p.y1);x.lineTo(p.X,ym-2);x.stroke();x.strokeStyle=c2;x.beginPath();x.moveTo(p.X,ym+2);x.lineTo(p.X,p.y2);x.stroke();
+      x.fillStyle='#fff';for(var k=0;k<hb;k++){x.beginPath();x.arc(p.X+(k-(hb-1)/2)*4,ym,1.2,0,7);x.fill();}x.globalAlpha=1;});
+    [['y1','#e5e7eb'],['y2','#94a3b8']].forEach(function(s){x.strokeStyle=s[1];x.lineWidth=3;x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p.X,p[s[0]]):x.moveTo(p.X,p[s[0]]);});x.stroke();});
+    pts.forEach(function(p){T(x,p.b,p.X,p.y1+(p.y1<cy?-8:16),BC[p.b],12,'center','700');T(x,CP[p.b],p.X,p.y2+(p.y2<cy?-8:16),BC[CP[p.b]],12,'center','700');});
+    T(x,'A=T (২টি H-বন্ধন) · G≡C (৩টি) · সাদা বিন্দু = হাইড্রোজেন বন্ধন',270,288,DIM,11,'center');T(x,'শর্করা-ফসফেট মেরুদণ্ড',270,22,DIM,11,'center');});
+})();
+
+/* ---------- ল্যাব ১৪: RNA-র প্রকার ---------- */
+(function(){
+  var K=[['mRNA','বার্তাবাহী RNA (~৫%): DNA-র জিনের বার্তা কোডন আকারে নিউক্লিয়াস থেকে রাইবোজোমে নেয়। প্রকৃতকোষে ৫′ প্রান্তে ক্যাপ আর ৩′ প্রান্তে পলি-A লেজ থাকে, যা একে রক্ষা করে। আয়ু সবচেয়ে কম।'],['tRNA','বাহক RNA (~১৫%): ৭০–৯০ নিউক্লিওটাইডের ছোট অণু, নিজের ওপর ভাঁজ হয়ে ক্লোভারপাতা আকৃতি। অ্যান্টিকোডন লুপের তিনটি ক্ষারক mRNA-র কোডনের সাথে জোড় বাঁধে, আর ৩′ CCA প্রান্তে নির্দিষ্ট অ্যামিনো এসিড যুক্ত থাকে। প্রতিটি অ্যামিনো এসিডের জন্য আলাদা tRNA।'],['rRNA','রাইবোজোমীয় RNA (~৮০%, সবচেয়ে বেশি): প্রোটিনের সাথে মিলে রাইবোজোম গঠন করে। বড় উপএককের rRNA নিজেই পেপটাইড বন্ধন তৈরির এনজাইমের মতো কাজ করে (রাইবোজাইম)। নিউক্লিওলাসে তৈরি হয়।']],m=0;
+  $('m14').innerHTML=K.map(function(k,i){return '<button class="btn'+(i?'':' on')+'" data-i="'+i+'">'+k[0]+'</button>';}).join('');
+  $('m14').onclick=function(e){var b=e.target.closest('button');if(!b)return;pick([].slice.call($('m14').children),b);m=+b.dataset.i;info();};
+  function info(){$('o14').innerHTML='<b>'+K[m][0]+':</b> '+K[m][1]+'<br><table class="t"><tr><th>বৈশিষ্ট্য</th><th>DNA</th><th>RNA</th></tr><tr><td>শর্করা</td><td>ডিঅক্সিরাইবোজ</td><td>রাইবোজ</td></tr><tr><td>ক্ষারক</td><td>A, T, G, C</td><td>A, U, G, C</td></tr><tr><td>সূত্রক</td><td>সাধারণত দ্বিসূত্রক</td><td>সাধারণত একসূত্রক</td></tr><tr><td>অবস্থান</td><td>প্রধানত নিউক্লিয়াসে</td><td>নিউক্লিয়াস ও সাইটোপ্লাজমে</td></tr><tr><td>কাজ</td><td>বংশগতির তথ্য সংরক্ষণ</td><td>প্রোটিন সংশ্লেষণ</td></tr><tr><td>স্থিতিশীলতা</td><td>বেশি</td><td>কম (২′-OH থাকায় সহজে ভাঙে)</td></tr></table>';}
+  var cv=$('c14'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);if(m===0){var s='AUGGCUUCAGAAUAA';x.fillStyle='#fbbf24';x.beginPath();x.arc(40,140,14,0,7);x.fill();T(x,'৫′ ক্যাপ',40,175,'#fbbf24',11,'center');
+      for(var i=0;i<s.length;i++){var X=70+i*26,Y=140+Math.sin(i/2+t*2)*6;x.fillStyle=BC[s[i]];x.fillRect(X,Y-12,20,24);T(x,s[i],X+10,Y+5,'#0b1424',13,'center','700');if(i%3===0){x.strokeStyle='rgba(255,255,255,.4)';x.strokeRect(X-2,Y-16,78,32);}}
+      for(var j=0;j<8;j++){T(x,'A',470+j*8,140+Math.sin(j+t*2)*4,'#f87171',11,'center');}T(x,'পলি-A লেজ',490,175,'#f87171',11,'center');T(x,'কোডন: AUG (শুরু) · GCU · UCA · GAA · UAA (থামা)',270,60,AMB,13,'center','700');}
+    else if(m===1){var cx=270,cy=150;x.strokeStyle='#fbbf24';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(cx,40);x.lineTo(cx,110);x.stroke();
+      [[cx-80,cy,'D বাহু'],[cx+80,cy,'TψC বাহু'],[cx,cy+80,'অ্যান্টিকোডন বাহু']].forEach(function(a){x.beginPath();x.moveTo(cx,cy);x.lineTo(a[0],a[1]);x.stroke();x.fillStyle='rgba(251,191,36,.25)';x.beginPath();x.arc(a[0]+(a[0]-cx)*0.35,a[1]+(a[1]-cy)*0.35,24,0,7);x.fill();T(x,a[2],a[0]+(a[0]-cx)*0.35,a[1]+(a[1]-cy)*0.35+44,DIM,11,'center');});x.lineCap='butt';
+      T(x,'U A C',cx,cy+122,'#34d399',16,'center','700');T(x,'অ্যান্টিকোডন',cx,cy+138,'#34d399',11,'center');T(x,'৩′ CCA',cx+40,40,'#fbbf24',12);x.fillStyle='#a78bfa';x.beginPath();x.arc(cx,26+Math.sin(t*3)*2,12,0,7);x.fill();T(x,'Met',cx,30,'#fff',10,'center','700');T(x,'(mRNA কোডন AUG চেনে)',cx-130,40,DIM,11,'center');}
+    else{x.fillStyle='#3b82f6';x.beginPath();x.ellipse(270,110,110,60,0,Math.PI,0);x.lineTo(380,125);x.lineTo(160,125);x.fill();x.fillStyle='#93c5fd';x.beginPath();x.ellipse(270,175,85,40,0,0,7);x.fill();T(x,'বড় উপএকক: 23S/28S + 5S (+5.8S) rRNA',270,95,'#fff',12,'center','700');T(x,'ছোট উপএকক: 16S/18S rRNA',270,180,'#0b1424',12,'center','700');
+      x.strokeStyle='#fbbf24';x.lineWidth=3;x.beginPath();for(var k=0;k<60;k++)x.lineTo(60+k*7,140+Math.sin(k/2+t*3)*3);x.stroke();T(x,'mRNA',60,160,'#fbbf24',11);[['rRNA',80,'#3b82f6'],['tRNA',15,'#fbbf24'],['mRNA',5,'#f87171']].forEach(function(q,i){x.fillStyle=q[2];x.fillRect(40,235+i*0,q[1]*4.6,0);});
+      var X=40;[['rRNA ৮০%',80,'#3b82f6'],['tRNA ১৫%',15,'#fbbf24'],['mRNA ৫%',5,'#f87171']].forEach(function(q){x.fillStyle=q[2];x.fillRect(X,240,q[1]*4.6,20);if(q[1]>8)T(x,q[0],X+q[1]*2.3,255,'#0b1424',11,'center','700');X+=q[1]*4.6;});T(x,'কোষের মোট RNA',270,280,DIM,11,'center');}});
+  info();
+})();
+
+/* ---------- ল্যাব ১৫: রেপ্লিকেশন ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),run=false,p=0;
+  $('b15').onclick=function(){run=true;};$('x15').onclick=function(){run=false;p=0;};
+  loop(cv,function(t,dt){if(run){p=Math.min(1,p+dt/8);if(p>=1)run=false;}bg(x,cv);var fx0=60+p*400,cy=135;
+    x.lineWidth=4;x.strokeStyle='#e5e7eb';x.beginPath();x.moveTo(fx0,cy-6);x.lineTo(520,cy-6);x.stroke();x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(fx0,cy+6);x.lineTo(520,cy+6);x.stroke();
+    x.strokeStyle='#e5e7eb';x.beginPath();x.moveTo(20,cy-70);x.quadraticCurveTo(fx0-40,cy-60,fx0,cy-6);x.stroke();x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(20,cy+70);x.quadraticCurveTo(fx0-40,cy+60,fx0,cy+6);x.stroke();
+    x.strokeStyle='#34d399';x.lineWidth=4;x.beginPath();x.moveTo(20,cy+56);x.quadraticCurveTo(fx0-50,cy+48,fx0-20,cy+14);x.stroke();T(x,'অগ্রগামী সূত্রক (একটানা) →',100,cy+95,'#34d399',12);
+    var segL=70;for(var s=fx0-30;s>20;s-=segL+8){var start=Math.max(20,s-segL),f=s===fx0-30?Math.min(1,((p*400)%(segL+8))/segL):1;x.strokeStyle='#f472b6';x.beginPath();var yy=cy-50+(s-20)/(fx0)*30;x.moveTo(s,yy);x.lineTo(s-(s-start)*f,yy-4);x.stroke();x.fillStyle='#f97316';x.fillRect(s-6,yy-2,6,4);}
+    T(x,'← পশ্চাদগামী সূত্রক (ওকাজাকি খণ্ড, কমলা = RNA প্রাইমার)',20,cy-90,'#f472b6',12);
+    x.fillStyle='#fde047';x.beginPath();x.moveTo(fx0+4,cy-18);x.lineTo(fx0+22,cy);x.lineTo(fx0+4,cy+18);x.fill();T(x,'হেলিকেজ',fx0+14,cy+34,'#fde047',11,'center');x.fillStyle='#a78bfa';x.beginPath();x.arc(fx0-25,cy+18,9,0,7);x.arc(fx0-30,cy-30,9,0,7);x.fill();T(x,'DNA পলিমারেজ',fx0-60,cy+40,'#c4b5fd',10,'center');
+    if(p>0.3){x.fillStyle='#22d3ee';x.beginPath();x.arc(fx0-120,cy-42,6,0,7);x.fill();T(x,'লাইগেজ',fx0-120,cy-56,'#22d3ee',10,'center');}T(x,p>=1?'✓ দুটি DNA অণু, প্রতিটিতে একটি পুরনো + একটি নতুন সূত্রক':'',270,262,AMB,13,'center','700');});
+  var tv=$('t15'),y=tv.getContext('2d');
+  function ms(){var g=+$('g15').value,md=$('m15').value;$('g15v').textContent=bn(g);y.fillStyle=BG;y.fillRect(0,0,540,220);var YH=150,YM=105,YL=60,bands=[];
+    if(g===0)bands=[[YH,1]];else if(md==='s'){var h=2/Math.pow(2,g);bands=[[YM,h],[YL,1-h]];}else if(md==='c'){var hh=1/Math.pow(2,g);bands=[[YH,hh],[YL,1-hh]];}else{var fr=1/Math.pow(2,g);bands=[[YL+(YH-YL)*fr,1]];}
+    y.strokeStyle='rgba(220,235,255,.8)';y.lineWidth=2;y.beginPath();y.moveTo(200,20);y.lineTo(200,180);y.quadraticCurveTo(230,205,260,180);y.lineTo(260,20);y.stroke();y.fillStyle='rgba(125,211,252,.12)';y.fillRect(201,30,58,150);
+    bands.forEach(function(b){if(b[1]<=0.001)return;y.fillStyle=rgba([253,224,71],0.25+0.75*b[1]);y.fillRect(203,b[0]-4,54,8);T(y,fx(b[1]*100,0)+'%',270,b[0]+4,AMB,12,'left','700');});
+    [[YH,'ভারী ¹⁵N/¹⁵N'],[YM,'মাঝারি ¹⁵N/¹⁴N'],[YL,'হালকা ¹⁴N/¹⁴N']].forEach(function(q){T(y,q[1],190,q[0]+4,DIM,11,'right');});T(y,'CsCl ঘনত্ব নতিমাত্রা সেন্ট্রিফিউজ, প্রজন্ম '+bn(g),400,30,DIM,12,'center');
+    $('o15').innerHTML=(md==='s'?'<b>অর্ধসংরক্ষণশীল</b>: প্রতিটি নতুন DNA-তে একটি পুরনো আর একটি নতুন সূত্রক। প্রথম প্রজন্মে ১০০% মাঝারি, দ্বিতীয় প্রজন্মে ৫০% মাঝারি + ৫০% হালকা: মেসেলসন ও স্টাল (১৯৫৮) ঠিক এটাই দেখেছিলেন।':md==='c'?'<b>সংরক্ষণশীল</b> হলে পুরনো অণু অক্ষত থাকত, তাই প্রথম প্রজন্মেই ভারী আর হালকা দুটি আলাদা ব্যান্ড হতো, মাঝারি থাকত না। পরীক্ষায় তা দেখা যায়নি।':'<b>বিচ্ছুরিত</b> হলে পুরনো-নতুন টুকরো মিশে একটিই ব্যান্ড ক্রমশ হালকা দিকে সরত; দ্বিতীয় প্রজন্মে দুটি ব্যান্ড পাওয়ায় এটাও বাতিল হয়।')+
+      '<br>💡 DNA পলিমারেজ শুধু ৫′→৩′ দিকে নতুন সূত্রক বানাতে পারে, তাই এক সূত্রক একটানা আর অন্যটি উল্টো দিকে টুকরো টুকরো (ওকাজাকি খণ্ড) তৈরি হয়, যেগুলো লাইগেজ জোড়া দেয়।';}
+  ['g15','m15'].forEach(function(id){$(id).oninput=ms;$(id).onchange=ms;});ms();
+})();
+
+/* ---------- ল্যাব ১৬: ট্রান্সক্রিপশন ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),t0=-1,tm='',mr='',cd='';var RC={A:'U',T:'A',G:'C',C:'G'};
+  function prep(){tm=$('i16').value.toUpperCase().replace(/[^ACGT]/g,'').slice(0,20);mr=tm.split('').map(function(b){return RC[b];}).join('');cd=mr.replace(/U/g,'T');
+    $('o16').innerHTML=tm?'টেমপ্লেট (৩′→৫′): <span class="fm">'+tm+'</span><br>mRNA (৫′→৩′): <span class="fm"><b>'+mr+'</b></span><br>কোডিং সূত্রক (৫′→৩′): <span class="fm">'+cd+'</span> (mRNA-র মতোই, শুধু U-এর জায়গায় T)<br>💡 RNA পলিমারেজ প্রোমোটারে বসে DNA খুলে টেমপ্লেট সূত্রক পড়ে, আর পরিপূরক RNA নিউক্লিওটাইড জুড়ে ৫′→৩′ দিকে mRNA বানায় (A-র বিপরীতে U)। প্রকৃতকোষে এটা নিউক্লিয়াসে হয়, পরে ইনট্রন কেটে বাদ দেওয়া হয় (স্প্লাইসিং)।':'শুধু A, T, G, C লেখো।';}
+  $('i16').oninput=function(){t0=-1;prep();};$('b16').onclick=function(){prep();t0=performance.now();};prep();
+  loop(cv,function(){bg(x,cv);if(!tm)return;var n=tm.length,sp=Math.min(26,500/n),x0=20,k=t0<0?0:Math.min(n,Math.floor((performance.now()-t0)/350));
+    for(var i=0;i<n;i++){var X=x0+i*sp,open=t0>=0&&Math.abs(i-k)<3;x.fillStyle=BC[cd[i]];x.fillRect(X,open?40:70,sp-3,18);T(x,cd[i],X+sp/2-1.5,(open?40:70)+14,'#0b1424',11,'center','700');x.fillStyle=BC[tm[i]];x.fillRect(X,open?150:95,sp-3,18);T(x,tm[i],X+sp/2-1.5,(open?150:95)+14,'#0b1424',11,'center','700');}
+    T(x,'কোডিং সূত্রক ৫′→৩′',x0,30,DIM,11);T(x,'টেমপ্লেট ৩′→৫′',x0,190,DIM,11);
+    if(t0>=0){for(var j=0;j<k;j++){var X2=x0+j*sp;x.fillStyle=BC[mr[j]];x.fillRect(X2,122,sp-3,18);T(x,mr[j],X2+sp/2-1.5,136,'#0b1424',11,'center','700');}var px=x0+Math.min(k,n-1)*sp;x.fillStyle='rgba(167,139,250,.35)';x.beginPath();x.ellipse(px,115,34,58,0,0,7);x.fill();T(x,'RNA পলিমারেজ',px,232,'#c4b5fd',11,'center');T(x,'mRNA',x0-2,118,'#fbbf24',10);}
+    else T(x,'"RNA পলিমারেজ চালাও" চাপো',270,225,DIM,12,'center');});
+})();
+
+/* ---------- ল্যাব ১৭: ট্রান্সলেশন ---------- */
+(function(){
+  var cv=$('c17'),x=cv.getContext('2d'),t0=-1,orig='',cur='',note='';
+  function cleanM(s){return s.toUpperCase().replace(/T/g,'U').replace(/[^ACGU]/g,'').slice(0,36);}
+  function name(p){return p.map(function(a){return AA[a][0];}).join('–')||'(কিছুই না)';}
+  function info(){var o=translate(orig),c=translate(cur);var s='mRNA: <span class="fm">'+cur+'</span><br>';if(c.s<0){$('o17').innerHTML=s+'⚠️ AUG (শুরু কোডন) পাওয়া যায়নি, তাই ট্রান্সলেশন শুরুই হয় না।';return;}
+    s+='পলিপেপটাইড: <b>'+name(c.p)+'</b> ('+bn(c.p.length)+'টি অ্যামিনো এসিড)'+(c.stop?' → থামা কোডনে মুক্ত':' (থামা কোডন পাওয়া যায়নি)');
+    if(cur!==orig){var kind=c.p.join('')===o.p.join('')?'নীরব (সাইলেন্ট) মিউটেশন: কোডন বদলেছে কিন্তু একই অ্যামিনো এসিড (কোডের অপভ্রষ্টতার জন্য)।':c.p.length<o.p.length&&o.p.join('').indexOf(c.p.join(''))===0&&note!=='del'&&note!=='ins'?'ননসেন্স মিউটেশন: অকালে থামা কোডন তৈরি হয়ে প্রোটিন ছোট হয়ে গেছে।':(note==='ins'||note==='del')?'ফ্রেমশিফট মিউটেশন: একটি ক্ষারক যোগ বা বিয়োগ হওয়ায় পরের সব কোডনের পাঠ সরে গেছে, প্রায় পুরো প্রোটিন বদলে যায়।':'মিসসেন্স মিউটেশন: একটি অ্যামিনো এসিড বদলে গেছে (যেমন সিকেল-সেল রোগে β-গ্লোবিনে Glu → Val)।';
+      s+='<br>আসল: '+name(o.p)+'<br>🧬 <b>'+kind+'</b>';}
+    $('o17').innerHTML=s+'<br>💡 রাইবোজোম mRNA-কে ৫′→৩′ দিকে তিন ক্ষারক করে পড়ে; প্রতিটি কোডনের পরিপূরক অ্যান্টিকোডনওয়ালা tRNA অ্যামিনো এসিড আনে, আর পেপটাইড বন্ধনে শিকল লম্বা হয়।';}
+  function setM(s,n){cur=s;note=n||'';t0=performance.now();info();}
+  $('b17').onclick=function(){orig=cleanM($('i17').value);setM(orig);};$('i17').oninput=function(){orig=cleanM($('i17').value);cur=orig;t0=-1;info();};
+  [].forEach.call(document.querySelectorAll('#lab17 [data-m]'),function(b){b.onclick=function(){var k=b.dataset.m,o=translate(orig),s=o.s<0?0:o.s,base=orig;if(!base)return;var pos=s+4+Math.floor(Math.random()*Math.max(1,o.p.length*3-5));pos=Math.min(pos,base.length-1);
+    if(k==='rst')return setM(orig);if(k==='sub'){var b0=base[pos],nb='ACGU'.replace(b0,'')[Math.floor(Math.random()*3)];setM(base.slice(0,pos)+nb+base.slice(pos+1),'sub');}
+    if(k==='ins')setM(base.slice(0,s+7)+'A'+base.slice(s+7),'ins');if(k==='del')setM(base.slice(0,s+7)+base.slice(s+8),'del');if(k==='non'){var cp=s+6;setM(base.slice(0,cp)+'UAA'+base.slice(cp+3),'non');}};});
+  orig=cleanM($('i17').value);cur=orig;info();
+  loop(cv,function(t){bg(x,cv);if(!cur)return;var tr=translate(cur),n=cur.length,sp=Math.min(14,500/n),x0=20,cdn=tr.s<0?0:Math.floor((t0<0?0:(performance.now()-t0)/700)),stopAt=tr.p.length+(tr.stop?1:0),k=Math.min(cdn,stopAt);
+    for(var i=0;i<n;i++){var X=x0+i*sp;x.fillStyle=BC[cur[i]];x.fillRect(X,170,sp-1,16);if(sp>=11)T(x,cur[i],X+sp/2,182,'#0b1424',9,'center','700');}T(x,'mRNA ৫′',x0,205,DIM,10);T(x,'৩′',x0+n*sp,205,DIM,10);
+    if(tr.s<0||t0<0){T(x,t0<0?'"রাইবোজোম চালাও" চাপো':'AUG নেই',270,80,DIM,13,'center');return;}
+    var rx=x0+(tr.s+k*3)*sp;x.fillStyle='rgba(59,130,246,.45)';x.beginPath();x.ellipse(rx+sp*1.5,160,sp*3+14,22,0,Math.PI,0);x.fill();x.fillStyle='rgba(147,197,253,.4)';x.beginPath();x.ellipse(rx+sp*1.5,196,sp*3+10,12,0,0,7);x.fill();
+    for(var j=0;j<Math.min(k,tr.p.length);j++){var a=tr.p[j];x.fillStyle='#a78bfa';x.beginPath();x.arc(60+j*44,60,17,0,7);x.fill();T(x,AA[a][0],60+j*44,64,'#fff',10,'center','700');if(j)x.fillRect(60+j*44-27,59,10,2);}
+    if(k>=stopAt&&tr.stop)T(x,'থামা কোডন → প্রোটিন মুক্ত!',270,120,AMB,14,'center','700');else if(k<tr.p.length){T(x,'কোডন '+cur.substr(tr.s+k*3,3)+' → '+AA[tr.p[k]][1],270,120,AMB,13,'center','700');}});
+})();
+
+/* ---------- ল্যাব ১৮: জেনেটিক কোড টেবিল ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),sel=null,hl='';var L=40,TP=28,CW=118,RH=21;
+  var keys=Object.keys(AA);setOpts('s18',[['','— বাছো —']].concat(keys.map(function(k){return [k,AA[k][1]+' ('+AA[k][0]+')'];})),'');
+  function cell(i,j,k){return [L+j*CW,TP+(i*4+k)*RH+i*4];}
+  function draw(){bg(x,cv);for(var j=0;j<4;j++)T(x,BASES[j],L+j*CW+CW/2,18,AMB,14,'center','700');T(x,'২য়',8,18,DIM,10);
+    for(var i=0;i<4;i++){T(x,BASES[i],18,TP+i*(4*RH+4)+2*RH+5,AMB,16,'center','700');for(var j2=0;j2<4;j2++)for(var k=0;k<4;k++){var c=BASES[i]+BASES[j2]+BASES[k],a=aaOf(c),p=cell(i,j2,k),on=(hl&&a===hl)||sel===c;
+      x.fillStyle=on?'rgba(255,209,102,.35)':a==='*'?'rgba(239,68,68,.18)':c==='AUG'?'rgba(52,211,153,.2)':'rgba(255,255,255,.04)';x.fillRect(p[0]+1,p[1]+1,CW-2,RH-2);T(x,c,p[0]+8,p[1]+15,on?AMB:INK,12,'left','700');T(x,AA[a][0],p[0]+CW-8,p[1]+15,a==='*'?'#f87171':'#5eead4',12,'right');}}
+    T(x,'বাম = ১ম ক্ষারক · ওপরে = ২য় · প্রতি খোপে ৩য় (U, C, A, G)',270,375,DIM,11,'center');}
+  cv.onclick=function(e){var p=cxy(cv,e);for(var i=0;i<4;i++)for(var j=0;j<4;j++)for(var k=0;k<4;k++){var c=cell(i,j,k);if(p[0]>=c[0]&&p[0]<c[0]+CW&&p[1]>=c[1]&&p[1]<c[1]+RH){sel=BASES[i]+BASES[j]+BASES[k];hl=aaOf(sel);$('s18').value=hl;draw();info();return;}}};
+  $('s18').onchange=function(){hl=this.value;sel=null;draw();info();};
+  function info(){var cs=[];for(var q=0;q<64;q++)if(hl&&CODE[q]===hl)cs.push(BASES[Math.floor(q/16)]+BASES[Math.floor(q/4)%4]+BASES[q%4]);
+    $('o18').innerHTML=(hl?'<b>'+AA[hl][1]+' ('+AA[hl][0]+')</b>: '+bn(cs.length)+'টি কোডন: <span class="fm">'+cs.join(', ')+'</span>'+(hl==='*'?' (কোনো অ্যামিনো এসিড নয়, ট্রান্সলেশন থামায়)':hl==='M'?' (AUG একই সাথে শুরু কোডন)':'')+'<br>':'')+
+      '💡 জেনেটিক কোডের বৈশিষ্ট্য: <b>ত্রয়ী</b> (৪³ = ৬৪টি কোডন), <b>অপভ্রষ্ট</b> (একটি অ্যামিনো এসিডের ১–৬টি কোডন; লিউসিন, সেরিন, আর্জিনিনের ৬টি), কিন্তু <b>দ্ব্যর্থহীন</b> (একটি কোডন = একটিই অ্যামিনো এসিড), <b>অধিক্রমণহীন ও কমাহীন</b> (পরপর পড়া হয়), <b>প্রায় সর্বজনীন</b> (ব্যাকটেরিয়া থেকে মানুষ সবাই একই কোড), AUG শুরু কোডন, UAA, UAG, UGA থামা কোডন। ৬১টি কোডন অ্যামিনো এসিডের সংকেত দেয়।';}
+  draw();info();
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['কোষতত্ত্ব প্রবর্তন করেন কারা?','শ্লাইডেন ও শোয়ান',['ওয়াটসন ও ক্রিক','রবার্ট হুক','মেসেলসন ও স্টাল'],'১৮৩৮–৩৯ সালে।'],
+ ['আদিকোষে কোনটি থাকে না?','নিউক্লিয়ার পর্দা',['রাইবোজোম','প্লাজমামেমব্রেন','DNA'],'DNA নিউক্লিওয়েড অঞ্চলে থাকে।'],
+ ['প্রকৃতকোষের সাইটোপ্লাজমের রাইবোজোম কোন ধরনের?','80S',['70S','60S','100S'],'60S + 40S।'],
+ ['মধ্যপর্দা প্রধানত কী দিয়ে গঠিত?','ক্যালসিয়াম ও ম্যাগনেসিয়াম পেক্টেট',['সেলুলোজ','লিগনিন','কাইটিন'],'দুই কোষকে জোড়া রাখে।'],
+ ['গৌণ প্রাচীরকে শক্ত করে কোনটি?','লিগনিন',['পেকটিন','স্টার্চ','প্রোটিন'],'পরিণত কোষে জমে।'],
+ ['ফ্লুইড মোজাইক মডেল কারা দেন?','সিঙ্গার ও নিকলসন',['রবার্টসন','ডেভসন ও ড্যানিয়েলি','গলজি'],'১৯৭২ সালে।'],
+ ['Na⁺-K⁺ পাম্প কোন ধরনের পরিবহন?','সক্রিয় পরিবহন',['সরল ব্যাপন','অভিস্রবণ','সুসাধ্য ব্যাপন'],'ATP খরচ করে ঢালের বিপরীতে।'],
+ ['উচ্চ লবণ দ্রবণে উদ্ভিদকোষের প্রোটোপ্লাজম সংকুচিত হওয়াকে কী বলে?','প্লাজমোলাইসিস',['রসস্ফীতি','হিমোলাইসিস','ব্যাপন'],'পানি বেরিয়ে যায়।'],
+ ['কোন অঙ্গাণুকে "আত্মঘাতী থলি" বলা হয়?','লাইসোজোম',['গলজি বস্তু','রাইবোজোম','সেন্ট্রিওল'],'পরিপাকী এনজাইম আছে।'],
+ ['কোষের শক্তিঘর কোনটি?','মাইটোকন্ড্রিয়া',['ক্লোরোপ্লাস্ট','নিউক্লিয়াস','গলজি বস্তু'],'ATP তৈরি হয়।'],
+ ['ক্রেবস চক্র মাইটোকন্ড্রিয়ার কোথায় ঘটে?','ম্যাট্রিক্সে',['ক্রিস্টিতে','বাইরের পর্দায়','আন্তঃপর্দা স্থানে'],'ইলেকট্রন পরিবহন হয় ক্রিস্টিতে।'],
+ ['সালোকসংশ্লেষণের আলোক বিক্রিয়া কোথায় ঘটে?','থাইলাকয়েড পর্দায়',['স্ট্রোমায়','সাইটোপ্লাজমে','নিউক্লিয়াসে'],'গ্রানায়।'],
+ ['কোন অঙ্গাণুতে নিজস্ব DNA থাকে?','মাইটোকন্ড্রিয়া',['গলজি বস্তু','লাইসোজোম','রাইবোজোম'],'ক্লোরোপ্লাস্টেও থাকে।'],
+ ['লিপিড সংশ্লেষণ হয় কোথায়?','মসৃণ ER',['অমসৃণ ER','রাইবোজোম','লাইসোজোম'],'স্টেরয়েড হরমোনও।'],
+ ['শুক্রাণুর অ্যাক্রোজোম কোন অঙ্গাণু থেকে তৈরি?','গলজি বস্তু',['মাইটোকন্ড্রিয়া','নিউক্লিয়াস','সেন্ট্রিওল'],'একটি বিশেষ লাইসোজোম।'],
+ ['সেন্ট্রিওলে মাইক্রোটিউবিউলের বিন্যাস কেমন?','৯টি ত্রয়ী (৯ + ০)',['৯ + ২','৯টি দ্বয়ী','১২টি ত্রয়ী'],'সিলিয়ায় ৯ + ২।'],
+ ['রাইবোজোম উপএকক তৈরি হয় কোথায়?','নিউক্লিওলাসে',['গলজি বস্তুতে','লাইসোজোমে','ক্লোরোপ্লাস্টে'],'rRNA সংশ্লেষণ।'],
+ ['সক্রিয় জিনযুক্ত হালকা রঞ্জিত ক্রোমাটিন কোনটি?','ইউক্রোমাটিন',['হেটারোক্রোমাটিন','সেন্ট্রোমিয়ার','টেলোমিয়ার'],'ঢিলাভাবে পেঁচানো।'],
+ ['অ্যানাফেজে J আকৃতির ক্রোমোজোম কোনটি?','অ্যাক্রোসেন্ট্রিক',['মেটাসেন্ট্রিক','টেলোসেন্ট্রিক','সাবমেটাসেন্ট্রিক'],'সেন্ট্রোমিয়ার প্রান্তের কাছে।'],
+ ['নিউক্লিওজোমে DNA কিসের চারপাশে পেঁচানো থাকে?','হিস্টোন অক্টামার',['RNA','লিপিড','সেলুলোজ'],'"সুতায় পুঁতি"।'],
+ ['DNA-তে A-এর পরিপূরক কোনটি?','T',['U','G','C'],'২টি হাইড্রোজেন বন্ধন।'],
+ ['G ও C-এর মধ্যে কয়টি হাইড্রোজেন বন্ধন?','৩টি',['২টি','১টি','৪টি'],'G≡C।'],
+ ['DNA-র এক পাকে কয় জোড়া ক্ষারক থাকে?','১০',['৫','২০','৩.৪'],'পাকের দৈর্ঘ্য ৩.৪ nm।'],
+ ['কোনটি কেবল RNA-তে থাকে?','ইউরাসিল',['থাইমিন','অ্যাডেনিন','সাইটোসিন'],'T-এর বদলে।'],
+ ['কোষে সবচেয়ে বেশি থাকে কোন RNA?','rRNA',['mRNA','tRNA','snRNA'],'প্রায় ৮০%।'],
+ ['tRNA-র কোন অংশ mRNA-র কোডন চেনে?','অ্যান্টিকোডন',['CCA প্রান্ত','D বাহু','পলি-A লেজ'],'অ্যান্টিকোডন লুপে।'],
+ ['DNA রেপ্লিকেশন অর্ধসংরক্ষণশীল তা প্রমাণ করেন কারা?','মেসেলসন ও স্টাল',['ওয়াটসন ও ক্রিক','গ্রিফিথ','হার্শে ও চেজ'],'¹⁵N/¹⁴N পরীক্ষা।'],
+ ['ওকাজাকি খণ্ড জোড়া দেয় কোন এনজাইম?','DNA লাইগেজ',['হেলিকেজ','প্রাইমেজ','RNA পলিমারেজ'],'পশ্চাদগামী সূত্রকে।'],
+ ['কোনটি শুরু কোডন?','AUG',['UAA','UGA','UAG'],'মিথিওনিন সংকেত করে।'],
+ ['মোট কয়টি কোডন অ্যামিনো এসিডের সংকেত দেয়?','৬১',['৬৪','২০','৩'],'৩টি থামা কোডন।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. আদিকোষ ও প্রকৃতকোষের পার্থক্য লেখো।','(১) আদিকোষে সুগঠিত নিউক্লিয়াস নেই, DNA নিউক্লিওয়েড অঞ্চলে থাকে; প্রকৃতকোষে নিউক্লিয়ার পর্দাবেষ্টিত নিউক্লিয়াস আছে। (২) আদিকোষে মাইটোকন্ড্রিয়া, ER, গলজি, প্লাস্টিডের মতো পর্দাবেষ্টিত অঙ্গাণু নেই; প্রকৃতকোষে আছে। (৩) আদিকোষের রাইবোজোম 70S, প্রকৃতকোষের সাইটোপ্লাজমে 80S। (৪) আদিকোষের DNA বৃত্তাকার ও হিস্টোনবিহীন; প্রকৃতকোষের DNA রৈখিক ও হিস্টোনযুক্ত। (৫) আদিকোষ সাধারণত দ্বিভাজনে, প্রকৃতকোষ মাইটোসিস-মিয়োসিসে বিভাজিত হয়। উদাহরণ: ব্যাকটেরিয়া বনাম উদ্ভিদ ও প্রাণিকোষ।'],
+ ['২. কোষপ্রাচীরের গঠন বর্ণনা করো।','কোষপ্রাচীর উদ্ভিদকোষের বাইরের জড় আবরণ, তিনটি স্তরে গঠিত। মধ্যপর্দা: পাশাপাশি দুই কোষের মাঝখানে, ক্যালসিয়াম ও ম্যাগনেসিয়াম পেক্টেট দিয়ে তৈরি, কোষ বিভাজনের সময় কোষপাত থেকে উৎপন্ন হয়ে দুই কোষকে জোড়া রাখে। প্রাথমিক প্রাচীর: মধ্যপর্দার দুই পাশে বৃদ্ধিশীল কোষে জমে; সেলুলোজ, হেমিসেলুলোজ ও পেকটিন দিয়ে তৈরি, পাতলা ও প্রসারণশীল। গৌণ প্রাচীর: কোষের বৃদ্ধি থামার পর প্রাথমিক প্রাচীরের ভেতরের দিকে জমে; সেলুলোজের সাথে লিগনিন, সুবেরিন থাকে, তাই পুরু ও শক্ত। প্রাচীরে কূপ (পিট) আর প্লাজমোডেজমাটা থাকে, যা দিয়ে পাশের কোষের সাথে যোগাযোগ হয়।'],
+ ['৩. প্লাজমামেমব্রেনের ফ্লুইড মোজাইক মডেল ব্যাখ্যা করো।','সিঙ্গার ও নিকলসন (১৯৭২) এই মডেল দেন। পর্দার মূল কাঠামো ফসফোলিপিডের দ্বিস্তর: জলাকর্ষী ফসফেট মাথা দুই পাশে পানির দিকে, জলবিকর্ষী ফ্যাটি এসিড লেজ মাঝখানে। এই তরল লিপিড স্তরে প্রোটিন অণুগুলো মোজাইকের মতো ছড়ানো থাকে: কিছু পুরো পর্দা ভেদ করে (অবিচ্ছেদ্য প্রোটিন, চ্যানেল ও বাহক হিসেবে কাজ করে), কিছু শুধু পৃষ্ঠে (প্রান্তীয় প্রোটিন)। প্রাণিকোষে কোলেস্টেরল তরলতা নিয়ন্ত্রণ করে, আর বাইরের পৃষ্ঠে গ্লাইকোপ্রোটিন ও গ্লাইকোলিপিড কোষ চিনতে সাহায্য করে। লিপিড ও প্রোটিন পার্শ্বীয়ভাবে নড়াচড়া করতে পারে, তাই একে "ফ্লুইড" বলা হয়।'],
+ ['৪. মাইটোকন্ড্রিয়াকে কোষের শক্তিঘর বলা হয় কেন? এর গঠন লেখো।','মাইটোকন্ড্রিয়ায় সবাত শ্বসনের ক্রেবস চক্র, ইলেকট্রন পরিবহন শৃঙ্খল ও অক্সিডেটিভ ফসফোরাইলেশন ঘটে, ফলে খাদ্যের রাসায়নিক শক্তি থেকে কোষের প্রয়োজনীয় ATP-এর বেশিরভাগ এখানে তৈরি হয়; তাই একে শক্তিঘর বলা হয়। গঠন: দ্বিস্তরী পর্দা; বাইরের পর্দা মসৃণ, ভেতরের পর্দা ভাঁজ হয়ে ক্রিস্টি গঠন করে, যার গায়ে F₁ কণা (ATP সিন্থেজ) থাকে। ভেতরের তরল ম্যাট্রিক্সে ক্রেবস চক্রের এনজাইম, বৃত্তাকার DNA ও 70S রাইবোজোম থাকে। এজন্য মাইটোকন্ড্রিয়া আধা-স্বায়ত্তশাসিত।'],
+ ['৫. গলজি বস্তুর কাজ লেখো।','(১) অমসৃণ ER থেকে আসা প্রোটিনে শর্করা যোগ করে গ্লাইকোপ্রোটিন বানায় ও পরিবর্তন করে। (২) প্রোটিন ও লিপিড বাছাই করে ভেসিকলে প্যাকেট করে গন্তব্যে পাঠায়, নিঃসরণ (হরমোন, এনজাইম) ঘটায়। (৩) লাইসোজোম তৈরি করে। (৪) উদ্ভিদকোষে বিভাজনের সময় কোষপাত গঠনে উপাদান দেয়। (৫) শুক্রাণুর অ্যাক্রোজোম তৈরি করে। (৬) কোষঝিল্লির উপাদান সরবরাহ করে।'],
+ ['৬. লাইসোজোমকে আত্মঘাতী থলি বলা হয় কেন?','লাইসোজোম একস্তরী পর্দাবেষ্টিত থলি, যার ভেতরে প্রায় ৪০ ধরনের শক্তিশালী পরিপাকী এনজাইম থাকে। স্বাভাবিক অবস্থায় এরা জীবাণু ও পুরনো অঙ্গাণু হজম করে। কিন্তু কোষ বৃদ্ধ, ক্ষতিগ্রস্ত বা অপ্রয়োজনীয় হলে লাইসোজোমের পর্দা ফেটে এনজাইম সাইটোপ্লাজমে বের হয় আর পুরো কোষটিকেই হজম করে ফেলে (অটোলাইসিস); যেমন ব্যাঙাচির লেজ মিলিয়ে যাওয়া। নিজের কোষকে নিজেই ধ্বংস করে বলে একে আত্মঘাতী থলি বলা হয়।'],
+ ['৭. ক্রোমোজোমের গঠন বর্ণনা করো।','মেটাফেজ দশায় প্রতিটি ক্রোমোজোমে দুটি অভিন্ন ক্রোমাটিড থাকে, যারা প্রাথমিক খাঁজ বা সেন্ট্রোমিয়ারে যুক্ত। সেন্ট্রোমিয়ারের কাইনেটোকোরে মাকুতন্তু লাগে। প্রতিটি ক্রোমাটিডে ঘনভাবে পেঁচানো ক্রোমোনিমা থাকে। ক্রোমোজোমের দুই প্রান্তকে টেলোমিয়ার বলে, যা প্রান্তকে রক্ষা করে। কোনো কোনো ক্রোমোজোমে গৌণ খাঁজ আর তার পরে ছোট গোলাকার স্যাটেলাইট থাকে; গৌণ খাঁজে নিউক্লিওলাস তৈরি হয় (নিউক্লিওলার অর্গানাইজার)। রাসায়নিকভাবে ক্রোমোজোম DNA, হিস্টোন ও অহিস্টোন প্রোটিন আর সামান্য RNA দিয়ে গঠিত। সেন্ট্রোমিয়ারের অবস্থান অনুযায়ী এরা মেটাসেন্ট্রিক, সাবমেটাসেন্ট্রিক, অ্যাক্রোসেন্ট্রিক ও টেলোসেন্ট্রিক।'],
+ ['৮. ওয়াটসন-ক্রিকের DNA মডেলের বৈশিষ্ট্য লেখো।','(১) DNA দুটি পলিনিউক্লিওটাইড সূত্রক দিয়ে তৈরি ডানাবর্তী দ্বি-হেলিক্স। (২) সূত্রক দুটি বিপরীতমুখী (একটি ৫′→৩′, অন্যটি ৩′→৫′)। (৩) শর্করা-ফসফেট মেরুদণ্ড বাইরে, নাইট্রোজেন ক্ষারক ভেতরে সিঁড়ির ধাপের মতো। (৪) A সবসময় T-এর সাথে দুটি, আর G সবসময় C-এর সাথে তিনটি হাইড্রোজেন বন্ধনে যুক্ত (পরিপূরক জোড়)। (৫) প্রতি পূর্ণ পাকে ১০ জোড়া ক্ষারক, পাকের দৈর্ঘ্য ৩.৪ nm, দুই জোড়ার মাঝে ০.৩৪ nm, হেলিক্সের ব্যাস ২ nm। (৬) হেলিক্সে বড় ও ছোট খাঁজ থাকে।'],
+ ['৯. DNA ও RNA-র পার্থক্য লেখো।','(১) DNA-তে শর্করা ডিঅক্সিরাইবোজ, RNA-তে রাইবোজ। (২) DNA-তে থাইমিন, RNA-তে তার বদলে ইউরাসিল। (৩) DNA সাধারণত দ্বিসূত্রক, RNA সাধারণত একসূত্রক। (৪) DNA প্রধানত নিউক্লিয়াসে থাকে, RNA নিউক্লিয়াস ও সাইটোপ্লাজম দুই জায়গাতেই। (৫) DNA বংশগতির তথ্য বহন ও সংরক্ষণ করে, RNA প্রোটিন সংশ্লেষণে অংশ নেয় (কিছু ভাইরাসে RNA-ই বংশগতি বস্তু)। (৬) DNA বেশি স্থিতিশীল, RNA সহজে ভাঙে।'],
+ ['১০. DNA রেপ্লিকেশনের কৌশল সংক্ষেপে লেখো।','(১) হেলিকেজ এনজাইম হাইড্রোজেন বন্ধন ভেঙে দুই সূত্রক খুলে রেপ্লিকেশন ফর্ক তৈরি করে; একসূত্রক-বন্ধনী প্রোটিন সূত্রককে খোলা রাখে, আর টোপোআইসোমারেজ পাকের চাপ কমায়। (২) প্রাইমেজ ছোট RNA প্রাইমার বসায়। (৩) DNA পলিমারেজ প্রাইমারের ৩′ প্রান্তে পরিপূরক নিউক্লিওটাইড জুড়ে শুধু ৫′→৩′ দিকে নতুন সূত্রক বানায়। (৪) অগ্রগামী সূত্রক ফর্কের দিকে একটানা তৈরি হয়, পশ্চাদগামী সূত্রক উল্টো দিকে ছোট ছোট ওকাজাকি খণ্ডে। (৫) প্রাইমার সরিয়ে DNA বসানো হয় আর লাইগেজ খণ্ডগুলো জোড়া দেয়। ফলে প্রতিটি নতুন DNA-তে একটি পুরনো ও একটি নতুন সূত্রক থাকে (অর্ধসংরক্ষণশীল)।'],
+ ['১১. ট্রান্সক্রিপশন ও ট্রান্সলেশনের পার্থক্য লেখো।','(১) ট্রান্সক্রিপশনে DNA থেকে RNA তৈরি হয়; ট্রান্সলেশনে mRNA-র তথ্য থেকে প্রোটিন। (২) প্রকৃতকোষে ট্রান্সক্রিপশন হয় নিউক্লিয়াসে, ট্রান্সলেশন সাইটোপ্লাজমের রাইবোজোমে। (৩) ট্রান্সক্রিপশনের প্রধান এনজাইম RNA পলিমারেজ; ট্রান্সলেশনে রাইবোজোম, tRNA ও অ্যামিনোঅ্যাসাইল-tRNA সিনথেটেজ লাগে। (৪) ট্রান্সক্রিপশনের একক নিউক্লিওটাইড, ট্রান্সলেশনের একক কোডন ও অ্যামিনো এসিড। (৫) ট্রান্সক্রিপশনে ফসফোডাইএস্টার বন্ধন, ট্রান্সলেশনে পেপটাইড বন্ধন তৈরি হয়।'],
+ ['১২. জেনেটিক কোডের বৈশিষ্ট্যগুলো লেখো।','(১) ত্রয়ী: তিনটি নিউক্লিওটাইডে একটি কোডন, মোট ৬৪টি। (২) সর্বজনীন: প্রায় সব জীবে একই কোডন একই অ্যামিনো এসিড বোঝায়। (৩) অপভ্রষ্ট: বেশিরভাগ অ্যামিনো এসিডের একাধিক কোডন আছে। (৪) দ্ব্যর্থহীন: একটি কোডন কেবল একটি অ্যামিনো এসিড বোঝায়। (৫) অধিক্রমণহীন: একটি ক্ষারক দুটি কোডনে ব্যবহৃত হয় না। (৬) কমাহীন: কোডনগুলোর মাঝে কোনো ফাঁক নেই, পরপর পড়া হয়। (৭) AUG শুরু কোডন (মিথিওনিন), আর UAA, UAG, UGA তিনটি থামা কোডন।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
