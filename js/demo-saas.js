@@ -1,5 +1,5 @@
-/* ShikboLab ডেমো প্ল্যান সিস্টেম (js/demo-saas.js)
-   ⚠️ সবকিছু শুধু ব্রাউজারের localStorage-এ থাকে। এটা শুধু ডেমো দেখানোর জন্য, আসল সিকিউরিটি নয়। */
+/* ShikboLab অ্যাকাউন্ট ও প্ল্যান সিস্টেম (js/demo-saas.js; ফাইলের নাম পুরোনো, সব পেজ এই নামেই লোড করে)
+   অ্যাকাউন্ট, পেমেন্ট অনুরোধ, প্ল্যান সব সার্ভারে (CLOUD_URL = Google Apps Script)। ব্রাউজারে শুধু লগইন-টোকেন ও অগ্রগতির কপি থাকে। */
 (function(){
  if(window.SL)return;
  var d=document,inCh=/\/chapters\/[^\/]*$/.test(location.pathname),B=inCh?'../':'';
@@ -24,7 +24,7 @@
   FREE:['chem-concepts-of-chemistry','phy-physical-quantities','math-functions-graphs','bio-heredity-mendel','chem-x-lab-safety','c6-ict-ict-intro'],
   GOOGLE_CLIENT_ID:'', /* Google দিয়ে লগইন: Google Cloud Console-এর OAuth Client ID (….apps.googleusercontent.com) বসাও। একই মান Apps Script-এর Script properties-এ GOOGLE_CLIENT_ID নামে বসাতে হবে। খালি থাকলে Google বোতাম দেখাবে না */
   PAY:{bkash:'01719531952',nagad:'01719531952',wa:'8801719531952'},
-  INSTANT:false, /* true = ডেমোতে পেমেন্ট দিলেই সাথে সাথে চালু। false = শুধু অ্যাডমিনকে অনুরোধ পাঠানো যাবে (আসল ম্যানুয়াল মোড) */
+  INSTANT:false, /* সবসময় false: পেমেন্ট শুধু অনুরোধ, অ্যাডমিন যাচাই করে চালু করেন */
   CLOUD_URL:'https://script.google.com/macros/s/AKfycbzDjzjHrSpkBWDABQbt9FDQ7fpUEqc858vnzn2SozXpMiTe0daRqaB7k1KBR3R2Djj8/exec', /* ক্লাউড চালু করতে এখানে Google Apps Script-এর Web App URL বসাও। খালি থাকলে আগের মতো শুধু ব্রাউজারে সেভ হবে */
   PLANS:{
    student:{key:'student',name:'স্টুডেন্ট প্ল্যান',emoji:'🎒',desc:'একজন শিক্ষার্থীর জন্য',students:1,teachers:0,devices:2,price:{month:99,week:35},color:'#2a9d8f'},
@@ -36,7 +36,7 @@
    school1000:{key:'school1000',name:'স্কুল প্ল্যান ১০০০',emoji:'🏙️',desc:'অনেক বড় প্রতিষ্ঠান',students:1000,teachers:50,devices:25,price:{month:7999,week:2799},color:'#7a3fb0',isSchool:true,big:true}
   }
  };
- var CLOUD=CFG.CLOUD_URL||'';if(CLOUD)CFG.INSTANT=false;
+ var CLOUD=CFG.CLOUD_URL||'';CFG.INSTANT=false;
  function applyPrices(src){if(src&&src.classes)CFG.CLASSES.forEach(function(c){var o=src.classes[c.id];if(o){if(o.month>=0)c.price.month=+o.month;if(o.week>=0)c.price.week=+o.week;}});if(src&&src.familyExtra){if(src.familyExtra.month>=0)CFG.FAMILY_EXTRA.month=+src.familyExtra.month;if(src.familyExtra.week>=0)CFG.FAMILY_EXTRA.week=+src.familyExtra.week;}if(!src||!src.plans)return;Object.keys(src.plans).forEach(function(k){var p=CFG.PLANS[k],o=src.plans[k];if(!p||!o)return;if(o.month>=0)p.price.month=+o.month;if(o.week>=0)p.price.week=+o.week;p.disc=Math.min(90,Math.max(0,+o.disc||0));p.dlabel=o.label||'';p.duntil=+o.until||0;});}
  applyPrices(window.SL_PRICES);
  function applyContent(){var c=window.SL_CONTENT;if(!c)return;CFG.TRIAL_CH=Array.isArray(c.trialChapters)?c.trialChapters.map(String):[];if(+c.trialDays>0)CFG.TRIAL_DAYS=Math.min(90,+c.trialDays);if(Array.isArray(c.freeChapters)&&c.freeChapters.length)CFG.FREE=c.freeChapters.map(String);
@@ -202,26 +202,18 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   /* অ্যাকাউন্ট খোলার আগে ইমেইলে বা মোবাইলে (SMS) ৬ অঙ্কের যাচাই কোড পাঠায় */
   sendCode:function(id){var em=normId(id);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।'});
    if(CLOUD)return safe(api({a:'vcode',email:em,dev:dev()}));
-   var c=String(100000+Math.floor(Math.random()*900000));try{sessionStorage.setItem('sl_demo_code',c+'|'+em);}catch(e){}return Promise.resolve({ok:true,via:isPhoneId(em)?'sms':'mail',demo:c});},
+   return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই। একটু পরে আবার চেষ্টা করো।'});},
   /* Google দিয়ে লগইন: সার্ভার Google-এর টোকেন যাচাই করে। নতুন হলে {need:'signup'} ফেরে, তখন ধরন/ক্লাস দিয়ে আবার ডাকতে হয় */
   gsign:function(cred,o){o=o||{};if(!CLOUD)return Promise.resolve({ok:false,err:'Google লগইন শুধু ক্লাউড মোডে চলে।'});
    return safe(api({a:'gsign',cred:String(cred||''),dev:dev(),kind:o.kind||'',bands:o.kind==='student'&&o.bands?o.bands:[],school:o.school||'',logo:o.logo||'',name:o.name||''}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,r.prog||{},'',r.tok);return {ok:true};}));},
   signup:function(o){
    var em=normId(o.email),ce=SL.signupCheck(o);if(ce)return Promise.resolve({ok:false,err:ce});
    if(!/^\d{6}$/.test(en(String(o.code||'')).trim()))return Promise.resolve({ok:false,err:'তোমার '+(isPhoneId(em)?'মোবাইলে (SMS)':'ইমেইলে')+' পাঠানো ৬ অঙ্কের কোড লেখো।',needCode:true});
-   if(CLOUD)return safe(cloudSignup(o,em));
-   var dc='';try{dc=sessionStorage.getItem('sl_demo_code')||'';}catch(e){}if(dc!==en(String(o.code)).trim()+'|'+em)return Promise.resolve({ok:false,err:'যাচাই কোড ভুল। আবার কোড চাও।',badcode:true});
-   var x=get();if(x.acc[em])return Promise.resolve({ok:false,err:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করো।'});
-   return safe(hash(o.pass).then(function(h){
-    var n=Date.now();
-    x.acc[em]={email:em,hash:h,name:o.name.trim(),kind:CFG.PLANS[o.kind]?o.kind:'student',school:(o.school||'').trim(),logo:o.logo||'',bands:o.kind==='student'&&o.bands&&cls(o.bands[0])?[o.bands[0]]:[],created:n,trialEnd:n+CFG.TRIAL_DAYS*DAY,paidUntil:0,members:[],active:'owner',pays:[]};
-    x.ses=em;put(x);return {ok:true};
-   }));
+   if(!CLOUD)return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই। একটু পরে আবার চেষ্টা করো।'});
+   return safe(cloudSignup(o,em));
   },
   login:function(em,pw){
-   em=normId(em);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});if(CLOUD)return safe(cloudLogin(em,pw));var x=get(),a=x.acc[em];
-   if(!a)return Promise.resolve({ok:false,err:'এই ইমেইলে অ্যাকাউন্ট নেই।'});
-   return safe(hash(pw).then(function(h){if(h!==a.hash)return {ok:false,err:'পাসওয়ার্ড ভুল।'};x.ses=em;put(x);return {ok:true};}));
+   em=normId(em);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});if(!CLOUD)return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই। একটু পরে আবার চেষ্টা করো।'});return safe(cloudLogin(em,pw));
   },
   logout:function(){try{Object.keys(sessionStorage).forEach(function(k){if(k.indexOf('sl_ck_')===0)sessionStorage.removeItem(k);});}catch(e){}var x=get(),a=x.ses&&x.acc[x.ses],p=null;if(CLOUD&&a&&(a.tok||a.hash))p=Promise.race([api(Object.assign({a:'devout',email:a.email,dev:{id:devId()}},cred(a)),true),new Promise(function(r){setTimeout(r,2500);})]);x.ses=null;put(x);return p||Promise.resolve();},
   devRemove:function(em,pw,id){return safe(hash(pw).then(function(h){return api({a:'devrm',email:normId(em),hash:h,rm:id});}));},
@@ -244,16 +236,8 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   });},
   removeMember:function(id){return mut(function(a,x){a.mv=Date.now();a.members=a.members.filter(function(m){return m.id!==id;});if(a.active===id)a.active='owner';if(x.prog[a.email])delete x.prog[a.email][id];return {ok:true};});},
   setActive:function(id){return mut(function(a){a.active=id;return {ok:true};});},
-  pay:function(plan,period,trx,bands){return mut(function(a){
-   trx=(trx||'').trim();if(trx.length<6)return {ok:false,err:'ট্রানজেকশন আইডি (TrxID) লেখো (কমপক্ষে ৬ অক্ষর)।'};
-   var P=CFG.PLANS[plan];if(!P)return {ok:false,err:'প্ল্যান বেছে নাও।'};
-   var c=counts(a),own=a.kind==='student'?1:0;
-   if(plan==='student'&&(a.members||[]).length)return {ok:false,err:'এই অ্যাকাউন্টে সদস্য আছে, স্টুডেন্ট প্ল্যানে নামানো যাবে না।'};
-   if(c.students-own+(plan==='student'?1:0)>P.students||c.teachers>P.teachers)return {ok:false,err:'বর্তমান সদস্য সংখ্যা এই প্ল্যানের লিমিটের বেশি।'};
-   var be=checkBands(plan,bands);if(be)return {ok:false,err:be};
-   var days=SL.days(plan,period),n=Date.now(),base=Math.max(n,a.paidUntil||0);
-   a.kind=plan;a.bands=sortBands(bands);a.paidUntil=base+days*DAY;a.pays.unshift({t:n,plan:plan,period:period,price:quote(plan,period,{bands:bands}).eff,trx:trx});return {ok:true};
-  });},
+  /* টাকা নিজে থেকে চালু করার পথ নেই: পেমেন্ট অনুরোধ (payReq) যায়, অ্যাডমিন TrxID মিলিয়ে চালু করেন */
+  pay:function(){return {ok:false,err:'পেমেন্টের অনুরোধ পাঠাও, অ্যাডমিন TrxID মিলিয়ে প্ল্যান চালু করবেন।'};},
   progress:function(email){return (get().prog[email])||{};},
   record:function(file,s,t){
    var x=get(),a=x.ses&&x.acc[x.ses];if(!a||!t)return;var p=a.active||'owner';

@@ -1,4 +1,4 @@
-/* ShikboLab অ্যাডমিন: অ্যানালিটিক্স ও অডিট লগ (Phase 8, ডেমো মোড)
+/* ShikboLab অ্যাডমিন: অ্যানালিটিক্স ও অডিট লগ (Phase 8)
    অ্যানালিটিক্স: শুধু আসল রেকর্ড থেকে। কিছু না থাকলে "—" দেখায়, বানানো সংখ্যা নেই।
    অডিট লগ: ⚠️ এই ব্রাউজারের localStorage এ থাকে, তাই ব্রাউজারে ঢুকতে পারা যে কেউ বদলাতে/মুছতে পারে।
    টেম্পার-প্রুফ লগ লাগলে backend/schema.sql এর audit_log টেবিল (Phase 9) লাগবে। */
@@ -8,7 +8,7 @@
  function wr(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,MAX)));}catch(e){}}
  function log(act,detail,cat){var a=rd(),last=a[0],t=Date.now(),k=String(act||'').slice(0,60),dt=String(detail||'').slice(0,200);
   if(last&&last.act===k&&last.detail===dt&&t-last.t<250)return;
-  a.unshift({t:t,act:k,detail:dt,cat:cat||'action',who:'অ্যাডমিন (ডেমো)'});wr(a);}
+  a.unshift({t:t,act:k,detail:dt,cat:cat||'action',who:'অ্যাডমিন'});wr(a);}
  function E(s){return X.esc(s);}
  function csvCell(x){x=String(x==null?'':x);if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';}
  function dl(name,rows){var bl=new Blob(['﻿'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n')],{type:'text/csv;charset=utf-8'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=name;l.click();}
@@ -65,7 +65,7 @@
  /* ---------- অডিট লগ ---------- */
  function vAud(){
   var body=X.body,all=rd(),q=(F.q||'').toLowerCase(),R=all.filter(function(r){return (!q||(r.act+' '+r.detail).toLowerCase().indexOf(q)>-1)&&(!F.a||r.cat===F.a);});
-  body.innerHTML='<div class="sl-note" style="background:#fff1d6;border-left-color:#e76f51">⚠️ <b>এটা ডেমো লগ।</b> এই ব্রাউজারে রাখা হয়, তাই ব্রাউজারে ঢুকতে পারা যে কেউ বদলাতে বা মুছতে পারে। সর্বশেষ '+X.bn(MAX)+'টি ঘটনা থাকে। আসল, বদলানো-যায়-না লগের জন্য Phase 9 এর <code>audit_log</code> টেবিল লাগবে।</div>'
+  body.innerHTML='<div class="sl-note">ℹ️ এটা এই ব্রাউজারে করা অ্যাডমিন কাজের তালিকা (সর্বশেষ '+X.bn(MAX)+'টি)। সার্ভারের পুরো লগ (সাইন আপ, পেমেন্ট অনুরোধ, অ্যাডমিন লগইন) Google Sheet-এর <b>log</b> ট্যাবে থাকে।</div>'
   +'<div class="sl-box"><h2>🧾 অডিট লগ ('+X.bn(all.length)+')</h2><div class="ad-fil"><input id="aq" placeholder="🔍 খোঁজো" value="'+E(F.q)+'" style="flex:1;min-width:150px"><select id="ac2"><option value="">সব ধরন</option><option value="auth"'+(F.a==='auth'?' selected':'')+'>🔑 লগইন/পাসওয়ার্ড</option><option value="money"'+(F.a==='money'?' selected':'')+'>💰 পেমেন্ট</option><option value="action"'+(F.a==='action'?' selected':'')+'>✍️ অন্যান্য কাজ</option></select><button class="slb s ad-sm" data-a="ex">⬇️ CSV</button><button class="slb r ad-sm" data-a="cl">🗑️ লগ মুছো</button></div>'
   +(R.length?'<div class="sl-scroll"><table class="sl-tbl"><tr><th>সময়</th><th>কে</th><th>কাজ</th><th>বিবরণ</th></tr>'+R.slice(0,200).map(function(r){return '<tr><td style="white-space:nowrap">'+X.fd(r.t)+' '+new Date(r.t).toTimeString().slice(0,5)+'</td><td>'+E(r.who||'')+'</td><td>'+E(r.act)+'</td><td>'+E(r.detail)+'</td></tr>';}).join('')+'</table></div>'+(R.length>200?'<p style="color:var(--mut)">প্রথম ২০০টি দেখাচ্ছি, বাকিগুলো CSV তে পাবে।</p>':''):'<p style="color:var(--mut)">'+(all.length?'কিছু পাওয়া যায়নি।':'এখনও কোনো ঘটনা নেই। অ্যাডমিন প্যানেলে কিছু করলেই এখানে আসবে।')+'</p>')+'</div>';
   var rf=function(){var n=document.getElementById('aq');n.focus();try{n.setSelectionRange(n.value.length,n.value.length);}catch(e){}};
@@ -78,11 +78,11 @@
  /* ---------- ব্যাকআপ ও রিস্টোর (Phase 10) ---------- */
  /* নিয়ম: অ্যাডমিনের পাসওয়ার্ড hash/সেশন ব্যাকআপে যায় না, রিস্টোরেও কখনো বদলায় না। */
  var PARTS=[
-  ['accounts','👥 অ্যাকাউন্ট ও অগ্রগতি (ডেমো)','sl_demo_v1','⚠️ এতে গ্রাহকদের পাসওয়ার্ড hash থাকে, ফাইলটা গোপন রাখো'],
+  ['accounts','👥 অ্যাকাউন্ট ও অগ্রগতি (এই ব্রাউজারের কপি)','sl_demo_v1','⚠️ এতে গ্রাহকদের পাসওয়ার্ড hash থাকে, ফাইলটা গোপন রাখো'],
   ['content','📝 কনটেন্ট ড্রাফট (ক্লাস, লেসন, প্রশ্ন, কুইজ, প্ল্যান, ঘোষণা, সেটিংস)','sl_content_draft',''],
   ['staff','🛡️ স্টাফ তালিকা','sl_staff_v1','নাম/ইমেইল আছে, গোপন রাখো'],
   ['rbac','🔑 রোল ও পারমিশন','sl_rbac_v1',''],
-  ['audit','🧾 অডিট লগ (ডেমো)','sl_audit_v1',''],
+  ['audit','🧾 অডিট লগ (এই ব্রাউজারের)','sl_audit_v1',''],
   ['prices','🏷️ পুরোনো দাম (prices)','sl_prices','']
  ];
  var BT='bk',RS=null,BK_MAX=10*1024*1024;
@@ -136,7 +136,7 @@
   if(BT==='hc')return vHc(tabs);
   if(BT==='gn'){X.legacy();body.insertAdjacentHTML('afterbegin',tabs);tabsBind();return;}
   var ag=last?Math.floor((Date.now()-last)/864e5):-1;
-  var h=tabs+'<div class="sl-note" style="'+(ag<0||ag>7?'background:#fff1d6;border-left-color:#e76f51':'background:#e1f5ee;border-left-color:#2a9d8f')+'">'+(ag<0?'⚠️ এই ব্রাউজারে এখনও কোনো ব্যাকআপ নামানো হয়নি।':(ag>7?'⚠️ শেষ ব্যাকআপ <b>'+X.bn(ag)+' দিন</b> আগে। নতুন একটা নামাও।':'✅ শেষ ব্যাকআপ '+(ag===0?'আজ':X.bn(ag)+' দিন আগে')+'।'))+' ব্রাউজারের ডেটা মুছে গেলে এখানকার সব ডেমো তথ্য চলে যায়।</div>'
+  var h=tabs+'<div class="sl-note" style="'+(ag<0||ag>7?'background:#fff1d6;border-left-color:#e76f51':'background:#e1f5ee;border-left-color:#2a9d8f')+'">'+(ag<0?'⚠️ এই ব্রাউজারে এখনও কোনো ব্যাকআপ নামানো হয়নি।':(ag>7?'⚠️ শেষ ব্যাকআপ <b>'+X.bn(ag)+' দিন</b> আগে। নতুন একটা নামাও।':'✅ শেষ ব্যাকআপ '+(ag===0?'আজ':X.bn(ag)+' দিন আগে')+'।'))+' গ্রাহকের অ্যাকাউন্ট সার্ভারে থাকে; এই ব্যাকআপে কনটেন্ট আর সেটিংসের একটা কপিও থাকে।</div>'
   +'<div class="sl-box"><h2>⬇️ ব্যাকআপ নামাও</h2><p style="color:var(--mut);margin-top:0">কোন কোন অংশ নেবে?</p>'
   +PARTS.concat([['quiz','🏆 কুইজের ফলাফল (এই ব্রাউজারের)','',' ']]).map(function(x){var c=x[0]==='quiz'?quizKeys().length:(lsGet(x[2])?1:0);if(x[0]==='accounts'&&X.cloud)c=1;return '<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:600"><input type="checkbox" class="bkp" value="'+x[0]+'"'+(c?' checked':' disabled')+'><span>'+x[1]+(c?'':' <small style="color:var(--mut)">(কিছু নেই)</small>')+(x[3]&&x[3].trim()?'<br><small style="color:#b4501d;font-weight:500">'+x[3]+'</small>':'')+'</span></label>';}).join('')
   +'<div class="sl-note">🔒 অ্যাডমিনের পাসওয়ার্ড ও লগইন সেশন ব্যাকআপে <b>কখনো যায় না</b>। ফাইলটা যেখানে-সেখানে শেয়ার করো না।</div><div class="ad-inl"><button class="slb p" data-a="bk">⬇️ ব্যাকআপ নামাও</button></div></div>'
@@ -174,7 +174,7 @@
  function chSet(){var o={};(window.CHAPTERS_BASE||window.CHAPTERS||[]).forEach(function(c){o[String(c.file||'').split('/').pop().replace(/\.html.*$/,'')]=1;});return o;}
  function runHealth(){
   var R=[],ok=function(t){R.push(['ok',t]);},wr=function(t){R.push(['warn',t]);},er=function(t){R.push(['err',t]);};
-  [['SL','ডেমো সিস্টেম'],['SLLesson','লেসন ভিউয়ার'],['SLQuiz','কুইজ ভিউয়ার'],['ADC','কনটেন্ট ম্যানেজার'],['ADP','লোক ম্যানেজার'],['ADB','পেমেন্ট ম্যানেজার'],['SLPay','পেমেন্ট প্রোভাইডার'],['SLBackend','ব্যাকএন্ড adapter']].forEach(function(x){window[x[0]]?ok(x[1]+' লোড হয়েছে'):er(x[1]+' ('+x[0]+') লোড হয়নি, ফাইল আপলোড হয়েছে কিনা দেখো');});
+  [['SL','অ্যাকাউন্ট ও প্ল্যান সিস্টেম'],['SLLesson','লেসন ভিউয়ার'],['SLQuiz','কুইজ ভিউয়ার'],['ADC','কনটেন্ট ম্যানেজার'],['ADP','লোক ম্যানেজার'],['ADB','পেমেন্ট ম্যানেজার'],['SLPay','পেমেন্ট প্রোভাইডার'],['SLBackend','ব্যাকএন্ড adapter']].forEach(function(x){window[x[0]]?ok(x[1]+' লোড হয়েছে'):er(x[1]+' ('+x[0]+') লোড হয়নি, ফাইল আপলোড হয়েছে কিনা দেখো');});
   var pub=window.SL_CONTENT,dr=lsJson('sl_content_draft'),C=dr||pub||{},CS=chSet(),ids,dup=function(a,k){var s={},d=0;(a||[]).forEach(function(x){var v=x&&x[k];if(s[v])d++;s[v]=1;});return d;};
   if(!pub)er('js/content.js পাওয়া যাচ্ছে না');
   else if(dr&&JSON.stringify(dr)!==JSON.stringify(pub))wr('কনটেন্টে অপ্রকাশিত পরিবর্তন আছে (ড্রাফট ≠ লাইভ content.js)। লাইভ করতে content.js নামিয়ে বসাও।');else ok('ড্রাফট ও লাইভ content.js মিলছে');
@@ -196,7 +196,7 @@
   var kb=Math.round(tot/1024);kb>3500?er('ব্রাউজার স্টোরেজ প্রায় ভরা ('+X.bn(kb)+' KB / ~৫০০০ KB)। ব্যাকআপ নিয়ে পরিষ্কার করো'):(kb>2000?wr('ব্রাউজার স্টোরেজ '+X.bn(kb)+' KB ব্যবহার হচ্ছে'):ok('ব্রাউজার স্টোরেজ ঠিক আছে ('+X.bn(kb)+' KB)'));
   var last=+lsGet('sl_last_backup')||0,nAcc=X.list().length;(nAcc||dr)&&(!last||Date.now()-last>7*864e5)?wr('ব্যাকআপ নেই বা ৭ দিনের পুরোনো'):ok('ব্যাকআপ হালনাগাদ');
   var bs=window.SLBackend?SLBackend.status():null;if(bs&&bs.danger)er(bs.msg);else ok('ব্যাকএন্ড কনফিগে বিপজ্জনক key নেই');
-  if(nAcc>0&&!X.cloud)wr('ডেমো স্টোরেজে '+X.bn(nAcc)+'টি অ্যাকাউন্ট আছে। আসল গ্রাহকের অ্যাকাউন্ট/পেমেন্ট ডেমোতে রাখা নিরাপদ নয় (Phase 9 backend লাগবে)');
+  if(!X.cloud)er('ক্লাউড (Apps Script) সংযুক্ত নেই। অ্যাকাউন্ট ও পেমেন্ট সার্ভারে যাচ্ছে না।');
   return R;
  }
  var LINKS=null;

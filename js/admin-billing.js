@@ -1,4 +1,4 @@
-/* ShikboLab অ্যাডমিন: পেমেন্ট ম্যানেজমেন্ট (Phase 7, ডেমো মোড)
+/* ShikboLab অ্যাডমিন: পেমেন্ট ম্যানেজমেন্ট (Phase 7)
    ⚠️ এখানকার "নিশ্চিত" মানে অ্যাডমিন হাতে মিলিয়ে নিশ্চিত করেছে। কোনো পেমেন্ট প্রোভাইডার দিয়ে সার্ভারে যাচাই হয়নি।
    কার্ডের তথ্য এখানে কখনো নেওয়া বা রাখা হয় না। */
 (function(){
@@ -11,7 +11,7 @@
  function rows(){
   var R=[];
   X.list().forEach(function(a){
-   (a.pays||[]).forEach(function(p,i){R.push({a:a,k:'pay',i:i,t:p.t,plan:p.plan,period:p.period,price:+p.price||0,trx:p.trx||'',method:p.method||'',st:p.refund?'refunded':'confirmed',refund:p.refund||null,src:p.req?'অনুরোধ থেকে':(p.period==='manual'?'হাতে এন্ট্রি':'ডেমো পেমেন্ট')});});
+   (a.pays||[]).forEach(function(p,i){R.push({a:a,k:'pay',i:i,t:p.t,plan:p.plan,period:p.period,price:+p.price||0,trx:p.trx||'',method:p.method||'',st:p.refund?'refunded':'confirmed',refund:p.refund||null,src:p.req?'অনুরোধ থেকে':(p.period==='manual'?'হাতে এন্ট্রি':'পেমেন্ট')});});
    (a.reqs||[]).forEach(function(r){if(r.status==='approved')return;R.push({a:a,k:'req',id:r.id,t:r.t||r.created||0,plan:r.plan,period:r.period,price:+r.price||0,trx:r.trx||'',method:r.method||'',st:r.status==='rejected'?'failed':'pending',src:'গ্রাহকের অনুরোধ'});});
   });
   R.sort(function(a,b){return (b.t||0)-(a.t||0);});return R;

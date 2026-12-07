@@ -1,4 +1,4 @@
-/* ShikboLab অ্যাডমিন: ক্লাস, বিষয়, অধ্যায়, লেসন ম্যানেজমেন্ট (Phase 3, ডেমো মোড)
+/* ShikboLab অ্যাডমিন: ক্লাস, বিষয়, অধ্যায়, লেসন ম্যানেজমেন্ট (Phase 3)
    ড্রাফট থাকে ব্রাউজারে (localStorage: sl_content_draft)। লাইভ করতে "content.js নামাও" চেপে ফাইলটা js/ ফোল্ডারে বসিয়ে push করো।
    ⚠️ এটা নিরাপদ সার্ভার নয়। সিমুলেশন কোড এখানে কখনো চলে না, শুধু লেখা/ছবি/ভিডিও লিংক। */
 (function(){
@@ -250,7 +250,7 @@
   var h2=bar()+'<div class="sl-box"><div class="ad-inl" style="margin-bottom:8px"><button class="slb o" data-a="bn">➕ নতুন ল্যাব</button><a class="slb s" href="lab.html" target="_blank" rel="noopener">↗ শিক্ষার্থীর ল্যাব গাইড পেজ</a></div>'
   +(A.length?A.map(function(l){return '<div class="ad-row"><div class="nm">'+E(l.title||'(নাম নেই)')+'<small>'+E(sName(l.subject))+' · '+E(l.difficulty||'')+(l.chapter?' · মডিউল: '+E(l.chapter):'')+' · '+X.bn((l.quiz||[]).length)+'টি কুইজ প্রশ্ন</small></div>'+(l.access==='free'?'<span class="bdg">🎁 ফ্রি</span>':'<span class="bdg t">💳 প্রিমিয়াম</span>')+(l.active!==false?'<span class="bdg">✅ চালু</span>':'<span class="bdg s">⏸ বন্ধ</span>')
    +'<div class="ad-inl"><button class="slb s ad-sm" data-a="be" data-i="'+l.id+'">✏️</button><button class="slb s ad-sm" data-a="bt" data-i="'+l.id+'">চালু/বন্ধ</button><a class="slb s ad-sm" href="lab.html?id='+encodeURIComponent(l.id)+'&draft=1" target="_blank" rel="noopener">👁️</a><button class="slb r ad-sm" data-a="bd" data-i="'+l.id+'">🗑️</button></div></div>';}).join(''):'<p style="color:var(--mut)">এখনও কোনো ল্যাব রেকর্ড নেই।</p>')+'</div>'
-  +'<div class="sl-note">ℹ️ ল্যাব রেকর্ড = ল্যাবের শেখানোর অংশ (লক্ষ্য, নির্দেশনা, প্রশ্ন, কুইজ)। <b>ফ্রি/প্রিমিয়াম</b> বাছলে ওই অধ্যায়ের তালার নিয়ম বদলে যায় (ডেমো তালা)। <b>বন্ধ</b> করলে সিমুলেশন অধ্যায়ও হোমপেজ থেকে সরে যায়।</div>';
+  +'<div class="sl-note">ℹ️ ল্যাব রেকর্ড = ল্যাবের শেখানোর অংশ (লক্ষ্য, নির্দেশনা, প্রশ্ন, কুইজ)। <b>ফ্রি/প্রিমিয়াম</b> বাছলে ওই অধ্যায়ের তালার নিয়ম বদলে যায়। <b>বন্ধ</b> করলে সিমুলেশন অধ্যায়ও হোমপেজ থেকে সরে যায়।</div>';
   body.innerHTML=h2;bindG(body);
   onClick(body,function(a,id){
    if(a==='bn'){LB=blankLab(sub,'');lprev=false;rr();}

@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-I0DoDTes6qahvZZLQywCYTF1GN8HcS8mMAPg26liwPA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i8aMJOf4oQ6jMsC0plXsnjfUMsAWDlbBmRQHCT1rrWA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,14 +14,14 @@
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
 <script src="js/chapters.js"></script>
-<script src="js/demo-saas.js?v=8"></script>
+<script src="js/demo-saas.js?v=9"></script>
 <script src="js/lesson-view.js"></script>
 <script src="js/quiz-view.js"></script>
-<script src="js/admin-content.js?v=3"></script>
-<script src="js/admin-people.js"></script>
+<script src="js/admin-content.js?v=4"></script>
+<script src="js/admin-people.js?v=2"></script>
 <script src="js/pay-provider.js"></script>
-<script src="js/admin-billing.js"></script>
-<script src="js/admin-ops.js"></script>
+<script src="js/admin-billing.js?v=2"></script>
+<script src="js/admin-ops.js?v=2"></script>
 <script src="js/backend-config.js"></script>
 <script src="js/backend-adapter.js"></script>
 <style>
@@ -87,7 +87,7 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
 <body class="sl-page" data-nobar>
 <header class="sl-top"><a class="brand" href="index.html">Shikbo<span>Lab</span></a><nav><a href="index.html">হোম</a><a href="plans.html">প্ল্যান</a><a class="on" href="admin.html">👑 অ্যাডমিন</a></nav></header>
 <main class="sl-wrap" id="app"></main>
-<div class="sl-foot">ডেমো মোড · ডাটা এই ব্রাউজারে থাকে, তাই নিয়মিত ব্যাকআপ নাও</div>
+<div class="sl-foot">&copy; ShikboLab · বাংলায় ইন্টারঅ্যাকটিভ বিজ্ঞান ল্যাব</div>
 <script>
 (function(){
  if(!window.SL||typeof SL.isAdmin!=='function'||typeof SL.price!=='function'){document.getElementById('app').innerHTML='<div class="sl-box" style="max-width:560px;margin:40px auto;text-align:center"><div style="font-size:48px">⚠️</div><h2>js/demo-saas.js ফাইলটা পুরোনো বা পাওয়া যাচ্ছে না</h2><p style="color:#5b6b78;line-height:1.7">নতুন <b>js/demo-saas.js</b> আর <b>js/prices.js</b> ফাইল দুটো GitHub-এ আপলোড করো (admin.html যে ফোল্ডারে, তার <b>js</b> ফোল্ডারে)। তারপর Ctrl+F5 চাপো।</p></div>';return;}
@@ -156,6 +156,14 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  }
  /* ---------- লগইন / সেটআপ ---------- */
  function gateView(){
+  /* ক্লাউডে আসল যাচাই সার্ভারে: অ্যাডমিন টোকেন + Google Authenticator কোড। ব্রাউজারের আলাদা পাসওয়ার্ড লাগে না */
+  if(CLOUD){
+   app.innerHTML='<div class="sl-box ad-lock"><div style="text-align:center;font-size:52px">👑</div><h2 style="text-align:center">সুপার অ্যাডমিন লগইন</h2>'
+   +'<form id="gf" class="sl-f"><div><label>☁️ অ্যাডমিন টোকেন</label><input type="password" id="tk" autocomplete="off"></div><div><label>🔐 Google Authenticator কোড (৬ অঙ্ক)</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><div id="ge" class="sl-err"></div><button class="slb p" type="submit">🔓 ঢোকো</button></form>'
+   +'<p style="color:#5b6b78;font-size:14px;margin:10px 0 0">টোকেন ভুলে গেলে: Apps Script → rotateAdminToken ▶ Run → Execution log-এ নতুন টোকেন।</p></div>';
+   q('gf').onsubmit=function(e){e.preventDefault();var ge=q('ge');enter(function(t){ge.textContent=t;ge.style.display='block';});};
+   return;
+  }
   var has=admHash();
   app.innerHTML='<div class="sl-box ad-lock"><div style="text-align:center;font-size:52px">👑</div><h2 style="text-align:center">'+(has?'সুপার অ্যাডমিন লগইন':'প্রথমবার সেটআপ')+'</h2>'+(has?'':'<p style="color:#5b6b78">এই ব্রাউজারের জন্য তোমার সুপার অ্যাডমিন পাসওয়ার্ড বানাও। মনে রেখো, এটা ভুলে গেলে ডাটা ব্যাকআপ ছাড়া ফেরত পাবে না।</p>')
   +'<form id="gf" class="sl-f"><div><label>পাসওয়ার্ড'+(has?'':' (কমপক্ষে ৬ অক্ষর)')+'</label><input type="password" id="ap" autocomplete="'+(has?'current-password':'new-password')+'"></div>'+(has?'':'<div><label>আবার লেখো</label><input type="password" id="ap2"></div>')+''+(CLOUD?'<div><label>☁️ অ্যাডমিন টোকেন</label><input type="password" id="tk" autocomplete="off"></div><div><label>🔐 Google Authenticator কোড (৬ অঙ্ক)</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="২-ধাপ যাচাই চালু থাকলে"></div>':'')+'<div id="ge" class="sl-err"></div><button class="slb p" type="submit">'+(has?'🔓 ঢোকো':'✅ সেট করো')+'</button></form></div>';
@@ -240,16 +248,16 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  }
  function vSec(){
   q('body').innerHTML='<div class="sl-box"><h2>🔐 সিকিউরিটির সত্যিকারের অবস্থা</h2><p style="color:var(--mut);margin-top:0">যা আসলে আছে, আর যা নেই, দুটোই সোজাসুজি:</p><table class="sl-tbl"><tr><th>বিষয়</th><th>অবস্থা</th></tr>'
-  +'<tr><td>অ্যাডমিন লগইন</td><td><span class="bdg x">ডেমো, নিরাপদ নয়</span></td></tr>'
-  +'<tr><td>পাসওয়ার্ড কোথায় থাকে</td><td><span class="bdg t">ব্রাউজারে (hash)</span></td></tr>'
-  +'<tr><td>পেইড/ট্রায়াল তালা</td><td><span class="bdg x">শুধু ফ্রন্টএন্ড</span></td></tr>'
-  +'<tr><td>রোল ও পারমিশন (RBAC)</td><td><span class="bdg s">এখনও নেই</span></td></tr>'
-  +'<tr><td>অডিট লগ</td><td><span class="bdg t">ডেমো (এই ব্রাউজারে, বদলানো যায়)</span></td></tr>'
+  +'<tr><td>অ্যাডমিন লগইন</td><td><span class="bdg">সার্ভারে যাচাই: অ্যাডমিন টোকেন + Google Authenticator কোড, ৬ ঘণ্টার সেশন</span></td></tr>'
+  +'<tr><td>পাসওয়ার্ড কোথায় থাকে</td><td><span class="bdg">সার্ভারে, গোপন pepper সহ hash করে</span></td></tr>'
+  +'<tr><td>পেইড/ট্রায়াল তালা</td><td><span class="bdg">সার্ভার প্ল্যান যাচাই করে অধ্যায়ের চাবি দেয়</span></td></tr>'
+  +'<tr><td>রোল ও পারমিশন</td><td><span class="bdg t">শুধু মেনু দেখানো/লুকানো; সার্ভারে একটাই সুপার অ্যাডমিন</span></td></tr>'
+  +'<tr><td>অডিট লগ</td><td><span class="bdg">সার্ভারের Google Sheet-এ (log ট্যাব)</span></td></tr>'
   +'<tr><td>ব্যাকএন্ড (Supabase) '+'</td><td><span class="bdg '+(window.SLBackend&&SLBackend.status().danger?'x':'s')+'">'+esc(window.SLBackend?SLBackend.status().msg:'সংযুক্ত নয়')+'</span></td></tr>'
   +'<tr><td>ডাটাবেস নকশা ও RLS নিয়ম</td><td><span class="bdg t">backend/ ফোল্ডারে তৈরি, লোকাল PostgreSQL এ পরীক্ষিত, Supabase এ চালানো হয়নি</span></td></tr>'
-  +'<tr><td>রেট লিমিট, CSRF</td><td><span class="bdg s">এখনও নেই</span></td></tr>'
+  +'<tr><td>রেট লিমিট</td><td><span class="bdg">লগইন, সাইন আপ, যাচাই কোড ও অ্যাডমিন লগইনে আছে</span></td></tr><tr><td>নতুন অ্যাকাউন্ট যাচাই</td><td><span class="bdg">ইমেইল বা SMS-এ ৬ অঙ্কের কোড, অথবা Google</span></td></tr>'
   +'<tr><td>ক্লাউড সিঙ্ক ('+(CLOUD?'চালু':'বন্ধ')+')</td><td><span class="bdg '+(CLOUD?'t':'s')+'">'+(CLOUD?'Apps Script, শেয়ার্ড টোকেন':'চালু নেই')+'</span></td></tr></table>'
-  +'<div class="sl-note">⚠️ যে কেউ ব্রাউজারের console দিয়ে নিজেকে "অ্যাডমিন" বানাতে পারে। তাই <b>আসল গ্রাহকের অ্যাকাউন্ট বা আসল পেমেন্ট এই ডেমোতে রেখো না।</b> বিক্রির আগে Phase 9-এ আসল backend বসানো হবে।</div></div>';
+  +'<div class="sl-note">ℹ️ গ্রাহকের অ্যাকাউন্ট, পেমেন্ট অনুরোধ আর প্ল্যান সার্ভারে (Google Apps Script + Sheet) থাকে। অ্যাডমিন টোকেন আর Authenticator কোড কাউকে দিও না।</div></div>';
  }
  function vSoon(n){
   var l=(SOON[n.k]||[]).map(function(x){return '<li>'+x+'</li>';}).join('');
@@ -277,7 +285,7 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   var nav=NV.map(function(n){if(n.g)return '<div class="gp">'+n.g+'</div>';return '<button data-nv="'+n.k+'" class="'+(n.k===tab?'on':'')+'" title="'+esc(n.t)+'"><span class="ic">'+n.i+'</span><span class="lb">'+n.t+'</span>'+(n.ph?'<span class="tg">P'+n.ph+'</span>':'')+'</button>';}).join('');
   var nvO=app.querySelector('.ad-nav'),nvS=nvO?nvO.scrollTop:0;
   app.innerHTML='<div class="ad-shell'+(dark?' dk':'')+(col?' col':'')+(side?' open':'')+'"><aside class="ad-side"><a class="bd" href="index.html"><span>👑</span><span class="tx">Shikbo<span>Lab</span></span></a><nav class="ad-nav" aria-label="অ্যাডমিন মেনু">'+nav+'</nav></aside><div class="ad-ov" id="adov"></div>'
-   +'<div class="ad-main"><div class="ad-topbar"><button id="tgs" aria-label="মেনু">☰</button><div class="ad-gs"><input id="gs" placeholder="🔍 অধ্যায়, অ্যাকাউন্ট বা মেনু খোঁজো" autocomplete="off" aria-label="গ্লোবাল সার্চ"><div class="ad-gres" id="gres"></div></div><span class="ad-demo">🧪 ডেমো মোড</span>'+(window.ADP?'<select id="vas" title="রোল প্রিভিউ (শুধু মেনু দেখার ডেমো)" aria-label="রোল প্রিভিউ" style="padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Hind Siliguri,sans-serif">'+ADP.roles().filter(function(r){return r.id!=='student';}).map(function(r){return '<option value="'+r.id+'"'+(r.id===role?' selected':'')+'>👁️ '+esc(r.name)+'</option>';}).join('')+'</select>':'')+'<span style="flex:1"></span>'+(CLOUD?'<button id="rf" title="রিফ্রেশ">🔄</button>':'')+'<button id="thm" title="থিম বদলাও" aria-label="থিম">'+(dark?'☀️':'🌙')+'</button><button id="lo">🚪 লগআউট</button></div>'
+   +'<div class="ad-main"><div class="ad-topbar"><button id="tgs" aria-label="মেনু">☰</button><div class="ad-gs"><input id="gs" placeholder="🔍 অধ্যায়, অ্যাকাউন্ট বা মেনু খোঁজো" autocomplete="off" aria-label="গ্লোবাল সার্চ"><div class="ad-gres" id="gres"></div></div>'+(CLOUD?'<span class="ad-demo" style="background:#e1f5ee;color:#1d6b4f">☁️ লাইভ</span>':'<span class="ad-demo">⚠️ ক্লাউড বন্ধ</span>')+(window.ADP?'<select id="vas" title="রোল প্রিভিউ (কোন রোলে কোন মেনু দেখা যায়)" aria-label="রোল প্রিভিউ" style="padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Hind Siliguri,sans-serif">'+ADP.roles().filter(function(r){return r.id!=='student';}).map(function(r){return '<option value="'+r.id+'"'+(r.id===role?' selected':'')+'>👁️ '+esc(r.name)+'</option>';}).join('')+'</select>':'')+'<span style="flex:1"></span>'+(CLOUD?'<button id="rf" title="রিফ্রেশ">🔄</button>':'')+'<button id="thm" title="থিম বদলাও" aria-label="থিম">'+(dark?'☀️':'🌙')+'</button><button id="lo">🚪 লগআউট</button></div>'
    +'<div class="ad-page"><h1>'+cur.i+' '+cur.t+'</h1><div id="body"></div></div></div></div>';
   var nvN=app.querySelector('.ad-nav');if(nvN&&nvS)nvN.scrollTop=nvS;
   bindNav();
@@ -298,8 +306,8 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   function ADOv(n){if(!window.ADO)return q('body').innerHTML='<div class="sl-box">js/admin-ops.js পাওয়া যাচ্ছে না।</div>';window.ADO.view(n,{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,list:list,stat:stat,prog:dbProg,fd:fd,money:money,cfg:C,cloud:CLOUD,cache:function(){return CACHE;},legacy:vSt});}
   V.stu=function(){ADPv('stu');};V.tch=function(){ADPv('tch');};V.adm=function(){ADPv('adm');};
   function ADPv(n){if(!window.ADP)return q('body').innerHTML='<div class="sl-box">js/admin-people.js পাওয়া যাচ্ছে না।</div>';window.ADP.view(n,{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,list:list,mut:mut,prog:dbProg,badge:badge,fd:fd,stat:stat,limits:SL.limits,counts:SL.counts,profiles:SL.profiles,goAcc:function(em){tab='ac';openId=em;render();}});}
-  if(window.ADP&&NPm[tab]&&!ADP.can(role,NPm[tab])){q('body').innerHTML='<div class="sl-box ad-soon"><div class="big">🚫</div><h2>এই রোলে এই অংশ নেই</h2><p style="color:var(--mut)">রোল প্রিভিউতে <b>'+esc(ADP.roles().filter(function(r){return r.id===role;})[0].name)+'</b> এর পারমিশন নেই। এটা শুধু ডেমো প্রিভিউ।</p></div>';return;}
-  if(window.ADP&&role!=='super_admin')q('body').insertAdjacentHTML('beforebegin','<div class="sl-note">👁️ তুমি <b>'+esc(ADP.roles().filter(function(r){return r.id===role;})[0].name)+'</b> রোলের মেনু প্রিভিউ দেখছ। এটা নিরাপত্তা নয়, শুধু দেখার ডেমো।</div>');
+  if(window.ADP&&NPm[tab]&&!ADP.can(role,NPm[tab])){q('body').innerHTML='<div class="sl-box ad-soon"><div class="big">🚫</div><h2>এই রোলে এই অংশ নেই</h2><p style="color:var(--mut)">রোল প্রিভিউতে <b>'+esc(ADP.roles().filter(function(r){return r.id===role;})[0].name)+'</b> এর পারমিশন নেই। (রোল প্রিভিউ)</p></div>';return;}
+  if(window.ADP&&role!=='super_admin')q('body').insertAdjacentHTML('beforebegin','<div class="sl-note">👁️ তুমি <b>'+esc(ADP.roles().filter(function(r){return r.id===role;})[0].name)+'</b> রোলের মেনু প্রিভিউ দেখছ। এটা নিরাপত্তা নয়, শুধু মেনু দেখার প্রিভিউ।</div>');
   (V[tab]||function(){vSoon(cur);})();
  }
  function list(){var x={acc:accMap()};return Object.keys(x.acc).map(function(k){return x.acc[k];}).sort(function(a,b){return (b.created||0)-(a.created||0);});}
@@ -425,14 +433,13 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  /* সেটিংস */
  function vSt(){
   q('body').innerHTML=''
-  +'<div class="sl-box"><h2>🔑 অ্যাডমিন পাসওয়ার্ড বদলাও</h2><div class="ad-inl"><input type="password" id="op" placeholder="বর্তমান"><input type="password" id="n1" placeholder="নতুন (৬+)"><button class="slb s ad-sm" id="cp">বদলাও</button></div></div>'
-  +'<div class="sl-box"><h2>📋 বর্তমান কনফিগ (দাম বদলাতে 🏷️ প্রাইস ট্যাব)</h2><div class="sl-scroll"><table class="sl-tbl"><tr><th></th><th>মাসিক</th><th>সাপ্তাহিক</th><th>শিক্ষার্থী</th><th>শিক্ষক</th></tr>'+Object.keys(C.PLANS).map(function(k){var p=C.PLANS[k],m=SL.price(k,'month'),w=SL.price(k,'week');return '<tr><td>'+p.emoji+' '+p.name+'</td><td>'+(m.disc?'<s>'+money(m.base)+'</s> ':'')+money(m.eff)+'</td><td>'+(w.disc?'<s>'+money(w.base)+'</s> ':'')+money(w.eff)+'</td><td>'+bn(p.students)+'</td><td>'+bn(p.teachers)+'</td></tr>';}).join('')+'</table></div><p style="margin:10px 0 0;color:#5b6b78">ট্রায়াল: '+bn(C.TRIAL_DAYS)+' দিন · বিকাশ: '+esc(C.PAY.bkash)+' · নগদ: '+esc(C.PAY.nagad)+' · WhatsApp: '+esc(C.PAY.wa)+' · ইনস্ট্যান্ট ডেমো পেমেন্ট: '+(C.INSTANT?'চালু':'বন্ধ')+'</p></div>'
+  +(CLOUD?'<div class="sl-box"><h2>🔑 অ্যাডমিন টোকেন</h2><p style="color:var(--mut);margin:0">টোকেন বদলাতে বা ভুলে গেলে: Apps Script এডিটরে <b>rotateAdminToken</b> বেছে ▶ Run করো, Execution log-এ নতুন টোকেন দেখাবে। পুরোনোটা সাথে সাথে বন্ধ হয়ে যায়।</p></div>':'<div class="sl-box"><h2>🔑 অ্যাডমিন পাসওয়ার্ড বদলাও</h2><div class="ad-inl"><input type="password" id="op" placeholder="বর্তমান"><input type="password" id="n1" placeholder="নতুন (৬+)"><button class="slb s ad-sm" id="cp">বদলাও</button></div></div>')
+  +'<div class="sl-box"><h2>📋 বর্তমান কনফিগ (দাম বদলাতে 🏷️ প্রাইস ট্যাব)</h2><div class="sl-scroll"><table class="sl-tbl"><tr><th></th><th>মাসিক</th><th>সাপ্তাহিক</th><th>শিক্ষার্থী</th><th>শিক্ষক</th></tr>'+Object.keys(C.PLANS).map(function(k){var p=C.PLANS[k],m=SL.price(k,'month'),w=SL.price(k,'week');return '<tr><td>'+p.emoji+' '+p.name+'</td><td>'+(m.disc?'<s>'+money(m.base)+'</s> ':'')+money(m.eff)+'</td><td>'+(w.disc?'<s>'+money(w.base)+'</s> ':'')+money(w.eff)+'</td><td>'+bn(p.students)+'</td><td>'+bn(p.teachers)+'</td></tr>';}).join('')+'</table></div><p style="margin:10px 0 0;color:#5b6b78">ট্রায়াল: '+bn(C.TRIAL_DAYS)+' দিন · বিকাশ: '+esc(C.PAY.bkash)+' · নগদ: '+esc(C.PAY.nagad)+' · WhatsApp: '+esc(C.PAY.wa)+'</p></div>'
   +(CLOUD?'<div class="sl-box"><h2>💳 পেমেন্ট নম্বর (গ্রাহক এটাই দেখবে)</h2><p style="color:#5b6b78;margin-top:0">গ্রাহক প্ল্যান নিতে গেলে এই নম্বরগুলো দেখবে। টাকা পাঠিয়ে TrxID দিলে তুমি যাচাই করে অনুমোদন করবে।</p><div class="ad-inl"><input id="pbk" placeholder="বিকাশ নম্বর" inputmode="numeric"><input id="png" placeholder="নগদ নম্বর" inputmode="numeric"><input id="pwa" placeholder="WhatsApp (8801...)" inputmode="numeric"><button class="slb o ad-sm" id="psn">💾 সেভ করো</button></div></div>':'')
-  +'<div class="sl-box"><h2>🧹 ডেঞ্জার জোন</h2><button class="slb r" id="wp">সব ডেমো ডাটা মুছে ফেলো</button></div>';
+  ;
   if(CLOUD){SL.loadCfg().then(function(){var P=C.PAY;q('pbk').value=/X/i.test(P.bkash)?'':P.bkash;q('png').value=/X/i.test(P.nagad)?'':P.nagad;q('pwa').value=/X/i.test(P.wa)?'':P.wa;});q('psn').onclick=function(){var pay={bkash:q('pbk').value.trim(),nagad:q('png').value.trim(),wa:q('pwa').value.trim()};if(pay.bkash.replace(/\D/g,'').length<10&&pay.nagad.replace(/\D/g,'').length<10)return toast('অন্তত একটা সঠিক নম্বর দাও');SL.api(ac({a:'adm_cfg',pay:pay})).then(function(r){if(r.ok){C.PAY.bkash=r.pay.bkash;C.PAY.nagad=r.pay.nagad;C.PAY.wa=r.pay.wa;try{localStorage.setItem('sl_pay',JSON.stringify(r.pay));}catch(e){}toast('✅ নম্বর সেভ হয়েছে, সবার জন্য লাইভ');}else toast('❌ '+(r.err||'সেভ হয়নি'));});};}
   if(CLOUD){var wpb=q('wp');if(wpb)wpb.parentNode.style.display='none';}
-  q('cp').onclick=function(){var o=q('op').value,n=q('n1').value;if(n.length<6)return toast('নতুন পাসওয়ার্ড ৬+ অক্ষর');SL.hash('adm|'+o).then(function(h){if(h!==admHash().h)return toast('❌ বর্তমান পাসওয়ার্ড ভুল');SL.hash('adm|'+n).then(function(nh){localStorage.setItem('sl_admin',JSON.stringify({h:nh,t:Date.now()}));toast('✅ বদলেছে');q('op').value=q('n1').value='';});});};
-  q('wp').onclick=function(){if(prompt('নিশ্চিত হতে "মুছো" লেখো')==='মুছো'){localStorage.removeItem('sl_demo_v1');toast('মুছে গেছে');render();}};
+  if(q('cp'))q('cp').onclick=function(){var o=q('op').value,n=q('n1').value;if(n.length<6)return toast('নতুন পাসওয়ার্ড ৬+ অক্ষর');SL.hash('adm|'+o).then(function(h){if(h!==admHash().h)return toast('❌ বর্তমান পাসওয়ার্ড ভুল');SL.hash('adm|'+n).then(function(nh){localStorage.setItem('sl_admin',JSON.stringify({h:nh,t:Date.now()}));toast('✅ বদলেছে');q('op').value=q('n1').value='';});});};
  }
  render();
 })();

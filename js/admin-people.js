@@ -1,4 +1,4 @@
-/* ShikboLab অ্যাডমিন: শিক্ষার্থী, শিক্ষক, স্টাফ ও রোল-পারমিশন (Phase 6, ডেমো মোড)
+/* ShikboLab অ্যাডমিন: শিক্ষার্থী, শিক্ষক, স্টাফ ও রোল-পারমিশন (Phase 6)
    ⚠️ এই অংশ কিছুই নিরাপদভাবে এনফোর্স করে না। রোল ও পারমিশন এখন শুধু নকশা + মেনু প্রিভিউ।
    আসল লগইন, পারমিশন যাচাই ও স্টাফ অ্যাকাউন্ট Phase 9-এ backend এ হবে।
    গোপনীয়তা: স্টাফের নাম/ইমেইল শুধু এই ব্রাউজারে থাকে, কখনো content.js বা GitHub এ যায় না। */
@@ -28,7 +28,7 @@
  function v(id){var e=document.getElementById(id);return e?e.value:'';}
  function dl(name,text){var b=new Blob([text],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();}
  function onClick(body,fn){body.onclick=function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;fn(b.dataset.a,b.dataset.i,b);};}
- function demoNote(){return '<div class="sl-note">🧪 <b>ডেমো মোড:</b> এখানকার রোল/পারমিশন কিছুই সত্যিকারভাবে আটকায় না, কারণ সবই ব্রাউজারে। আসল পারমিশন যাচাই সার্ভারে (Phase 9) হবে।</div>';}
+ function demoNote(){return '<div class="sl-note">ℹ️ এখানকার রোল শুধু অ্যাডমিন প্যানেলের মেনু দেখানো/লুকানো ঠিক করে। সার্ভারে ঢুকতে সবসময় অ্যাডমিন টোকেন আর Authenticator কোড লাগে।</div>';}
  /* ---------- শিক্ষার্থী ---------- */
  function students(){
   var out=[];X.list().forEach(function(a){X.profiles(a).forEach(function(p){if(p.role!=='student')return;
@@ -47,7 +47,7 @@
    return row+'<div class="ad-panel"><div class="ad-f"><div><label>অ্যাকাউন্ট (মাস্ক করা)</label><input value="'+E(mask(r.a.email))+'" disabled></div><div><label>অ্যাকাউন্ট খোলার তারিখ</label><input value="'+E(X.fd(r.a.created))+'" disabled></div><div><label>ক্লাস</label><select id="cl"><option value="0">— নেই —</option>'+[6,7,8,9,10,11,12].map(function(c){return '<option value="'+c+'"'+(r.cls===c?' selected':'')+'>'+X.bn(c)+' শ্রেণি</option>';}).join('')+'</select></div></div>'
    +'<div><h4>📈 অগ্রগতি ও অর্জন</h4><p style="margin:0 0 8px;color:var(--mut)">কুইজ দেওয়া: <b>'+X.bn(ks.length)+'</b> · গড় স্কোর: <b>'+X.bn(avg)+'%</b> · ১০০% পাওয়া: <b>'+X.bn(perf)+'</b>টি অধ্যায়'+(perf>=3?' 🏅':'')+'</p>'+tb+'</div>'
    +'<div class="ad-inl"><button class="slb o ad-sm" data-a="sc" data-i="'+E(key)+'">💾 ক্লাস সেভ</button><button class="slb '+(X.stat(r.a).state==='suspended'?'o':'r')+' ad-sm" data-a="su" data-i="'+E(key)+'">'+(X.stat(r.a).state==='suspended'?'♻️ অ্যাকাউন্ট চালু/রিস্টোর':'🚫 অ্যাকাউন্ট বন্ধ করো')+'</button><button class="slb s ad-sm" data-a="rs" data-i="'+E(key)+'">🔑 অ্যাক্সেস রিসেট</button></div>'
-   +'<div class="ad-inl" style="margin-top:8px"><label style="font-weight:700">🎁 ম্যানুয়াল ফ্রি অ্যাক্সেস (সব অধ্যায়):</label> <input id="cd" type="number" min="1" max="3650" value="30" style="width:90px"> দিন <button class="slb o ad-sm" data-a="cg" data-i="'+E(key)+'">🎁 দাও</button>'+(r.a.compUntil&&r.a.compUntil>Date.now()?'<button class="slb r ad-sm" data-a="cr" data-i="'+E(key)+'">✖️ ফ্রি অ্যাক্সেস বাতিল</button> <small>আছে: '+E(X.fd(r.a.compUntil))+' পর্যন্ত</small>':'')+'</div><small style="color:var(--mut)">এটা পেমেন্ট নয়, আয়ের হিসাবে ঢুকবে না। শুধু এই ব্রাউজারের demo ডাটায় কাজ করে।</small>'
+   +'<div class="ad-inl" style="margin-top:8px"><label style="font-weight:700">🎁 ম্যানুয়াল ফ্রি অ্যাক্সেস (সব অধ্যায়):</label> <input id="cd" type="number" min="1" max="3650" value="30" style="width:90px"> দিন <button class="slb o ad-sm" data-a="cg" data-i="'+E(key)+'">🎁 দাও</button>'+(r.a.compUntil&&r.a.compUntil>Date.now()?'<button class="slb r ad-sm" data-a="cr" data-i="'+E(key)+'">✖️ ফ্রি অ্যাক্সেস বাতিল</button> <small>আছে: '+E(X.fd(r.a.compUntil))+' পর্যন্ত</small>':'')+'</div><small style="color:var(--mut)">এটা পেমেন্ট নয়, আয়ের হিসাবে ঢুকবে না।</small>'
    +'<small style="color:var(--mut)">⚠️ বন্ধ/চালু পুরো অ্যাকাউন্টে প্রযোজ্য (ফ্যামিলি/স্কুলে সবাইকে)। পাসওয়ার্ড বা হ্যাশ কখনো এখানে দেখানো হয় না। নিরাপদ রিসেট (ইমেইল লিংক) backend ছাড়া সম্ভব না, তাই এখন অ্যাকাউন্ট পেজে গিয়ে নতুন পাসওয়ার্ড বসাতে হয়।</small></div>';
   }).join(''):'<p style="color:var(--mut)">'+(S.length?'কিছু পাওয়া যায়নি।':'এই ব্রাউজারে কোনো শিক্ষার্থী নেই। অ্যাকাউন্ট ইমপোর্ট/তৈরি করলে এখানে আসবে।')+'</p>';
   h+='</div>'+demoNote();body.innerHTML=h;
