@@ -495,6 +495,7 @@ function route(b) {
   if (a === 'rst_req') return rstReq(b);
   if (a === 'rst_do')  return rstDo(b);
   if (a === 'setrem')  return setRem(b);
+  if (a === 'setcls')  return setCls(b);
   if (a === 'adm_login')  return admLogin(b);
   if (a === 'adm_logout') return admLogout(b);
   if (a === 'adm_list' || a === 'adm_put' || a === 'adm_del' || a === 'adm_cfg' || a === 'adm_content' || a === 'adm_content_undo') {
@@ -534,6 +535,8 @@ function signup(b) {
   var kind = LIM[b.kind] ? b.kind : 'student';
   var school = String(b.school || '').trim().slice(0, 100);
   if (kind === 'school' && !school) return { ok:false, err:'স্কুলের নাম লেখো' };
+  /* স্টুডেন্ট অ্যাকাউন্ট খোলার সময়ই নিজের ক্লাস বেছে নেয়; পরে সেই ক্লাসের দামেই প্ল্যান নেয় */
+  var sBands = kind === 'student' ? cleanBands('student', b.bands) : null;
   if (isLocked('su', SIGNUP_PER_HOUR)) return { ok:false, err:'এখন অনেক সাইনআপ হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করো।' };
   if (getAcc(email)) return { ok:false, err:'এই ইমেইলে অ্যাকাউন্ট আগেই আছে। লগইন করো।' };
   var now = Date.now();
@@ -544,6 +547,7 @@ function signup(b) {
             logo:okLogo(b.logo) ? b.logo : '',
             created:now, trialEnd:now + trialDays * DAY, paidUntil:0, suspended:false,
             members:[], mv:0, pays:[], reqs:[] };
+  if (sBands) o.bands = sBands;
   var rem = String(b.rem || '').trim().toLowerCase();
   if (rem && okEmail(rem) && !isPhoneKey(rem)) o.rem = rem;
   pwSet(o, b.hash);
@@ -612,6 +616,8 @@ function payReq(b) {
   }
   var bands = cleanBands(b.plan, b.bands);
   if (!bands) return { ok:false, err:(b.plan === 'family' ? 'ক্লাস বেছে নাও (১ থেকে ' + FAMILY_MAX_BANDS + 'টি)' : (b.plan === 'student' || b.plan === 'custom') ? 'একটা ক্লাস বেছে নাও' : 'ক্লাসের সীমা বেছে নাও (পরপর ক্লাস, যেমন ৬–১০)') };
+  if (o.kind === 'student' && b.plan === 'student' && o.bands && o.bands.length === 1 && bands[0] !== o.bands[0])
+    return { ok:false, err:'স্টুডেন্ট প্ল্যান শুধু তোমার নিজের ক্লাসের জন্য নেওয়া যায়। ক্লাস বদলাতে অ্যাডমিনের সাথে যোগাযোগ করো।' };
   o.reqs = o.reqs || [];
   var pending = o.reqs.filter(function (x) { return x.status === 'pending'; }).length;
   if (pending >= 5) return { ok:false, err:'আগের অনুরোধগুলো যাচাই হওয়া পর্যন্ত অপেক্ষা করো' };
@@ -739,6 +745,19 @@ function rstDo(b) {
   cacheDel(k); cacheDel('lf|' + email);
   audit('reset_done', email, '');
   return { ok:true };
+}
+function setCls(b) {                       // পুরোনো স্টুডেন্ট অ্যাকাউন্ট একবার নিজের ক্লাস ঠিক করে; পরে বদলায় শুধু অ্যাডমিন
+  var r = auth({ email:b.email, tok:b.tok, hash:b.hash });
+  if (r.err) return { ok:false, err:r.err, sesout:!!r.sesout };
+  var o = r.a.o;
+  if (o.kind !== 'student') return { ok:false, err:'শুধু স্টুডেন্ট অ্যাকাউন্টের জন্য' };
+  if (o.bands && o.bands.length) return { ok:false, err:'তোমার ক্লাস আগেই ঠিক করা আছে। বদলাতে অ্যাডমিনের সাথে যোগাযোগ করো।' };
+  var bs = cleanBands('student', b.bands);
+  if (!bs) return { ok:false, err:'একটা ক্লাস বেছে নাও' };
+  o.bands = bs;
+  putAcc(o, r.a.row, r.a.s);
+  audit('set_cls', o.email, bs[0]);
+  return { ok:true, acc:view(o) };
 }
 function setRem(b) {                       // লগইন থাকা অবস্থায় রিসেটের ইমেইল যোগ/বদল
   var r = auth({ email:b.email, tok:b.tok, hash:b.hash });

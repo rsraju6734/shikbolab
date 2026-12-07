@@ -179,5 +179,24 @@ check('আবার চাপলে এখনকারটায় ফেরে 
 check('সাধারণ অনুরোধ ৩০০KB এর বেশি হলে বাতিল', call({ a: 'login', email: 'z@t.test', hash: 'x'.repeat(310000) }).err === 'অনুরোধ অনেক বড়');
 check('প্রকাশের লগ শিটে থাকে', sheets.log.rows.some(x => x[1] === 'adm_content') && sheets.log.rows.some(x => x[1] === 'adm_content_undo'));
 
+/* ---------- ক্লাসভিত্তিক স্টুডেন্ট অ্যাকাউন্ট ---------- */
+const dv2 = { id: 'devCLS000002', n: 'ক্লাস' };
+now += 3600e3; r = call({ a: 'signup', email: 'cls@t.test', hash: ch('Secret123'), name: 'ক', kind: 'student', dev: dv2, bands: ['c8'] });
+check('সাইন আপে স্টুডেন্টের ক্লাস জমা হয়', r.ok && JSON.stringify(r.acc.bands) === '["c8"]');
+const tk2 = r.tok;
+r = call({ a: 'pay', email: 'cls@t.test', tok: tk2, dev: dv2, plan: 'student', period: 'month', price: 89, trx: 'TRX12345', method: 'bkash', from: '01712345678', bands: ['c1112'] });
+check('অন্য ক্লাসের স্টুডেন্ট প্ল্যান চাওয়া যায় না', r.ok === false && /নিজের ক্লাসের/.test(r.err || ''));
+r = call({ a: 'pay', email: 'cls@t.test', tok: tk2, dev: dv2, plan: 'student', period: 'month', price: 89, trx: 'TRX12346', method: 'bkash', from: '01712345678', bands: ['c8'] });
+check('নিজের ক্লাসের প্ল্যান চাওয়া যায়', r.ok === true);
+check('ক্লাস একবার ঠিক হলে নিজে বদলানো যায় না', call({ a: 'setcls', email: 'cls@t.test', tok: tk2, bands: ['c6'] }).ok === false);
+const dv3 = { id: 'devCLS000003', n: 'পুরোনো' };
+r = call({ a: 'signup', email: 'old@t.test', hash: ch('Secret123'), name: 'প', kind: 'student', dev: dv3 });
+check('ক্লাস ছাড়া সাইন আপও চলে (পুরোনো ক্লায়েন্ট)', r.ok && !r.acc.bands);
+const tk3 = r.tok;
+check('ভুল ক্লাস দিয়ে setcls বাতিল', call({ a: 'setcls', email: 'old@t.test', tok: tk3, bands: ['c99'] }).ok === false);
+r = call({ a: 'setcls', email: 'old@t.test', tok: tk3, bands: ['c910'] });
+check('পুরোনো অ্যাকাউন্ট একবার ক্লাস ঠিক করতে পারে', r.ok && JSON.stringify(r.acc.bands) === '["c910"]');
+check('লগইন ছাড়া setcls চলে না', call({ a: 'setcls', email: 'old@t.test', bands: ['c6'] }).ok === false);
+
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);

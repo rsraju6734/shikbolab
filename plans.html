@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uTpAFJOI9BiWfOyXXLCuT5uoVuehp/czlGINLJie6ts='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-siZbPFsSCn/IQ68JCE87q2hox812lq3k1frsNHvmFno='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,7 +17,7 @@
 <script src="js/prices.js"></script>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/demo-saas.js?v=6"></script>
+<script src="js/demo-saas.js?v=7"></script>
 </head>
 <body class="sl-page sl-space">
 <header class="sl-top"><a class="brand" href="index.html">Shikbo<span>Lab</span></a><nav><a href="index.html">হোম</a><a class="on" href="plans.html">প্ল্যান</a><a href="account.html">অ্যাকাউন্ট</a></nav></header>
@@ -32,9 +32,9 @@
  <div class="sl-grid" id="grid"></div>
  <section class="sl-box"><h2>🎓 ক্লাস অনুযায়ী দাম</h2>
   <p style="color:#5b6b78;margin-top:0">৯ ও ১০ একসাথে, ১১ ও ১২ একসাথে। ৬, ৭, ৮ আলাদা আলাদা ক্লাস।</p>
-  <h3 style="margin:10px 0 6px;color:#1f3a5f">🎒 স্টুডেন্ট প্ল্যান (একটা ক্লাস)</h3><div class="sl-scroll"><table class="sl-tbl" id="ctab"></table></div>
+  <h3 style="margin:10px 0 6px;color:#1f3a5f">🎒 স্টুডেন্ট প্ল্যান (একটা ক্লাস)</h3><p id="ctab" style="margin:0"></p>
   <p id="fam" style="margin:10px 0 0"></p>
-  <h3 style="margin:18px 0 6px;color:#1f3a5f">🏫 স্কুল প্ল্যান (ক্লাসের সীমা অনুযায়ী, মাসিক)</h3><div class="sl-scroll"><table class="sl-tbl" id="stab"></table></div>
+  <h3 style="margin:18px 0 6px;color:#1f3a5f">🏫 স্কুল প্ল্যান (ক্লাসের সীমা অনুযায়ী)</h3><div class="sl-scroll"><table class="sl-tbl" id="stab"></table></div>
  </section>
  <section class="sl-box"><h2>📊 প্ল্যান তুলনা</h2><div class="sl-scroll"><table class="sl-tbl" id="cmp"></table></div></section>
  <section class="sl-box"><h2>🆓 সবার জন্য ফ্রি অধ্যায়</h2><p style="color:#5b6b78;margin-top:0">অ্যাকাউন্ট ছাড়াই এগুলো দেখা যায়:</p><div id="free" style="display:flex;flex-wrap:wrap;gap:8px"></div></section>
@@ -61,27 +61,28 @@
   school500:[['নিজের ক্লাসের সীমা বেছে নাও (যেমন ৬–১০)',1],[bn(500)+' শিক্ষার্থী + '+bn(25)+' শিক্ষক',1],['সর্বোচ্চ '+bn(dv('school500'))+'টি ডিভাইসে লগইন',1],['স্কুলের নাম ও লোগো সব পেজে',1],['শিক্ষার্থীদের অগ্রগতি রিপোর্ট',1],['অগ্রাধিকার সাপোর্ট',1]],
   school1000:[['নিজের ক্লাসের সীমা বেছে নাও (যেমন ৬–১০)',1],[bn(1000)+' শিক্ষার্থী + '+bn(50)+' শিক্ষক',1],['সর্বোচ্চ '+bn(dv('school1000'))+'টি ডিভাইসে লগইন',1],['স্কুলের নাম ও লোগো সব পেজে',1],['শিক্ষার্থীদের অগ্রগতি রিপোর্ট',1],['অগ্রাধিকার সাপোর্ট',1]]
  };
+ var ME=SL.acc&&SL.acc(),MC=ME&&SL.myClass?SL.myClass(ME):'';
  function draw(){
-  g.innerHTML=Object.keys(C.PLANS).filter(function(k){return !C.PLANS[k].off;}).map(function(k){var p=C.PLANS[k],cheap=SL.CLASSES.slice().sort(function(a,b){return a.price[per]-b.price[per];})[0].id,pr=SL.quote(k,per,{bands:(k==='student'||k==='family')?[cheap]:k==='custom'?[]:['c6','c7','c8','c910'],seats:1,subs:[1]}),note=k==='student'?'ক্লাস অনুযায়ী দাম (নিচের তালিকা দেখো)':k==='family'?'১ম ক্লাসসহ ৪ জন। প্রতি বাড়তি ক্লাস +৳'+bn(C.FAMILY_EXTRA[per]):p.isSchool?'৬–১০ শ্রেণির দাম। ক্লাস কম/বেশি হলে দাম বদলায':'';
+  g.innerHTML=Object.keys(C.PLANS).filter(function(k){return !C.PLANS[k].off;}).map(function(k){var p=C.PLANS[k],cheap=SL.CLASSES.slice().sort(function(a,b){return a.price[per]-b.price[per];})[0].id,pr=SL.quote(k,per,{bands:k==='student'?[MC||cheap]:k==='family'?[cheap]:k==='custom'?[]:['c6','c7','c8','c910'],seats:1,subs:[1]}),note=k==='student'?(MC?'তোমার ক্লাস: '+SL.bandsLabel([MC]):'দাম তোমার ক্লাস অনুযায়ী। অ্যাকাউন্ট খুলে ক্লাস বেছে নিলেই তোমার দাম দেখাবে।'):k==='family'?'১ম ক্লাসসহ ৪ জন। প্রতি বাড়তি ক্লাস +৳'+bn(C.FAMILY_EXTRA[per]):p.isSchool?'৬–১০ শ্রেণির দাম। ক্লাস কম/বেশি হলে দাম বদলায':'';
    return '<div class="sl-plan'+(k==='family'?' hot':'')+'" style="--c:'+p.color+'">'+(k==='family'?'<span class="tag">জনপ্রিয়</span>':'')
    +'<span class="em">'+p.emoji+'</span><h3>'+p.name+'</h3><p class="ds">'+p.desc+'</p>'
    +(pr.disc?'<span class="sl-off">🔥 '+bn(pr.disc)+'% ছাড়'+(pr.label?' · '+SL.esc(pr.label):'')+'</span>':'')
-   +'<div class="pr">'+(k==='student'?'<small>থেকে </small>':'')+(pr.disc?'<span class="sl-old">৳'+bn(pr.base)+'</span>':'')+'৳'+bn(pr.eff)+' <small>/ '+(p.custom?'জন / বিষয় / ':'')+(per==='month'?'মাস':'সপ্তাহ')+'</small></div>'+(note?'<p style="margin:2px 0 8px;font-size:14.5px;color:#5b6b78">'+note+'</p>':'')+(pr.until?'<span class="sl-until">অফার শেষ: '+new Date(pr.until).toLocaleDateString('bn-BD',{day:'numeric',month:'long'})+'</span>':'')
+   +(k==='student'&&!MC?'<div class="pr"><small>ক্লাস অনুযায়ী</small></div>':'<div class="pr">'+(pr.disc?'<span class="sl-old">৳'+bn(pr.base)+'</span>':'')+'৳'+bn(pr.eff)+' <small>/ '+(p.custom?'জন / বিষয় / ':'')+(per==='month'?'মাস':'সপ্তাহ')+'</small></div>')+(note?'<p style="margin:2px 0 8px;font-size:14.5px;color:#5b6b78">'+note+'</p>':'')+(pr.until?'<span class="sl-until">অফার শেষ: '+new Date(pr.until).toLocaleDateString('bn-BD',{day:'numeric',month:'long'})+'</span>':'')
    +'<ul>'+(p.features&&p.features.length?p.features.map(function(f){return [f,1];}):(FEAT[k]||[])).map(function(f){return '<li'+(f[1]?'':' class="no"')+'>'+f[0]+'</li>';}).join('')+'</ul>'
    +'<a class="slb '+(k==='family'?'o':'p')+'" href="account.html?plan='+k+'#signup">'+(TR?'🎁 ফ্রি ট্রায়াল শুরু করো':'🆓 ফ্রি অ্যাকাউন্ট খোলো')+'</a></div>';
   }).join('');
  }
  function tables(){
   var w=per==='week'?'সাপ্তাহিক':'মাসিক';
-  document.getElementById('ctab').innerHTML='<tr><th>ক্লাস</th><th>'+w+' দাম</th></tr>'+SL.CLASSES.map(function(c){var r=SL.quote('student',per,{bands:[c.id]});return '<tr><td>'+SL.bandsLabel([c.id])+'</td><td>'+(r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'<b>৳'+bn(r.eff)+'</b></td></tr>';}).join('');
+  var r0=MC&&SL.quote('student',per,{bands:[MC]});document.getElementById('ctab').innerHTML=MC?'তোমার ক্লাস <b>'+SL.bandsLabel([MC])+'</b>: '+w+' '+(r0.disc?'<s style="color:#98a4ae">৳'+bn(r0.base)+'</s> ':'')+'<b>৳'+bn(r0.eff)+'</b>':'প্রতিটি ক্লাসের দাম আলাদা। অ্যাকাউন্ট খুলে নিজের ক্লাস বেছে নিলে শুধু তোমার ক্লাসের দাম দেখাবে।';
   var f1=SL.quote('family',per,{bands:['c910']}),f2=SL.quote('family',per,{bands:['c8','c910']});
   document.getElementById('fam').innerHTML='👨‍👩‍👧‍👦 <b>ফ্যামিলি প্ল্যান:</b> ১টি ক্লাসে ৪ জন পর্যন্ত ৳'+bn(f1.eff)+'। ২টি ক্লাস নিলে (যেমন ৮ম ও ৯–১০) ৳'+bn(f2.eff)+'। প্রতি বাড়তি ক্লাসে +৳'+bn(C.FAMILY_EXTRA[per])+', সর্বোচ্চ '+bn(C.FAMILY_MAX_CLASSES)+'টি ক্লাস।';
-  var RG=[['৬–৮',['c6','c7','c8']],['৬–১০',['c6','c7','c8','c910']],['৬–১২',['c6','c7','c8','c910','c1112']],['৯–১০',['c910']],['৯–১২',['c910','c1112']],['১১–১২',['c1112']]],ks=Object.keys(C.PLANS).filter(function(k){return C.PLANS[k].isSchool&&!C.PLANS[k].off;});
-  document.getElementById('stab').innerHTML='<tr><th>ক্লাসের সীমা</th>'+ks.map(function(k){return '<th>'+bn(C.PLANS[k].students)+' জন</th>';}).join('')+'</tr>'+RG.map(function(r){return '<tr><td><b>'+r[0]+' শ্রেণি</b></td>'+ks.map(function(k){var q=SL.quote(k,per,{bands:r[1]});return '<td>৳'+bn(q.eff)+'</td>';}).join('')+'</tr>';}).join('');
+  var RG=SL.RANGES.map(function(R){return [R[1].replace(' শ্রেণি',''),R[2]];}),ks=Object.keys(C.PLANS).filter(function(k){return C.PLANS[k].isSchool&&!C.PLANS[k].off;});
+  document.getElementById('stab').innerHTML='<tr><th>ক্লাসের সীমা</th>'+ks.map(function(k){return '<th>'+bn(C.PLANS[k].students)+' জন</th>';}).join('')+'</tr>'+RG.map(function(r){return '<tr><td><b>'+r[0]+' শ্রেণি</b></td>'+ks.map(function(k){var q=SL.quote(k,per,{bands:r[1]});return '<td>৳'+bn(q.eff)+' <small>/'+(per==='month'?'মাস':'সপ্তাহ')+'</small></td>';}).join('')+'</tr>';}).join('');
  }
  document.getElementById('tog').onclick=function(e){var b=e.target.closest('button');if(!b)return;per=b.dataset.p;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();tables();};
  draw();tables();
- var rows=[['সর্বোচ্চ শিক্ষার্থী',function(p){return p.custom?'১–৩০ (নিজে বেছে)':bn(p.students)+' জন';}],['শিক্ষক অ্যাকাউন্ট',function(p){return p.teachers?bn(p.teachers)+' জন':'—';}],['ক্লাস',function(p){return p.isSchool?'পরপর সীমা (যেমন ৬–১০)':p.key==='family'?'১–'+bn(C.FAMILY_MAX_CLASSES)+'টি':'১টি';}],['সর্বোচ্চ ডিভাইস (একসাথে লগইন)',function(p){return bn(p.devices)+'টি';}],['মাসিক',function(p){var r=SL.price(p.key,'month');return (r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'৳'+bn(r.eff);}],['সাপ্তাহিক',function(p){var r=SL.price(p.key,'week');return (r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'৳'+bn(r.eff);}],['স্কুলের লোগো ও নাম',function(p){return p.isSchool?'✅':'—';}],['অগ্রগতি রিপোর্ট',function(p){return p===C.PLANS.student?'নিজের':'সবার';}]];
+ var rows=[['সর্বোচ্চ শিক্ষার্থী',function(p){return p.custom?'১–৩০ (নিজে বেছে)':bn(p.students)+' জন';}],['শিক্ষক অ্যাকাউন্ট',function(p){return p.teachers?bn(p.teachers)+' জন':'—';}],['ক্লাস',function(p){return p.isSchool?'পরপর সীমা (যেমন ৬–১০)':p.key==='family'?'১–'+bn(C.FAMILY_MAX_CLASSES)+'টি':'১টি';}],['সর্বোচ্চ ডিভাইস (একসাথে লগইন)',function(p){return bn(p.devices)+'টি';}],['মাসিক',function(p){if(p.key==='student'&&!MC)return 'ক্লাস অনুযায়ী';var r=p.key==='student'?SL.quote('student','month',{bands:[MC]}):SL.price(p.key,'month');return (r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'৳'+bn(r.eff);}],['সাপ্তাহিক',function(p){if(p.key==='student'&&!MC)return 'ক্লাস অনুযায়ী';var r=p.key==='student'?SL.quote('student','week',{bands:[MC]}):SL.price(p.key,'week');return (r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'৳'+bn(r.eff);}],['স্কুলের লোগো ও নাম',function(p){return p.isSchool?'✅':'—';}],['অগ্রগতি রিপোর্ট',function(p){return p===C.PLANS.student?'নিজের':'সবার';}]];
  var ks=Object.keys(C.PLANS).filter(function(k){return !C.PLANS[k].off;});
  document.getElementById('cmp').innerHTML='<tr><th></th>'+ks.map(function(k){return '<th>'+C.PLANS[k].emoji+' '+C.PLANS[k].name.replace(' প্ল্যান','')+'</th>';}).join('')+'</tr>'
   +rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+ks.map(function(k){return '<td>'+r[1](C.PLANS[k])+'</td>';}).join('')+'</tr>';}).join('');

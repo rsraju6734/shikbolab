@@ -42,6 +42,7 @@
   (Array.isArray(c.plans)?c.plans:[]).forEach(function(o){if(!o||!/^[a-z0-9_]{1,24}$/.test(String(o.key||'')))return;var p=CFG.PLANS[o.key]||(CFG.PLANS[o.key]={key:o.key,emoji:'📦',color:'#3f6fd1',students:1,teachers:0,devices:2,price:{month:0,week:0}});
    ['name','emoji','desc','color'].forEach(function(f){if(typeof o[f]==='string'&&o[f])p[f]=o[f];});['students','teachers','devices'].forEach(function(f){if(+o[f]>=0&&o[f]!=null)p[f]=+o[f];});
    p.isSchool=!!o.isSchool;if(o.price){p.price={month:Math.max(0,+o.price.month||0),week:Math.max(0,+o.price.week||0)};}p.days={month:Math.max(1,+(o.days&&o.days.month)||30),week:Math.max(1,+(o.days&&o.days.week)||7)};
+   if(o.ranges&&typeof o.ranges==='object'){p.ranges={};Object.keys(o.ranges).forEach(function(rk){var v=o.ranges[rk];if(v&&+v.month>=0&&+v.week>=0)p.ranges[rk]={month:+v.month,week:+v.week};});}
    p.disc=Math.min(90,Math.max(0,+o.disc||0));p.dlabel=o.label||'';p.duntil=+o.until||0;p.off=o.active===false;p.features=Array.isArray(o.features)?o.features.map(String):[];});
   /* অ্যাডমিনের "প্ল্যান" ট্যাব থেকে প্রকাশ করা ক্লাসভিত্তিক স্টুডেন্ট দাম ও ফ্যামিলির বাড়তি ক্লাসের দাম */
   if(c.classPrices&&typeof c.classPrices==='object')CFG.CLASSES.forEach(function(k){var o=c.classPrices[k.id];if(!o)return;if(o.month!=null&&+o.month>=0)k.price.month=+o.month;if(o.week!=null&&+o.week>=0)k.price.week=+o.week;});
@@ -67,11 +68,14 @@
   if(P&&P.isSchool){if(!bs.length)return 'ক্লাসের সীমা বেছে নাও';for(var i=1;i<bs.length;i++)if(ORDER.indexOf(bs[i])!==ORDER.indexOf(bs[i-1])+1)return 'ক্লাসগুলো পরপর হতে হবে (যেমন ৬–১০)';}
   return '';}
  function minClass(w){return Math.min.apply(null,CFG.CLASSES.map(function(c){return c.price[w];}));}
+ /* স্কুলের ক্লাসের সীমা: শুধু এই তিনটি (৬–১০, ৬–১২, ১১–১২), প্রতিটির দাম অ্যাডমিন আলাদা ঠিক করে */
+ var RANGES=[['6-10','৬–১০ শ্রেণি',['c6','c7','c8','c910']],['6-12','৬–১২ শ্রেণি',['c6','c7','c8','c910','c1112']],['11-12','১১–১২ শ্রেণি',['c1112']]];
+ function rangeOf(b){var s=sortBands(b).join(',');for(var i=0;i<RANGES.length;i++)if(RANGES[i][2].join(',')===s)return RANGES[i][0];return '';}
  /* quote: প্ল্যান + ক্লাস (+ কাস্টমে জন/বিষয়) দিয়ে মোট দাম। ডিসকাউন্টসহ */
  function quote(k,per,o){o=o||{};var p=CFG.PLANS[k],w=per==='week'?'week':'month',bs=sortBands(o.bands),b;
   if(k==='student'){var c=cls(bs[0]);b=c?c.price[w]:minClass(w);}
   else if(k==='family'){b=p.price[w]+(Math.max(1,bs.length)-1)*CFG.FAMILY_EXTRA[w];}
-  else if(p.isSchool){var u=bs.reduce(function(t,x){return t+cls(x).units;},0)||CFG.SCHOOL_BASE_UNITS;b=Math.round(p.price[w]*u/CFG.SCHOOL_BASE_UNITS);}
+  else if(p.isSchool){var rk=rangeOf(bs),rp=rk&&p.ranges&&p.ranges[rk];if(rp&&rp[w]>=0)b=+rp[w];else{var u=bs.reduce(function(t,x){return t+cls(x).units;},0)||CFG.SCHOOL_BASE_UNITS;b=Math.round(p.price[w]*u/CFG.SCHOOL_BASE_UNITS);}}
   else if(k==='custom'){b=p.price[w]*(Math.min(CFG.CUSTOM_MAX,Math.max(1,+o.seats||1)))*Math.max(1,(o.subs||[]).length);}
   else b=p.price[w];
   return disc(p,b);}
@@ -161,7 +165,7 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
  /* ক্লাউডে লগইনের পর ব্রাউজারে পাসওয়ার্ড-হ্যাশ নয়, শুধু সার্ভারের দেওয়া সেশন টোকেন জমা থাকে */
  function cred(a){return a.tok?{tok:a.tok}:{hash:a.hash};}
  function finishLogin(rec,prog,h,tok){applyServer(rec,prog);var x=get(),a=x.acc[rec.email];if(tok){a.tok=tok;a.hash='';}else{a.hash=h;}x.ses=rec.email;put(x);}
- function cloudSignup(o,em){return hash(o.pass).then(function(h){return api({a:'signup',dev:dev(),email:em,rem:(isPhoneId(em)?normId(o.rem):''),hash:h,name:o.name,kind:o.kind,school:o.school||'',logo:o.logo||''}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,{},h,r.tok);return {ok:true};});});}
+ function cloudSignup(o,em){return hash(o.pass).then(function(h){return api({a:'signup',dev:dev(),email:em,rem:(isPhoneId(em)?normId(o.rem):''),hash:h,name:o.name,kind:o.kind,school:o.school||'',logo:o.logo||'',bands:o.kind==='student'&&o.bands?o.bands:[]}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,{},h,r.tok);return {ok:true};});});}
  function cloudLogin(em,pw){return hash(pw).then(function(h){return api({a:'login',dev:dev(),email:em,hash:h}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,r.prog,h,r.tok);return {ok:true};});});}
  function cloudSync(){
   if(!CLOUD)return Promise.resolve({ok:false,off:1});
@@ -191,11 +195,12 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
    var pwE=pwWeak(o.pass||'',em);if(pwE)return Promise.resolve({ok:false,err:pwE});
    if(!(o.name||'').trim())return Promise.resolve({ok:false,err:'নাম লেখো।'});
    if((CFG.PLANS[o.kind]||{}).isSchool&&!(o.school||'').trim())return Promise.resolve({ok:false,err:'স্কুলের নাম লেখো।'});
+   if(o.kind==='student'&&!(o.bands&&cls(o.bands[0])))return Promise.resolve({ok:false,err:'তোমার ক্লাস বেছে নাও।'});
    if(CLOUD)return safe(cloudSignup(o,em));
    var x=get();if(x.acc[em])return Promise.resolve({ok:false,err:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করো।'});
    return safe(hash(o.pass).then(function(h){
     var n=Date.now();
-    x.acc[em]={email:em,hash:h,name:o.name.trim(),kind:CFG.PLANS[o.kind]?o.kind:'student',school:(o.school||'').trim(),logo:o.logo||'',created:n,trialEnd:n+CFG.TRIAL_DAYS*DAY,paidUntil:0,members:[],active:'owner',pays:[]};
+    x.acc[em]={email:em,hash:h,name:o.name.trim(),kind:CFG.PLANS[o.kind]?o.kind:'student',school:(o.school||'').trim(),logo:o.logo||'',bands:o.kind==='student'&&o.bands&&cls(o.bands[0])?[o.bands[0]]:[],created:n,trialEnd:n+CFG.TRIAL_DAYS*DAY,paidUntil:0,members:[],active:'owner',pays:[]};
     x.ses=em;put(x);return {ok:true};
    }));
   },
@@ -208,6 +213,11 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   devRemove:function(em,pw,id){return safe(hash(pw).then(function(h){return api({a:'devrm',email:normId(em),hash:h,rm:id});}));},
   resetRequest:function(id){var em=normId(id);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});return api({a:'rst_req',email:em});},
   resetDo:function(id,code,pass){var em=normId(id),e=pwWeak(pass,em);if(!em)return Promise.resolve({ok:false,err:'ইমেইল/মোবাইল ঠিক নেই।'});if(e)return Promise.resolve({ok:false,err:e});if(!/^\d{6}$/.test(en(String(code||'')).trim()))return Promise.resolve({ok:false,err:'৬ অঙ্কের কোড লেখো।'});return safe(hash(pass).then(function(h){return api({a:'rst_do',email:em,code:en(String(code)).trim(),hash:h});}));},
+  myClass:function(a){a=a||acc();return a&&a.kind==='student'&&a.bands&&a.bands.length===1&&cls(a.bands[0])?a.bands[0]:'';},
+  setCls:function(id){var a=acc();if(!a)return Promise.resolve({ok:false,err:'আগে লগইন করো।'});if(!cls(id))return Promise.resolve({ok:false,err:'একটা ক্লাস বেছে নাও।'});if(a.kind!=='student')return Promise.resolve({ok:false,err:'শুধু স্টুডেন্ট অ্যাকাউন্টের জন্য।'});if(SL.myClass(a))return Promise.resolve({ok:false,err:'ক্লাস আগেই ঠিক করা আছে। বদলাতে অ্যাডমিনের সাথে যোগাযোগ করো।'});
+   if(!CLOUD){var x=get();if(x.acc[a.email]){x.acc[a.email].bands=[id];put(x);}return Promise.resolve({ok:true});}
+   return api(Object.assign({a:'setcls',email:a.email,bands:[id]},cred(a))).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});},
+  RANGES:RANGES,rangeOf:rangeOf,
   setRecovery:function(rem){var a=acc();rem=normId(rem);if(!a)return Promise.resolve({ok:false,err:'আগে লগইন করো।'});if(!rem||isPhoneId(rem))return Promise.resolve({ok:false,err:'সঠিক ইমেইল লেখো।'});return api(Object.assign({a:'setrem',email:a.email,rem:rem},cred(a))).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});},
   devRemoveMine:function(id){var x=get(),a=x.ses&&x.acc[x.ses];if(!a)return Promise.resolve({ok:false});return api(Object.assign({a:'devrm',email:a.email,rm:id},cred(a))).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});},
   addMember:function(name,role){return mut(function(a){

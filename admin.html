@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qty0WxWs8dTtaxXaTeM/bapIL9B4XPxKajyIRl9HRT0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-I0DoDTes6qahvZZLQywCYTF1GN8HcS8mMAPg26liwPA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,10 +14,10 @@
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
 <script src="js/chapters.js"></script>
-<script src="js/demo-saas.js?v=6"></script>
+<script src="js/demo-saas.js?v=7"></script>
 <script src="js/lesson-view.js"></script>
 <script src="js/quiz-view.js"></script>
-<script src="js/admin-content.js?v=2"></script>
+<script src="js/admin-content.js?v=3"></script>
 <script src="js/admin-people.js"></script>
 <script src="js/pay-provider.js"></script>
 <script src="js/admin-billing.js"></script>
@@ -275,9 +275,11 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   function okN(n){return !window.ADP||!n.k||!NPm[n.k]||ADP.can(role,NPm[n.k]);}
   var NV=NAV.filter(function(n,i){if(n.g){var j=i+1;while(j<NAV.length&&!NAV[j].g){if(okN(NAV[j]))return true;j++;}return false;}return okN(n);});
   var nav=NV.map(function(n){if(n.g)return '<div class="gp">'+n.g+'</div>';return '<button data-nv="'+n.k+'" class="'+(n.k===tab?'on':'')+'" title="'+esc(n.t)+'"><span class="ic">'+n.i+'</span><span class="lb">'+n.t+'</span>'+(n.ph?'<span class="tg">P'+n.ph+'</span>':'')+'</button>';}).join('');
+  var nvO=app.querySelector('.ad-nav'),nvS=nvO?nvO.scrollTop:0;
   app.innerHTML='<div class="ad-shell'+(dark?' dk':'')+(col?' col':'')+(side?' open':'')+'"><aside class="ad-side"><a class="bd" href="index.html"><span>👑</span><span class="tx">Shikbo<span>Lab</span></span></a><nav class="ad-nav" aria-label="অ্যাডমিন মেনু">'+nav+'</nav></aside><div class="ad-ov" id="adov"></div>'
    +'<div class="ad-main"><div class="ad-topbar"><button id="tgs" aria-label="মেনু">☰</button><div class="ad-gs"><input id="gs" placeholder="🔍 অধ্যায়, অ্যাকাউন্ট বা মেনু খোঁজো" autocomplete="off" aria-label="গ্লোবাল সার্চ"><div class="ad-gres" id="gres"></div></div><span class="ad-demo">🧪 ডেমো মোড</span>'+(window.ADP?'<select id="vas" title="রোল প্রিভিউ (শুধু মেনু দেখার ডেমো)" aria-label="রোল প্রিভিউ" style="padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Hind Siliguri,sans-serif">'+ADP.roles().filter(function(r){return r.id!=='student';}).map(function(r){return '<option value="'+r.id+'"'+(r.id===role?' selected':'')+'>👁️ '+esc(r.name)+'</option>';}).join('')+'</select>':'')+'<span style="flex:1"></span>'+(CLOUD?'<button id="rf" title="রিফ্রেশ">🔄</button>':'')+'<button id="thm" title="থিম বদলাও" aria-label="থিম">'+(dark?'☀️':'🌙')+'</button><button id="lo">🚪 লগআউট</button></div>'
    +'<div class="ad-page"><h1>'+cur.i+' '+cur.t+'</h1><div id="body"></div></div></div></div>';
+  var nvN=app.querySelector('.ad-nav');if(nvN&&nvS)nvN.scrollTop=nvS;
   bindNav();
   q('lo').onclick=exit;if(q('rf'))q('rf').onclick=function(){dbLoad().then(function(ok){if(ok)toast('✅ ক্লাউড থেকে নতুন তথ্য এসেছে');render();});};
   if(q('vas'))q('vas').onchange=function(){ADP.setViewAs(this.value);render();};
