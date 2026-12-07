@@ -15,7 +15,7 @@ function check(name, cond, info) {
 const toBuf = b => Buffer.from(Array.isArray(b) ? b.map(x => x & 255) : String(b), Array.isArray(b) ? undefined : 'utf8');
 const toSigned = buf => [...buf].map(x => (x > 127 ? x - 256 : x));
 let now = 1_800_000_000_000;
-let cache, props, sheets, logs, mails;
+let cache, props, sheets, logs, mails, fetches = [], fetchMock = () => ({ code: 404, body: '' });
 
 function makeSheet() {
   const rows = [];
@@ -53,6 +53,7 @@ function fresh() {
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = makeSheet()) }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
+    UrlFetchApp: { fetch: (u, o) => { fetches.push(u); const x = fetchMock(u, o); return { getResponseCode: () => x.code, getContentText: () => x.body }; } },
     MailApp: { sendEmail: (...a) => mails.push(a), getRemainingDailyQuota: () => 100 },
     Logger: { log: m => logs.push(String(m)) },
     Date: Object.assign(function (...a) { return new Date(...(a.length ? a : [now])); }, { now: () => now }),
@@ -63,7 +64,10 @@ function fresh() {
   return ctx;
 }
 let G = fresh();
-const call = b => JSON.parse(G.doPost({ postData: { contents: JSON.stringify(b) } }).text);
+const rawCall = b => JSON.parse(G.doPost({ postData: { contents: JSON.stringify(b) } }).text);
+const lastCode = () => { const m = mails[mails.length - 1]; const x = m && /(\d{6})/.exec(m[1]); return x ? x[1] : ''; };
+/* পুরোনো টেস্টের সাইন আপ: আগে যাচাই কোড চেয়ে ইমেইল থেকে কোড নিয়ে পাঠায় (code না দিলে) */
+const call = b => { if (b.a === 'signup' && !('code' in b)) { rawCall({ a: 'vcode', email: b.email, dev: b.dev }); b = { ...b, code: lastCode() }; } return rawCall(b); };
 const ch = pw => crypto.createHash('sha256').update('sl|' + pw).digest('hex');
 const dev = { id: 'devABCDEF12', n: 'টেস্ট' };
 const accRow = em => { const r = sheets.acc.rows.find(x => x[0] === em); return r && JSON.parse(r[1]); };
@@ -197,6 +201,94 @@ check('ভুল ক্লাস দিয়ে setcls বাতিল', call({
 r = call({ a: 'setcls', email: 'old@t.test', tok: tk3, bands: ['c910'] });
 check('পুরোনো অ্যাকাউন্ট একবার ক্লাস ঠিক করতে পারে', r.ok && JSON.stringify(r.acc.bands) === '["c910"]');
 check('লগইন ছাড়া setcls চলে না', call({ a: 'setcls', email: 'old@t.test', bands: ['c6'] }).ok === false);
+
+/* ---------- অ্যাকাউন্ট খোলার যাচাই কোড ---------- */
+console.log('\nযাচাই কোড');
+const dv4 = { id: 'devVER000004', n: 'যাচাই' };
+now += 3600e3;
+check('কোড ছাড়া সাইন আপ চলে না', rawCall({ a: 'signup', email: 'v1@t.test', hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'] }).badcode === true);
+let mc = mails.length;
+r = rawCall({ a: 'vcode', email: 'V1@t.test', dev: dv4 });
+check('ইমেইলে কোড যায়', r.ok && r.via === 'mail' && mails.length === mc + 1 && mails[mc][0] === 'v1@t.test' && /^\d{6}$/.test(lastCode()), r);
+const cV1 = lastCode(), wrongV = cV1 === '000000' ? '111111' : '000000';
+check('ভুল কোডে সাইন আপ বাতিল', rawCall({ a: 'signup', email: 'v1@t.test', hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'], code: wrongV }).badcode === true);
+r = rawCall({ a: 'signup', email: 'v1@t.test', hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'], code: cV1 });
+check('সঠিক কোডে অ্যাকাউন্ট খোলে, verified=mail', r.ok && accRow('v1@t.test').verified === 'mail', r);
+check('একই কোড দ্বিতীয়বার চলে না', rawCall({ a: 'signup', email: 'v1@t.test', code: cV1, hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'] }).ok === false);
+check('অ্যাকাউন্ট থাকলে কোড পাঠায় না', rawCall({ a: 'vcode', email: 'v1@t.test', dev: dv4 }).exists === true);
+rawCall({ a: 'vcode', email: 'v2@t.test', dev: dv4 }); const cV2 = lastCode(), w2 = cV2 === '000000' ? '111111' : '000000';
+for (let i = 0; i < 5; i++) rawCall({ a: 'signup', email: 'v2@t.test', hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'], code: w2 });
+check('৫ বার ভুলের পর সঠিক কোডও আর চলে না', rawCall({ a: 'signup', email: 'v2@t.test', hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'], code: cV2 }).ok === false);
+rawCall({ a: 'vcode', email: 'v3@t.test', dev: dv4 }); const cV3 = lastCode();
+now += 11 * 60e3;
+check('১০ মিনিট পর কোডের মেয়াদ শেষ', rawCall({ a: 'signup', email: 'v3@t.test', hash: ch('Secret123'), name: 'ভ', kind: 'student', dev: dv4, bands: ['c6'], code: cV3 }).ok === false);
+const dv5 = { id: 'devVER000005', n: 'বারবার' };
+rawCall({ a: 'vcode', email: 'v4@t.test', dev: dv5 }); rawCall({ a: 'vcode', email: 'v4@t.test', dev: dv5 }); rawCall({ a: 'vcode', email: 'v4@t.test', dev: dv5 });
+check('এক ঘণ্টায় একই ইমেইলে ৩ বারের বেশি কোড নয়', /অনেকবার/.test(rawCall({ a: 'vcode', email: 'v4@t.test', dev: dv5 }).err || ''));
+check('ডিভাইস ছাড়া কোড চাওয়া যায় না', rawCall({ a: 'vcode', email: 'v5@t.test' }).ok === false);
+
+console.log('\nমোবাইল নম্বরে SMS কোড');
+const dv6 = { id: 'devSMS000006', n: 'ফোন' };
+check('SMS_URL না থাকলে মোবাইলে কোড বন্ধ (ইমেইল দিয়ে খুলতে বলে)', rawCall({ a: 'vcode', email: '01712345678@phone.sl', dev: dv6 }).nosms === true);
+props.SMS_URL = 'https://sms.example.test/api?key=K&number={to}&message={msg}';
+let smsText = '';
+fetchMock = u => { if (u.startsWith('https://sms.example.test/')) { smsText = decodeURIComponent(/message=([^&]*)/.exec(u)[1]); return { code: 200, body: '{"response_code":202}' }; } return { code: 404, body: '' }; };
+fetches = [];
+r = rawCall({ a: 'vcode', email: '01712345678@phone.sl', dev: dv6 });
+check('SMS যায় 8801XXXXXXXXX নম্বরে', r.ok && r.via === 'sms' && /number=8801712345678&/.test(fetches[0] || ''), fetches);
+const cS = (/(\d{6})/.exec(smsText) || [])[1];
+r = rawCall({ a: 'signup', email: '01712345678@phone.sl', hash: ch('Secret123'), name: 'ফ', kind: 'student', dev: dv6, bands: ['c910'], code: cS });
+check('SMS কোডে মোবাইল নম্বরে অ্যাকাউন্ট খোলে, verified=sms', r.ok && accRow('01712345678@phone.sl').verified === 'sms', r);
+props.SMS_OK_TEXT = '202';
+fetchMock = () => ({ code: 200, body: '{"response_code":1003,"error":"low balance"}' });
+check('SMS কোম্পানি ব্যর্থ বললে কোড পাঠানো হয়নি জানায়', /পাঠানো যায়নি/.test(rawCall({ a: 'vcode', email: '01812345678@phone.sl', dev: dv6 }).err || ''));
+check('ভুল ফরম্যাটের নম্বর বাতিল', rawCall({ a: 'vcode', email: '0171234@phone.sl', dev: dv6 }).ok === false);
+
+console.log('\nGoogle লগইন');
+const dv7 = { id: 'devGGL000007', n: 'গুগল' };
+const gtok = 'a'.repeat(60) + '.' + 'b'.repeat(80) + '.' + 'c'.repeat(40);
+let ginfo = {};
+fetchMock = u => u.startsWith('https://oauth2.googleapis.com/tokeninfo?id_token=') ? { code: 200, body: JSON.stringify(ginfo) } : { code: 404, body: '' };
+check('GOOGLE_CLIENT_ID না থাকলে বন্ধ', rawCall({ a: 'gsign', cred: gtok, dev: dv7 }).ok === false);
+props.GOOGLE_CLIENT_ID = 'cid.apps.googleusercontent.com';
+const gok = em => ({ aud: 'cid.apps.googleusercontent.com', iss: 'https://accounts.google.com', email: em, email_verified: 'true', exp: String(Math.floor(now / 1000) + 600), name: 'গুগল ইউজার' });
+ginfo = { ...gok('g1@gmail.com'), aud: 'other.apps.googleusercontent.com' };
+check('অন্য অ্যাপের টোকেন বাতিল (aud)', rawCall({ a: 'gsign', cred: gtok, dev: dv7 }).ok === false);
+ginfo = { ...gok('g1@gmail.com'), email_verified: 'false' };
+check('যাচাই না করা ইমেইল বাতিল', rawCall({ a: 'gsign', cred: gtok, dev: dv7 }).ok === false);
+ginfo = { ...gok('g1@gmail.com'), exp: String(Math.floor(now / 1000) - 5) };
+check('মেয়াদ শেষ টোকেন বাতিল', rawCall({ a: 'gsign', cred: gtok, dev: dv7 }).ok === false);
+check('ভুল আকারের টোকেন বাতিল', rawCall({ a: 'gsign', cred: 'abc', dev: dv7 }).ok === false);
+ginfo = gok('G1@gmail.com');
+r = rawCall({ a: 'gsign', cred: gtok, dev: dv7 });
+check('নতুন Google ইউজার: আগে ধরন/ক্লাস চায়', r.need === 'signup' && r.email === 'g1@gmail.com' && !accRow('g1@gmail.com'), r);
+r = rawCall({ a: 'gsign', cred: gtok, dev: dv7, kind: 'student', bands: ['c8'] });
+check('Google দিয়ে কোড ছাড়াই অ্যাকাউন্ট খোলে, verified=google', r.ok && !!r.tok && accRow('g1@gmail.com').verified === 'google' && JSON.stringify(r.acc.bands) === '["c8"]' && r.acc.name === 'গুগল ইউজার', r);
+check('Google অ্যাকাউন্টে কোনো পাসওয়ার্ড দিয়ে ঢোকা যায় না', rawCall({ a: 'login', email: 'g1@gmail.com', hash: ch('Secret123'), dev: dv7 }).ok === false);
+ginfo = gok('cls@t.test');
+r = rawCall({ a: 'gsign', cred: gtok, dev: dv2 });
+check('আগের ইমেইল-অ্যাকাউন্টে Google দিয়ে লগইন হয়', r.ok && !!r.tok && r.acc.email === 'cls@t.test', r);
+check('gsign-এ বাইরে থেকে gEmail পাঠানো যায় না (সাইন আপে কোড লাগে)', rawCall({ a: 'signup', email: 'x9@t.test', hash: ch('Secret123'), name: 'x', kind: 'student', dev: dv7, bands: ['c6'], gEmail: 'x9@t.test' }).badcode === true);
+
+console.log('\nট্রায়াল থেকে একই অ্যাকাউন্টে প্ল্যান কেনা');
+const dv8 = { id: 'devTRL000008', n: 'ট্রায়াল' };
+now += 3600e3;
+r = call({ a: 'signup', email: 'trial@t.test', hash: ch('Secret123'), name: 'ট', kind: 'student', dev: dv8, bands: ['c910'] });
+check('নতুন অ্যাকাউন্টে ৭ দিনের ট্রায়াল', r.ok && r.acc.trialEnd - now === 7 * 864e5 && !r.acc.paidUntil, r);
+const tk8 = r.tok;
+now += 5 * 864e5;
+r = rawCall({ a: 'pay', email: 'trial@t.test', tok: tk8, dev: dv8, plan: 'student', period: 'month', price: 99, trx: 'TRIAL9999', method: 'nagad', from: '01712345678', bands: ['c910'] });
+check('ট্রায়াল চলাকালীন একই অ্যাকাউন্ট থেকে প্ল্যানের অনুরোধ যায়', r.ok && r.acc.reqs[0].status === 'pending');
+now += 3 * 864e5;
+r = rawCall({ a: 'pay', email: 'trial@t.test', tok: tk8, dev: dv8, plan: 'student', period: 'month', price: 99, trx: 'TRIAL8888', method: 'bkash', from: '01712345678', bands: ['c910'] });
+check('ট্রায়াল শেষ হওয়ার পরেও একই অ্যাকাউন্ট থেকে অনুরোধ যায়', r.ok === true);
+const as9 = rawCall({ a: 'adm_login', k: props.ADMIN_TOKEN, otp: totp(props.ADMIN_TOTP_SECRET) }).as;
+const rec = rawCall({ a: 'adm_list', as: as9 }).acc.find(x => x.email === 'trial@t.test');
+rec.paidUntil = now + 30 * 864e5; rec.reqs = rec.reqs.map(x => ({ ...x, status: 'ok' }));
+check('অ্যাডমিন অনুমোদন করে', rawCall({ a: 'adm_put', as: as9, rec }).ok === true);
+r = rawCall({ a: 'sync', email: 'trial@t.test', tok: tk8, dev: dv8 });
+check('একই অ্যাকাউন্টে, একই লগইনে প্ল্যান চালু হয়ে যায়', r.ok && r.acc.paidUntil > now && r.acc.email === 'trial@t.test' && JSON.stringify(r.acc.bands) === '["c910"]', r);
+check('নতুন অ্যাকাউন্ট বানানো লাগেনি', sheets.acc.rows.filter(x => x[0] === 'trial@t.test').length === 1);
 
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);

@@ -22,6 +22,7 @@
   FAMILY_MAX_CLASSES:4,
   SCHOOL_BASE_UNITS:5, /* স্কুল প্ল্যানের দাম ধরা আছে ৬–১০ শ্রেণির (৫ ইউনিট) জন্য। কম/বেশি ক্লাস হলে সেই অনুপাতে বদলায় */
   FREE:['chem-concepts-of-chemistry','phy-physical-quantities','math-functions-graphs','bio-heredity-mendel','chem-x-lab-safety','c6-ict-ict-intro'],
+  GOOGLE_CLIENT_ID:'', /* Google দিয়ে লগইন: Google Cloud Console-এর OAuth Client ID (….apps.googleusercontent.com) বসাও। একই মান Apps Script-এর Script properties-এ GOOGLE_CLIENT_ID নামে বসাতে হবে। খালি থাকলে Google বোতাম দেখাবে না */
   PAY:{bkash:'01719531952',nagad:'01719531952',wa:'8801719531952'},
   INSTANT:false, /* true = ডেমোতে পেমেন্ট দিলেই সাথে সাথে চালু। false = শুধু অ্যাডমিনকে অনুরোধ পাঠানো যাবে (আসল ম্যানুয়াল মোড) */
   CLOUD_URL:'https://script.google.com/macros/s/AKfycbzDjzjHrSpkBWDABQbt9FDQ7fpUEqc858vnzn2SozXpMiTe0daRqaB7k1KBR3R2Djj8/exec', /* ক্লাউড চালু করতে এখানে Google Apps Script-এর Web App URL বসাও। খালি থাকলে আগের মতো শুধু ব্রাউজারে সেভ হবে */
@@ -165,7 +166,7 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
  /* ক্লাউডে লগইনের পর ব্রাউজারে পাসওয়ার্ড-হ্যাশ নয়, শুধু সার্ভারের দেওয়া সেশন টোকেন জমা থাকে */
  function cred(a){return a.tok?{tok:a.tok}:{hash:a.hash};}
  function finishLogin(rec,prog,h,tok){applyServer(rec,prog);var x=get(),a=x.acc[rec.email];if(tok){a.tok=tok;a.hash='';}else{a.hash=h;}x.ses=rec.email;put(x);}
- function cloudSignup(o,em){return hash(o.pass).then(function(h){return api({a:'signup',dev:dev(),email:em,rem:(isPhoneId(em)?normId(o.rem):''),hash:h,name:o.name,kind:o.kind,school:o.school||'',logo:o.logo||'',bands:o.kind==='student'&&o.bands?o.bands:[]}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,{},h,r.tok);return {ok:true};});});}
+ function cloudSignup(o,em){return hash(o.pass).then(function(h){return api({a:'signup',dev:dev(),email:em,rem:(isPhoneId(em)?normId(o.rem):''),hash:h,code:en(String(o.code||'')).replace(/\D/g,''),name:o.name,kind:o.kind,school:o.school||'',logo:o.logo||'',bands:o.kind==='student'&&o.bands?o.bands:[]}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,{},h,r.tok);return {ok:true};});});}
  function cloudLogin(em,pw){return hash(pw).then(function(h){return api({a:'login',dev:dev(),email:em,hash:h}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,r.prog,h,r.tok);return {ok:true};});});}
  function cloudSync(){
   if(!CLOUD)return Promise.resolve({ok:false,off:1});
@@ -189,14 +190,27 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   a.hash=o.h;a.name=o.n;a.kind=CFG.PLANS[o.k]?o.k:a.kind;a.school=o.s||'';a.trialEnd=o.te;a.paidUntil=o.pu;a.compUntil=o.cu||0;a.suspended=!!o.su;if(o.b&&o.b.length)a.bands=o.b;if(useMem&&o.m)a.members=o.m;
   put(x);return {ok:true,isNew:nw,acc:a};}
  var SL={okLogo:okLogo,days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
-  signup:function(o){
+  signupCheck:function(o,noPass){
    var em=normId(o.email);
-   if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।'});
-   var pwE=pwWeak(o.pass||'',em);if(pwE)return Promise.resolve({ok:false,err:pwE});
-   if(!(o.name||'').trim())return Promise.resolve({ok:false,err:'নাম লেখো।'});
-   if((CFG.PLANS[o.kind]||{}).isSchool&&!(o.school||'').trim())return Promise.resolve({ok:false,err:'স্কুলের নাম লেখো।'});
-   if(o.kind==='student'&&!(o.bands&&cls(o.bands[0])))return Promise.resolve({ok:false,err:'তোমার ক্লাস বেছে নাও।'});
+   if(!noPass&&!em)return 'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।';
+   if(!noPass){var pwE=pwWeak(o.pass||'',em);if(pwE)return pwE;}
+   if(!noPass&&!(o.name||'').trim())return 'নাম লেখো।';
+   if((CFG.PLANS[o.kind]||{}).isSchool&&!(o.school||'').trim())return 'স্কুলের নাম লেখো।';
+   if(o.kind==='student'&&!(o.bands&&cls(o.bands[0])))return 'তোমার ক্লাস বেছে নাও।';
+   return '';
+  },
+  /* অ্যাকাউন্ট খোলার আগে ইমেইলে বা মোবাইলে (SMS) ৬ অঙ্কের যাচাই কোড পাঠায় */
+  sendCode:function(id){var em=normId(id);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।'});
+   if(CLOUD)return safe(api({a:'vcode',email:em,dev:dev()}));
+   var c=String(100000+Math.floor(Math.random()*900000));try{sessionStorage.setItem('sl_demo_code',c+'|'+em);}catch(e){}return Promise.resolve({ok:true,via:isPhoneId(em)?'sms':'mail',demo:c});},
+  /* Google দিয়ে লগইন: সার্ভার Google-এর টোকেন যাচাই করে। নতুন হলে {need:'signup'} ফেরে, তখন ধরন/ক্লাস দিয়ে আবার ডাকতে হয় */
+  gsign:function(cred,o){o=o||{};if(!CLOUD)return Promise.resolve({ok:false,err:'Google লগইন শুধু ক্লাউড মোডে চলে।'});
+   return safe(api({a:'gsign',cred:String(cred||''),dev:dev(),kind:o.kind||'',bands:o.kind==='student'&&o.bands?o.bands:[],school:o.school||'',logo:o.logo||'',name:o.name||''}).then(function(r){if(!r.ok)return r;finishLogin(r.acc,r.prog||{},'',r.tok);return {ok:true};}));},
+  signup:function(o){
+   var em=normId(o.email),ce=SL.signupCheck(o);if(ce)return Promise.resolve({ok:false,err:ce});
+   if(!/^\d{6}$/.test(en(String(o.code||'')).trim()))return Promise.resolve({ok:false,err:'তোমার '+(isPhoneId(em)?'মোবাইলে (SMS)':'ইমেইলে')+' পাঠানো ৬ অঙ্কের কোড লেখো।',needCode:true});
    if(CLOUD)return safe(cloudSignup(o,em));
+   var dc='';try{dc=sessionStorage.getItem('sl_demo_code')||'';}catch(e){}if(dc!==en(String(o.code)).trim()+'|'+em)return Promise.resolve({ok:false,err:'যাচাই কোড ভুল। আবার কোড চাও।',badcode:true});
    var x=get();if(x.acc[em])return Promise.resolve({ok:false,err:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করো।'});
    return safe(hash(o.pass).then(function(h){
     var n=Date.now();

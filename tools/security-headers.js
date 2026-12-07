@@ -32,19 +32,22 @@ const CONNECT = [
   ...supabaseOrigin()                      // Supabase (কনফিগ করা থাকলে তবেই)
 ];
 
-function policy(hashes) {
+// Google দিয়ে লগইন (Google Identity Services) শুধু অ্যাকাউন্ট পেজে লাগে, তাই শুধু সেখানেই Google-এর ঠিকানা খোলা
+const GSI = 'https://accounts.google.com/gsi/';
+function policy(hashes, gsi) {
+  const g = gsi ? ' ' + GSI : '';
   return [
     "default-src 'self'",
     // 'unsafe-inline' নেই: শুধু এই পেজের নির্দিষ্ট inline স্ক্রিপ্ট (hash) ও নিজের js/ ফাইল চলবে।
-    "script-src 'self' " + hashes.map(h => "'sha256-" + h + "'").join(' '),
+    "script-src 'self' " + hashes.map(h => "'sha256-" + h + "'").join(' ') + (gsi ? ' ' + GSI + 'client' : ''),
     "script-src-attr 'none'",
     // inline style অনেক জায়গায় আছে; style দিয়ে কোড চালানো যায় না, তাই এটা রাখা হয়েছে।
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com" + g,
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
     "media-src 'self' data: blob: https:",
-    'connect-src ' + CONNECT.join(' '),
-    'frame-src https://www.youtube-nocookie.com',
+    'connect-src ' + CONNECT.join(' ') + g,
+    'frame-src https://www.youtube-nocookie.com' + g,
     "worker-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -79,7 +82,7 @@ for (const file of pages()) {
     // HTML parser CRLF কে LF বানায়, ব্রাউজার সেই লেখার hash নেয়
     hashes.push(crypto.createHash('sha256').update(m[2].replace(/\r\n?/g, '\n'), 'utf8').digest('base64'));
   }
-  const tags = '<meta http-equiv="Content-Security-Policy" content="' + policy([...new Set(hashes)]) + '">\n'
+  const tags = '<meta http-equiv="Content-Security-Policy" content="' + policy([...new Set(hashes)], path.basename(file) === 'account.html' && path.dirname(file) === ROOT) + '">\n'
              + '<meta name="referrer" content="strict-origin-when-cross-origin">\n';
   let body = src.replace(CSP_META, '').replace(REF_META, '');
   // charset এর ঠিক পরে বসাই, যাতে অন্য সব রিসোর্সের আগে নীতি কার্যকর হয়

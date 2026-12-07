@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l6ELHf5bF17lyPcneBX2+bxLTKuJ4xDl8dYTKCoV6jQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8p62qPOnYqQpIHUqgTerSrVnVpmHlLnxpJ1aPggFbKs=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,7 +15,7 @@
 <script src="js/prices.js"></script>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/demo-saas.js?v=7"></script>
+<script src="js/demo-saas.js?v=8"></script>
 </head>
 <body class="sl-page">
 <header class="sl-top"><a class="brand" href="index.html">Shikbo<span>Lab</span></a><nav><a href="index.html">হোম</a><a href="plans.html">প্ল্যান</a><a class="on" href="account.html">অ্যাকাউন্ট</a></nav></header>
@@ -34,21 +34,46 @@
   if(!C.PLANS[pre])pre='student';if(C.PLANS[pre].big)pre='school';if(C.PLANS[pre].custom&&!SL.cloud)pre='student';
   app.innerHTML='<div class="sl-hero"><h1>'+(tab==='login'?'আবার স্বাগতম 👋':(C.TRIAL_CH.length?'ফ্রি ট্রায়াল শুরু করো 🎁':'ফ্রি অ্যাকাউন্ট খোলো 🆓'))+'</h1><p>'+(C.TRIAL_CH.length?bn(C.TRIAL_DAYS)+' দিন বাছাই করা অধ্যায় খোলা, কার্ড লাগে না।':'ফ্রি অধ্যায়গুলো সবসময় খোলা। বাকি অধ্যায়ের জন্য ক্লাস অনুযায়ী প্ল্যান নিতে হয়।')+'</p></div>'+DEMO
   +'<div class="sl-box" style="max-width:560px;margin:18px auto"><div class="sl-tabs"><button data-t="signup" class="'+(tab==='signup'?'on':'')+'">নতুন অ্যাকাউন্ট</button><button data-t="login" class="'+(tab==='login'?'on':'')+'">লগইন</button></div>'
+  +'<div id="gw" style="display:none;text-align:center;margin:4px 0 10px"><div id="gbtn" style="display:inline-block;min-height:44px"></div><div id="e0" class="sl-err"></div><p style="color:#5b6b78;margin:8px 0 0">— অথবা —</p></div><div id="gnote" class="sl-note" style="display:none"></div>'
   +'<form id="fs" class="sl-f" style="'+(tab==='signup'?'':'display:none')+'"><div><label>তুমি কে?</label><div class="sl-kinds">'
   +Object.keys(C.PLANS).filter(function(k){return !C.PLANS[k].off&&!C.PLANS[k].big&&(SL.cloud||!C.PLANS[k].custom);}).map(function(k){var p=C.PLANS[k];return '<label><input type="radio" name="kind" value="'+k+'"'+(k===pre?' checked':'')+'><span><em>'+esc(p.emoji)+'</em>'+esc(p.name.replace(' প্ল্যান',''))+'<small>'+esc(p.desc)+'</small></span></label>';}).join('')
   +'</div></div><div id="cw"><label>তোমার ক্লাস *</label><select id="scl"><option value="">— ক্লাস বেছে নাও —</option>'+SL.CLASSES.map(function(c){return '<option value="'+c.id+'">'+SL.bandsLabel([c.id])+'</option>';}).join('')+'</select><small style="color:#5b6b78">তোমার প্ল্যানের দাম এই ক্লাস অনুযায়ী হবে। পরে বদলাতে অ্যাডমিনের সাথে যোগাযোগ করতে হবে।</small></div><div id="sw" style="display:none"><label>স্কুলের নাম *</label><input id="school" placeholder="যেমন: নারায়ণগঞ্জ আদর্শ স্কুল"></div>'
   +'<div id="lw" style="display:none"><label>স্কুলের লোগো (ঐচ্ছিক)</label><input id="logo" type="file" accept="image/*"></div>'
-  +'<div><label>তোমার নাম *</label><input id="nm" autocomplete="name"></div><div><label>ইমেইল *</label><input id="em" type="email" autocomplete="email"></div><div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input id="pw" type="password" autocomplete="new-password"></div>'
-  +'<div id="e1" class="sl-err"></div><button class="slb o" type="submit">'+(C.TRIAL_CH.length?'🎁 ফ্রি ট্রায়াল শুরু করো':'🆓 ফ্রি অ্যাকাউন্ট খোলো')+'</button></form>'
-  +'<form id="fl" class="sl-f" style="'+(tab==='login'?'':'display:none')+'"><div><label>ইমেইল</label><input id="lem" type="email" autocomplete="email"></div><div><label>পাসওয়ার্ড</label><input id="lpw" type="password" autocomplete="current-password"></div><div id="e2" class="sl-err"></div><div id="dvl"></div><button class="slb p" type="submit">লগইন</button></form></div>';
+  +'<div id="crd"><div><label>তোমার নাম *</label><input id="nm" autocomplete="name"></div><div><label>ইমেইল অথবা মোবাইল নম্বর *</label><input id="em" autocomplete="username" inputmode="email" placeholder="you@gmail.com অথবা 01712345678"><small style="color:#5b6b78">এখানে একটা যাচাই কোড যাবে (ইমেইলে অথবা মোবাইলে SMS)।</small></div><div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input id="pw" type="password" autocomplete="new-password"></div></div>'
+  +'<div id="cdw" style="display:none"><label>যাচাই কোড * <small id="cdi" style="font-weight:600;color:#2f7d4f"></small></label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="৬ অঙ্কের কোড"><button type="button" class="slb s" id="rsd" style="margin-top:8px;padding:6px 14px;font-size:14.5px">🔁 আবার কোড পাঠাও</button></div>'
+  +'<div id="e1" class="sl-err"></div><button class="slb o" type="submit" id="sb">📩 যাচাই কোড পাঠাও</button></form>'
+  +'<form id="fl" class="sl-f" style="'+(tab==='login'?'':'display:none')+'"><div><label>ইমেইল অথবা মোবাইল নম্বর</label><input id="lem" autocomplete="username" inputmode="email"></div><div><label>পাসওয়ার্ড</label><input id="lpw" type="password" autocomplete="current-password"></div><div id="e2" class="sl-err"></div><div id="dvl"></div><button class="slb p" type="submit">লগইন</button></form></div>';
   var tabs=app.querySelectorAll('.sl-tabs button');
   [].forEach.call(tabs,function(b){b.onclick=function(){location.hash='#'+b.dataset.t;authView();};});
   function kind(){return app.querySelector('input[name=kind]:checked').value;}
   function sync(){q('sw').style.display=q('lw').style.display=kind()==='school'?'block':'none';q('cw').style.display=kind()==='student'?'block':'none';}
   [].forEach.call(app.querySelectorAll('input[name=kind]'),function(r){r.onchange=sync;});sync();
   q('logo').onchange=function(){SL.logoFromFile(this.files[0],function(u){logoData=u;});};
-  q('fs').onsubmit=function(e){e.preventDefault();
-   SL.signup({kind:kind(),bands:kind()==='student'&&q('scl').value?[q('scl').value]:[],school:q('school').value,logo:logoData,name:q('nm').value,email:q('em').value,pass:q('pw').value}).then(function(r){if(!r.ok)return msg('e1',r.err);location.hash='';location.reload();});};
+  /* অ্যাকাউন্ট খোলা: ১) তথ্য দিয়ে কোড চাও ২) ইমেইল/SMS-এ আসা কোড দিয়ে খোলো। Google দিয়ে এলে কোড লাগে না */
+  var codeFor='',gCred='',sb=q('sb'),busy=false;
+  function info(){return {kind:kind(),bands:kind()==='student'&&q('scl').value?[q('scl').value]:[],school:q('school').value,logo:logoData,name:q('nm').value,email:q('em').value,pass:q('pw').value,code:q('cd').value};}
+  function done(r){busy=false;sb.disabled=false;if(!r.ok){msg('e1',r.err||'হয়নি, আবার চেষ্টা করো');if(r.badcode)q('cd').value='';return;}location.hash='';location.reload();}
+  function sendCode(){var o=info(),ce=SL.signupCheck(o);if(ce)return msg('e1',ce);msg('e1','');busy=true;sb.disabled=true;q('rsd').disabled=true;
+   SL.sendCode(o.email).then(function(r){busy=false;sb.disabled=false;q('rsd').disabled=false;
+    if(!r.ok){msg('e1',r.err||'কোড পাঠানো যায়নি');if(r.exists){q('lem').value=o.email;}return;}
+    codeFor=SL.normId(o.email);q('cdw').style.display='block';
+    q('cdi').textContent=(r.via==='sms'?'📱 তোমার মোবাইলে SMS গেছে':'📧 তোমার ইমেইলে গেছে (না পেলে স্প্যাম ফোল্ডার দেখো)')+(r.demo?' · ডেমো কোড: '+r.demo:'');
+    sb.textContent='✅ কোড দিয়ে অ্যাকাউন্ট খোলো';q('cd').focus();});}
+  q('em').oninput=function(){if(codeFor&&SL.normId(this.value)!==codeFor){codeFor='';q('cd').value='';q('cdw').style.display='none';sb.textContent='📩 যাচাই কোড পাঠাও';}};
+  q('rsd').onclick=sendCode;
+  q('fs').onsubmit=function(e){e.preventDefault();if(busy)return;msg('e1','');
+   if(gCred){var g=info(),ge=SL.signupCheck(g,true);if(ge)return msg('e1',ge);busy=true;sb.disabled=true;return SL.gsign(gCred,g).then(done);}
+   if(!codeFor)return sendCode();
+   busy=true;sb.disabled=true;SL.signup(info()).then(done);};
+  function onG(resp){msg('e0','');SL.gsign(resp&&resp.credential).then(function(r){
+    if(r.ok){location.hash='';location.reload();return;}
+    if(r.need==='signup'){gCred=resp.credential;q('fs').style.display='';q('fl').style.display='none';[].forEach.call(tabs,function(b){b.classList.toggle('on',b.dataset.t==='signup');});
+     q('crd').style.display='none';q('cdw').style.display='none';q('gw').style.display='none';var n=q('gnote');n.style.display='block';n.textContent='✅ Google অ্যাকাউন্ট ('+r.email+') দিয়ে খুলছ। এখন শুধু তুমি কে'+(kind()==='student'?' আর তোমার ক্লাস':'')+' বেছে নিয়ে নিচের বোতাম চাপো।';sb.textContent='✅ অ্যাকাউন্ট খোলো';return;}
+    msg('e0',r.err||'Google লগইন হয়নি');});}
+  (function gInit(){var cid=C.GOOGLE_CLIENT_ID;if(!cid||!SL.cloud)return;q('gw').style.display='block';
+   function go(){try{google.accounts.id.initialize({client_id:cid,callback:onG,ux_mode:'popup'});google.accounts.id.renderButton(q('gbtn'),{theme:'outline',size:'large',shape:'pill',text:tab==='login'?'signin_with':'continue_with',locale:'bn',width:280});}catch(x){q('gw').style.display='none';}}
+   if(window.google&&google.accounts&&google.accounts.id)return go();
+   var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=go;sc.onerror=function(){q('gw').style.display='none';};document.head.appendChild(sc);})();
   try{var pf=sessionStorage.getItem('sl_prefill');if(pf){q('lem').value=pf;sessionStorage.removeItem('sl_prefill');}}catch(e){}
   q('fl').onsubmit=function(e){e.preventDefault();var em=q('lem').value,pw=q('lpw').value;q('dvl').innerHTML='';msg('e2','');SL.login(em,pw).then(function(r){if(!r.ok){msg('e2',r.err);if(r.devfull)devList(r,em,pw);return;}location.hash='';location.reload();});};
  }

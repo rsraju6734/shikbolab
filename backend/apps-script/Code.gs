@@ -7,6 +7,15 @@
         আর Google Authenticator-এর setup key দেখাবে। দুটোই নিরাপদ জায়গায় লিখে রাখো।
      ৩. Deploy → Manage deployments → ✏️ → Version: New version → Deploy।
    গোপন মানগুলো (ADMIN_TOKEN, PASSWORD_PEPPER, ADMIN_TOTP_SECRET) Script properties-এ থাকে, কোডে নয়।
+
+   অ্যাকাউন্ট খোলার যাচাই কোড ও Google লগইন (Project Settings → Script properties):
+     SMS_URL          মোবাইলে কোড পাঠানোর জন্য SMS কোম্পানির API লিংক। {to} জায়গায় নম্বর (8801XXXXXXXXX)
+                      আর {msg} জায়গায় বার্তা বসে। যেমন:
+                      https://bulksmsbd.net/api/smsapi?api_key=তোমার_KEY&type=text&number={to}&senderid=তোমার_ID&message={msg}
+                      না বসালে শুধু ইমেইল দিয়ে অ্যাকাউন্ট খোলা যাবে।
+     SMS_OK_TEXT      (ঐচ্ছিক) SMS কোম্পানির সফল উত্তরে যে লেখা থাকে, যেমন 202। দিলে উত্তরে সেটা না পেলে ব্যর্থ ধরা হবে।
+     GOOGLE_CLIENT_ID Google Cloud Console-এর OAuth Client ID (….apps.googleusercontent.com)। না বসালে Google লগইন বন্ধ।
+   ইমেইলে কোড পাঠাতে প্রথমবার authorizeMail ফাংশন ▶ Run করে অনুমতি দিতে হয়।
    নিচের ADMIN_TOKEN লাইনে কখনো আসল টোকেন লিখবে না। */
 
 var ADMIN_TOKEN = 'CHANGE_ME_TOKEN';   // আসল টোকেন Script properties-এ থাকে (setupSecurity বসিয়ে দেয়)
@@ -31,6 +40,9 @@ var PW_ROUNDS_V2 = 300;       /* নতুন পদ্ধতি (v2): pepper �
 var ADMIN_SES_SEC = 21600;    /* অ্যাডমিন লগইন ৬ ঘণ্টা চলে, তারপর আবার টোকেন + কোড লাগে */
 var RESET_MIN = 15;            /* রিসেট কোড কত মিনিট চলে */
 var RESET_MAIL_PER_DAY = 80;   /* দিনে সর্বোচ্চ কয়টা রিসেট ইমেইল (Gmail-এর সীমা ১০০) */
+var VCODE_MIN = 10;            /* অ্যাকাউন্ট খোলার যাচাই কোড কত মিনিট চলে */
+var VMAIL_PER_DAY = 80;        /* দিনে সর্বোচ্চ কয়টা যাচাই-কোড ইমেইল */
+var SMS_PER_DAY = 200;         /* দিনে সর্বোচ্চ কয়টা যাচাই-কোড SMS (SMS-এ টাকা লাগে) */
 var MAX_BODY = 300000;        /* একটা অনুরোধের সর্বোচ্চ আকার */
 var MAX_BODY_ADMIN = 2000000; /* অ্যাডমিনের কনটেন্ট প্রকাশের সর্বোচ্চ আকার */
 var CMS_CHUNK = 30000;        /* কনটেন্ট এই মাপে টুকরো করে রাখা হয় (শিটের ঘর ও Cache-এর সীমার নিচে) */
@@ -496,6 +508,8 @@ function route(b) {
   if (a === 'rst_do')  return rstDo(b);
   if (a === 'setrem')  return setRem(b);
   if (a === 'setcls')  return setCls(b);
+  if (a === 'vcode')   return vcodeReq(b);
+  if (a === 'gsign')   return gsign(b);
   if (a === 'adm_login')  return admLogin(b);
   if (a === 'adm_logout') return admLogout(b);
   if (a === 'adm_list' || a === 'adm_put' || a === 'adm_del' || a === 'adm_cfg' || a === 'adm_content' || a === 'adm_content_undo') {
@@ -526,10 +540,10 @@ function setCfg(b) {
   return { ok:true, pay:pay };
 }
 
-function signup(b) {
-  var email = String(b.email || '').trim().toLowerCase();
+function signup(b, gEmail) {             /* gEmail শুধু gsign() থেকে আসে (Google যাচাই করা ইমেইল); বাইরের অনুরোধ এটা দিতে পারে না */
+  var email = gEmail || String(b.email || '').trim().toLowerCase();
   if (!okEmail(email)) return { ok:false, err:'সঠিক ইমেইল লেখো' };
-  if (!okHash(b.hash)) return { ok:false, err:'পাসওয়ার্ড ঠিক নেই' };
+  if (!gEmail && !okHash(b.hash)) return { ok:false, err:'পাসওয়ার্ড ঠিক নেই' };
   var name = String(b.name || '').trim().slice(0, 60);
   if (!name) return { ok:false, err:'নাম লেখো' };
   var kind = LIM[b.kind] ? b.kind : 'student';
@@ -539,6 +553,9 @@ function signup(b) {
   var sBands = kind === 'student' ? cleanBands('student', b.bands) : null;
   if (isLocked('su', SIGNUP_PER_HOUR)) return { ok:false, err:'এখন অনেক সাইনআপ হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করো।' };
   if (getAcc(email)) return { ok:false, err:'এই ইমেইলে অ্যাকাউন্ট আগেই আছে। লগইন করো।' };
+  if (!gEmail && !okDev(b.dev)) return { ok:false, err:'ডিভাইসের তথ্য পাওয়া যায়নি। পেজ রিলোড করে আবার চেষ্টা করো।' };
+  /* ইমেইল বা মোবাইল নম্বরটা সত্যিই তার কিনা: পাঠানো ৬ অঙ্কের কোড মিলতে হবে */
+  if (!gEmail && !vcodeOk(email, b.code)) return { ok:false, err:'যাচাই কোড ভুল বা মেয়াদ শেষ। আবার কোড চাও।', badcode:true };
   var now = Date.now();
   var devId = (b.dev && okDev(b.dev)) ? b.dev.id : '';
   /* একই ডিভাইস থেকে বারবার নতুন ইমেইলে ফ্রি ট্রায়াল নেওয়া ঠেকাই (ট্রায়াল ছাড়া অ্যাকাউন্ট হবে, পরে প্ল্যান কিনতে পারবে) */
@@ -548,9 +565,10 @@ function signup(b) {
             created:now, trialEnd:now + trialDays * DAY, paidUntil:0, suspended:false,
             members:[], mv:0, pays:[], reqs:[] };
   if (sBands) o.bands = sBands;
+  o.verified = gEmail ? 'google' : (isPhoneKey(email) ? 'sms' : 'mail');
   var rem = String(b.rem || '').trim().toLowerCase();
   if (rem && okEmail(rem) && !isPhoneKey(rem)) o.rem = rem;
-  pwSet(o, b.hash);
+  pwSet(o, gEmail ? rnd() : b.hash);       /* Google অ্যাকাউন্টের পাসওয়ার্ড কেউ জানে না; চাইলে পরে "পাসওয়ার্ড ভুলে গেছি" দিয়ে বানাতে পারে */
   o.devs = [];
   var de = devEnter(o, b.dev, true);
   if (!de.ok) return { ok:false, err:de.err };
@@ -558,7 +576,7 @@ function signup(b) {
   putAcc(o, 0, sh('acc'));
   addFail('su', 3600);
   if (devId) trialAdd(devId);
-  audit('signup', email, kind + (trialDays ? '' : ' (ট্রায়াল নয়)'));
+  audit('signup', email, kind + ' ' + o.verified + (trialDays ? '' : ' (ট্রায়াল নয়)'));
   return { ok:true, acc:view(o), prog:{}, tok:tok };
 }
 
@@ -746,6 +764,102 @@ function rstDo(b) {
   audit('reset_done', email, '');
   return { ok:true };
 }
+/* ---------- অ্যাকাউন্ট খোলার যাচাই কোড (ইমেইল বা SMS) ---------- */
+function vKey(id) { return 'vc|' + sha(id); }
+function code6() { return ('00000' + (parseInt(rnd().slice(0, 8), 16) % 1000000)).slice(-6); }
+function smsNum(id) { return '88' + String(id).slice(0, 11); }     /* 01XXXXXXXXX@phone.sl → 8801XXXXXXXXX */
+function sendSms(id, text) {
+  var u = prop('SMS_URL');
+  if (!u || u.indexOf('{to}') < 0 || u.indexOf('{msg}') < 0) return false;
+  try {
+    var res = UrlFetchApp.fetch(u.split('{to}').join(encodeURIComponent(smsNum(id))).split('{msg}').join(encodeURIComponent(text)), { muteHttpExceptions:true, followRedirects:true });
+    var c = res.getResponseCode(), body = String(res.getContentText() || ''), okT = prop('SMS_OK_TEXT');
+    if (c < 200 || c >= 300 || (okT && body.indexOf(okT) < 0)) { audit('sms_fail', id, c + ' ' + body.slice(0, 80)); return false; }
+    return true;
+  } catch (e) { audit('sms_fail', id, String(e).slice(0, 100)); return false; }
+}
+function vcodeReq(b) {
+  var id = String(b.email || '').trim().toLowerCase(), phone = isPhoneKey(id);
+  if (!okEmail(id) || (phone && !/^01[3-9]\d{8}@phone\.sl$/.test(id))) return { ok:false, err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো' };
+  if (!okDev(b.dev)) return { ok:false, err:'ডিভাইসের তথ্য পাওয়া যায়নি। পেজ রিলোড করে আবার চেষ্টা করো।' };
+  if (getAcc(id)) return { ok:false, exists:true, err:(phone ? 'এই নম্বরে' : 'এই ইমেইলে') + ' অ্যাকাউন্ট আগেই আছে। লগইন করো।' };
+  var k = 'vq|' + id, dk = 'vqd|' + b.dev.id;
+  if (isLocked(k, 3) || isLocked(dk, 6)) return { ok:false, err:'অনেকবার কোড চাওয়া হয়েছে। ১ ঘণ্টা পরে আবার চেষ্টা করো।' };
+  if (phone) {
+    if (!prop('SMS_URL')) return { ok:false, nosms:true, err:'মোবাইলে কোড পাঠানো এখনো চালু হয়নি। আপাতত ইমেইল দিয়ে অ্যাকাউন্ট খোলো।' };
+    if (isLocked('smsd', SMS_PER_DAY)) return { ok:false, err:'আজ আর SMS পাঠানো যাচ্ছে না। ইমেইল দিয়ে অ্যাকাউন্ট খোলো, বা কাল চেষ্টা করো।' };
+  } else if (isLocked('vmd', VMAIL_PER_DAY)) return { ok:false, err:'আজ আর কোড-ইমেইল পাঠানো যাচ্ছে না। কাল আবার চেষ্টা করো।' };
+  var code = code6();
+  addFail(k, 3600); addFail(dk, 3600);
+  var sent;
+  if (phone) {
+    sent = sendSms(id, 'ShikboLab code: ' + code + '. ' + VCODE_MIN + ' min. Kauke diben na.');
+    if (sent) cachePut('smsd', cacheGet('smsd') + 1, 86400);
+  } else {
+    try {
+      MailApp.sendEmail(id, 'ShikboLab অ্যাকাউন্ট খোলার কোড: ' + code,
+        'আসসালামু আলাইকুম,\n\nShikboLab-এ অ্যাকাউন্ট খোলার যাচাই কোড: ' + code + '\n\nকোডটা ' + VCODE_MIN + ' মিনিট চলবে। তুমি অ্যাকাউন্ট খুলতে না চাইলে এই ইমেইল উপেক্ষা করো। কাউকে কোডটা দিও না।\n\n— ShikboLab');
+      cachePut('vmd', cacheGet('vmd') + 1, 86400); sent = true;
+    } catch (e) { audit('vmail_fail', id, String(e).slice(0, 100)); sent = false; }
+  }
+  if (!sent) return { ok:false, err:'কোড পাঠানো যায়নি। একটু পরে আবার চেষ্টা করো, না হলে অ্যাডমিনকে জানাও।' };
+  try { CacheService.getScriptCache().put(vKey(id), JSON.stringify({ h:sha(code + ':' + id), n:0, t:Date.now() }), VCODE_MIN * 60); } catch (e) {}
+  audit('vcode', id, phone ? 'sms' : 'mail');
+  return { ok:true, via:phone ? 'sms' : 'mail', min:VCODE_MIN };
+}
+function vcodeOk(id, code) {             /* একটা কোডে সর্বোচ্চ ৫ বার ভুল; মিললে কোড মুছে যায় (দ্বিতীয়বার চলে না) */
+  var c = CacheService.getScriptCache(), raw = null, v;
+  try { raw = c.get(vKey(id)); } catch (e) {}
+  if (!raw) return false;
+  try { v = JSON.parse(raw); } catch (e) { return false; }
+  var left = Math.floor((v.t + VCODE_MIN * 60000 - Date.now()) / 1000);
+  if (left <= 0 || v.n >= 5) { try { c.remove(vKey(id)); } catch (e) {} return false; }
+  if (!safeEq(sha(String(code || '').replace(/\D/g, '') + ':' + id), v.h)) {
+    v.n++; try { c.put(vKey(id), JSON.stringify(v), Math.max(1, left)); } catch (e) {}
+    return false;
+  }
+  try { c.remove(vKey(id)); } catch (e) {}
+  return true;
+}
+
+/* ---------- Google দিয়ে লগইন / অ্যাকাউন্ট খোলা ---------- */
+function gVerify(cred) {                 /* Google-এর ID token যাচাই: আমাদের Client ID, Google-এর দেওয়া, ইমেইল যাচাই করা, মেয়াদ আছে */
+  var cid = prop('GOOGLE_CLIENT_ID');
+  if (!cid) return { err:'Google লগইন এখনো চালু হয়নি।' };
+  if (typeof cred !== 'string' || cred.length < 100 || cred.length > 4096 || !/^[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+$/.test(cred)) return { err:'Google লগইন ঠিকমতো হয়নি। আবার চেষ্টা করো।' };
+  var p;
+  try {
+    var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred), { muteHttpExceptions:true });
+    if (res.getResponseCode() !== 200) return { err:'Google লগইন যাচাই হয়নি। আবার চেষ্টা করো।' };
+    p = JSON.parse(res.getContentText());
+  } catch (e) { return { err:'Google-এর সাথে যোগাযোগ হয়নি। একটু পরে আবার চেষ্টা করো।' }; }
+  if (!p || p.aud !== cid || (p.iss !== 'accounts.google.com' && p.iss !== 'https://accounts.google.com') ||
+      String(p.email_verified) !== 'true' || !(+p.exp * 1000 > Date.now())) return { err:'Google লগইন যাচাই হয়নি। আবার চেষ্টা করো।' };
+  var email = String(p.email || '').trim().toLowerCase();
+  if (!okEmail(email) || isPhoneKey(email)) return { err:'Google অ্যাকাউন্টের ইমেইল পাওয়া যায়নি।' };
+  return { email:email, name:String(p.name || '').slice(0, 60) };
+}
+function gsign(b) {
+  if (isLocked('gs', 600)) return { ok:false, err:'এখন অনেক অনুরোধ আসছে। কিছুক্ষণ পরে আবার চেষ্টা করো।' };
+  addFail('gs', 3600);
+  if (!okDev(b.dev)) return { ok:false, err:'ডিভাইসের তথ্য পাওয়া যায়নি। পেজ রিলোড করে আবার চেষ্টা করো।' };
+  var g = gVerify(b.cred);
+  if (g.err) return { ok:false, err:g.err };
+  var a = getAcc(g.email);
+  if (a) {                               /* আগে থেকে অ্যাকাউন্ট আছে: Google ইমেইলটা যাচাই করেছে, তাই লগইন */
+    var de = devEnter(a.o, b.dev, true);
+    if (!de.ok) return devFail(de);
+    var tok = newSes(a.o, b.dev.id);
+    cacheDel('lf|' + g.email);
+    putAcc(a.o, a.row, a.s);
+    audit('gsign_login', g.email, '');
+    return { ok:true, acc:view(a.o), prog:progAll(g.email), tok:tok };
+  }
+  if (!b.kind) return { ok:false, need:'signup', email:g.email, name:g.name };   /* নতুন: আগে ধরন/ক্লাস বাছবে */
+  if (!String(b.name || '').trim()) b.name = g.name || g.email.split('@')[0];
+  return signup(b, g.email);
+}
+
 function setCls(b) {                       // পুরোনো স্টুডেন্ট অ্যাকাউন্ট একবার নিজের ক্লাস ঠিক করে; পরে বদলায় শুধু অ্যাডমিন
   var r = auth({ email:b.email, tok:b.tok, hash:b.hash });
   if (r.err) return { ok:false, err:r.err, sesout:!!r.sesout };
