@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Stt734DctZWCNmmzKO5j+MYGMbz2QlS1BT4GTGA1hjg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কোষ বিভাজন - ShikboLab</title>
+<meta name="description" content="🧬 একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ১ম পত্র অধ্যায় ২ (কোষ বিভাজন) — ShikboLab এ বাংলায় ইন্টারঅ্যাকটিভ নোট, মাইটোসিস-মিয়োসিস ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}td.no{background:#fdeceb}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}.chip.no{border-color:#e76f51;background:#fdeceb}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=9"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ২</div>
+  <h1 class="title">🧫 কোষ বিভাজন</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> কোষ বিভাজন ও এর প্রকার, অ্যামাইটোসিস, কোষচক্র ও ইন্টারফেজ, মাইটোসিসের দশা ও সাইটোকাইনেসিস, মাইটোসিসের গুরুত্ব, অনিয়ন্ত্রিত বিভাজন (ক্যান্সার) ও কোষমৃত্যু, মিয়োসিস-১ ও মিয়োসিস-২ (প্রোফেজ-১ এর পাঁচ উপদশা), ক্রসিং ওভার, মিয়োসিসের গুরুত্ব, মাইটোসিস ও মিয়োসিসের পার্থক্য, আর পেঁয়াজের মূলাগ্রে মাইটোসিস পর্যবেক্ষণ।</div>
+
+    <h3>১. কোষ বিভাজন ও এর প্রকার ⭐⭐</h3>
+    <ul>
+      <li><b>কোষ বিভাজন:</b> যে প্রক্রিয়ায় একটি মাতৃকোষ ভেঙে দুই বা ততোধিক অপত্য কোষ তৈরি হয়। এর ফলেই জীব বড় হয়, ক্ষত সারে, বংশবৃদ্ধি হয়। রুডলফ ভারশো বলেছিলেন, নতুন কোষ কেবল আগের কোষ থেকেই আসে।</li>
+      <li>প্রকৃতকোষে বিভাজনের দুটি অংশ: <b>ক্যারিওকাইনেসিস</b> (নিউক্লিয়াসের বিভাজন) আর <b>সাইটোকাইনেসিস</b> (সাইটোপ্লাজমের বিভাজন)।</li>
+      <li>তিন প্রকার: <b>অ্যামাইটোসিস</b> (প্রত্যক্ষ), <b>মাইটোসিস</b> (সমীকরণিক) আর <b>মিয়োসিস</b> (হ্রাসমূলক)।</li>
+    </ul>
+
+    <h3>২. অ্যামাইটোসিস (প্রত্যক্ষ বিভাজন) ⭐</h3>
+    <ul>
+      <li>সবচেয়ে সরল বিভাজন: নিউক্লিয়াস লম্বা হয়, মাঝখানে খাঁজ পড়ে ডাম্বেলের মতো হয়, তারপর দুই ভাগ হয়; শেষে সাইটোপ্লাজমও খাঁজ পড়ে ভাগ হয়।</li>
+      <li>মাকুতন্তু তৈরি হয় না, ক্রোমোজোম আলাদা করে দেখা যায় না, নিউক্লিয়ার পর্দা লোপ পায় না। তাই বংশগতি বস্তু সমানভাবে ভাগ হবে এমন নিশ্চয়তা নেই।</li>
+      <li>দেখা যায় ব্যাকটেরিয়া, নীলাভ সবুজ শৈবাল, ইস্ট, অ্যামিবার মতো এককোষী জীবে, আর কিছু বিশেষ বা অস্বাভাবিক কোষে।</li>
+    </ul>
+
+    <h3>৩. কোষচক্র ও ইন্টারফেজ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>কোষচক্র:</b> একটি কোষ সৃষ্টি থেকে বিভাজিত হয়ে দুটি কোষ তৈরি হওয়া পর্যন্ত ঘটনাগুলোর চক্র (হাওয়ার্ড ও পেল্ক, ১৯৫৩)। দুই অংশ: <b>ইন্টারফেজ</b> (প্রস্তুতি) আর <b>M দশা</b> (বিভাজন)।</li>
+      <li>ইন্টারফেজ চক্রের প্রায় ৯০–৯৫% সময় নেয়। মানুষের একটি সাধারণ কোষের চক্র প্রায় ২৪ ঘণ্টা, যার মধ্যে বিভাজন মাত্র প্রায় ১ ঘণ্টা।</li>
+      <li><b>G₁:</b> কোষ বড় হয়, RNA, প্রোটিন, অঙ্গাণু তৈরি হয়; সাইক্লিন-Cdk সংকেতে কোষ সিদ্ধান্ত নেয় বিভাজিত হবে কি না। যারা আর বিভাজিত হয় না (স্নায়ু, পরিণত পেশিকোষ), তারা <b>G₀</b> বিশ্রাম দশায় চলে যায়।</li>
+      <li><b>S:</b> DNA রেপ্লিকেশন হয় ও হিস্টোন প্রোটিন তৈরি হয়; প্রতিটি ক্রোমোজোম দুটি সিস্টার ক্রোমাটিডে পরিণত হয়। DNA 2C থেকে 4C হয়, কিন্তু ক্রোমোজোম সংখ্যা একই থাকে।</li>
+      <li><b>G₂:</b> সেন্ট্রিওল দ্বিগুণ হয়, মাকুতন্তুর প্রোটিন (টিউবিউলিন) ও শক্তি (ATP) জমা হয়, MPF (সাইক্লিন-Cdk) কোষকে মাইটোসিসে ঢোকায়।</li>
+      <li><b>চেকপয়েন্ট:</b> G₁/S, G₂/M আর মেটাফেজের মাকু চেকপয়েন্ট ভুল DNA বা ভুল সংযুক্তি থাকলে চক্র থামিয়ে দেয়।</li>
+    </ul>
+
+    <h3>৪. মাইটোসিসের দশা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>মাইটোসিস:</b> যে বিভাজনে মাতৃকোষের নিউক্লিয়াস একবার বিভাজিত হয়ে সমান ক্রোমোজোম সংখ্যার দুটি অপত্য কোষ তৈরি হয়। ফ্লেমিং (১৮৮২) নাম দেন। একে <b>সমীকরণিক বিভাজন</b> বলে। ঘটে দেহকোষে: মূল ও কাণ্ডের অগ্রভাগ, ভাজক কলা, ভ্রূণ, ত্বক, অস্থিমজ্জা ইত্যাদিতে।</li>
+      <li><b>প্রোফেজ</b> (দীর্ঘতম দশা): ক্রোমাটিন জালিকা পানি হারিয়ে কুণ্ডলিত হয়ে খাটো-মোটা ক্রোমোজোম হয়; প্রতিটিতে দুটি ক্রোমাটিড স্পষ্ট হয়; প্রাণিকোষে সেন্ট্রিওল দুই মেরুর দিকে সরে, চারপাশে অ্যাস্টার রশ্মি হয়; নিউক্লিওলাস ছোট হতে থাকে।</li>
+      <li><b>প্রোমেটাফেজ:</b> নিউক্লিয়ার পর্দা ও নিউক্লিওলাস লোপ পায়; মাকু (স্পিন্ডল) তৈরি হয় এবং কাইনেটোকোরে মাকুতন্তু লেগে ক্রোমোজোমগুলোকে মাঝের দিকে টানে।</li>
+      <li><b>মেটাফেজ:</b> সব ক্রোমোজোম সেন্ট্রোমিয়ার দিয়ে মাকুর বিষুবীয় অঞ্চলে সারি করে (মেটাকাইনেসিস)। ক্রোমোজোম এখন সবচেয়ে খাটো ও মোটা, তাই গণনা ও ক্যারিওটাইপের জন্য সেরা দশা।</li>
+      <li><b>অ্যানাফেজ</b> (সংক্ষিপ্ততম দশা): প্রতিটি সেন্ট্রোমিয়ার দুই ভাগ হয়; সিস্টার ক্রোমাটিড আলাদা হয়ে অপত্য ক্রোমোজোম হিসেবে বিপরীত মেরুতে যায়। সেন্ট্রোমিয়ার আগে চলে, বাহু পেছনে ঝুলে থাকে: তাই সেন্ট্রোমিয়ারের অবস্থান অনুযায়ী ক্রোমোজোম V, L, J বা I আকৃতির দেখায়।</li>
+      <li><b>টেলোফেজ:</b> প্রোফেজের উল্টো: মেরুতে ক্রোমোজোম আবার সরু-লম্বা হয়, নিউক্লিয়ার পর্দা ও নিউক্লিওলাস ফিরে আসে, মাকু মিলিয়ে যায়; দুটি অপত্য নিউক্লিয়াস তৈরি হয়।</li>
+    </ul>
+
+    <h3>৫. সাইটোকাইনেসিস ⭐⭐</h3>
+    <ul>
+      <li><b>প্রাণিকোষে:</b> কোষের মাঝ বরাবর অ্যাক্টিন ও মায়োসিন তন্তুর বলয় সংকুচিত হয়ে খাঁজ (ক্লিভেজ ফারো) তৈরি করে; খাঁজ গভীর হয়ে কোষ দুই ভাগ হয় (বাইরে থেকে ভেতরে)।</li>
+      <li><b>উদ্ভিদকোষে:</b> শক্ত প্রাচীর থাকায় খাঁজ পড়ে না। মাঝখানে ফ্র্যাগমোপ্লাস্টের সাহায্যে গলজি বস্তুর ভেসিকল জমে <b>কোষপাত</b> (সেল প্লেট) তৈরি হয়, যা ভেতর থেকে বাইরের দিকে বাড়ে। কোষপাত থেকে মধ্যপর্দা হয়, তার দুপাশে নতুন প্রাচীর জমে।</li>
+    </ul>
+
+    <h3>৬. মাইটোসিসের গুরুত্ব, নিয়ন্ত্রণ ও কোষমৃত্যু ⭐⭐</h3>
+    <ul>
+      <li><b>গুরুত্ব:</b> বহুকোষী জীবের দৈহিক বৃদ্ধি, ক্ষত পূরণ ও পুরনো কোষ প্রতিস্থাপন, অযৌন ও অঙ্গজ জনন, প্রজন্ম থেকে প্রজন্মে কোষে ক্রোমোজোম সংখ্যা ও জিনগত গঠন অপরিবর্তিত রাখা, নিউক্লিয়াস ও সাইটোপ্লাজমের ভারসাম্য বজায় রাখা।</li>
+      <li><b>অনিয়ন্ত্রিত বিভাজন:</b> জিনে মিউটেশন হলে (অনকোজিন সক্রিয় বা p53-এর মতো টিউমার দমনকারী জিন অকেজো) কোষ চেকপয়েন্ট মানে না, অন্য কোষের সংস্পর্শেও থামে না (কন্টাক্ট ইনহিবিশন হারায়)। ফলে টিউমার হয়; ছড়িয়ে পড়লে (মেটাস্টাসিস) ক্যান্সার। কারণ: তামাক, কিছু রাসায়নিক, তেজস্ক্রিয়তা ও অতিবেগুনি রশ্মি, কিছু ভাইরাস (যেমন প্যাপিলোমা ভাইরাস)।</li>
+      <li><b>কোষমৃত্যু:</b> <b>অ্যাপোপটোসিস</b> হলো পরিকল্পিত বা প্রোগ্রামড কোষমৃত্যু: কোষ সংকুচিত হয়ে ছোট ছোট থলিতে ভাগ হয় আর ভক্ষককোষ খেয়ে ফেলে; প্রদাহ হয় না (যেমন ব্যাঙাচির লেজ মিলিয়ে যাওয়া, ভ্রূণের আঙুলের মাঝের পর্দা সরে যাওয়া)। <b>নেক্রোসিস</b> হলো আঘাত বা বিষে আকস্মিক মৃত্যু: কোষ ফুলে ফেটে যায়, পদার্থ বাইরে ছড়ায়, প্রদাহ হয়।</li>
+    </ul>
+
+    <h3>৭. মিয়োসিস: সংজ্ঞা, স্থান ও প্রকার ⭐⭐</h3>
+    <ul>
+      <li><b>মিয়োসিস:</b> যে বিভাজনে জনন মাতৃকোষের (2n) নিউক্লিয়াস পরপর দুবার কিন্তু ক্রোমোজোম মাত্র একবার বিভাজিত হয়ে অর্ধেক ক্রোমোজোম সংখ্যার (n) চারটি অপত্য কোষ তৈরি হয়। একে <b>হ্রাসমূলক বিভাজন</b> বলে। গ্রিক "meioun" মানে কমানো; ফারমার ও মুর (১৯০৫) নামটি দেন। বোভেরি (১৮৮৭) গোলকৃমি অ্যাসকারিসে, স্ট্রাসবার্গার (১৮৮৮) উদ্ভিদে এটি পর্যবেক্ষণ করেন।</li>
+      <li><b>কোথায়:</b> সপুষ্পক উদ্ভিদের পরাগধানীর পরাগ মাতৃকোষ ও ডিম্বকের মেগাস্পোর মাতৃকোষে; প্রাণীর জননাঙ্গে (শুক্রাশয় ও ডিম্বাশয়) শুক্রাণু ও ডিম্বাণু তৈরির সময়।</li>
+      <li><b>সময় অনুযায়ী প্রকার:</b> <b>গ্যামেটিক বা অন্তিম</b> (গ্যামেট তৈরির ঠিক আগে; প্রাণী), <b>স্পোরিক বা মধ্যবর্তী</b> (রেণু তৈরির সময়; উদ্ভিদ, যেখানে জনুক্রম আছে), <b>জাইগোটিক বা প্রারম্ভিক</b> (জাইগোট তৈরির পরপরই; কিছু শৈবাল ও ছত্রাক)।</li>
+    </ul>
+
+    <h3>৮. মিয়োসিস-১: প্রোফেজ-১ এর পাঁচ উপদশা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>লেপ্টোটিন:</b> ক্রোমোজোম সরু সুতার মতো, গায়ে পুঁতির মতো ক্রোমোমিয়ার দেখা যায়; প্রাণিকোষে প্রান্তগুলো এক দিকে জড়ো হয়ে তোড়ার মতো (বুকে দশা) দেখাতে পারে।</li>
+      <li><b>জাইগোটিন:</b> সমসংস্থ (হোমোলোগাস) ক্রোমোজোম জোড়া বাঁধে জিপারের মতো: একে <b>সিন্যাপসিস</b> বলে, জোড়াকে <b>বাইভ্যালেন্ট</b>। জোড়ার মাঝে সিন্যাপটোনিমাল কমপ্লেক্স তৈরি হয়।</li>
+      <li><b>প্যাকাইটিন:</b> ক্রোমোজোম খাটো-মোটা হয়; প্রতিটি বাইভ্যালেন্টে চারটি ক্রোমাটিড (<b>টেট্রাড</b>) দেখা যায়। দুই নন-সিস্টার ক্রোমাটিডের মধ্যে <b>ক্রসিং ওভার</b> ঘটে: এন্ডোনিউক্লিয়েজ এনজাইম ক্রোমাটিড ভাঙে আর লাইগেজ জোড়া দেয়।</li>
+      <li><b>ডিপ্লোটিন:</b> হোমোলোগ দুটি পরস্পর থেকে সরে যেতে চায় (বিকর্ষণ), কিন্তু যেখানে ক্রসিং ওভার হয়েছে সেখানে X-এর মতো আটকে থাকে: একে <b>কায়াজমা</b> বলে। কায়াজমা প্রান্তের দিকে সরতে থাকে (প্রান্তীয়করণ বা টার্মিনালাইজেশন)।</li>
+      <li><b>ডায়াকাইনেসিস:</b> ক্রোমোজোম সবচেয়ে খাটো-মোটা, প্রান্তীয়করণ শেষ হয়; নিউক্লিওলাস ও নিউক্লিয়ার পর্দা লোপ পায়, মাকু তৈরি শুরু হয়।</li>
+      <li><b>মেটাফেজ-১:</b> বাইভ্যালেন্টগুলো বিষুবীয় অঞ্চলে জোড়ায় সাজে; প্রতিটি হোমোলোগের সেন্ট্রোমিয়ার এক মেরুর দিকে মুখ করে। কোন হোমোলোগ কোন দিকে যাবে তা এলোমেলো (স্বাধীন বিন্যাস)।</li>
+      <li><b>অ্যানাফেজ-১:</b> সেন্ট্রোমিয়ার ভাগ হয় না; পুরো হোমোলোগ (দুই ক্রোমাটিডসহ) বিপরীত মেরুতে যায়। এখানেই সংখ্যা 2n থেকে n হয়।</li>
+      <li><b>টেলোফেজ-১:</b> দুই মেরুতে n সংখ্যক ক্রোমোজোম নিয়ে দুটি নিউক্লিয়াস হয়। এরপর সংক্ষিপ্ত <b>ইন্টারকাইনেসিস</b>; এতে DNA রেপ্লিকেশন হয় না।</li>
+    </ul>
+
+    <h3>৯. মিয়োসিস-২ ⭐⭐</h3>
+    <ul>
+      <li>প্রায় মাইটোসিসের মতো (তাই একে সমীকরণিক অংশ বলা হয়): প্রোফেজ-২, মেটাফেজ-২ (ক্রোমোজোম বিষুবীয় অঞ্চলে), অ্যানাফেজ-২ (সেন্ট্রোমিয়ার ভাগ হয়ে ক্রোমাটিড আলাদা), টেলোফেজ-২।</li>
+      <li>শেষে চারটি হ্যাপ্লয়েড (n) নিউক্লিয়াস। সাইটোকাইনেসিস প্রতিটি বিভাজনের পরপর হতে পারে (<b>অনুক্রমিক</b>, যেমন একবীজপত্রীতে) অথবা দুই বিভাজন শেষে একসাথে (<b>যুগপৎ</b>, যেমন দ্বিবীজপত্রীতে)।</li>
+    </ul>
+
+    <h3>১০. ক্রসিং ওভার ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সংজ্ঞা:</b> প্যাকাইটিনে এক জোড়া সমসংস্থ ক্রোমোজোমের দুই নন-সিস্টার ক্রোমাটিডের মধ্যে সমান অংশ বিনিময়। মর্গান (১৯১০) ড্রসোফিলায় প্রমাণ দেন।</li>
+      <li><b>কৌশল:</b> সিন্যাপসিস → টেট্রাড গঠন → নন-সিস্টার ক্রোমাটিড একই জায়গায় ভাঙে (এন্ডোনিউক্লিয়েজ) → অংশ বদলে জোড়া লাগে (লাইগেজ) → কায়াজমা দেখা যায় → প্রান্তীয়করণ।</li>
+      <li><b>গুরুত্ব:</b> জিনের নতুন সমন্বয় (রিকম্বিনেশন) ও প্রকরণ সৃষ্টি, বিবর্তনের কাঁচামাল, ক্রোমোজোমে জিন যে রৈখিকভাবে সাজানো তার প্রমাণ, ক্রসিং ওভারের হার থেকে জিন মানচিত্র (দুটি জিন যত দূরে, পুনর্মিলনের হার তত বেশি; সর্বোচ্চ ৫০%), আর উদ্ভিদ-প্রাণীর উন্নত জাত উদ্ভাবন।</li>
+    </ul>
+
+    <h3>১১. মিয়োসিসের গুরুত্ব ⭐⭐⭐</h3>
+    <ul>
+      <li>যৌন জননের জন্য হ্যাপ্লয়েড গ্যামেট তৈরি করে; নিষেকে দুটি n মিলে আবার 2n হয়। তাই প্রজন্মের পর প্রজন্ম প্রজাতির ক্রোমোজোম সংখ্যা ধ্রুব থাকে। মিয়োসিস না হলে প্রতি প্রজন্মে সংখ্যা দ্বিগুণ হতো (৪৬ → ৯২ → ১৮৪ ...)।</li>
+      <li>ক্রসিং ওভার ও হোমোলোগের স্বাধীন বিন্যাসে অসংখ্য রকম গ্যামেট হয় (মানুষে শুধু বিন্যাসেই ২²³ ≈ ৮৪ লক্ষ রকম), ফলে প্রকরণ, অভিযোজন ও বিবর্তন।</li>
+      <li>উদ্ভিদে রেণু তৈরি করে জনুক্রম (স্পোরোফাইট ও গ্যামেটোফাইট) চালু রাখে; মেন্ডেলের পৃথকীকরণ ও স্বাধীন বিন্যাস সূত্রের কোষীয় ভিত্তি এটাই।</li>
+      <li>উদাহরণ: কোনো জীবের দেহকোষে ২০টি ক্রোমোজোম থাকলে গ্যামেটে ১০টি, জাইগোটে আবার ২০টি; মিয়োসিস না হলে জাইগোটে হতো ৪০টি।</li>
+    </ul>
+
+    <h3>১২. মাইটোসিস ও মিয়োসিসের পার্থক্য ⭐⭐⭐</h3>
+    <table class="t">
+      <tr><th>বিষয়</th><th>মাইটোসিস</th><th>মিয়োসিস</th></tr>
+      <tr><td>কোথায়</td><td>দেহকোষে</td><td>জনন মাতৃকোষে</td></tr>
+      <tr><td>বিভাজনের সংখ্যা</td><td>নিউক্লিয়াস একবার</td><td>নিউক্লিয়াস দুবার, ক্রোমোজোম একবার</td></tr>
+      <tr><td>অপত্য কোষ</td><td>২টি</td><td>৪টি</td></tr>
+      <tr><td>ক্রোমোজোম সংখ্যা</td><td>মাতৃকোষের সমান (2n → 2n)</td><td>অর্ধেক (2n → n)</td></tr>
+      <tr><td>সিন্যাপসিস ও বাইভ্যালেন্ট</td><td>হয় না</td><td>হয়</td></tr>
+      <tr><td>ক্রসিং ওভার</td><td>হয় না</td><td>হয়</td></tr>
+      <tr><td>অপত্য কোষের জিন</td><td>মাতৃকোষের মতো অভিন্ন</td><td>ভিন্ন ভিন্ন (প্রকরণ)</td></tr>
+      <tr><td>কাজ</td><td>বৃদ্ধি, ক্ষত পূরণ, অযৌন জনন</td><td>গ্যামেট ও রেণু তৈরি, প্রকরণ</td></tr>
+    </table>
+
+    <h3>১৩. ব্যবহারিক: পেঁয়াজের মূলাগ্রে মাইটোসিস ⭐⭐</h3>
+    <ul>
+      <li>পানিতে বসানো পেঁয়াজের নতুন মূলের ১–২ সেমি অগ্রভাগ কেটে নাও (সকালের দিকে বিভাজন বেশি হয়)।</li>
+      <li>অ্যাসিটিক অ্যালকোহলে (১:৩) স্থির করো (ফিক্সেশন), হালকা গরম ১N HCl-এ কয়েক মিনিট রেখে নরম করো (হাইড্রোলাইসিস)।</li>
+      <li>অ্যাসিটোকারমাইন বা অ্যাসিটো-অরসিন দিয়ে রং করো, স্লাইডে রেখে কভারস্লিপ দিয়ে আলতো চাপ দাও (স্কোয়াশ), তারপর অণুবীক্ষণে দেখো।</li>
+      <li>বেশিরভাগ কোষ ইন্টারফেজে থাকে। <b>মাইটোটিক সূচক</b> = (বিভাজনরত কোষ ÷ মোট কোষ) × ১০০। কোনো দশার কোষের অনুপাত দিয়ে সেই দশার আপেক্ষিক সময়ও বের করা যায়।</li>
+    </ul>
+
+    <div class="key">🧮 <b>সংখ্যাগত সূত্র:</b> একটি কোষ k বার মাইটোসিসে ভাগ হলে কোষ = ২<sup>k</sup>; N কোষ থেকে N×২<sup>k</sup>। একটি কোষ থেকে M কোষ পেতে মোট বিভাজন = M − ১। একটি মিয়োসিসে ৪টি কোষ: পুরুষে ৪টি শুক্রাণু বা পরাগরেণু; স্ত্রীতে ১টি ডিম্বাণু (বা কার্যকর মেগাস্পোর) আর ৩টি নষ্ট হয়। X টি বীজের জন্য মিয়োসিস = X (মেগাস্পোর মাতৃকোষ) + X/৪ (পরাগ মাতৃকোষ)। স্বাধীন বিন্যাসে n জোড়া ক্রোমোজোম থেকে গ্যামেটের প্রকার = ২<sup>n</sup>। দশার সময় ≈ (ঐ দশার কোষ ÷ মোট কোষ) × কোষচক্রের সময়।</div>
+    <div class="say">💡 মনে রাখার কৌশল: মাইটোসিসের দশা "প্রো-প্রোমে-মেটা-অ্যানা-টেলো"; প্রোফেজ-১ এর উপদশা "লেপ্টো-জাইগো-প্যাকা-ডিপ্লো-ডায়া" (সরু সুতা → জোড়া → মোটা ও ক্রসিং ওভার → কায়াজমা → সবচেয়ে মোটা)।</div>
+    <div class="warn">ℹ️ নোটগুলো পাঠ্যবইয়ের বিষয়বস্তু অনুসরণ করে নিজের ভাষায় সাজানো; পরীক্ষার আগে নিজের পাঠ্যবইয়ের সাথে মিলিয়ে নিও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🥚 ল্যাব ১: অ্যামাইটোসিস (প্রত্যক্ষ বিভাজন)</h2>
+    <p>চালিয়ে দেখো বা স্লাইডার টেনে প্রতিটি ধাপে থামো। খেয়াল করো: কোনো মাকুতন্তু বা আলাদা ক্রোমোজোম নেই।</p>
+    <div class="ctl2"><label>অগ্রগতি<br><input type="range" id="a1" min="0" max="100" value="0" style="width:280px"></label><button class="btn" id="pl1">⏸️ থামাও</button></div>
+    <canvas class="cv" id="c1" width="540" height="280"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>⏱️ ল্যাব ২: কোষচক্রের ঘড়ি</h2>
+    <p>চক্রের মোট সময় আর প্রতিটি দশার ভাগ বদলাও। ডানের লেখচিত্রে দেখো DNA-র পরিমাণ কখন দ্বিগুণ হয়।</p>
+    <div class="ctl2"><label>মোট সময়: <span id="h2v"></span> ঘণ্টা<br><input type="range" id="h2" min="8" max="48" value="24"></label><label>G₁: <span id="g2av"></span>%<br><input type="range" id="g2a" min="10" max="60" value="40"></label><label>S: <span id="g2bv"></span>%<br><input type="range" id="g2b" min="10" max="50" value="35"></label><label>G₂: <span id="g2cv"></span>%<br><input type="range" id="g2c" min="5" max="30" value="20"></label><label><input type="checkbox" id="z2"> G₀ তে পাঠাও (যেমন স্নায়ুকোষ)</label></div>
+    <canvas class="cv" id="c2" width="540" height="300"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🔬 ল্যাব ৩: মাইটোসিস সিমুলেটর</h2>
+    <p>এখানে 2n = ৪: লাল ক্রোমোজোম মায়ের দিক থেকে, নীল বাবার দিক থেকে। প্রতিটি দশা ধাপে ধাপে দেখো।</p>
+    <div class="pr" id="m3"></div>
+    <div class="pr"><button class="btn" id="pv3">⏮️ আগের দশা</button><button class="btn" id="pl3">⏸️ থামাও</button><button class="btn" id="nx3">⏭️ পরের দশা</button><button class="btn alt" id="rs3">🔄 আবার</button></div>
+    <canvas class="cv" id="c3" width="540" height="340"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🧅 ল্যাব ৪: পেঁয়াজের মূলাগ্র: দশা চেনা ও মাইটোটিক সূচক</h2>
+    <p>"দশা চেনো" খেলায় অণুবীক্ষণের কোষটি কোন দশায় আছে বলো। "মাঠ দেখো" অংশে ২০টি কোষের মধ্যে বিভাজনরত কোষ গুনে মাইটোটিক সূচক বের করো।</p>
+    <div class="pr" id="m4"></div>
+    <canvas class="cv" id="c4" width="540" height="340"></canvas>
+    <div class="pr" id="a4"></div>
+    <div class="ctl2" id="f4" style="display:none"><label>বিভাজনরত কোষ কয়টি?<br><input id="n4" value=""></label><label>কোষচক্র (ঘণ্টা)<br><input id="t4" value="২০"></label><button class="btn" id="k4">✅ মিলিয়ে দেখো</button></div>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>✂️ ল্যাব ৫: সাইটোকাইনেসিস: প্রাণী বনাম উদ্ভিদ</h2>
+    <div class="pr" id="m5"></div>
+    <div class="ctl2"><label>অগ্রগতি<br><input type="range" id="u5" min="0" max="100" value="0" style="width:280px"></label><button class="btn" id="pl5">⏸️ থামাও</button></div>
+    <canvas class="cv" id="c5" width="540" height="300"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🧲 ল্যাব ৬: অ্যানাফেজে ক্রোমোজোমের আকৃতি</h2>
+    <p>সেন্ট্রোমিয়ারের অবস্থান বদলাও। মাকুতন্তু সেন্ট্রোমিয়ার ধরে টানে, বাহু পেছনে ঝোলে, তাই আকৃতি বদলায়।</p>
+    <div class="ctl2"><label>সেন্ট্রোমিয়ার প্রান্ত থেকে: <span id="p6v"></span>%<br><input type="range" id="p6" min="0" max="50" value="50" style="width:280px"></label></div>
+    <canvas class="cv" id="c6" width="540" height="280"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🧬 ল্যাব ৭: মিয়োসিস সিমুলেটর (2n = ৪)</h2>
+    <p>বড় জোড়া ও ছোট জোড়া: লাল মায়ের, নীল বাবার। ক্রসিং ওভার চালু-বন্ধ করো, নতুন বিন্যাসে আবার চালাও, আর শেষে চারটি গ্যামেট মিলিয়ে দেখো।</p>
+    <div class="pr"><button class="btn" id="pv7">⏮️ আগের দশা</button><button class="btn" id="pl7">⏸️ থামাও</button><button class="btn" id="nx7">⏭️ পরের দশা</button><button class="btn alt" id="rs7">🔄 আবার</button></div>
+    <div class="ctl2"><label><input type="checkbox" id="xo7" checked> ক্রসিং ওভার ঘটবে</label><button class="btn alt" id="nw7">🎲 নতুন এলোমেলো বিন্যাস</button></div>
+    <canvas class="cv" id="c7" width="540" height="360"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🧵 ল্যাব ৮: প্রোফেজ-১ এর পাঁচ উপদশা</h2>
+    <div class="pr" id="m8"></div>
+    <canvas class="cv" id="c8" width="540" height="300"></canvas>
+    <div class="pcard" id="o8"></div>
+    <div class="pr"><button class="btn alt" id="g8">🎯 উপদশাগুলো সঠিক ক্রমে সাজাও</button></div>
+    <div class="grid2" id="q8"></div>
+    <div class="fb" id="f8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🔀 ল্যাব ৯: ক্রসিং ওভার ও জিন মানচিত্র</h2>
+    <p>দুটি জিন (A/a, B/b) কোথায় আছে আর কায়াজমা কোথায় হলো তা বদলাও। তারপর ১০০০টি মিয়োসিস চালিয়ে পুনর্মিলনের হার মাপো।</p>
+    <div class="ctl2"><label>জিন A: <span id="pa9v"></span>%<br><input type="range" id="pa9" min="5" max="95" value="20"></label><label>জিন B: <span id="pb9v"></span>%<br><input type="range" id="pb9" min="5" max="95" value="70"></label><label>কায়াজমা: <span id="xc9v"></span>%<br><input type="range" id="xc9" min="2" max="98" value="45"></label><button class="btn" id="r9">🎲 ১০০০টি মিয়োসিস চালাও</button></div>
+    <canvas class="cv" id="c9" width="540" height="320"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🧮 ল্যাব ১০: ক্রোমোজোম, ক্রোমাটিড ও DNA গণনা</h2>
+    <div class="ctl2"><label>দেহকোষের ক্রোমোজোম (2n)<br><input id="n10" value="৪৬"></label><label>বিভাজন<br><select id="d10"><option value="mi">মাইটোসিস</option><option value="me">মিয়োসিস</option></select></label></div>
+    <table class="t" id="t10"></table>
+    <canvas class="cv" id="c10" width="540" height="200"></canvas>
+    <h3>কোষ ও গ্যামেট গণনা</h3>
+    <div class="ctl2"><label>শুরুর কোষ (N)<br><input id="a10" value="১"></label><label>মাইটোসিস কতবার (k)<br><input id="k10" value="৫"></label><label>লক্ষ্য কোষ (M)<br><input id="m10" value="৬৪"></label></div>
+    <div class="ctl2"><label>মিয়োসিসে যাওয়া মাতৃকোষ<br><input id="q10" value="১০"></label><label>কয়টি বীজ চাই?<br><input id="s10" value="১০০"></label><button class="btn" id="b10">🧮 হিসাব করো</button></div>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>📈 ল্যাব ১১: মিয়োসিস না থাকলে কী হতো?</h2>
+    <div class="ctl2"><label>দেহকোষে 2n<br><input id="n11" value="৪৬"></label><label>প্রজন্ম: <span id="g11v"></span><br><input type="range" id="g11" min="0" max="6" value="3"></label></div>
+    <canvas class="cv" id="c11" width="540" height="280"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🎲 ল্যাব ১২: স্বাধীন বিন্যাস ও প্রকরণ</h2>
+    <p>মেটাফেজ-১ এ প্রতিটি বাইভ্যালেন্ট এলোমেলোভাবে মুখ করে। বাম মেরুতে যাওয়া সেটটিই একটি গ্যামেট।</p>
+    <div class="ctl2"><label>ক্রোমোজোম জোড়া (n): <span id="n12v"></span><br><input type="range" id="n12" min="1" max="23" value="3"></label><button class="btn" id="b12">🎲 নতুন গ্যামেট</button></div>
+    <canvas class="cv" id="c12" width="540" height="280"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🗂️ ল্যাব ১৩: মাইটোসিস নাকি মিয়োসিস?</h2>
+    <p>প্রতিটি বৈশিষ্ট্যের পাশে ঠিক বোতামটি চাপো।</p>
+    <div id="g13"></div>
+    <div class="fb" id="o13"></div>
+    <div class="pr"><button class="btn alt" id="r13">🔄 আবার খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🦠 ল্যাব ১৪: নিয়ন্ত্রিত বনাম অনিয়ন্ত্রিত বিভাজন (ক্যান্সার)</h2>
+    <p>কলার মাঝে একটি ক্ষত আছে। স্বাভাবিক কোষ ক্ষত পূরণ করে থেমে যায়। এবার একটি কোষে মিউটেশন ঘটাও আর নিয়ন্ত্রণ বন্ধ করে দেখো কী হয়।</p>
+    <div class="ctl2"><label><input type="checkbox" id="ck14" checked> চেকপয়েন্ট (p53, সাইক্লিন-Cdk) সক্রিয়</label><label><input type="checkbox" id="ci14" checked> কন্টাক্ট ইনহিবিশন</label></div>
+    <div class="pr"><button class="btn" id="mu14">☢️ মিউটেশন ঘটাও</button><button class="btn alt" id="rs14">🔄 নতুন করে</button></div>
+    <canvas class="cv" id="c14" width="540" height="300"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>💀 ল্যাব ১৫: অ্যাপোপটোসিস বনাম নেক্রোসিস</h2>
+    <div class="pr" id="m15"></div>
+    <div class="ctl2"><label>অগ্রগতি<br><input type="range" id="u15" min="0" max="100" value="0" style="width:280px"></label><button class="btn" id="pl15">⏸️ থামাও</button></div>
+    <canvas class="cv" id="c15" width="540" height="280"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🔄 ল্যাব ১৬: জীবনচক্রে মিয়োসিস কখন হয়?</h2>
+    <div class="pr" id="m16"></div>
+    <canvas class="cv" id="c16" width="540" height="320"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; কোষ বিভাজন (জীববিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ২)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+
+/* ---------- সাধারণ সরঞ্জাম ---------- */
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166',MR='#f87171',PB='#60a5fa';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function lerp(a,b,k){return a+(b-a)*k;}
+function lerpA(a,b,k){var d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function ez(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
+/* খাঁজওয়ালা উপবৃত্ত: f = 0 পূর্ণ, f = 1 প্রায় দুই ভাগ; vert হলে আড়াআড়ি খাঁজ */
+function pinchEll(x,cx,cy,rx,ry,f,vert){x.beginPath();for(var i=0;i<=140;i++){var th=i/140*2*Math.PI,c=Math.cos(th),s=Math.sin(th),px,py;
+  if(!vert){px=cx+rx*c;py=cy+ry*s*(1-f*0.94*Math.exp(-c*c/0.05));}else{px=cx+rx*c*(1-f*0.94*Math.exp(-s*s/0.05));py=cy+ry*s;}i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();}
+/* ক্রোমাটিড আঁকা: P = সেন্ট্রোমিয়ারের অবস্থান ও দুই বাহুর কোণ; ct = দৈর্ঘ্য, সেন্ট্রোমিয়ার, রঙের অংশ; c = কুণ্ডলীকরণ */
+function drawCt(x,P,ct,w,c){var fac=c<0.4?1+(0.4-c)*1.6:1,wav=c<0.4?(0.4-c)*12:0,L=ct.L*fac;x.lineCap='round';x.lineJoin='round';x.lineWidth=w;
+  ct.segs.forEach(function(sg){var fs=[],n=Math.max(2,Math.ceil((sg[1]-sg[0])*30));for(var i=0;i<=n;i++)fs.push(sg[0]+(sg[1]-sg[0])*i/n);if(ct.cp>sg[0]&&ct.cp<sg[1]){fs.push(ct.cp);fs.sort(function(a,b){return a-b;});}
+    x.strokeStyle=sg[2];x.beginPath();fs.forEach(function(f,i){var a,d;if(f<ct.cp){a=P.a1;d=L*(ct.cp-f);}else{a=P.a2;d=L*(f-ct.cp);}var o=Math.sin((f-ct.cp)*34)*wav,px=P.x+Math.cos(a)*d-Math.sin(a)*o,py=P.y+Math.sin(a)*d+Math.cos(a)*o;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();});
+  if(c>0.5){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(P.x,P.y,Math.max(1.5,w*0.42),0,7);x.fill();}}
+function mixS(A,B,k){var o={P:A.P.map(function(p,i){var q=B.P[i];return {x:lerp(p.x,q.x,k),y:lerp(p.y,q.y,k),a1:lerpA(p.a1,q.a1,k),a2:lerpA(p.a2,q.a2,k)};})};for(var key in A)if(key!=='P')o[key]=lerp(A[key],B[key],k);return o;}
+/* দশা নিয়ন্ত্রক: চালাও/থামাও/আগের/পরের */
+function stepper(s,N){var o={p:0,tgt:0,play:true};
+  function lbl(){$('pl'+s).textContent=o.play?'⏸️ থামাও':'▶️ চালাও';}
+  $('pl'+s).onclick=function(){if(!o.play&&o.p>=N-0.001)o.p=0;o.play=!o.play;o.tgt=o.p;lbl();};
+  $('nx'+s).onclick=function(){o.play=false;o.tgt=Math.min(N,Math.floor(o.p+0.001)+1);lbl();};
+  $('pv'+s).onclick=function(){o.play=false;o.tgt=Math.max(0,Math.ceil(o.p-0.001)-1);lbl();};
+  $('rs'+s).onclick=function(){o.p=0;o.tgt=0;o.play=true;lbl();};
+  o.restart=function(){o.p=0;o.tgt=0;o.play=true;lbl();};
+  o.tick=function(dt,sp){if(o.play){o.p=Math.min(N,o.p+dt*(sp||0.3));if(o.p>=N){o.play=false;lbl();}o.tgt=o.p;}else{var d=o.tgt-o.p;o.p+=Math.sign(d)*Math.min(Math.abs(d),dt*1.5);}};
+  lbl();return o;}
+
+/* ---------- মাইটোসিসের মডেল (2n = 4) ---------- */
+var MCT=[],NP=[[243,148],[298,146],[248,196],[296,194]],TH=[-1.0,-0.35,0.45,1.0],YM=[100,150,200,245];
+[[46,.5,MR],[46,.5,PB],[30,.3,MR],[30,.3,PB]].forEach(function(c){for(var s=0;s<2;s++)MCT.push({L:c[0],cp:c[1],segs:[[0,1,c[2]]]});});
+var MSC=[[.05,1,1,0,0,0,0],[.65,1,.3,.15,.7,0,0],[.9,0,0,.85,1,0,0],[1,0,0,1,1,0,0],[1,0,0,1,1,.1,0],[.45,0,0,.25,1,.55,1],[.1,0,0,0,1,1,1]];
+function stMit(s){var P=[],sc=MSC[s];
+  for(var k=0;k<8;k++){var i=k>>1,sg=k%2?-1:1,dir=k%2?1:-1,th,cx,cy,off=3.5;
+    if(s<=3){if(s<=1){cx=NP[i][0];cy=NP[i][1];th=TH[i];off=s?2.6:1.6;}else if(s===2){cx=lerp(NP[i][0],270,.6);cy=lerp(NP[i][1],YM[i],.6);th=lerp(TH[i],Math.PI/2,.6);}else{cx=270;cy=YM[i];th=Math.PI/2;}
+      P.push({x:cx-Math.sin(th)*off*sg,y:cy+Math.cos(th)*off*sg,a1:th-Math.PI,a2:th});}
+    else{var X=s===4?112:122,fy=s===4?.55:.42;P.push({x:270+dir*X,y:170+(YM[i]-170)*fy,a1:dir<0?-0.6:-(Math.PI-0.6),a2:dir<0?0.6:Math.PI-0.6});}}
+  return {P:P,c:sc[0],ne:sc[1],nl:sc[2],sp:sc[3],pol:sc[4],f:sc[5],dn:sc[6]};}
+function renderMit(x,S,plant){x.lineCap='round';
+  if(plant){x.fillStyle='rgba(34,197,94,.10)';x.fillRect(95,40,350,260);x.strokeStyle='#86efac';x.lineWidth=7;x.strokeRect(95,40,350,260);}
+  else{pinchEll(x,270,170,178,128,S.f,false);x.fillStyle='rgba(244,114,182,.10)';x.fill();x.strokeStyle='#f9a8d4';x.lineWidth=3;x.stroke();}
+  if(S.ne>0.02){x.save();x.globalAlpha=S.ne;x.fillStyle='rgba(167,139,250,.18)';x.strokeStyle='#c4b5fd';x.lineWidth=3;if(S.ne<0.95)x.setLineDash([7,6]);x.beginPath();x.arc(270,170,74,0,7);x.fill();x.stroke();x.restore();}
+  if(S.nl>0.02){x.fillStyle=rgba([124,58,237],S.nl);x.beginPath();x.arc(305,198,12,0,7);x.fill();}
+  if(S.sp>0.02){var PL=[120,170],PR=[420,170];x.strokeStyle=rgba([148,163,184],0.6*S.sp);x.lineWidth=1.2;
+    for(var i=0;i<5;i++){x.beginPath();x.moveTo(PL[0],PL[1]);x.quadraticCurveTo(270,170+(i-2)*40,PR[0],PR[1]);x.stroke();}
+    S.P.forEach(function(P,k){var q=k%2?PR:PL;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(P.x,P.y);x.stroke();});}
+  if(!plant){[[lerp(258,120,S.pol),lerp(88,170,S.pol)],[lerp(282,420,S.pol),lerp(88,170,S.pol)]].forEach(function(c){x.strokeStyle='rgba(226,232,240,.55)';x.lineWidth=1;
+      for(var a=0;a<12;a++){var an=a/12*6.283;x.beginPath();x.moveTo(c[0]+Math.cos(an)*5,c[1]+Math.sin(an)*5);x.lineTo(c[0]+Math.cos(an)*(9+9*S.pol),c[1]+Math.sin(an)*(9+9*S.pol));x.stroke();}
+      x.fillStyle='#e5e7eb';x.fillRect(c[0]-4,c[1]-1.5,8,3);x.fillRect(c[0]-1.5,c[1]-4,3,8);});}
+  else if(S.sp>0.02){x.fillStyle=rgba([148,163,184],0.5*S.sp);[120,420].forEach(function(px){x.beginPath();x.arc(px,170,7,0,7);x.fill();});}
+  S.P.forEach(function(P,k){drawCt(x,P,MCT[k],1.6+S.c*5,S.c);});
+  if(S.dn>0.02){x.save();x.globalAlpha=S.dn;[148,392].forEach(function(cx){x.strokeStyle='#c4b5fd';x.lineWidth=2.5;x.fillStyle='rgba(167,139,250,.15)';x.beginPath();x.arc(cx,170,46,0,7);x.fill();x.stroke();if(S.dn>0.7){x.fillStyle='rgba(124,58,237,.8)';x.beginPath();x.arc(cx+20,192,8,0,7);x.fill();}});x.restore();}
+  if(plant&&S.f>0.02){var h=128*Math.min(1,S.f);x.strokeStyle='#fde047';x.lineWidth=4;x.beginPath();x.moveTo(270,170-h);x.lineTo(270,170+h);x.stroke();
+    if(S.f<0.98){x.fillStyle='#fef08a';for(var v=0;v<8;v++){x.beginPath();x.arc(270+(v%2?7:-7),170-h+v*(2*h/7),2.5,0,7);x.fill();}}}}
+var MN=['ইন্টারফেজ (G₂)','প্রোফেজ','প্রোমেটাফেজ','মেটাফেজ','অ্যানাফেজ','টেলোফেজ','সাইটোকাইনেসিস সম্পূর্ণ'];
+var MD=['<b>ইন্টারফেজ (G₂):</b> নিউক্লিয়াস পর্দায় ঘেরা, ক্রোমাটিন সরু সুতার মতো জালিকা, নিউক্লিওলাস স্পষ্ট। S দশায় DNA দ্বিগুণ হয়ে গেছে, তাই প্রতিটি ক্রোমোজোমে এখন দুটি ক্রোমাটিড (দেখা যায় না)। প্রাণিকোষে সেন্ট্রিওল জোড়া দুটি।',
+ '<b>প্রোফেজ:</b> ক্রোমাটিন কুণ্ডলিত হয়ে খাটো-মোটা ক্রোমোজোম হচ্ছে; প্রতিটিতে দুটি সিস্টার ক্রোমাটিড সেন্ট্রোমিয়ারে যুক্ত। সেন্ট্রিওল দুই মেরুর দিকে যাচ্ছে, চারপাশে অ্যাস্টার রশ্মি। নিউক্লিওলাস ছোট হচ্ছে। এটি মাইটোসিসের দীর্ঘতম দশা।',
+ '<b>প্রোমেটাফেজ:</b> নিউক্লিয়ার পর্দা ও নিউক্লিওলাস মিলিয়ে গেছে। মাকুতন্তু কাইনেটোকোরে লেগে ক্রোমোজোমগুলোকে মাঝখানের দিকে টানছে।',
+ '<b>মেটাফেজ:</b> চারটি ক্রোমোজোম সেন্ট্রোমিয়ার দিয়ে বিষুবীয় অঞ্চলে এক সারিতে (মেটাকাইনেসিস)। দুই মেরু থেকে আসা মাকুতন্তু প্রতিটি ক্রোমোজোমের দুই কাইনেটোকোরে লেগে আছে। ক্রোমোজোম সবচেয়ে খাটো-মোটা: গণনার সেরা সময়।',
+ '<b>অ্যানাফেজ:</b> সেন্ট্রোমিয়ার ভাগ হয়েছে; সিস্টার ক্রোমাটিড এখন আলাদা অপত্য ক্রোমোজোম। মাকুতন্তু খাটো হয়ে এদের বিপরীত মেরুতে টানছে; সেন্ট্রোমিয়ার আগে, বাহু পেছনে (V ও J আকৃতি)। এটি সংক্ষিপ্ততম দশা। প্রতি মেরুতে লাল-নীল দুটোরই একটি করে কপি যাচ্ছে।',
+ '<b>টেলোফেজ:</b> মেরুতে পৌঁছে ক্রোমোজোম আবার সরু-লম্বা হচ্ছে; নিউক্লিয়ার পর্দা ও নিউক্লিওলাস ফিরে আসছে; মাকু মিলিয়ে যাচ্ছে। সাথে সাইটোকাইনেসিস শুরু।',
+ '<b>ফলাফল:</b> দুটি অপত্য কোষ, প্রতিটিতে ৪টি ক্রোমোজোম (2n = ৪), মাতৃকোষের মতোই হুবহু জিন। প্রাণিকোষ খাঁজ পড়ে ভাগ হলো; উদ্ভিদকোষে মাঝখানে কোষপাত তৈরি হলো।'];
+
+/* ---------- ল্যাব ১: অ্যামাইটোসিস ---------- */
+(function(){
+  var cv=$('c1'),x=cv.getContext('2d'),u=0,play=true,last=-1;
+  var ST=['১. নিউক্লিয়াস ও নিউক্লিওলাস লম্বা হচ্ছে','২. নিউক্লিয়াসের মাঝখানে খাঁজ: ডাম্বেল আকৃতি','৩. নিউক্লিয়াস দুই ভাগ হলো','৪. সাইটোপ্লাজমে খাঁজ পড়ে দুটি অপত্য কোষ'];
+  var D=['নিউক্লিয়াস লম্বাটে হয়, ভেতরের নিউক্লিওলাসও লম্বা হয়ে আগে ভাগ হয়। কোনো মাকু তৈরি হচ্ছে না।','নিউক্লিয়াসের মাঝ বরাবর চারদিক থেকে খাঁজ পড়ে। নিউক্লিয়ার পর্দা অটুট থাকে, ক্রোমোজোম আলাদা করে দেখা যায় না।','খাঁজ গভীর হয়ে নিউক্লিয়াস দুটি অপত্য নিউক্লিয়াসে ভাগ হলো। DNA সমানভাবে ভাগ হলো কি না তার নিশ্চয়তা নেই।','কোষের মাঝখানেও খাঁজ পড়ে দুটি অপত্য কোষ হলো। পুরো প্রক্রিয়া দ্রুত ও সরল; ব্যাকটেরিয়া, নীলাভ সবুজ শৈবাল, ইস্ট, অ্যামিবায় দেখা যায়।'];
+  $('pl1').onclick=function(){if(u>=1)u=0;play=!play;this.textContent=play?'⏸️ থামাও':'▶️ চালাও';};
+  $('a1').oninput=function(){u=+this.value/100;play=false;$('pl1').textContent='▶️ চালাও';};
+  loop(cv,function(t,dt){if(play){u=Math.min(1,u+dt*0.1);$('a1').value=Math.round(u*100);if(u>=1){play=false;$('pl1').textContent='▶️ আবার চালাও';}}
+    bg(x,cv);var e=sm(0,.35,u),nf=sm(.35,.55,u),sp=sm(.55,.72,u),cf=sm(.72,1,u);
+    pinchEll(x,270,135,130+60*e,92-12*e,cf,false);x.fillStyle='rgba(56,189,248,.10)';x.fill();x.strokeStyle='#7dd3fc';x.lineWidth=3;x.stroke();
+    x.fillStyle='#fb923c';[[150,100],[390,170],[200,185],[345,92]].forEach(function(p,i){x.beginPath();x.ellipse(p[0]+(i%2?1:-1)*e*25,p[1],11,5,i,0,7);x.fill();});
+    x.fillStyle='rgba(167,139,250,.35)';x.strokeStyle='#c4b5fd';x.lineWidth=3;
+    if(sp<0.02){pinchEll(x,270,135,40+40*e,40-9*e,nf,false);x.fill();x.stroke();}
+    else{[-1,1].forEach(function(d){x.beginPath();x.ellipse(270+d*(42+48*sp),135,36,31,0,0,7);x.fill();x.stroke();});}
+    x.fillStyle='#7c3aed';var nd=sp<0.02?8+26*e:42+48*sp;[-1,1].forEach(function(d){x.beginPath();x.arc(270+d*nd,135,8,0,7);x.fill();});
+    var st=u<.35?0:u<.55?1:u<.72?2:3;T(x,ST[st],270,262,AMB,15,'center','700');
+    if(st!==last){last=st;$('o1').innerHTML='<b>'+ST[st]+'</b><br>'+D[st]+'<br>💡 অ্যামাইটোসিসে মাকুতন্তু, ক্রোমোজোম গঠন বা নিউক্লিয়ার পর্দার লোপ, এর কোনোটিই নেই; তাই একে প্রত্যক্ষ বিভাজন বলে। রবার্ট রেমাক প্রথম এটি বর্ণনা করেন।';}});
+})();
+
+/* ---------- ল্যাব ২: কোষচক্রের ঘড়ি ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),f=0,key='';
+  var NM=['G₁','S','G₂','M'],CL=['#34d399','#60a5fa','#a78bfa','#f87171'];
+  var DS=['কোষ আকারে বাড়ে; RNA, প্রোটিন, অঙ্গাণু তৈরি হয়। সাইক্লিন-Cdk সংকেতে G₁ চেকপয়েন্টে সিদ্ধান্ত: বিভাজিত হবে, নাকি G₀ তে বিশ্রাম নেবে।','DNA রেপ্লিকেশন ও হিস্টোন তৈরি; প্রতিটি ক্রোমোজোম দুটি ক্রোমাটিডে পরিণত। DNA 2C → 4C, কিন্তু ক্রোমোজোম সংখ্যা একই।','সেন্ট্রিওল দ্বিগুণ, টিউবিউলিন ও ATP জমা, ভুল DNA মেরামত; G₂/M চেকপয়েন্ট পার হলে MPF কোষকে বিভাজনে ঢোকায়।','মাইটোসিস (প্রোফেজ থেকে টেলোফেজ) ও সাইটোকাইনেসিস। মেটাফেজে মাকু চেকপয়েন্ট সব ক্রোমোজোম ঠিকমতো লেগেছে কি না দেখে। শেষে DNA আবার 2C।'];
+  function V(){var g1=+$('g2a').value,s=+$('g2b').value,g2=+$('g2c').value,sum=g1+s+g2,w='';if(sum>97){var k=97/sum;g1*=k;s*=k;g2*=k;w='⚠️ G₁ + S + G₂ মিলে ১০০% ছাড়িয়ে যাচ্ছিল, তাই আনুপাতিকভাবে কমিয়ে M কে অন্তত ৩% রাখা হলো।<br>';}
+    $('h2v').textContent=bn($('h2').value);$('g2av').textContent=bn($('g2a').value);$('g2bv').textContent=bn($('g2b').value);$('g2cv').textContent=bn($('g2c').value);
+    return {T:+$('h2').value,P:[g1,s,g2,100-g1-s-g2],w:w};}
+  function dna(f,b){return f<b[0]?2:f<b[1]?2+2*(f-b[0])/(b[1]-b[0]):f<b[2]+(1-b[2])*0.75?4:2;}
+  loop(cv,function(t,dt){var v=V(),b=[v.P[0]/100,(v.P[0]+v.P[1])/100,(v.P[0]+v.P[1]+v.P[2])/100],g0=$('z2').checked,stop=b[0]*0.6;
+    if(g0&&f<=stop&&f+dt*0.07>=stop)f=stop;else if(!(g0&&Math.abs(f-stop)<1e-9))f=(f+dt*0.07)%1;
+    var ph=f<b[0]?0:f<b[1]?1:f<b[2]?2:3,inG0=g0&&Math.abs(f-stop)<1e-9;
+    bg(x,cv);var cx=150,cy=150,R0=112,a0=-Math.PI/2,acc=0;
+    v.P.forEach(function(p,i){var s=a0+acc/100*2*Math.PI,e=a0+(acc+p)/100*2*Math.PI;x.strokeStyle=CL[i];x.globalAlpha=i===ph?1:0.55;x.lineWidth=i===ph?30:24;x.beginPath();x.arc(cx,cy,R0,s,e);x.stroke();x.globalAlpha=1;
+      var m=(s+e)/2;if(p>=4)T(x,NM[i],cx+Math.cos(m)*R0,cy+Math.sin(m)*R0+5,'#0b1424',13,'center','800');acc+=p;});
+    T(x,'ইন্টারফেজ',cx+Math.cos(a0+b[2]*Math.PI)*(R0+28),cy+Math.sin(a0+b[2]*Math.PI)*(R0+28),DIM,11,'center');
+    var ha=a0+f*2*Math.PI;x.strokeStyle=AMB;x.lineWidth=3;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(ha)*(R0-20),cy+Math.sin(ha)*(R0-20));x.stroke();x.fillStyle=AMB;x.beginPath();x.arc(cx,cy,5,0,7);x.fill();
+    T(x,inG0?'G₀ (বিশ্রাম)':NM[ph]+' দশা',cx,cy-14,inG0?'#fbbf24':CL[ph],17,'center','800');T(x,'সময়: '+fx(f*v.T,1)+' ঘণ্টা',cx,cy+24,INK,12,'center');
+    var GX=315,GW=205,Y2=205,Y4=95;x.strokeStyle='#334155';x.lineWidth=1;x.beginPath();x.moveTo(GX,60);x.lineTo(GX,240);x.lineTo(GX+GW,240);x.stroke();
+    T(x,'DNA পরিমাণ',GX+4,52,DIM,11);T(x,'4C',GX-22,Y4+4,DIM,11);T(x,'2C',GX-22,Y2+4,DIM,11);T(x,'সময় →',GX+GW-36,256,DIM,11);
+    var st=0;[0].concat(b,[1]).forEach(function(q,i,a){if(i===0)return;x.fillStyle=CL[i-1];x.globalAlpha=0.15;x.fillRect(GX+a[i-1]*GW,60,(q-a[i-1])*GW,180);x.globalAlpha=1;T(x,NM[i-1],GX+(a[i-1]+q)/2*GW,74,CL[i-1],11,'center','700');});
+    x.strokeStyle=INK;x.lineWidth=2.5;x.beginPath();for(var i=0;i<=200;i++){var q=i/200,y=Y2-(dna(q,b)-2)/2*(Y2-Y4);i?x.lineTo(GX+q*GW,y):x.moveTo(GX+q*GW,y);}x.stroke();
+    x.fillStyle=AMB;x.beginPath();x.arc(GX+f*GW,Y2-(dna(f,b)-2)/2*(Y2-Y4),6,0,7);x.fill();
+    T(x,'ক্রোমোজোম সংখ্যা সবসময় 2n; শুধু DNA দ্বিগুণ হয়',GX+GW/2,285,DIM,11,'center');
+    var k=[Math.round(v.T),v.P.map(Math.round).join(','),ph,inG0].join('|');if(k!==key){key=k;var h='<table class="t"><tr><th>দশা</th><th>ভাগ</th><th>সময়</th></tr>';
+      v.P.forEach(function(p,i){h+='<tr><td'+(i===ph?' class="ok"':'')+'>'+NM[i]+'</td><td>'+fx(p,1)+'%</td><td>'+fx(p/100*v.T,2)+' ঘণ্টা</td></tr>';});
+      var I=v.P[0]+v.P[1]+v.P[2];h+='<tr><td><b>ইন্টারফেজ মোট</b></td><td>'+fx(I,1)+'%</td><td>'+fx(I/100*v.T,2)+' ঘণ্টা</td></tr></table>';
+      $('o2').innerHTML=v.w+h+(inG0?'<b>G₀ দশা:</b> কোষ চক্র থেকে বেরিয়ে বিশ্রামে আছে; স্নায়ুকোষ, পরিণত পেশিকোষ এভাবেই থাকে। যকৃৎ কোষ প্রয়োজনে আবার চক্রে ফিরতে পারে। (টিক উঠিয়ে দিলে চক্র আবার চলবে)':'<b>'+NM[ph]+':</b> '+DS[ph])+'<br>💡 ইন্টারফেজকে "বিশ্রাম দশা" বলা ভুল: এ সময় কোষ সবচেয়ে বেশি বিপাকীয়ভাবে সক্রিয় থাকে।';}});
+})();
+
+/* ---------- ল্যাব ৩: মাইটোসিস সিমুলেটর ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),plant=false,st=stepper('3',6),last=-1;
+  btnGroup('m3',['🐾 প্রাণিকোষ','🌿 উদ্ভিদকোষ'],function(i){plant=i===1;last=-1;});
+  loop(cv,function(t,dt){st.tick(dt,0.28);var p=st.p,i=Math.min(5,Math.floor(p)),k=p-i,S=mixS(stMit(i),stMit(i+1),ez(k));
+    bg(x,cv);renderMit(x,S,plant);var lb=Math.min(6,Math.round(p));T(x,MN[lb],270,24,AMB,16,'center','700');
+    for(var j=0;j<7;j++){x.fillStyle=j===lb?AMB:'#334155';x.beginPath();x.arc(213+j*19,330,5,0,7);x.fill();}
+    if(lb!==last){last=lb;$('o3').innerHTML=MD[lb]+(lb===6?(plant?' উদ্ভিদকোষে সেন্ট্রিওল ও অ্যাস্টার নেই (অ্যানাস্ট্রাল মাকু)।':' প্রাণিকোষে মাকু দুই প্রান্তে অ্যাস্টারযুক্ত (অ্যাস্ট্রাল)।'):'');}});
+})();
+
+/* ---------- ল্যাব ৪: পেঁয়াজের মূলাগ্র ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),mode=0,cur=0,sc=0,n=0,field=[],W=[70,12,3,5,4,6],SN=['ইন্টারফেজ','প্রোফেজ','প্রোমেটাফেজ','মেটাফেজ','অ্যানাফেজ','টেলোফেজ'];
+  var HINT=['নিউক্লিয়াস পর্দায় ঘেরা, ক্রোমাটিন সুতার মতো, নিউক্লিওলাস স্পষ্ট।','নিউক্লিয়াস আছে কিন্তু ভেতরে মোটা হতে থাকা ক্রোমোজোম দেখা যায়।','নিউক্লিয়ার পর্দা নেই, ক্রোমোজোম এলোমেলো, মাঝের দিকে আসছে।','সব ক্রোমোজোম মাঝখানে এক সারিতে।','দুই সেট ক্রোমোজোম বিপরীত মেরুর দিকে, V আকৃতি।','দুই মেরুতে দুটি নতুন নিউক্লিয়াস, মাঝে কোষপাত।'];
+  function rs(){var r=Math.random()*100,a=0;for(var i=0;i<6;i++){a+=W[i];if(r<a)return i;}return 0;}
+  function one(){bg(x,cv);renderMit(x,stMit(cur),true);T(x,'এই কোষটি কোন দশায়?',270,326,AMB,15,'center','700');}
+  function fieldDraw(show){bg(x,cv);field.forEach(function(s,i){var c=i%5,r=Math.floor(i/5),ox=54+c*108,oy=44+r*84;x.save();x.translate(ox,oy);x.scale(0.29,0.29);x.translate(-270,-170);renderMit(x,stMit(s),true);x.restore();
+      if(show)T(x,s?SN[s]:'ই',ox,oy+38,s?AMB:DIM,11,'center','700');});}
+  function setMode(m){mode=m;$('f4').style.display=m?'':'none';$('a4').style.display=m?'none':'';
+    if(m===0){cur=rs()===0&&Math.random()<0.6?1+Math.floor(Math.random()*5):Math.floor(Math.random()*6);one();$('o4').innerHTML='কোষটি দেখে নিচের বোতাম থেকে দশা বাছো। স্কোর: '+bn(sc)+'/'+bn(n);}
+    else{field=[];for(var i=0;i<20;i++)field.push(rs());if(field.every(function(s){return s===0;}))field[7]=3;fieldDraw(false);$('n4').value='';$('o4').innerHTML='২০টি কোষের মধ্যে কয়টি বিভাজনরত (ইন্টারফেজ নয়) গুনে লেখো।';}}
+  $('a4').innerHTML=SN.map(function(s,i){return '<button class="btn" data-i="'+i+'">'+s+'</button>';}).join('');
+  var busy=false;
+  $('a4').onclick=function(e){var b=e.target.closest('button');if(!b||busy)return;busy=true;var g=+b.dataset.i;n++;if(g===cur)sc++;
+    $('o4').innerHTML=(g===cur?'✅ ঠিক! এটি '+SN[cur]+'।':'❌ এটি আসলে <b>'+SN[cur]+'</b>।')+' চেনার সূত্র: '+HINT[cur]+'<br>স্কোর: '+bn(sc)+'/'+bn(n)+' · ১.৫ সেকেন্ড পর নতুন কোষ আসবে।';
+    setTimeout(function(){busy=false;if(mode===0){cur=Math.floor(Math.random()*6);one();}},1500);};
+  btnGroup('m4',['🎯 দশা চেনো','🔭 মাঠ দেখো (মাইটোটিক সূচক)','🔄 নতুন মাঠ'],function(i){setMode(i?1:0);});
+  $('k4').onclick=function(){var cnt=[0,0,0,0,0,0];field.forEach(function(s){cnt[s]++;});var dv=20-cnt[0],g=num('n4',-1),Tc=num('t4',20);fieldDraw(true);
+    var h=(g===dv?'✅ ঠিক গুনেছ! ':'❌ আসলে বিভাজনরত কোষ <b>'+bn(dv)+'</b>টি। ')+'<br><b>মাইটোটিক সূচক</b> = '+bn(dv)+' ÷ ২০ × ১০০ = <b>'+fx(dv/20*100,1)+'%</b><br><table class="t"><tr><th>দশা</th><th>কোষ</th><th>আনুমানিক সময় (চক্র '+fx(Tc,0)+' ঘণ্টা)</th></tr>';
+    cnt.forEach(function(c,i){h+='<tr><td>'+SN[i]+'</td><td>'+bn(c)+'</td><td>'+fx(c/20*Tc,2)+' ঘণ্টা</td></tr>';});
+    $('o4').innerHTML=h+'</table>💡 যে দশা যত দীর্ঘ, মাঠে সেই দশার কোষ তত বেশি দেখা যায়; তাই (দশার কোষ ÷ মোট কোষ) × চক্রের সময় = দশার সময়। বাস্তবে নমুনা অনেক বড় নিতে হয়।';};
+  setMode(0);
+})();
+
+/* ---------- ল্যাব ৫: সাইটোকাইনেসিস ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),md=0,u=0,play=true;
+  var D=['<b>প্রাণিকোষ:</b> কোষঝিল্লির ঠিক নিচে অ্যাক্টিন ও মায়োসিন তন্তুর একটি <b>সংকোচনশীল বলয়</b> তৈরি হয়। বলয় টান দিয়ে ছোট হতে থাকে, ফলে বাইরে থেকে ভেতরের দিকে খাঁজ (ক্লিভেজ ফারো) গভীর হয়ে কোষ দুই ভাগ হয়। ব্যাগের মুখ সুতা দিয়ে টেনে বন্ধ করার মতো।',
+    '<b>উদ্ভিদকোষ:</b> শক্ত কোষপ্রাচীরের জন্য খাঁজ পড়তে পারে না। দুই নতুন নিউক্লিয়াসের মাঝে মাইক্রোটিউবিউলের <b>ফ্র্যাগমোপ্লাস্ট</b> তৈরি হয়; এর বরাবর গলজি বস্তু থেকে পেকটিনভরা ভেসিকল এসে জমে মিলে যায় এবং <b>কোষপাত</b> তৈরি করে। কোষপাত মাঝখান থেকে দুই পাশের দিকে (কেন্দ্রাতিগভাবে) বেড়ে পুরনো প্রাচীরে মেশে, পরে মধ্যপর্দায় পরিণত হয় আর দুই পাশে নতুন প্রাথমিক প্রাচীর জমে।'];
+  btnGroup('m5',['🐾 প্রাণিকোষ: খাঁজ পড়া','🌿 উদ্ভিদকোষ: কোষপাত'],function(i){md=i;u=0;play=true;$('pl5').textContent='⏸️ থামাও';$('o5').innerHTML=D[md];});
+  $('pl5').onclick=function(){if(u>=1)u=0;play=!play;this.textContent=play?'⏸️ থামাও':'▶️ চালাও';};
+  $('u5').oninput=function(){u=+this.value/100;play=false;$('pl5').textContent='▶️ চালাও';};
+  loop(cv,function(t,dt){if(play){u=Math.min(1,u+dt*0.12);$('u5').value=Math.round(u*100);if(u>=1){play=false;$('pl5').textContent='▶️ আবার চালাও';}}
+    bg(x,cv);
+    if(md===0){var f=sm(0,1,u);pinchEll(x,270,145,175,108,f,false);x.fillStyle='rgba(244,114,182,.10)';x.fill();x.strokeStyle='#f9a8d4';x.lineWidth=3;x.stroke();
+      var ry=108*(1-0.94*f*Math.exp(0));x.strokeStyle='#ef4444';x.lineWidth=4;x.setLineDash([5,4]);x.beginPath();x.ellipse(270,145,7,Math.max(3,ry),0,0,7);x.stroke();x.setLineDash([]);
+      [-1,1].forEach(function(d){x.fillStyle='rgba(167,139,250,.25)';x.strokeStyle='#c4b5fd';x.lineWidth=2.5;x.beginPath();x.arc(270+d*95,145,32,0,7);x.fill();x.stroke();});
+      arrowD(x,270,20,270,145-ry-6,'#fca5a5');arrowD(x,270,272,270,145+ry+6,'#fca5a5');T(x,'অ্যাক্টিন-মায়োসিন বলয়',300,30,'#fca5a5',12);}
+    else{x.fillStyle='rgba(34,197,94,.10)';x.fillRect(95,35,350,220);x.strokeStyle='#86efac';x.lineWidth=7;x.strokeRect(95,35,350,220);var h=110*sm(0,1,u);
+      [-1,1].forEach(function(d){x.fillStyle='rgba(167,139,250,.25)';x.strokeStyle='#c4b5fd';x.lineWidth=2.5;x.beginPath();x.arc(270+d*95,145,30,0,7);x.fill();x.stroke();});
+      if(u<0.98){x.strokeStyle='rgba(52,211,153,.6)';x.lineWidth=1.2;for(var i=-5;i<=5;i++){var yy=145+i*Math.max(8,h/5);if(Math.abs(yy-145)>h+14)continue;x.beginPath();x.moveTo(240,yy);x.lineTo(300,yy);x.stroke();}
+        x.fillStyle='#fde047';for(var v=0;v<22;v++){var ph=(t*0.5+v*0.137)%1,side=v%2?1:-1,y0=55+(v*41)%180,ty=145+((v*29)%100-50)/50*Math.max(10,h),px=270+side*(150-140*ph),py=lerp(y0,ty,ph);x.beginPath();x.arc(px,py,3,0,7);x.fill();}}
+      x.strokeStyle='#fde047';x.lineWidth=5;x.beginPath();x.moveTo(270,145-h);x.lineTo(270,145+h);x.stroke();
+      if(u>=0.98){x.strokeStyle='#86efac';x.lineWidth=3;[263,277].forEach(function(px){x.beginPath();x.moveTo(px,35);x.lineTo(px,255);x.stroke();});T(x,'মধ্যপর্দা + নতুন প্রাচীর',270,24,'#fde047',12,'center','700');}
+      else T(x,'গলজি ভেসিকল → কোষপাত (ভেতর থেকে বাইরে)',270,24,'#fde047',12,'center','700');}
+    T(x,md?'উদ্ভিদকোষ: কোষপাত পদ্ধতি':'প্রাণিকোষ: খাঁজ (ফারো) পদ্ধতি',270,292,AMB,14,'center','700');});
+  function arrowD(x,x1,y1,x2,y2,c){if(Math.abs(y2-y1)<12)return;x.strokeStyle=c;x.fillStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();var a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-8*Math.cos(a-0.45),y2-8*Math.sin(a-0.45));x.lineTo(x2-8*Math.cos(a+0.45),y2-8*Math.sin(a+0.45));x.fill();}
+  $('o5').innerHTML=D[0];
+})();
+
+/* ---------- ল্যাব ৬: অ্যানাফেজে আকৃতি ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d'),cp=0.5;
+  function kind(c){return c>=0.4?['মেটাসেন্ট্রিক','V','সেন্ট্রোমিয়ার মাঝখানে, দুই বাহু প্রায় সমান'] : c>=0.25?['সাবমেটাসেন্ট্রিক','L','সেন্ট্রোমিয়ার মাঝখান থেকে একটু সরে, এক বাহু একটু বড়'] : c>=0.04?['অ্যাক্রোসেন্ট্রিক','J','সেন্ট্রোমিয়ার এক প্রান্তের কাছে, এক বাহু খুব ছোট'] : ['টেলোসেন্ট্রিক','I','সেন্ট্রোমিয়ার একদম প্রান্তে, একটিই বাহু'];}
+  $('p6').oninput=function(){cp=+this.value/100;upd();};
+  function upd(){$('p6v').textContent=bn(Math.round(cp*100));var k=kind(cp),r=cp>0.005?(1-cp)/cp:Infinity;
+    $('o6').innerHTML='<span class="big2">'+k[0]+': অ্যানাফেজে '+k[1]+' আকৃতি</span><br>'+k[2]+'। বাহুর অনুপাত (দীর্ঘ ÷ ক্ষুদ্র) = '+(isFinite(r)?fx(r,2):'∞')+'<br>💡 মাকুতন্তু কাইনেটোকোর (সেন্ট্রোমিয়ার) ধরে টানে বলে সেন্ট্রোমিয়ার সবার আগে মেরুর দিকে যায়, আর বাহুগুলো পানিতে টেনে নেওয়া দড়ির মতো পেছনে ঝোলে। মানুষে টেলোসেন্ট্রিক ক্রোমোজোম নেই।';}
+  loop(cv,function(t){bg(x,cv);var k=kind(cp),L=120,cy=140-L*(1-2*cp)/2;
+    T(x,'মেটাফেজ ক্রোমোজোম',105,24,DIM,12,'center');
+    [-5,5].forEach(function(o){drawCt(x,{x:105+o,y:cy,a1:-Math.PI/2,a2:Math.PI/2},{L:L,cp:cp,segs:[[0,1,MR]]},8,1);});
+    if(cp>0.02)T(x,'p (ক্ষুদ্র বাহু)',125,cy-L*cp/2,DIM,11);T(x,'q (দীর্ঘ বাহু)',125,cy+L*(1-cp)/2,DIM,11);
+    x.strokeStyle='#334155';x.setLineDash([6,6]);x.lineWidth=2;x.beginPath();x.moveTo(250,40);x.lineTo(250,250);x.stroke();x.setLineDash([]);T(x,'বিষুবীয় তল',250,265,DIM,11,'center');
+    var u=(t*0.25)%1,px=lerp(262,450,sm(0,.8,u)),py=140,sp=0.45;
+    x.strokeStyle='rgba(148,163,184,.7)';x.lineWidth=1.5;x.beginPath();x.moveTo(515,140);x.lineTo(px,py);x.stroke();x.fillStyle='#e5e7eb';x.beginPath();x.arc(515,140,6,0,7);x.fill();T(x,'মেরু',515,165,DIM,11,'center');
+    drawCt(x,{x:px,y:py,a1:Math.PI-sp,a2:Math.PI+sp},{L:L,cp:cp,segs:[[0,1,MR]]},8,1);
+    T(x,'অ্যানাফেজে টানা হচ্ছে: '+k[1]+' আকৃতি',380,30,AMB,15,'center','700');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৭: মিয়োসিস সিমুলেটর ---------- */
+var MEI={o:[0,1],r2:[0,1,1,0],xo:true},MECT=[];
+(function(){for(var k=0;k<8;k++){var j=k>>2,h=(k>>1)&1,s=k&1,inner=h===0?s===1:s===0,col=h?PB:MR,ot=h?MR:PB;
+  MECT.push({L:j?36:60,cp:j?.3:.5,segs:[[0,1,col]],xs:(j===0&&inner)?[[0,.78,col],[.78,1,ot]]:null});}})();
+function meiInfo(k){var j=k>>2,h=(k>>1)&1,sb=k&1,sd=MEI.o[j]^h;return {j:j,h:h,inner:h===0?sb===1:sb===0,sd:sd,u:MEI.r2[sd*2+j]^sb};}
+var MESC=[[.25,1,1,0,0,0,0,0,0,0,0],[.8,.6,.3,1,0,0,0,0,0,0,0],[1,0,0,1,0,0,1,0,0,0,0],[1,0,0,1,.15,0,1,0,0,0,0],[.6,0,0,1,1,0,0,0,1,0,0],[1,0,0,1,1,1,0,1,0,0,0],[1,0,0,1,1,1,0,1,0,.15,0],[.75,0,0,1,1,1,0,0,0,1,1]];
+function stMei(s){var P=[],X0=[232,314],YI=[122,238],sc=MESC[s];
+  for(var k=0;k<8;k++){var m=meiInfo(k),dir=m.sd?1:-1,hs=m.h?1:-1,q;
+    if(s===0)q={x:X0[m.j]+hs*(m.inner?22:28),y:180,a1:-Math.PI/2,a2:Math.PI/2};
+    else if(s===1)q={x:X0[m.j]+hs*(m.inner?4.5:10.5),y:180,a1:-Math.PI/2,a2:Math.PI/2};
+    else if(s===2)q={x:270+dir*(m.inner?4.5:10.5),y:YI[m.j],a1:-Math.PI/2,a2:Math.PI/2};
+    else if(s===3||s===4){var X=s===3?150:120;q={x:270+dir*(X+(m.inner?-3:3)),y:180+(YI[m.j]-180)*(s===3?.55:.45),a1:dir<0?-0.6:-(Math.PI-0.6),a2:dir<0?0.6:Math.PI-0.6};}
+    else{var cc=270+dir*120,xx=cc+(s===7?(m.j?12:-10):(m.j?32:-26));
+      if(s===5)q={x:xx,y:180+(m.u?3.5:-3.5),a1:Math.PI,a2:0};
+      else{var Y=s===6?70:80;q={x:xx,y:180+(m.u?1:-1)*Y,a1:m.u?-(Math.PI/2+0.6):Math.PI/2+0.6,a2:m.u?-(Math.PI/2-0.6):Math.PI/2-0.6};}}
+    P.push(q);}
+  return {P:P,c:sc[0],ne:sc[1],nl:sc[2],xv:sc[3],f1:sc[4],two:sc[5],sp1:sc[6],sp2:sc[7],dn1:sc[8],f2:sc[9],dn2:sc[10]};}
+function renderMei(x,S){x.lineCap='round';x.fillStyle='rgba(244,114,182,.10)';x.strokeStyle='#f9a8d4';x.lineWidth=3;
+  if(S.two<0.5){pinchEll(x,270,180,235,140,S.f1,false);x.fill();x.stroke();}else[150,390].forEach(function(cc){pinchEll(x,cc,180,105,140,S.f2,true);x.fill();x.stroke();});
+  if(S.ne>0.02){x.save();x.globalAlpha=S.ne;x.fillStyle='rgba(167,139,250,.16)';x.strokeStyle='#c4b5fd';if(S.ne<0.95)x.setLineDash([7,6]);x.beginPath();x.arc(272,180,98,0,7);x.fill();x.stroke();x.restore();}
+  if(S.nl>0.02){x.fillStyle=rgba([124,58,237],S.nl);x.beginPath();x.arc(330,112,13,0,7);x.fill();}
+  x.lineWidth=1.2;
+  if(S.sp1>0.02){x.strokeStyle=rgba([148,163,184],0.6*S.sp1);S.P.forEach(function(P,k){var m=meiInfo(k);x.beginPath();x.moveTo(m.sd?490:50,180);x.lineTo(P.x,P.y);x.stroke();});for(var i=0;i<4;i++){x.beginPath();x.moveTo(50,180);x.quadraticCurveTo(270,180+(i-1.5)*60,490,180);x.stroke();}}
+  if(S.sp2>0.02){x.strokeStyle=rgba([148,163,184],0.6*S.sp2);S.P.forEach(function(P,k){var m=meiInfo(k),cc=m.sd?390:150;x.beginPath();x.moveTo(cc,m.u?308:52);x.lineTo(P.x,P.y);x.stroke();});}
+  S.P.forEach(function(P,k){var ct=MECT[k];if(S.xv>0.5&&MEI.xo&&ct.xs)ct={L:ct.L,cp:ct.cp,segs:ct.xs};drawCt(x,P,ct,1.6+S.c*5,S.c);});
+  if(S.dn1>0.02){x.save();x.globalAlpha=S.dn1;x.strokeStyle='#c4b5fd';x.lineWidth=2.5;[150,390].forEach(function(cc){x.beginPath();x.arc(cc,180,58,0,7);x.stroke();});x.restore();}
+  if(S.dn2>0.02){x.save();x.globalAlpha=S.dn2;x.strokeStyle='#c4b5fd';x.lineWidth=2.5;[150,390].forEach(function(cc){[-1,1].forEach(function(d){x.beginPath();x.arc(cc,180+d*80,40,0,7);x.stroke();});});x.restore();}}
+var EN=['প্রোফেজ-১ (লেপ্টোটিন)','প্রোফেজ-১ (প্যাকাইটিন)','মেটাফেজ-১','অ্যানাফেজ-১','টেলোফেজ-১ ও ইন্টারকাইনেসিস','মেটাফেজ-২','অ্যানাফেজ-২','টেলোফেজ-২: চারটি হ্যাপ্লয়েড কোষ'];
+var ED=['<b>লেপ্টোটিন:</b> ক্রোমোজোম সরু সুতার মতো। DNA আগেই দ্বিগুণ হয়েছে। লাল ও নীল একই আকারের ক্রোমোজোম হলো সমসংস্থ (হোমোলোগাস) জোড়া।',
+ '<b>জাইগোটিন → প্যাকাইটিন:</b> সমসংস্থ ক্রোমোজোম পাশাপাশি জোড়া বেঁধেছে (সিন্যাপসিস) → বাইভ্যালেন্ট, চার ক্রোমাটিডের টেট্রাড। ভেতরের দুই নন-সিস্টার ক্রোমাটিডের মধ্যে অংশ বিনিময় (ক্রসিং ওভার) হলো কি না রং দেখে বোঝো।',
+ '<b>মেটাফেজ-১:</b> বাইভ্যালেন্টগুলো বিষুবীয় অঞ্চলে জোড়ায় জোড়ায়। প্রতিটি জোড়ার কোন সদস্য কোন দিকে মুখ করবে তা এলোমেলো: এটাই স্বাধীন বিন্যাস।',
+ '<b>অ্যানাফেজ-১:</b> সেন্ট্রোমিয়ার ভাগ হয়নি! পুরো হোমোলোগ (দুই ক্রোমাটিড একসাথে) বিপরীত মেরুতে যাচ্ছে। প্রতি মেরুতে এখন n = ২টি ক্রোমোজোম: হ্রাস এখানেই ঘটে।',
+ '<b>টেলোফেজ-১:</b> দুটি কোষ, প্রতিটিতে ২টি ক্রোমোজোম (প্রত্যেকটিতে তখনো ২টি ক্রোমাটিড)। ইন্টারকাইনেসিসে DNA রেপ্লিকেশন হয় না।',
+ '<b>মেটাফেজ-২:</b> প্রতিটি কোষে ক্রোমোজোমগুলো বিষুবীয় অঞ্চলে, মাইটোসিসের মতো। মাকু আগের বিভাজনের সাথে আড়াআড়ি।',
+ '<b>অ্যানাফেজ-২:</b> এবার সেন্ট্রোমিয়ার ভাগ হয়ে সিস্টার ক্রোমাটিড আলাদা হয়ে বিপরীত মেরুতে যাচ্ছে।',
+ '<b>টেলোফেজ-২:</b> চারটি হ্যাপ্লয়েড (n = ২) কোষ। '];
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),st=stepper('7',7),last=-1;
+  function gametes(){var h='<table class="t"><tr><th>কোষ</th><th>বড় ক্রোমোজোম</th><th>ছোট ক্রোমোজোম</th></tr>',nm=['বাম-ওপর','বাম-নিচ','ডান-ওপর','ডান-নিচ'];
+    for(var c=0;c<4;c++){var sd=c>>1,u=c&1,row=['',''];for(var k=0;k<8;k++){var m=meiInfo(k);if(m.sd===sd&&m.u===u){var ct=MECT[k],rec=MEI.xo&&ct.xs;row[m.j]=rec?'🔀 পুনর্মিলিত ('+(m.h?'নীল+লাল':'লাল+নীল')+')':(m.h?'🔵 পিতৃ (নীল)':'🔴 মাতৃ (লাল)');}}h+='<tr><td>'+nm[c]+'</td><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';}
+    return h+'</table>💡 চারটি কোষ জিনগতভাবে আলাদা। ক্রসিং ওভার বন্ধ করে বা "নতুন বিন্যাস" চেপে আবার চালিয়ে তুলনা করো।';}
+  $('xo7').onchange=function(){MEI.xo=this.checked;last=-1;};
+  $('nw7').onclick=function(){MEI.o=[Math.random()<.5?1:0,Math.random()<.5?1:0];MEI.r2=[0,1,2,3].map(function(){return Math.random()<.5?1:0;});st.restart();last=-1;};
+  loop(cv,function(t,dt){st.tick(dt,0.26);var p=st.p,i=Math.min(6,Math.floor(p)),k=p-i,S=mixS(stMei(i),stMei(i+1),ez(k));
+    bg(x,cv);renderMei(x,S);var lb=Math.min(7,Math.round(p));T(x,EN[lb],270,22,AMB,16,'center','700');T(x,lb<4?'মিয়োসিস-১ (হ্রাসমূলক)':'মিয়োসিস-২ (সমীকরণিক)',270,352,DIM,12,'center');
+    if(lb!==last){last=lb;$('o7').innerHTML=ED[lb]+(lb===7?gametes():'');}});
+})();
+
+/* ---------- ল্যাব ৮: প্রোফেজ-১ উপদশা ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),st=0,N=['লেপ্টোটিন','জাইগোটিন','প্যাকাইটিন','ডিপ্লোটিন','ডায়াকাইনেসিস'];
+  var D=['<b>লেপ্টোটিন</b> (সরু সুতা): ক্রোমোজোম লম্বা ও সরু, গায়ে পুঁতির মতো ক্রোমোমিয়ার। DNA দ্বিগুণ হলেও দুই ক্রোমাটিড আলাদা বোঝা যায় না। সমসংস্থ ক্রোমোজোম এখনো দূরে।',
+    '<b>জাইগোটিন</b> (জোড়া বাঁধা): সমসংস্থ ক্রোমোজোম এক প্রান্ত থেকে জিপারের মতো জোড়া লাগছে: সিন্যাপসিস। মাঝে সিন্যাপটোনিমাল কমপ্লেক্স। প্রতিটি জোড়া একটি বাইভ্যালেন্ট।',
+    '<b>প্যাকাইটিন</b> (মোটা সুতা): ক্রোমোজোম খাটো-মোটা; প্রতি বাইভ্যালেন্টে ৪টি ক্রোমাটিড (টেট্রাড)। দুই নন-সিস্টার ক্রোমাটিড একই জায়গায় ভেঙে অংশ বদল করে জোড়া লাগে: ক্রসিং ওভার। (রং বদলের জায়গা দেখো)',
+    '<b>ডিপ্লোটিন</b> (দ্বিসূত্র): সিন্যাপটোনিমাল কমপ্লেক্স সরে যায়, হোমোলোগ দুটি পরস্পরকে বিকর্ষণ করে আলাদা হতে চায়, কিন্তু ক্রসিং ওভারের জায়গায় X আকারে আটকে থাকে: কায়াজমা। দীর্ঘ লুপ তৈরি হয়। কিছু প্রাণীর ডিম্বাণু মাতৃকোষ বছরের পর বছর এই দশায় থেমে থাকে।',
+    '<b>ডায়াকাইনেসিস</b>: ক্রোমোজোম সবচেয়ে খাটো-মোটা। কায়াজমা প্রান্তের দিকে সরে গেছে (প্রান্তীয়করণ সম্পূর্ণ), কিন্তু বিনিময় হওয়া অংশ যেখানে ছিল সেখানেই থাকে। নিউক্লিওলাস ও নিউক্লিয়ার পর্দা মিলিয়ে যাচ্ছে, মাকু তৈরি শুরু। এরপর মেটাফেজ-১।'];
+  btnGroup('m8',N,function(i){st=i;$('o8').innerHTML=D[i];});
+  var X0=[80,95,130,140,185],X1=[460,445,410,400,355],LW=[1.6,2.4,3.4,3.8,5.6],CR=0.62;
+  function gap(s,u,L,t){if(s===0)return 112;if(s===1){var z=0.3+0.45*(0.5+0.5*Math.sin(t*0.9));return u<z?11:11+(u-z)*L*0.8;}if(s===2)return 11;var c=s===3?CR:0.94;return 48-37*Math.exp(-Math.pow((u-c)*L/14,2));}
+  loop(cv,function(t){bg(x,cv);var s=st,x0=X0[s],L=X1[s]-x0;
+    x.save();x.globalAlpha=s===4?0.35:0.9;x.strokeStyle='#c4b5fd';x.lineWidth=3;if(s===4)x.setLineDash([8,8]);x.beginPath();x.ellipse(270,145,255,125,0,0,7);x.stroke();x.restore();
+    if(s<4){x.fillStyle=s===3?'rgba(124,58,237,.5)':'#7c3aed';x.beginPath();x.arc(460,62,s===3?11:17,0,7);x.fill();}
+    for(var h=0;h<2;h++)for(var c=0;c<2;c++){var inner=(h===0&&c===1)||(h===1&&c===0),off=s<2?0:(c?1:-1)*LW[s]*0.75,prev=null,pc=null;x.lineWidth=LW[s];x.lineCap='round';
+      for(var i=0;i<=90;i++){var u=i/90,X=x0+u*L,wig=(s===0?9:s===1?5:2)*Math.sin(u*14+h*2+t*0.6),g=gap(s,u,L,t),Y=145+(h?1:-1)*g/2+wig+off,col=h?PB:MR;
+        if(s>=2&&inner&&u>CR)col=h?MR:PB;if(prev){if(col!==pc){x.stroke();x.beginPath();x.moveTo(prev[0],prev[1]);}x.strokeStyle=col;x.lineTo(X,Y);}else{x.beginPath();x.moveTo(X,Y);x.strokeStyle=col;}prev=[X,Y];pc=col;}
+      x.stroke();
+      if(s===0){x.fillStyle=h?'#bfdbfe':'#fecaca';for(var b=0;b<=L;b+=14){var uu=b/L;x.beginPath();x.arc(x0+b,145+(h?1:-1)*56+9*Math.sin(uu*14+h*2+t*0.6),2.6,0,7);x.fill();}}}
+    if(s===1)T(x,'সিন্যাপসিস: জিপারের মতো জোড়া',270,40,AMB,13,'center','700');
+    if(s===2){var cx=x0+CR*L;x.strokeStyle=AMB;x.lineWidth=2;x.setLineDash([4,3]);x.beginPath();x.arc(cx,145,16,0,7);x.stroke();x.setLineDash([]);T(x,'ক্রসিং ওভার',cx,115,AMB,13,'center','700');}
+    if(s>=3){var cx2=x0+(s===3?CR:0.94)*L;T(x,'কায়াজমা',cx2,95,AMB,13,'center','700');x.strokeStyle=AMB;x.lineWidth=1.5;x.beginPath();x.moveTo(cx2,100);x.lineTo(cx2,132);x.stroke();}
+    T(x,'প্রোফেজ-১: '+N[s],270,288,AMB,15,'center','700');});
+  $('o8').innerHTML=D[0];
+  var ord=[];$('g8').onclick=function(){ord=[];$('f8').textContent='প্রথম উপদশা থেকে শুরু করে ক্রমানুসারে চাপো।';$('q8').innerHTML=shuffle(N.map(function(n,i){return i;})).map(function(i){return '<button class="chip" data-i="'+i+'">'+N[i]+'</button>';}).join('');};
+  $('q8').onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;var i=+b.dataset.i,ok=i===ord.length;b.classList.add(ok?'ok':'no');
+    if(ok){ord.push(i);b.disabled=true;b.textContent=bn(ord.length)+'. '+N[i];if(ord.length===5)$('f8').textContent='🎉 চমৎকার! লেপ্টোটিন → জাইগোটিন → প্যাকাইটিন → ডিপ্লোটিন → ডায়াকাইনেসিস।';}
+    else{$('f8').textContent='❌ এখন '+N[ord.length]+' আসবে। আবার চেষ্টা করো।';setTimeout(function(){b.classList.remove('no');},700);}};
+})();
+
+/* ---------- ল্যাব ৯: ক্রসিং ওভার ও জিন মানচিত্র ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),X0=60,L=420,sim=null;
+  function colAt(k,xc,f){if(k===0)return MR;if(k===3)return PB;if(k===1)return f<xc?MR:PB;return f<xc?PB:MR;}
+  function draw(){var pa=+$('pa9').value/100,pb=+$('pb9').value/100,xc=+$('xc9').value/100;$('pa9v').textContent=bn(Math.round(pa*100));$('pb9v').textContent=bn(Math.round(pb*100));$('xc9v').textContent=bn(Math.round(xc*100));
+    bg(x,cv);T(x,'প্যাকাইটিন: টেট্রাড (দুই হোমোলোগ, চার ক্রোমাটিড)',270,20,DIM,12,'center');
+    var ys=[42,56,74,88];x.lineCap='round';
+    ys.forEach(function(y,k){x.strokeStyle=k<2?MR:PB;x.lineWidth=7;x.beginPath();x.moveTo(X0,y);x.lineTo(X0+L,y);x.stroke();});
+    var cx=X0+xc*L;x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();x.moveTo(cx-9,52);x.lineTo(cx+9,78);x.moveTo(cx+9,52);x.lineTo(cx-9,78);x.stroke();T(x,'কায়াজমা',cx,112,AMB,12,'center','700');
+    [[pa,'A','a'],[pb,'B','b']].forEach(function(g){var gx=X0+g[0]*L;T(x,g[1],gx,34,'#fecaca',13,'center','800');T(x,g[2],gx,108,'#bfdbfe',13,'center','800');});
+    x.fillStyle='#fff';[42,56,74,88].forEach(function(y){x.beginPath();x.arc(X0+L/2,y,3,0,7);x.fill();});
+    T(x,'↓ মিয়োসিস শেষে চারটি গ্যামেট',270,138,DIM,12,'center');
+    var tags=[];for(var k=0;k<4;k++){var y=165+k*40;[[0,xc],[xc,1]].forEach(function(sg){x.strokeStyle=colAt(k,xc,(sg[0]+sg[1])/2);x.lineWidth=9;x.beginPath();x.moveTo(X0+sg[0]*L,y);x.lineTo(X0+sg[1]*L,y);x.stroke();});
+      var A=colAt(k,xc,pa)===MR?'A':'a',Bb=colAt(k,xc,pb)===MR?'B':'b',rec=(A==='A')!==(Bb==='B');T(x,A,X0+pa*L,y-9,'#fff',13,'center','800');T(x,Bb,X0+pb*L,y-9,'#fff',13,'center','800');
+      T(x,A+Bb+(rec?' পুনর্মিলিত':' পিতৃ/মাতৃ ধরন'),X0+L+6,y+5,rec?AMB:DIM,11,'left','700');tags.push(rec);}
+    var lo=Math.min(pa,pb),hi=Math.max(pa,pb),between=xc>lo&&xc<hi,d=(hi-lo)*100;
+    var h=between?'✅ কায়াজমা দুই জিনের <b>মাঝখানে</b>, তাই চারটির মধ্যে ২টি গ্যামেট পুনর্মিলিত (Ab, aB)।':'ℹ️ কায়াজমা দুই জিনের মাঝখানে নয়, তাই A ও B এর সমন্বয় বদলায়নি (চারটিই পিতৃ/মাতৃ ধরন), যদিও ক্রোমাটিডের অংশ ঠিকই বদল হয়েছে।';
+    h+='<br>জিন দুটির দূরত্ব ক্রোমোজোমের <b>'+fx(d,0)+'%</b>। প্রতি মিয়োসিসে একটি কায়াজমা এলোমেলো জায়গায় হলে প্রত্যাশিত পুনর্মিলন হার ≈ দূরত্ব ÷ ২ = <b>'+fx(d/2,1)+'%</b>।';
+    if(sim)h+='<br>🎲 ১০০০টি মিয়োসিসের ফল: '+bn(sim.m)+'টিতে কায়াজমা মাঝখানে পড়েছে → ৪০০০টি গ্যামেটের মধ্যে পুনর্মিলিত '+bn(sim.r)+'টি → <b>পুনর্মিলন হার = '+fx(sim.r/40,1)+'%</b> ≈ '+fx(sim.r/40,1)+' সেন্টিমর্গান (মানচিত্র একক)।';
+    $('o9').innerHTML=h+'<br>💡 দুটি জিন যত দূরে, মাঝে ক্রসিং ওভারের সম্ভাবনা তত বেশি। এই হার দিয়েই স্টারটেভান্ট প্রথম জিন মানচিত্র বানান। একটি মিয়োসিসে সর্বোচ্চ অর্ধেক গ্যামেট পুনর্মিলিত হয়, তাই হার কখনো ৫০% ছাড়ায় না।';}
+  ['pa9','pb9','xc9'].forEach(function(id){$(id).oninput=function(){sim=null;draw();};});
+  $('r9').onclick=function(){var pa=+$('pa9').value/100,pb=+$('pb9').value/100,lo=Math.min(pa,pb),hi=Math.max(pa,pb),m=0;for(var i=0;i<1000;i++){var c=Math.random();if(c>lo&&c<hi)m++;}sim={m:m,r:2*m};draw();};
+  draw();
+})();
+
+/* ---------- ল্যাব ১০: গণনা ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d');
+  function rows(n,me){var h=n/2;return me?[['G₁',n,n,'2C',2],['S → G₂',n,2*n,'4C',4],['প্রোফেজ-১, মেটাফেজ-১ ('+bn(h)+'টি বাইভ্যালেন্ট)',n,2*n,'4C',4],['অ্যানাফেজ-১ (পুরো কোষে)',n,2*n,'4C',4],['টেলোফেজ-১ (প্রতি কোষে)',h,n,'2C',2],['মেটাফেজ-২ (প্রতি কোষে)',h,n,'2C',2],['অ্যানাফেজ-২ (প্রতি কোষে)',n,n,'2C',2],['টেলোফেজ-২ (প্রতি গ্যামেটে)',h,h,'1C',1]]
+    :[['G₁',n,n,'2C',2],['S → G₂',n,2*n,'4C',4],['প্রোফেজ ও মেটাফেজ',n,2*n,'4C',4],['অ্যানাফেজ (পুরো কোষে)',2*n,2*n,'4C',4],['টেলোফেজ শেষে (প্রতি অপত্য কোষে)',n,n,'2C',2]];}
+  function upd(){var n=Math.round(num('n10',46)),me=$('d10').value==='me';if(n<2)n=2;var R=rows(n,me),odd=me&&n%2;
+    $('t10').innerHTML='<tr><th>দশা</th><th>ক্রোমোজোম</th><th>ক্রোমাটিড</th><th>DNA</th></tr>'+R.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+bn(r[1])+'</td><td>'+bn(r[2])+'</td><td>'+r[3]+'</td></tr>';}).join('')+(odd?'<tr><td colspan="4">⚠️ মিয়োসিসের জন্য 2n জোড় সংখ্যা হওয়া দরকার।</td></tr>':'');
+    bg(x,cv);var L=40,W=480,Tp=30,Bt=165,step=W/R.length;x.strokeStyle='#334155';x.lineWidth=1;[1,2,4].forEach(function(c){var y=Bt-(c/4)*(Bt-Tp);x.beginPath();x.moveTo(L,y);x.lineTo(L+W,y);x.stroke();T(x,c+'C',8,y+4,DIM,11);});
+    x.strokeStyle=AMB;x.lineWidth=3;x.beginPath();R.forEach(function(r,i){var y=Bt-(r[4]/4)*(Bt-Tp);if(i)x.lineTo(L+i*step,y);else x.moveTo(L,y);x.lineTo(L+(i+1)*step,y);});x.stroke();
+    R.forEach(function(r,i){T(x,bn(i+1),L+(i+.5)*step,190,DIM,11,'center');});T(x,'DNA পরিমাণ (নিচের সংখ্যা = টেবিলের সারি)',270,18,DIM,11,'center');}
+  function calc(){var N=num('a10',1),k=num('k10',5),M=num('m10',64),q=num('q10',10),s=num('s10',100);
+    var h='<b>মাইটোসিস:</b> '+bn(N)+'টি কোষ '+bn(k)+' বার ভাগ হলে কোষ = '+bn(N)+' × ২'+sup(k)+' = <b>'+big(N*Math.pow(2,k))+'</b>টি।<br>';
+    h+='১টি কোষ থেকে '+bn(M)+'টি কোষ পেতে মোট বিভাজন = '+bn(M)+' − ১ = <b>'+big(M-1)+'</b>টি'+(Math.log2(M)%1===0?' (প্রতিটি কোষ একসাথে ভাগ হলে '+bn(Math.log2(M))+' প্রজন্ম)':' (প্রজন্ম ≈ '+fx(Math.log2(M),2)+')')+'।<br>';
+    h+='<b>মিয়োসিস:</b> '+bn(q)+'টি প্রাইমারি স্পার্মাটোসাইট বা পরাগ মাতৃকোষ → <b>'+big(4*q)+'</b>টি শুক্রাণু বা পরাগরেণু। '+bn(q)+'টি প্রাইমারি উসাইট → <b>'+big(q)+'</b>টি ডিম্বাণু ও '+big(3*q)+'টি পোলার বডি; উদ্ভিদে '+bn(q)+'টি মেগাস্পোর মাতৃকোষ → '+big(q)+'টি কার্যকর মেগাস্পোর ('+big(3*q)+'টি নষ্ট)।<br>';
+    var fm=s,ml=Math.ceil(s/4);h+='<b>'+bn(s)+'টি বীজের জন্য:</b> প্রতিটি বীজে একটি ডিম্বাণু লাগে → '+bn(fm)+'টি মিয়োসিস (মেগাস্পোর মাতৃকোষে); একটি পরাগরেণু একটি ডিম্বক নিষিক্ত করে, আর একটি মিয়োসিসে ৪টি পরাগরেণু → ⌈'+bn(s)+' ÷ ৪⌉ = '+bn(ml)+'টি মিয়োসিস। মোট = <b>'+bn(fm+ml)+'টি মিয়োসিস</b>।';
+    $('o10').innerHTML=h;}
+  ['n10','d10'].forEach(function(id){$(id).oninput=upd;$(id).onchange=upd;});$('b10').onclick=calc;upd();calc();
+})();
+
+/* ---------- ল্যাব ১১: মিয়োসিস না থাকলে ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d');
+  function upd(){var n=Math.max(2,Math.round(num('n11',46))),G=+$('g11').value;$('g11v').textContent=bn(G);bg(x,cv);var mx=n*Math.pow(2,G),L=50,W=470,B=235,H=190,bw=W/(G+1);
+    for(var g=0;g<=G;g++){var v=n*Math.pow(2,g),hh=Math.max(2,v/mx*H),cx=L+g*bw;x.fillStyle='rgba(248,113,113,.85)';x.fillRect(cx+bw*0.12,B-hh,bw*0.36,hh);x.fillStyle='rgba(52,211,153,.9)';var h2=Math.max(2,n/mx*H);x.fillRect(cx+bw*0.52,B-h2,bw*0.36,h2);
+      T(x,big(v),cx+bw*0.3,B-hh-4,'#fca5a5',10,'center','700');T(x,bn(n),cx+bw*0.7,B-h2-4,'#6ee7b7',10,'center','700');T(x,'প্রজন্ম '+bn(g),cx+bw/2,B+16,DIM,11,'center');}
+    T(x,'■ মিয়োসিস ছাড়া',60,22,'#fca5a5',12);T(x,'■ মিয়োসিসসহ',200,22,'#6ee7b7',12);T(x,'দেহকোষের ক্রোমোজোম সংখ্যা',330,22,DIM,12);
+    $('o11').innerHTML='মিয়োসিস না থাকলে গ্যামেটেও '+bn(n)+'টি করে ক্রোমোজোম থাকত, নিষেকে জাইগোটে হতো '+bn(n)+' + '+bn(n)+'। '+bn(G)+' প্রজন্ম পরে সংখ্যা দাঁড়াত '+bn(n)+' × ২'+sup(G)+' = <b>'+big(n*Math.pow(2,G))+'</b>। এমন কোষ টিকতে পারে না, প্রজাতির বৈশিষ্ট্যও হারাত।<br>✅ মিয়োসিসে গ্যামেটে n = '+bn(n/2)+' হয়, তাই নিষেকের পর আবার '+bn(n)+': প্রজন্মের পর প্রজন্ম সংখ্যা ধ্রুব থাকে।';}
+  $('n11').oninput=upd;$('g11').oninput=upd;upd();
+})();
+
+/* ---------- ল্যাব ১২: স্বাধীন বিন্যাস ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),ori=[];
+  function roll(){var n=+$('n12').value;ori=[];for(var i=0;i<n;i++)ori.push(Math.random()<.5?0:1);draw();}
+  function draw(){var n=+$('n12').value,k=Math.min(n,6);$('n12v').textContent=bn(n);bg(x,cv);
+    x.strokeStyle='#334155';x.setLineDash([6,6]);x.lineWidth=2;x.beginPath();x.moveTo(270,30);x.lineTo(270,215);x.stroke();x.setLineDash([]);T(x,'← বাম মেরু (এই গ্যামেট)',20,22,AMB,12);T(x,'ডান মেরু →',520,22,DIM,12,'right');
+    for(var i=0;i<k;i++){var y=45+i*(165/Math.max(1,k-1||1)),L=24-i*1.6,left=ori[i]?PB:MR,right=ori[i]?MR:PB;if(k===1)y=120;
+      [[-10,left],[10,right]].forEach(function(s){drawCt(x,{x:270+s[0],y:y,a1:-Math.PI/2,a2:Math.PI/2},{L:L,cp:.5,segs:[[0,1,s[1]]]},6,1);});T(x,bn(i+1),232,y+5,DIM,11,'center');}
+    if(n>k)T(x,'… আরও '+bn(n-k)+' জোড়া',270,232,DIM,11,'center');
+    T(x,'গ্যামেট:',20,262,INK,13);for(var j=0;j<n;j++){x.fillStyle=ori[j]?PB:MR;x.fillRect(80+j*19,250,14,16);}
+    var g=Math.pow(2,n),m=ori.filter(function(o){return o===0;}).length;
+    $('o12').innerHTML='এই গ্যামেটে মাতৃ (লাল) '+bn(m)+'টি, পিতৃ (নীল) '+bn(n-m)+'টি ক্রোমোজোম।<br>n = '+bn(n)+' জোড়ায় শুধু স্বাধীন বিন্যাসেই গ্যামেটের প্রকার = ২'+sup(n)+' = <b>'+big(g)+'</b>; দুই পিতামাতার গ্যামেট মিলে জাইগোটের সম্ভাব্য সমন্বয় = ২'+sup(n)+' × ২'+sup(n)+' = <b>'+big(g*g)+'</b>।<br>একটি গ্যামেটে সবগুলো মাতৃ ক্রোমোজোম যাওয়ার সম্ভাবনা = (১/২)'+sup(n)+' = '+(n<=10?'১/'+big(g):'প্রায় শূন্য')+'।<br>💡 মানুষে n = ২৩: ২²³ = ৮৩,৮৮,৬০৮ রকম গ্যামেট, আর ক্রসিং ওভার যোগ করলে কার্যত অসীম। তাই যমজ ছাড়া দুই ভাইবোন হুবহু এক হয় না।';}
+  $('n12').oninput=roll;$('b12').onclick=roll;roll();
+})();
+
+/* ---------- ল্যাব ১৩: বাছাই খেলা ---------- */
+(function(){
+  var S=[['দেহকোষে ঘটে','mi'],['জনন মাতৃকোষে ঘটে','me'],['অপত্য কোষে ক্রোমোজোম সংখ্যা মাতৃকোষের সমান','mi'],['অপত্য কোষে ক্রোমোজোম সংখ্যা অর্ধেক','me'],['সিন্যাপসিস ও বাইভ্যালেন্ট তৈরি হয়','me'],['ক্রসিং ওভার ঘটে','me'],['নিউক্লিয়াস একবার বিভাজিত হয়','mi'],['নিউক্লিয়াস দুবার বিভাজিত হয়','me'],['চারটি অপত্য কোষ তৈরি হয়','me'],['দুটি অভিন্ন অপত্য কোষ তৈরি হয়','mi'],['বিভাজনের আগে S দশায় DNA রেপ্লিকেশন হয়','b'],['মাকুতন্তু তৈরি হয়','b'],['ক্ষত পূরণ ও দৈহিক বৃদ্ধি','mi'],['প্রকরণ সৃষ্টি করে','me'],['অ্যানাফেজে (বা অ্যানাফেজ-২ এ) সেন্ট্রোমিয়ার ভাগ হয়','b'],['অযৌন ও অঙ্গজ জননে অংশ নেয়','mi'],['কায়াজমা দেখা যায়','me'],['মেটাফেজে বিষুবীয় অঞ্চলে ক্রোমোজোম সাজে','b']];
+  var LB={mi:'মাইটোসিস',me:'মিয়োসিস',b:'উভয়'},ok=0,dn=0,Q=[];
+  function build(){Q=shuffle(S).slice(0,12);ok=0;dn=0;$('o13').textContent='';
+    $('g13').innerHTML=Q.map(function(q,i){return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span><button class="btn" data-a="mi">মাইটোসিস</button><button class="btn" data-a="me">মিয়োসিস</button><button class="btn" data-a="b">উভয়</button></div>';}).join('');}
+  $('g13').onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+LB[q[1]]+'</b>';
+    $('o13').textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটের পার্থক্য টেবিলে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  $('r13').onclick=build;build();
+})();
+
+/* ---------- ল্যাব ১৪: ক্যান্সার ---------- */
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d'),W=36,H=20,cs=15,ty=[],hh=[],ap=0,acc=0,gen=0;
+  function reset(){ty=[];hh=[];ap=0;gen=0;for(var r=0;r<H;r++)for(var c=0;c<W;c++){var d=Math.hypot(c-18,r-10)<5.5;ty.push(d?0:1);hh.push(d?0:1);}}
+  function nb(i){var r=Math.floor(i/W),c=i%W,o=[];if(r>0)o.push(i-W);if(r<H-1)o.push(i+W);if(c>0)o.push(i-1);if(c<W-1)o.push(i+1);return o;}
+  function step(){var ck=$('ck14').checked,ci=$('ci14').checked,order=shuffle(ty.map(function(v,i){return i;}));gen++;
+    order.forEach(function(i){var t=ty[i];if(!t)return;var e=nb(i).filter(function(j){return !ty[j];});
+      if(t===1){if(Math.random()<0.12){if(e.length){var j=e[Math.floor(Math.random()*e.length)];ty[j]=1;hh[j]=1;}else if(!ci&&hh[i]<4&&Math.random()<0.15)hh[i]++;}}
+      else{if(ck&&Math.random()<0.22){ty[i]=0;hh[i]=0;ap++;return;}if(Math.random()<0.35){if(e.length){var k=e[Math.floor(Math.random()*e.length)];ty[k]=2;hh[k]=1;}else{var nn=nb(i).filter(function(j){return ty[j]===1;});if(nn.length&&Math.random()<0.4){var q=nn[Math.floor(Math.random()*nn.length)];ty[q]=2;hh[q]=1;}else hh[i]=Math.min(9,hh[i]+1);}}}});}
+  $('mu14').onclick=function(){var c=ty.map(function(v,i){return v===1?i:-1;}).filter(function(i){return i>=0;});if(c.length){var i=c[Math.floor(Math.random()*c.length)];ty[i]=2;hh[i]=1;}};
+  $('rs14').onclick=reset;reset();
+  loop(cv,function(t,dt){acc+=dt;if(acc>0.16){acc=0;step();}bg(x,cv);var nN=0,nC=0,pile=0;
+    for(var i=0;i<W*H;i++){var r=Math.floor(i/W),c=i%W;if(!ty[i]){x.fillStyle='#111c2e';x.fillRect(c*cs+1,r*cs+1,cs-2,cs-2);continue;}
+      if(ty[i]===1){nN+=hh[i];x.fillStyle=hh[i]>1?'#059669':'#34d399';}else{nC+=hh[i];if(hh[i]>1)pile++;x.fillStyle=rgba([248-hh[i]*12,113-hh[i]*8,113-hh[i]*8],1);}
+      x.fillRect(c*cs+1,r*cs+1,cs-2,cs-2);if(hh[i]>1){x.fillStyle='rgba(0,0,0,.35)';x.font='700 9px '+FONT;x.fillText(hh[i],c*cs+4,r*cs+11);}}
+    if(t%1<dt*7){var ck=$('ck14').checked,ci=$('ci14').checked;$('o14').innerHTML='🟩 স্বাভাবিক কোষ: <b>'+bn(nN)+'</b> · 🟥 মিউট্যান্ট কোষ: <b>'+bn(nC)+'</b> · অ্যাপোপটোসিসে সরানো: '+bn(ap)+'<br>'+
+      (nC===0?'স্বাভাবিক কোষ ক্ষতের ফাঁকা জায়গা ভরাট করে, পাশে কোষ লাগলেই বিভাজন থামায় (কন্টাক্ট ইনহিবিশন)।':ck?'চেকপয়েন্ট সক্রিয়: p53 ক্ষতিগ্রস্ত DNA শনাক্ত করে চক্র থামায় ও মিউট্যান্ট কোষকে অ্যাপোপটোসিসে পাঠায়, তাই টিউমার বড় হতে পারে না।':'⚠️ চেকপয়েন্ট নেই: মিউট্যান্ট কোষ অনিয়ন্ত্রিতভাবে বিভাজিত হয়ে স্তূপ জমায় ('+bn(pile)+'টি ঘরে একাধিক স্তর) আর পাশের স্বাভাবিক কলা দখল করে: এটাই টিউমার, ছড়িয়ে পড়লে ক্যান্সার।')+
+      (!ci?' কন্টাক্ট ইনহিবিশন বন্ধ থাকায় স্বাভাবিক কোষও স্তূপ জমাচ্ছে (গাঢ় সবুজ)।':'');}});
+})();
+
+/* ---------- ল্যাব ১৫: অ্যাপোপটোসিস বনাম নেক্রোসিস ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),md=0,u=0,play=true;
+  var D=['<b>অ্যাপোপটোসিস</b> (পরিকল্পিত কোষমৃত্যু): জিনের নির্দেশে কোষ "আত্মহত্যা" করে। কোষ সংকুচিত হয়, ক্রোমাটিন ঘন হয়ে নিউক্লিয়াস টুকরো হয়, ঝিল্লিতে বুদবুদ (ব্লেব) ওঠে, তারপর কোষ ঝিল্লিবেষ্টিত ছোট ছোট অ্যাপোপটোটিক বডিতে ভাগ হয়। ম্যাক্রোফেজ সেগুলো খেয়ে ফেলে; কিছু বাইরে ছড়ায় না বলে <b>প্রদাহ হয় না</b>। উদাহরণ: ব্যাঙাচির লেজ, ভ্রূণের আঙুলের মাঝের পর্দা, ক্ষতিগ্রস্ত বা ক্যান্সারপ্রবণ কোষ সরানো।',
+    '<b>নেক্রোসিস</b> (আকস্মিক কোষমৃত্যু): আঘাত, বিষ, রক্ত চলাচল বন্ধ বা সংক্রমণে কোষ নিয়ন্ত্রণ হারায়। পানি ঢুকে কোষ ও অঙ্গাণু ফুলে যায়, ঝিল্লি ফেটে কোষের পদার্থ বাইরে ছড়িয়ে পড়ে, ফলে আশপাশে <b>প্রদাহ</b> হয় ও শ্বেতকণিকা জড়ো হয়। এটি অনিয়ন্ত্রিত ও ক্ষতিকর।'];
+  btnGroup('m15',['🧘 অ্যাপোপটোসিস','💥 নেক্রোসিস'],function(i){md=i;u=0;play=true;$('pl15').textContent='⏸️ থামাও';$('o15').innerHTML=D[i];});
+  $('pl15').onclick=function(){if(u>=1)u=0;play=!play;this.textContent=play?'⏸️ থামাও':'▶️ চালাও';};
+  $('u15').oninput=function(){u=+this.value/100;play=false;$('pl15').textContent='▶️ চালাও';};
+  loop(cv,function(t,dt){if(play){u=Math.min(1,u+dt*0.09);$('u15').value=Math.round(u*100);if(u>=1){play=false;$('pl15').textContent='▶️ আবার চালাও';}}
+    bg(x,cv);var cx=230,cy=140;
+    if(md===0){var s1=sm(0,.3,u),r=70*(1-0.3*s1),bl=sm(.3,.5,u)*(1-sm(.6,.7,u)),fr=sm(.6,.8,u),eat=sm(.75,.97,u);
+      if(fr<0.02){x.beginPath();for(var i=0;i<=80;i++){var a=i/80*6.283,rr=r+7*bl*Math.sin(a*8+t*2);i?x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr):x.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fillStyle='rgba(56,189,248,.14)';x.fill();x.strokeStyle='#7dd3fc';x.lineWidth=2.5;x.stroke();
+        var nf=sm(.35,.55,u);x.fillStyle=rgba([109,40,217],0.5+0.5*s1);for(var q=0;q<4;q++){var a2=q*1.57+0.7;x.beginPath();x.arc(cx+Math.cos(a2)*10*nf,cy+Math.sin(a2)*10*nf,(26-10*s1)*(nf>0.05?0.55:1),0,7);x.fill();}}
+      else{for(var b=0;b<5;b++){var ang=b*1.256+0.4,d=20+50*fr,bx=cx+Math.cos(ang)*d+eat*(150-Math.cos(ang)*d)*0.85,by=cy+Math.sin(ang)*d*(1-eat*0.8);x.globalAlpha=1-sm(.9,1,u);
+        x.fillStyle='rgba(56,189,248,.2)';x.strokeStyle='#7dd3fc';x.lineWidth=2;x.beginPath();x.arc(bx,by,16,0,7);x.fill();x.stroke();x.fillStyle='#6d28d9';x.beginPath();x.arc(bx,by,6,0,7);x.fill();x.globalAlpha=1;}}
+      if(u>0.72){var mx=lerp(560,380,sm(.72,.9,u));x.fillStyle='rgba(192,132,252,.28)';x.strokeStyle='#c084fc';x.lineWidth=3;x.beginPath();for(var j=0;j<=60;j++){var a3=j/60*6.283,rr2=66+8*Math.sin(a3*5+t*3);j?x.lineTo(mx+Math.cos(a3)*rr2,cy+Math.sin(a3)*rr2):x.moveTo(mx+Math.cos(a3)*rr2,cy+Math.sin(a3)*rr2);}x.closePath();x.fill();x.stroke();T(x,'ম্যাক্রোফেজ',mx,cy-75,'#e9d5ff',12,'center','700');}
+      T(x,u<.3?'১. কোষ সংকুচিত, ক্রোমাটিন ঘন':u<.6?'২. নিউক্লিয়াস টুকরো, ঝিল্লিতে ব্লেব':u<.8?'৩. অ্যাপোপটোটিক বডি':'৪. ভক্ষণ: প্রদাহ নেই',270,268,AMB,14,'center','700');}
+    else{var sw=sm(0,.45,u),r2=70*(1+0.4*sw),br=sm(.55,1,u),inf=sm(.65,1,u);
+      if(inf>0){var g=x.createRadialGradient(cx,cy,20,cx,cy,230);g.addColorStop(0,rgba([239,68,68],0.35*inf));g.addColorStop(1,'rgba(239,68,68,0)');x.fillStyle=g;x.fillRect(0,0,540,280);}
+      x.fillStyle='rgba(56,189,248,'+(0.14*(1-br*0.7)).toFixed(2)+')';x.beginPath();x.arc(cx,cy,r2,0,7);x.fill();x.strokeStyle='#7dd3fc';x.lineWidth=2.5;
+      if(br<0.02){x.beginPath();x.arc(cx,cy,r2,0,7);x.stroke();}else{for(var k=0;k<8;k++){var s0=k/8*6.283+0.2,e0=s0+0.55*(1-br*0.6);x.beginPath();x.arc(cx,cy,r2+br*12,s0,e0);x.stroke();}}
+      x.fillStyle='#fb923c';[[-30,-25],[28,20],[-20,35],[35,-30]].forEach(function(p){x.beginPath();x.ellipse(cx+p[0]*(1+sw*0.3)+p[0]*br*2,cy+p[1]*(1+sw*0.3)+p[1]*br*2,11+7*sw,6+6*sw,0.5,0,7);x.fill();});
+      x.fillStyle='rgba(167,139,250,.5)';x.beginPath();x.arc(cx,cy,24+6*sw,0,7);x.fill();
+      if(br>0){x.fillStyle='#fde047';for(var p2=0;p2<34;p2++){var a4=p2*0.47,d2=r2+br*(40+(p2*37)%90);x.beginPath();x.arc(cx+Math.cos(a4)*d2,cy+Math.sin(a4)*d2,2.2,0,7);x.fill();}}
+      if(inf>0.1){for(var nq=0;nq<4;nq++){var sx=[500,520,40,470][nq],sy=[40,230,240,140][nq],px=lerp(sx,cx+[150,140,-140,170][nq],inf),py=lerp(sy,cy+[-80,70,80,0][nq],inf);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(px,py,13,0,7);x.fill();x.fillStyle='#a855f7';[-5,0,5].forEach(function(o){x.beginPath();x.arc(px+o,py+(o?3:-3),3.5,0,7);x.fill();});}T(x,'নিউট্রোফিল (প্রদাহ)',470,272,'#fecaca',12,'center','700');}
+      T(x,u<.45?'১. পানি ঢুকে কোষ ও অঙ্গাণু ফুলছে':u<.65?'২. ঝিল্লি ফেটে পদার্থ বাইরে':'৩. আশপাশে প্রদাহ',230,268,AMB,14,'center','700');}});
+  $('o15').innerHTML=D[0];
+})();
+
+/* ---------- ল্যাব ১৬: জীবনচক্রে মিয়োসিস ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),md=0;
+  var C=[{n:'গ্যামেটিক (অন্তিম) মিয়োসিস',seg:[[0,.08,2,'জাইগোট'],[.08,.72,2,'বহুকোষী জীবদেহ'],[.72,1,1,'গ্যামেট']],ev:[[.72,'মিয়োসিস'],[0,'নিষেক']],d:'<b>গ্যামেটিক বা অন্তিম মিয়োসিস:</b> গ্যামেট তৈরির ঠিক আগে জননাঙ্গে মিয়োসিস হয়। জীবদেহ ডিপ্লয়েড (2n), কেবল গ্যামেট হ্যাপ্লয়েড (n)। উদাহরণ: মানুষসহ প্রায় সব প্রাণী, কিছু শৈবাল (যেমন Fucus)।'},
+    {n:'স্পোরিক (মধ্যবর্তী) মিয়োসিস',seg:[[0,.06,2,'জাইগোট'],[.06,.44,2,'স্পোরোফাইট'],[.44,.54,1,'রেণু'],[.54,.84,1,'গ্যামেটোফাইট'],[.84,1,1,'গ্যামেট']],ev:[[.44,'মিয়োসিস'],[0,'নিষেক']],d:'<b>স্পোরিক বা মধ্যবর্তী মিয়োসিস:</b> স্পোরোফাইটের (2n) রেণুথলিতে মিয়োসিসে হ্যাপ্লয়েড রেণু হয়; রেণু থেকে গ্যামেটোফাইট (n), যা মাইটোসিসে গ্যামেট বানায়। এভাবে দুটি প্রজন্মের পালাবদল বা <b>জনুক্রম</b> হয়। উদাহরণ: মস, ফার্ন, সপুষ্পক উদ্ভিদ।'},
+    {n:'জাইগোটিক (প্রারম্ভিক) মিয়োসিস',seg:[[0,.1,2,'জাইগোট'],[.1,.78,1,'জীবদেহ (হ্যাপ্লয়েড)'],[.78,1,1,'গ্যামেট']],ev:[[.1,'মিয়োসিস'],[0,'নিষেক']],d:'<b>জাইগোটিক বা প্রারম্ভিক মিয়োসিস:</b> নিষেকের পর জাইগোটই প্রথমে মিয়োসিসে ভাগ হয়, তাই শুধু জাইগোট ডিপ্লয়েড; মূল জীবদেহ হ্যাপ্লয়েড। উদাহরণ: Chlamydomonas, Spirogyra, Ulothrix-এর মতো কিছু শৈবাল ও কিছু ছত্রাক।'}];
+  btnGroup('m16',C.map(function(c){return c.n;}),function(i){md=i;$('o16').innerHTML=C[i].d;});
+  loop(cv,function(t){bg(x,cv);var c=C[md],cx=270,cy=165,R=105,a0=-Math.PI/2;
+    c.seg.forEach(function(s){var sa=a0+s[0]*6.283,ea=a0+s[1]*6.283;x.strokeStyle=s[2]===2?'#60a5fa':'#fbbf24';x.lineWidth=24;x.beginPath();x.arc(cx,cy,R,sa+0.02,ea-0.02);x.stroke();
+      var m=(sa+ea)/2,lx=cx+Math.cos(m)*(R+40),ly=cy+Math.sin(m)*(R+34);T(x,s[3],lx,ly,INK,12,'center','700');T(x,s[2]===2?'2n':'n',cx+Math.cos(m)*R,cy+Math.sin(m)*R+5,'#0b1424',12,'center','800');});
+    c.ev.forEach(function(e){var a=a0+e[0]*6.283,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;x.fillStyle=e[1]==='মিয়োসিস'?'#f87171':'#34d399';x.beginPath();x.arc(px,py,9,0,7);x.fill();
+      T(x,e[1],cx+Math.cos(a)*(R-38),cy+Math.sin(a)*(R-38)+4,e[1]==='মিয়োসিস'?'#fca5a5':'#6ee7b7',12,'center','800');});
+    var f=(t*0.08)%1,ha=a0+f*6.283;x.fillStyle='#fff';x.beginPath();x.arc(cx+Math.cos(ha)*R,cy+Math.sin(ha)*R,6,0,7);x.fill();
+    T(x,c.n,cx,cy+4,AMB,13,'center','700');T(x,'■ ডিপ্লয়েড (2n)',14,312,'#93c5fd',12);T(x,'■ হ্যাপ্লয়েড (n)',150,312,'#fcd34d',12);});
+  $('o16').innerHTML=C[0].d;
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['কোষচক্রের কোন দশায় DNA রেপ্লিকেশন হয়?','S দশা',['G₁ দশা','G₂ দশা','M দশা'],'হিস্টোন প্রোটিনও এ সময় তৈরি হয়।'],
+ ['মাইটোসিসের দীর্ঘতম দশা কোনটি?','প্রোফেজ',['মেটাফেজ','অ্যানাফেজ','টেলোফেজ'],'ক্রোমাটিন কুণ্ডলিত হতে সময় লাগে।'],
+ ['মাইটোসিসের সংক্ষিপ্ততম দশা কোনটি?','অ্যানাফেজ',['প্রোফেজ','মেটাফেজ','টেলোফেজ'],'ক্রোমাটিড দ্রুত মেরুতে যায়।'],
+ ['নিউক্লিয়ার পর্দা লোপ পায় কোন দশায়?','প্রোমেটাফেজ',['প্রোফেজের শুরুতে','মেটাফেজ','টেলোফেজ'],'নিউক্লিওলাসও একই সময়ে।'],
+ ['ক্রোমোজোম গণনার জন্য সবচেয়ে উপযুক্ত দশা কোনটি?','মেটাফেজ',['প্রোফেজ','অ্যানাফেজ','ইন্টারফেজ'],'ক্রোমোজোম সবচেয়ে খাটো-মোটা।'],
+ ['"মাইটোসিস" নামটি কে দেন?','ফ্লেমিং',['ভারশো','মর্গান','বোভেরি'],'১৮৮২ সালে।'],
+ ['মাকুতন্তু ছাড়া প্রত্যক্ষ বিভাজন দেখা যায় কোনটিতে?','অ্যামিবা',['পেঁয়াজের মূলাগ্র','পরাগধানী','অস্থিমজ্জা'],'এটি অ্যামাইটোসিস।'],
+ ['কোন কোষ সাধারণত আর বিভাজিত হয় না?','পরিণত স্নায়ুকোষ',['ত্বকের কোষ','অস্থিমজ্জার কোষ','ভাজক কলার কোষ'],'G₀ দশায় থাকে।'],
+ ['উদ্ভিদকোষে সাইটোকাইনেসিস হয় কীভাবে?','কোষপাত গঠনের মাধ্যমে',['খাঁজ পড়ে','বাডিং করে','প্রাচীর গলে'],'গলজি ভেসিকল থেকে।'],
+ ['প্রাণিকোষের ক্লিভেজ ফারো তৈরি করে কোনটি?','অ্যাক্টিন ও মায়োসিন',['সেলুলোজ','টিউবিউলিন','পেকটিন'],'সংকোচনশীল বলয়।'],
+ ['অ্যানাফেজে L আকৃতির ক্রোমোজোম কোনটি?','সাবমেটাসেন্ট্রিক',['মেটাসেন্ট্রিক','অ্যাক্রোসেন্ট্রিক','টেলোসেন্ট্রিক'],'বাহু দুটি অসমান।'],
+ ['"মিয়োসিস" শব্দটি কারা প্রবর্তন করেন?','ফারমার ও মুর',['ওয়াটসন ও ক্রিক','হাওয়ার্ড ও পেল্ক','শ্লাইডেন ও শোয়ান'],'১৯০৫ সালে।'],
+ ['সিন্যাপসিস ঘটে কোন উপদশায়?','জাইগোটিন',['লেপ্টোটিন','প্যাকাইটিন','ডায়াকাইনেসিস'],'হোমোলোগ জোড়া বাঁধে।'],
+ ['ক্রসিং ওভার ঘটে কোন উপদশায়?','প্যাকাইটিন',['জাইগোটিন','ডিপ্লোটিন','লেপ্টোটিন'],'টেট্রাড অবস্থায়।'],
+ ['কায়াজমা প্রথম স্পষ্ট দেখা যায় কোন উপদশায়?','ডিপ্লোটিন',['প্যাকাইটিন','জাইগোটিন','মেটাফেজ-১'],'হোমোলোগ সরে যেতে চাইলে।'],
+ ['প্রান্তীয়করণ সম্পূর্ণ হয় কোন উপদশায়?','ডায়াকাইনেসিস',['ডিপ্লোটিন','প্যাকাইটিন','জাইগোটিন'],'কায়াজমা প্রান্তে সরে যায়।'],
+ ['একটি বাইভ্যালেন্টে কয়টি ক্রোমাটিড থাকে?','৪টি',['২টি','১টি','৮টি'],'তাই একে টেট্রাড বলে।'],
+ ['কোনো উদ্ভিদের মূলের কোষে 2n = ২০ হলে এর পরাগরেণুতে ক্রোমোজোম কয়টি?','১০টি',['২০টি','৪০টি','৫টি'],'মিয়োসিসে অর্ধেক হয়।'],
+ ['মিয়োসিসে ক্রোমোজোম সংখ্যা অর্ধেক হয় কোন দশায়?','অ্যানাফেজ-১',['অ্যানাফেজ-২','মেটাফেজ-২','টেলোফেজ-২'],'হোমোলোগ আলাদা হয়।'],
+ ['ইন্টারকাইনেসিসে কোনটি ঘটে না?','DNA রেপ্লিকেশন',['প্রোটিন সংশ্লেষণ','RNA সংশ্লেষণ','নিউক্লিয়ার পর্দা তৈরি'],'তাই মিয়োসিস-২ এর পর সংখ্যা n থাকে।'],
+ ['একটি মাতৃকোষের মিয়োসিসে কয়টি অপত্য কোষ হয়?','৪টি',['২টি','৮টি','১টি'],'সবগুলো হ্যাপ্লয়েড।'],
+ ['ক্রসিং ওভারের প্রমাণ কে দেন?','মর্গান',['মেন্ডেল','ফ্লেমিং','ভারশো'],'ড্রসোফিলায়।'],
+ ['ক্রসিং ওভারে ভাঙা ক্রোমাটিড জোড়া লাগায় কোন এনজাইম?','লাইগেজ',['এন্ডোনিউক্লিয়েজ','হেলিকেজ','অ্যামাইলেজ'],'এন্ডোনিউক্লিয়েজ ভাঙে।'],
+ ['প্রাণীতে সাধারণত কোন ধরনের মিয়োসিস হয়?','গ্যামেটিক (অন্তিম)',['স্পোরিক','জাইগোটিক','মধ্যবর্তী'],'গ্যামেট তৈরির আগে।'],
+ ['জনুক্রমযুক্ত উদ্ভিদে কোন ধরনের মিয়োসিস হয়?','স্পোরিক (মধ্যবর্তী)',['গ্যামেটিক','জাইগোটিক','অন্তিম'],'রেণু তৈরির সময়।'],
+ ['অনিয়ন্ত্রিত মাইটোসিসের ফলে কী হয়?','টিউমার বা ক্যান্সার',['প্রকরণ','গ্যামেট তৈরি','অ্যাপোপটোসিস'],'চেকপয়েন্ট নষ্ট হলে।'],
+ ['পরিকল্পিত কোষমৃত্যুকে কী বলে?','অ্যাপোপটোসিস',['নেক্রোসিস','মাইটোসিস','প্লাজমোলাইসিস'],'প্রদাহ হয় না।'],
+ ['কলচিসিন প্রয়োগ করলে কী ঘটে?','মাকুতন্তু তৈরি হয় না',['DNA রেপ্লিকেশন বন্ধ','নিউক্লিয়াস ফেটে যায়','কোষপাত দ্রুত হয়'],'ক্রোমোজোম মেরুতে যেতে পারে না, ফলে বহুগুণিতা হয়।'],
+ ['১০টি পরাগ মাতৃকোষ থেকে কয়টি পরাগরেণু হয়?','৪০টি',['১০টি','২০টি','৮০টি'],'প্রতিটি মিয়োসিসে ৪টি।'],
+ ['১০০টি বীজ তৈরিতে মোট কয়টি মিয়োসিস লাগে?','১২৫টি',['১০০টি','২০০টি','৫০টি'],'১০০ (ডিম্বক) + ২৫ (পরাগ)।'],
+ ['কোষচক্রের প্রায় কত ভাগ সময় ইন্টারফেজে কাটে?','৯০–৯৫%',['৫–১০%','৫০%','২৫%'],'বিভাজন খুব অল্প সময়ের।'],
+ ['মিয়োসিস-২ কে কী বলা হয়?','সমীকরণিক বিভাজন',['হ্রাসমূলক বিভাজন','প্রত্যক্ষ বিভাজন','অ্যামাইটোসিস'],'মাইটোসিসের মতো।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. কোষচক্র কাকে বলে? এর দশাগুলো লেখো।','একটি কোষ সৃষ্টি হয়ে বড় হওয়া, DNA দ্বিগুণ করা এবং বিভাজিত হয়ে দুটি কোষ তৈরি হওয়া পর্যন্ত যে ধারাবাহিক ঘটনাগুলো চক্রাকারে ঘটে, তাকে কোষচক্র বলে (হাওয়ার্ড ও পেল্ক, ১৯৫৩)। দুই প্রধান অংশ: (১) ইন্টারফেজ: G₁ (বৃদ্ধি, RNA ও প্রোটিন সংশ্লেষণ), S (DNA রেপ্লিকেশন ও হিস্টোন তৈরি), G₂ (সেন্ট্রিওল দ্বিত্বকরণ, মাকুর প্রোটিন ও শক্তি জমা)। (২) M দশা: ক্যারিওকাইনেসিস (প্রোফেজ, প্রোমেটাফেজ, মেটাফেজ, অ্যানাফেজ, টেলোফেজ) ও সাইটোকাইনেসিস। যেসব কোষ আর বিভাজিত হয় না তারা G₁ থেকে G₀ দশায় চলে যায়।'],
+ ['২. ইন্টারফেজকে বিশ্রাম দশা বলা যুক্তিযুক্ত নয় কেন?','ইন্টারফেজে কোষ দেখতে শান্ত মনে হলেও এ সময়েই সবচেয়ে বেশি বিপাকীয় কাজ হয়: G₁ এ কোষ বড় হয় এবং RNA, প্রোটিন ও অঙ্গাণু তৈরি করে; S দশায় পুরো DNA দ্বিগুণ হয়; G₂ তে সেন্ট্রিওল দ্বিগুণ হয়, টিউবিউলিন প্রোটিন ও ATP জমা হয়, DNA-র ভুল মেরামত হয়। এই প্রস্তুতি ছাড়া বিভাজন সম্ভব নয়। তাই একে বিশ্রাম দশা না বলে প্রস্তুতি দশা বলাই ঠিক।'],
+ ['৩. মাইটোসিসের মেটাফেজ ও অ্যানাফেজের বৈশিষ্ট্য লেখো।','মেটাফেজ: (১) সব ক্রোমোজোম সেন্ট্রোমিয়ার দিয়ে মাকুর বিষুবীয় অঞ্চলে সারি বাঁধে (মেটাকাইনেসিস)। (২) দুই মেরুর মাকুতন্তু প্রতিটি ক্রোমোজোমের দুই কাইনেটোকোরে যুক্ত হয়। (৩) ক্রোমোজোম সবচেয়ে খাটো-মোটা, তাই গণনা ও গঠন দেখার উপযুক্ত। অ্যানাফেজ: (১) সেন্ট্রোমিয়ার ভাগ হয়ে সিস্টার ক্রোমাটিড আলাদা অপত্য ক্রোমোজোম হয়। (২) মাকুতন্তু সংকুচিত হয়ে এদের বিপরীত মেরুতে টানে। (৩) সেন্ট্রোমিয়ার আগে থাকায় ক্রোমোজোম V, L, J বা I আকৃতি নেয়। (৪) এটি সংক্ষিপ্ততম দশা।'],
+ ['৪. উদ্ভিদ ও প্রাণিকোষের সাইটোকাইনেসিসের পার্থক্য লেখো।','(১) প্রাণিকোষে কোষের মাঝ বরাবর অ্যাক্টিন-মায়োসিন বলয়ের সংকোচনে বাইরে থেকে খাঁজ (ক্লিভেজ ফারো) পড়ে; উদ্ভিদকোষে মাঝখানে কোষপাত তৈরি হয়। (২) প্রাণিকোষে বিভাজন বাইরে থেকে ভেতরের দিকে (কেন্দ্রাভিমুখী); উদ্ভিদকোষে কোষপাত ভেতর থেকে বাইরের দিকে (কেন্দ্রাতিগ) বাড়ে। (৩) উদ্ভিদকোষে ফ্র্যাগমোপ্লাস্ট ও গলজি ভেসিকল লাগে; প্রাণিকোষে লাগে না। (৪) উদ্ভিদে কোষপাত থেকে মধ্যপর্দা ও নতুন প্রাচীর হয়; প্রাণিকোষে প্রাচীর হয় না।'],
+ ['৫. মাইটোসিসের গুরুত্ব লেখো।','(১) এককোষী জাইগোট থেকে বহুকোষী দেহ গঠন ও দৈহিক বৃদ্ধি। (২) ক্ষত পূরণ ও ক্ষয়প্রাপ্ত কোষের প্রতিস্থাপন (ত্বক, রক্তকোষ)। (৩) অযৌন ও অঙ্গজ জনন (কলম, কাটিং, টিস্যু কালচার)। (৪) অপত্য কোষে ক্রোমোজোম সংখ্যা ও জিনগত গঠন মাতৃকোষের মতো অপরিবর্তিত রাখা। (৫) কোষের আকার বড় হলে নিউক্লিয়াস ও সাইটোপ্লাজমের অনুপাত ঠিক রাখা। (৬) ভাজক কলার মাধ্যমে উদ্ভিদের দৈর্ঘ্য ও প্রস্থে বৃদ্ধি।'],
+ ['৬. ক্যান্সার কীভাবে সৃষ্টি হয়?','স্বাভাবিক কোষে সাইক্লিন-Cdk প্রোটিন ও চেকপয়েন্ট বিভাজন নিয়ন্ত্রণ করে, আর p53-এর মতো টিউমার দমনকারী জিন ক্ষতিগ্রস্ত DNA পেলে চক্র থামায় বা কোষকে অ্যাপোপটোসিসে পাঠায়। তামাক, কিছু রাসায়নিক, তেজস্ক্রিয়তা, অতিবেগুনি রশ্মি বা প্যাপিলোমার মতো ভাইরাসের প্রভাবে এই জিনগুলোতে মিউটেশন হলে কোষ নিয়ন্ত্রণ হারায়, কন্টাক্ট ইনহিবিশন মানে না এবং অনবরত বিভাজিত হয়ে টিউমার তৈরি করে। টিউমার কোষ রক্ত বা লসিকার মাধ্যমে অন্য অঙ্গে ছড়িয়ে পড়লে (মেটাস্টাসিস) তাকে ম্যালিগন্যান্ট বা ক্যান্সার বলে।'],
+ ['৭. প্রোফেজ-১ এর উপদশাগুলো সংক্ষেপে লেখো।','(১) লেপ্টোটিন: ক্রোমোজোম সরু সুতার মতো, গায়ে ক্রোমোমিয়ার। (২) জাইগোটিন: সমসংস্থ ক্রোমোজোম জোড়া বাঁধে (সিন্যাপসিস), বাইভ্যালেন্ট তৈরি হয়, সিন্যাপটোনিমাল কমপ্লেক্স গঠিত হয়। (৩) প্যাকাইটিন: ক্রোমোজোম খাটো-মোটা, চার ক্রোমাটিডের টেট্রাড দেখা যায়, নন-সিস্টার ক্রোমাটিডের মধ্যে ক্রসিং ওভার হয়। (৪) ডিপ্লোটিন: হোমোলোগ পরস্পরকে বিকর্ষণ করে, কিন্তু কায়াজমায় আটকে থাকে; কায়াজমা প্রান্তের দিকে সরতে থাকে। (৫) ডায়াকাইনেসিস: ক্রোমোজোম সবচেয়ে খাটো-মোটা, প্রান্তীয়করণ শেষ, নিউক্লিওলাস ও নিউক্লিয়ার পর্দা লোপ পায়।'],
+ ['৮. ক্রসিং ওভার কী? এর কৌশল ও গুরুত্ব লেখো।','মিয়োসিসের প্যাকাইটিন উপদশায় এক জোড়া সমসংস্থ ক্রোমোজোমের দুই নন-সিস্টার ক্রোমাটিডের মধ্যে সমান অংশের বিনিময়কে ক্রসিং ওভার বলে। কৌশল: সিন্যাপসিসে হোমোলোগ জোড়া বাঁধে → টেট্রাড তৈরি হয় → দুই নন-সিস্টার ক্রোমাটিড একই বিন্দুতে এন্ডোনিউক্লিয়েজের সাহায্যে ভাঙে → ভাঙা অংশ বদল হয়ে লাইগেজের সাহায্যে জোড়া লাগে → ডিপ্লোটিনে সংযোগস্থল কায়াজমা হিসেবে দেখা যায় → কায়াজমা প্রান্তে সরে যায়। গুরুত্ব: জিনের নতুন সমন্বয় ও প্রকরণ, বিবর্তনে ভূমিকা, জিন যে ক্রোমোজোমে রৈখিকভাবে সাজানো তার প্রমাণ, পুনর্মিলনের হার থেকে জিন মানচিত্র তৈরি, আর উন্নত জাতের উদ্ভিদ ও প্রাণী উদ্ভাবন।'],
+ ['৯. মিয়োসিস না হলে কী ঘটত?','মিয়োসিস না হলে গ্যামেট তৈরি হতো মাতৃকোষের সমান (2n) ক্রোমোজোম নিয়ে। নিষেকে দুটি 2n গ্যামেট মিলে জাইগোট হতো 4n; পরের প্রজন্মে 8n, তারপর 16n। মানুষের ক্ষেত্রে ৪৬ → ৯২ → ১৮৪ ... এভাবে প্রতি প্রজন্মে সংখ্যা দ্বিগুণ হতো। কোষ এত ক্রোমোজোম ধারণ করতে পারত না, জিনের ভারসাম্য নষ্ট হতো, প্রজাতির নির্দিষ্ট বৈশিষ্ট্য টিকত না। তাছাড়া ক্রসিং ওভার ও স্বাধীন বিন্যাস না থাকায় প্রকরণও কমে যেত।'],
+ ['১০. মিয়োসিসের গুরুত্ব লেখো।','(১) হ্যাপ্লয়েড গ্যামেট তৈরি করে যৌন জনন সম্ভব করে। (২) নিষেকের পর আবার 2n হওয়ায় প্রজাতির ক্রোমোজোম সংখ্যা প্রজন্মের পর প্রজন্ম ধ্রুব থাকে। (৩) ক্রসিং ওভার ও হোমোলোগের স্বাধীন বিন্যাসে নতুন জিন সমন্বয় হয়, ফলে প্রকরণ, অভিযোজন ও বিবর্তন। (৪) উদ্ভিদে রেণু তৈরি করে জনুক্রম বজায় রাখে। (৫) মেন্ডেলের পৃথকীকরণ ও স্বাধীন বিন্যাস সূত্রের কোষীয় ভিত্তি এটাই। (৬) প্রজাতির স্বকীয়তা ও জীবনের ধারাবাহিকতা রক্ষা করে।'],
+ ['১১. মাইটোসিস ও মিয়োসিসের পার্থক্য লেখো।','(১) মাইটোসিস দেহকোষে, মিয়োসিস জনন মাতৃকোষে ঘটে। (২) মাইটোসিসে নিউক্লিয়াস একবার, মিয়োসিসে দুবার বিভাজিত হয় (ক্রোমোজোম একবার)। (৩) মাইটোসিসে ২টি, মিয়োসিসে ৪টি অপত্য কোষ হয়। (৪) মাইটোসিসে ক্রোমোজোম সংখ্যা অপরিবর্তিত (2n), মিয়োসিসে অর্ধেক (n)। (৫) মাইটোসিসে সিন্যাপসিস, বাইভ্যালেন্ট, কায়াজমা ও ক্রসিং ওভার হয় না; মিয়োসিসে হয়। (৬) মাইটোসিসের প্রোফেজ সরল, মিয়োসিসের প্রোফেজ-১ দীর্ঘ ও পাঁচ উপদশায় বিভক্ত। (৭) মাইটোসিসের অপত্য কোষ জিনগতভাবে অভিন্ন, মিয়োসিসের অপত্য কোষ ভিন্ন। (৮) মাইটোসিস বৃদ্ধি ও ক্ষত পূরণে, মিয়োসিস গ্যামেট ও রেণু তৈরিতে কাজে লাগে।'],
+ ['১২. পেঁয়াজের মূলাগ্রে মাইটোসিস পর্যবেক্ষণের পদ্ধতি লেখো।','(১) পেঁয়াজ পানিভরা পাত্রের মুখে বসিয়ে কয়েক দিনে নতুন মূল জন্মাতে দাও। (২) সকালের দিকে মূলের ১–২ সেমি অগ্রভাগ কেটে অ্যাসিটিক অ্যালকোহলে (১ ভাগ অ্যাসিটিক এসিড : ৩ ভাগ অ্যালকোহল) স্থির করো। (৩) হালকা গরম ১N HCl-এ কয়েক মিনিট রেখে কলা নরম করো, পানিতে ধুয়ে নাও। (৪) অ্যাসিটোকারমাইন বা অ্যাসিটো-অরসিনে রং করো। (৫) অগ্রভাগের ছোট অংশ স্লাইডে রেখে এক ফোঁটা রং দিয়ে কভারস্লিপ চাপা দাও এবং আলতো চাপে ছড়িয়ে দাও (স্কোয়াশ)। (৬) প্রথমে কম, পরে বেশি বিবর্ধনে দেখে বিভিন্ন দশা চিহ্নিত করো ও চিত্র আঁকো। বিভাজনরত কোষ ÷ মোট কোষ × ১০০ = মাইটোটিক সূচক।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
