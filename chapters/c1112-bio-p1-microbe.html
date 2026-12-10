@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D4CeC7afyOcJZKjdCs9nVxHtZPU5VpKX8jTaeQ9BqbA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অণুজীব - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🦠 একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ১ম পত্র অধ্যায় ৪ (অণুজীব) — ভাইরাস, ব্যাকটেরিওফাজ, ব্যাকটেরিয়া, ম্যালেরিয়ার পরজীবীর বাংলা নোট, ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=9"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৪</div>
+  <h1 class="title">🦠 অণুজীব</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#lab22">🧪 ল্যাব ২২</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> ভাইরাসের বৈশিষ্ট্য, গঠন ও গুরুত্ব; ব্যাকটেরিওফাজের জীবনচক্র; ভাইরাসজনিত রোগ (পেঁপের রিং স্পট, হেপাটাইটিস, ডেঙ্গু); আকৃতি অনুযায়ী ব্যাকটেরিয়ার শ্রেণিবিন্যাস, গঠন, জনন ও গুরুত্ব; ব্যাকটেরিয়াজনিত রোগ (ধানের ব্লাইট, কলেরা); টক দই থেকে ব্যাকটেরিয়া পর্যবেক্ষণ; ম্যালেরিয়ার পরজীবী <i>Plasmodium vivax</i>-এর জীবনচক্র, সংক্রমণ ও প্রতিকার।</div>
+    <p>খালি চোখে দেখা যায় না, কেবল অণুবীক্ষণ যন্ত্রে দেখা যায় এমন জীবকে <b>অণুজীব</b> বলে; এদের নিয়ে আলোচনার শাখা <b>অণুজীববিজ্ঞান (মাইক্রোবায়োলজি)</b>। ভাইরাস, ব্যাকটেরিয়া, মাইকোপ্লাজমা, রিকেটসিয়া, অ্যাকটিনোমাইসিটিস, আণুবীক্ষণিক ছত্রাক, শৈবাল ও প্রোটোজোয়া এর অন্তর্ভুক্ত।</p>
+
+    <h3>৪.১ ভাইরাস ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সংজ্ঞা:</b> লাতিন শব্দ virus মানে বিষ। ভাইরাস হলো নিউক্লিক এসিড (DNA অথবা RNA, দুটো একসাথে নয়) আর প্রোটিন আবরণে গঠিত অতি-আণুবীক্ষণিক, অকোষীয় বস্তু, যা কেবল উপযুক্ত জীবিত কোষের ভেতরে বংশবৃদ্ধি করে, আর কোষের বাইরে জড় কণার মতো থাকে। তাই একে জড় ও জীবের মাঝের "সেতু" বলা হয়।</li>
+      <li><b>আবিষ্কার:</b> আইভানোস্কি (১৮৯২) দেখান তামাকের মোজাইক রোগের রস ব্যাকটেরিয়া-ছাঁকনি পেরিয়েও রোগ ছড়ায়; বেইজেরিংক (১৮৯৮) একে "সংক্রামক জীবন্ত তরল" বলেন; স্ট্যানলি (১৯৩৫) TMV কে কেলাস আকারে পৃথক করেন; টোয়র্ট (১৯১৫) ও ডি'হেরেলি (১৯১৭) ব্যাকটেরিয়াভোজী ভাইরাস বা ফাজ আবিষ্কার করেন।</li>
+      <li><b>আকার:</b> সাধারণত ১০–৩০০ ন্যানোমিটার (nm); শুধু ইলেকট্রন অণুবীক্ষণে দেখা যায়। আকৃতিতে দণ্ডাকার (TMV), গোলাকার (ইনফ্লুয়েঞ্জা, HIV, পোলিও), বহুতলকীয় বা ২০-তলকীয় (অ্যাডেনোভাইরাস, হার্পিস), ব্যাঙাচি আকার (T₂ ফাজ), সূত্রাকার (ইবোলা), বুলেট আকার (র‍্যাবিস)।</li>
+      <li><b>জীবের মতো বৈশিষ্ট্য:</b> নিউক্লিক এসিড আছে, পোষক কোষে বংশবৃদ্ধি করে, মিউটেশন হয়, বংশগতি বজায় থাকে, নির্দিষ্ট পোষকে রোগ ঘটায়। <b>জড়ের মতো বৈশিষ্ট্য:</b> কোষ নেই, নিজস্ব বিপাক ও এনজাইমতন্ত্র নেই, কেলাসিত করা যায়, কোষের বাইরে নিষ্ক্রিয়, খাদ্যগ্রহণ ও বৃদ্ধি নেই।</li>
+      <li><b>গঠন:</b> (১) <b>ক্যাপসিড</b>: প্রোটিন আবরণ, অসংখ্য একক <b>ক্যাপসোমিয়ার</b> দিয়ে তৈরি; নিউক্লিক এসিডকে রক্ষা করে ও পোষক চেনে। (২) <b>নিউক্লিয়েড বা কোর</b>: DNA বা RNA, এক সূত্রক বা দ্বিসূত্রক। ক্যাপসিড + নিউক্লিক এসিড = <b>নিউক্লিওক্যাপসিড</b>। (৩) কিছু ভাইরাসে বাইরে লিপোপ্রোটিনের <b>আবরণী (এনভেলপ)</b> ও তার ওপর কাঁটার মতো <b>স্পাইক বা পেপলোমার</b> (ইনফ্লুয়েঞ্জা, HIV)। আবরণী নেই এমন ভাইরাসকে নগ্ন ভাইরাস বলে (TMV, অ্যাডেনো)। পূর্ণাঙ্গ সংক্রামক কণাকে <b>ভিরিয়ন</b> বলে।</li>
+      <li><b>শ্রেণিবিন্যাস:</b> নিউক্লিক এসিড অনুযায়ী DNA ভাইরাস (T₂ ফাজ, হার্পিস, অ্যাডেনো, হেপাটাইটিস-B) আর RNA ভাইরাস (TMV, পোলিও, ইনফ্লুয়েঞ্জা, HIV, ডেঙ্গু); পোষক অনুযায়ী উদ্ভিদ ভাইরাস (সাধারণত RNA), প্রাণী ভাইরাস (DNA বা RNA) ও ব্যাকটেরিওফাজ (সাধারণত DNA)। RNA দিয়ে DNA তৈরি করে এমন ভাইরাস রেট্রোভাইরাস (HIV)।</li>
+      <li><b>ভাইরাসের চেয়েও সরল:</b> <b>ভিরয়েড</b> (প্রোটিন আবরণহীন ছোট RNA, আলুর স্পিন্ডল টিউবার রোগ) আর <b>প্রিয়ন</b> (নিউক্লিক এসিডহীন প্রোটিন কণা, গরুর ম্যাড কাউ রোগ)।</li>
+    </ul>
+
+    <h3>ব্যাকটেরিওফাজ: T₂ ফাজ ও জীবনচক্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>T₂ ফাজ</b> <i>E. coli</i> ব্যাকটেরিয়া আক্রমণ করে; ব্যাঙাচির মতো দেখতে, দৈর্ঘ্য প্রায় ২০০ nm। <b>মাথা</b>: ষড়ভুজাকার প্রিজমের মতো প্রোটিন আবরণ, ভেতরে দ্বিসূত্রক DNA; <b>লেজ</b>: ফাঁপা কেন্দ্রীয় নল ঘিরে সংকোচনশীল আবরণ (শিথ), মাথা-লেজের সংযোগে কলার, লেজের শেষে ষড়ভুজাকার <b>ভিত্তিফলক</b>, তাতে ৬টি <b>লেজ-তন্তু</b> ও কাঁটা।</li>
+      <li><b>লাইটিক চক্র</b> (বিগলনকারী): (১) <b>সংযুক্তি</b>: লেজ-তন্তু দিয়ে ব্যাকটেরিয়ার প্রাচীরের নির্দিষ্ট গ্রাহক স্থানে লেগে যায়; (২) <b>অনুপ্রবেশ</b>: লাইসোজাইম প্রাচীরে ছিদ্র করে, শিথ সংকুচিত হয়ে নল দিয়ে DNA ভেতরে ঢোকে, খালি প্রোটিন খোলস বাইরে থাকে (হার্শে ও চেজ, ১৯৫২, প্রমাণ করেন DNA-ই বংশগতির বস্তু); (৩) <b>সংশ্লেষণ</b>: পোষকের DNA ভেঙে যায়, পোষকের রাইবোজোম-এনজাইম দিয়ে ফাজের DNA ও প্রোটিন তৈরি হয়; (৪) <b>একত্রীকরণ</b>: মাথা, লেজ, DNA জুড়ে নতুন ফাজ; (৫) <b>বিদারণ</b>: লাইসোজাইম প্রাচীর গলিয়ে দেয়, প্রায় ২০০–৩০০টি নতুন ফাজ বের হয়। পুরো চক্রে প্রায় ২০–৩০ মিনিট। সংক্রমণের পর যে সময় কোষের ভেতরে কোনো পূর্ণাঙ্গ ফাজ থাকে না তাকে <b>গ্রহণ কাল (ইক্লিপস)</b> বলে।</li>
+      <li><b>লাইসোজেনিক চক্র</b> (নাতিশীতোষ্ণ ফাজ, যেমন λ ফাজ): ফাজের DNA পোষকের ক্রোমোজোমে যুক্ত হয়ে <b>প্রোফাজ</b> হিসেবে থাকে, পোষক বিভাজনের সাথে প্রতিটি অপত্য কোষে যায়, কোষ মরে না। অতিবেগুনি রশ্মি বা রাসায়নিক উদ্দীপনায় প্রোফাজ আলাদা হয়ে লাইটিক চক্র শুরু করে (আবেশন)।</li>
+      <li><b>গুরুত্ব:</b> উপকারী: জিন প্রকৌশলে বাহক, ভ্যাকসিন তৈরি (পোলিও, হাম, বসন্ত), ক্ষতিকর ব্যাকটেরিয়া ধ্বংস (ফাজ থেরাপি), পোকা দমন (নিউক্লিয়ার পলিহেড্রোসিস ভাইরাস), খরগোশ নিয়ন্ত্রণে মিক্সোমা ভাইরাস, আণবিক জীববিজ্ঞানের গবেষণা, টিউলিপ ফুলে বাহারি ছাপ, সমুদ্রে ব্যাকটেরিয়া ভেঙে কার্বন চক্রে ভূমিকা। ক্ষতিকর: মানুষ, প্রাণী ও ফসলে নানা রোগ; দই-পনির শিল্পে উপকারী ব্যাকটেরিয়া নষ্ট।</li>
+    </ul>
+
+    <h3>ভাইরাসজনিত রোগ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>পেঁপের রিং স্পট:</b> জীবাণু Papaya Ringspot Virus টাইপ P (PRSV-P), পটিভাইরাস গণের, নমনীয় সূত্রাকার, এক সূত্রক RNA। লক্ষণ: পাতায় হলুদ-সবুজ ছোপ (মোজাইক), পাতা কুঁকড়ে সরু হওয়া, কাণ্ড ও পাতার বোঁটায় তেলতেলে দাগ, ফলে গোল আংটির মতো দাগ, গাছ খর্বাকার ও ফলন কম। বাহক <b>জাবপোকা (এফিড)</b>, যা অল্প সময় চুষে ভাইরাস বহন করে (অস্থায়ী বাহক); বীজে ছড়ায় না। দমন: আক্রান্ত গাছ তুলে পুড়িয়ে ফেলা, চারা জাল দিয়ে ঢেকে রাখা, এফিড দমনে কীটনাশক, আশপাশে লাউ-কুমড়া জাতীয় পোষক না রাখা, প্রতিরোধী বা জিন প্রকৌশলে তৈরি জাত (হাওয়াইয়ের "রেইনবো" পেঁপে)।</li>
+      <li><b>হেপাটাইটিস:</b> যকৃতের প্রদাহ; প্রধান লক্ষণ জন্ডিস (রক্তে বিলিরুবিন বেড়ে চোখ ও ত্বক হলুদ), ক্ষুধামান্দ্য, বমি, দুর্বলতা, গাঢ় হলুদ প্রস্রাব। A ও E দূষিত পানি-খাবারে ছড়ায় (মল-মুখ পথ), সাধারণত সেরে যায়; B, C ও D রক্ত, সুচ, অনিরাপদ যৌন সম্পর্ক ও মা থেকে শিশুতে ছড়ায়, দীর্ঘমেয়াদি হয়ে সিরোসিস ও যকৃতের ক্যান্সার ঘটাতে পারে। B একমাত্র DNA ভাইরাস (বাকিগুলো RNA); D কেবল B-এর উপস্থিতিতে সংক্রমণ ঘটায়। A ও B-এর টিকা আছে। প্রতিরোধ: নিরাপদ পানি ও খাবার, জীবাণুমুক্ত সুচ-সিরিঞ্জ, রক্ত পরীক্ষা করে নেওয়া, টিকা।</li>
+      <li><b>ডেঙ্গু:</b> ফ্ল্যাভিভাইরাস গণের RNA ভাইরাস, চারটি সেরোটাইপ (DENV-১ থেকে ৪)। বাহক স্ত্রী <b><i>Aedes aegypti</i></b> ও <i>A. albopictus</i> মশা, যারা দিনে (বিশেষত সকাল ও বিকেলে) কামড়ায় এবং জমে থাকা পরিষ্কার পানিতে (ফুলের টব, টায়ার, ডাবের খোসা, এসির পানি) ডিম পাড়ে। লক্ষণ: হঠাৎ তীব্র জ্বর, মাথা ও চোখের পেছনে ব্যথা, হাড়-পেশিতে তীব্র ব্যথা ("হাড়ভাঙা জ্বর"), ত্বকে র‍্যাশ, রক্তে অণুচক্রিকা কমে যাওয়া। মারাত্মক রূপ ডেঙ্গু হেমোরেজিক জ্বর (রক্তক্ষরণ) ও ডেঙ্গু শক সিনড্রোম। চিকিৎসা মূলত বিশ্রাম, প্রচুর তরল ও প্যারাসিটামল; অ্যাসপিরিন বা ব্যথানাশক NSAID নিষেধ। প্রতিরোধ: জমে থাকা পানি সরানো, মশারি, দিনে ঘুমালেও মশারি, শরীর ঢাকা পোশাক, মশা নিরোধক।</li>
+    </ul>
+
+    <h3>৪.২ ব্যাকটেরিয়া ⭐⭐⭐</h3>
+    <ul>
+      <li><b>পরিচয়:</b> এককোষী, আদিকোষী (প্রোক্যারিওটিক) অণুজীব; সুগঠিত নিউক্লিয়াস ও ঝিল্লিবেষ্টিত অঙ্গাণু নেই। লিউয়েনহুক (১৬৭৫) প্রথম নিজের তৈরি অণুবীক্ষণে দেখে নাম দেন "অ্যানিমালকিউল"; এরেনবার্গ (১৮২৯) "ব্যাকটেরিয়া" নাম দেন; পাস্তুর ও কখ রোগের জীবাণু তত্ত্ব প্রতিষ্ঠা করেন। <b>ব্যাকটেরিওলজির জনক</b> লিউয়েনহুক।</li>
+      <li><b>বৈশিষ্ট্য:</b> আকার সাধারণত ০.২–২ µm প্রস্থ ও ২–১০ µm দৈর্ঘ্য; কোষপ্রাচীর পেপটিডোগ্লাইকান (মিউরিন) দিয়ে তৈরি; DNA বৃত্তাকার, প্রোটিনমুক্ত, সাইটোপ্লাজমে নিউক্লিয়য়েড হিসেবে থাকে; ৭০S রাইবোজোম; প্লাজমিড থাকতে পারে; প্রধানত দ্বিবিভাজনে জনন; বেশিরভাগ পরভোজী (মৃতজীবী বা পরজীবী), কিছু স্বভোজী (সালোকসংশ্লেষী বা রসায়নসংশ্লেষী)।</li>
+      <li><b>আকৃতি অনুযায়ী শ্রেণি:</b> (১) <b>কক্কাস</b> (গোলাকার): মনোকক্কাস (একক, <i>Micrococcus</i>), ডিপ্লোকক্কাস (জোড়ায়, <i>Diplococcus pneumoniae</i>), স্ট্রেপ্টোকক্কাস (শিকল, <i>Streptococcus lactis</i>), টেট্রাকক্কাস (চারটি একসাথে), সারসিনা (৮টির ঘনক, <i>Sarcina</i>), স্ট্যাফাইলোকক্কাস (আঙুরের থোকার মতো, <i>Staphylococcus aureus</i>)। (২) <b>ব্যাসিলাস</b> (দণ্ডাকার): মনোব্যাসিলাস (<i>E. coli</i>), ডিপ্লোব্যাসিলাস, স্ট্রেপ্টোব্যাসিলাস (শিকল)। (৩) <b>কমা আকার বা ভিব্রিও</b> (<i>Vibrio cholerae</i>)। (৪) <b>সর্পিল বা স্পাইরিলাম</b> (<i>Spirillum</i>, নমনীয় হলে স্পাইরোকিট <i>Treponema</i>)। এ ছাড়া সূত্রাকার, বর্গাকার, বৃন্তযুক্ত ইত্যাদি।</li>
+      <li><b>ফ্ল্যাজেলা অনুযায়ী:</b> অ্যাট্রাইকাস (নেই), মনোট্রাইকাস (এক প্রান্তে একটি, <i>Vibrio</i>), লোফোট্রাইকাস (এক প্রান্তে গুচ্ছ), অ্যামফিট্রাইকাস (দুই প্রান্তে), পেরিট্রাইকাস (সারা গায়ে, <i>E. coli</i>, <i>Salmonella typhi</i>)।</li>
+      <li><b>গ্রাম রঞ্জন</b> (হ্যান্স ক্রিশ্চিয়ান গ্রাম, ১৮৮৪): ক্রিস্টাল ভায়োলেট → আয়োডিন → অ্যালকোহল দিয়ে ধোয়া → স্যাফরানিন। পুরু পেপটিডোগ্লাইকান স্তরের <b>গ্রাম পজিটিভ</b> ব্যাকটেরিয়া বেগুনি রং ধরে রাখে (<i>Bacillus</i>, <i>Streptococcus</i>, <i>Lactobacillus</i>); পাতলা পেপটিডোগ্লাইকান ও বাইরের লিপিড ঝিল্লিযুক্ত <b>গ্রাম নেগেটিভ</b> ব্যাকটেরিয়া রং হারিয়ে লাল-গোলাপি হয় (<i>E. coli</i>, <i>Vibrio</i>, <i>Salmonella</i>)।</li>
+      <li><b>কোষের গঠন:</b> বাইরে থেকে: পিলি/ফিমব্রি (সংযুক্তি ও কনজুগেশন), ফ্ল্যাজেলা (চলন), ক্যাপসুল বা স্লাইম স্তর (সুরক্ষা, রোগ সৃষ্টির ক্ষমতা), কোষপ্রাচীর, কোষঝিল্লি, মেসোজোম (ঝিল্লির ভাঁজ, শ্বসন ও বিভাজনে সাহায্য), সাইটোপ্লাজম, ৭০S রাইবোজোম, নিউক্লিয়য়েড (বৃত্তাকার DNA), প্লাজমিড (অতিরিক্ত ছোট বৃত্তাকার DNA, অ্যান্টিবায়োটিক প্রতিরোধী জিন), সঞ্চিত খাদ্যদানা, কিছুতে এন্ডোস্পোর।</li>
+      <li><b>জনন:</b> অঙ্গজ জনন: <b>দ্বিবিভাজন</b> (DNA প্রতিলিপি, কোষ লম্বা, মাঝে প্রাচীর গঠন, দুটি অপত্য কোষ; অনুকূল অবস্থায় প্রতি ২০ মিনিটে একবার), মুকুলোদ্গম, খণ্ডায়ন। অযৌন জনন: <b>এন্ডোস্পোর</b> (প্রতিকূল অবস্থায় কোষের ভেতরে পুরু প্রাচীরের রেণু, ফুটন্ত পানিতেও টিকে থাকে; <i>Bacillus</i>, <i>Clostridium</i>), কনিডিয়া, সিস্ট। জিনগত পুনর্বিন্যাস (যৌন জননের মতো): <b>কনজুগেশন</b> (লেডারবার্গ ও টাটাম, ১৯৪৬; পিলির মাধ্যমে দাতা F⁺ থেকে গ্রহীতা F⁻ কোষে DNA), <b>ট্রান্সফরমেশন</b> (গ্রিফিথ, ১৯২৮; পরিবেশ থেকে মুক্ত DNA গ্রহণ), <b>ট্রান্সডাকশন</b> (জিন্ডার ও লেডারবার্গ, ১৯৫২; ফাজের মাধ্যমে DNA স্থানান্তর)।</li>
+      <li><b>উপকারী ভূমিকা:</b> মৃতদেহ ও আবর্জনা পচিয়ে খনিজ ফেরত দেওয়া, নাইট্রোজেন সংবন্ধন (<i>Rhizobium</i> শিমের মূলে, <i>Azotobacter</i>), দই (<i>Lactobacillus</i>, <i>Streptococcus</i>), পনির, ভিনেগার (<i>Acetobacter</i>), পাট ও শণের আঁশ ছাড়ানো (রেটিং), চামড়া পাকা করা, অ্যান্টিবায়োটিক (<i>Streptomyces</i> থেকে স্ট্রেপ্টোমাইসিন), ভিটামিন B₁₂ ও K, জিন প্রকৌশল (<i>E. coli</i> দিয়ে ইনসুলিন), জৈব কীটনাশক (<i>Bacillus thuringiensis</i>), বায়োগ্যাস, তেল দূষণ পরিষ্কার। <b>ক্ষতিকর ভূমিকা:</b> মানুষের রোগ (কলেরা, টাইফয়েড, যক্ষ্মা, ধনুষ্টংকার, ডিপথেরিয়া, নিউমোনিয়া), উদ্ভিদের রোগ (ধানের ব্লাইট, লেবুর ক্যাংকার), খাবার পচানো ও বিষাক্ত করা (<i>Clostridium botulinum</i>), মাটির নাইট্রোজেন কমানো (ডিনাইট্রিফিকেশন), পানি দূষণ, জৈব অস্ত্র।</li>
+      <li><b>ধানের ব্যাকটেরিয়াল ব্লাইট (পাতা ঝলসানো):</b> জীবাণু <i>Xanthomonas oryzae</i> pv. <i>oryzae</i>, গ্রাম নেগেটিভ দণ্ডাকার। আক্রান্ত বীজ, খড়, নাড়া ও সেচের পানি থেকে ছড়ায়, পাতার কিনারার পানি-ছিদ্র ও ক্ষত দিয়ে ঢোকে, বাতাস-বৃষ্টি ও খেতের পানিতে এক গাছ থেকে আরেক গাছে যায়। লক্ষণ: পাতার কিনারা থেকে ঢেউখেলানো হলদে-সাদা দাগ নিচের দিকে নামে, পাতা শুকিয়ে খড়ের মতো হয়; চারা অবস্থায় পুরো গাছ নেতিয়ে মরে যায় (ক্রেসেক)। দমন: রোগমুক্ত বীজ, প্রতিরোধী জাত, সুষম সার (বেশি ইউরিয়া নয়, পটাশ দেওয়া), আক্রান্ত খেতের পানি অন্য খেতে না দেওয়া, নাড়া পুড়িয়ে ফেলা।</li>
+      <li><b>কলেরা:</b> জীবাণু <i>Vibrio cholerae</i>, কমা আকার, গ্রাম নেগেটিভ, এক প্রান্তে একটি ফ্ল্যাজেলা (রবার্ট কখ, ১৮৮৩, পৃথক করেন)। দূষিত পানি ও খাবারে ছড়ায়। অন্ত্রে এর বিষ (কলেরা টক্সিন) কোষ থেকে প্রচুর লবণ ও পানি বের করে দেয়: চালধোয়া পানির মতো পাতলা পায়খানা, বমি, দ্রুত পানিশূন্যতা, পায়ে খিল, চোখ বসে যাওয়া, প্রস্রাব কমে যাওয়া। চিকিৎসা: খাবার স্যালাইন (ORS), মারাত্মক হলে শিরায় স্যালাইন ও অ্যান্টিবায়োটিক; বাংলাদেশের ICDDR,B-তে উদ্ভাবিত ORS বিশ্বে লক্ষ লক্ষ প্রাণ বাঁচিয়েছে। প্রতিরোধ: ফুটানো বা বিশুদ্ধ পানি, হাত ধোয়া, ঢাকা খাবার, স্বাস্থ্যসম্মত পায়খানা, মুখে খাওয়ার টিকা।</li>
+      <li><b>ব্যবহারিক (টক দই থেকে ব্যাকটেরিয়া):</b> পরিষ্কার স্লাইডে এক ফোঁটা পানিতে সামান্য টক দই মিশিয়ে পাতলা প্রলেপ (স্মিয়ার) দাও, বাতাসে শুকিয়ে স্পিরিট ল্যাম্পের শিখার ওপর দিয়ে ২–৩ বার নিয়ে তাপে আটকাও (হিট ফিক্স); তারপর গ্রাম রঞ্জন বা শুধু ক্রিস্টাল ভায়োলেট দিয়ে রঙিন করে ধুয়ে শুকাও, উচ্চ ক্ষমতায় (তেল নিমজ্জন) দেখো। বেগুনি দণ্ডাকার (<i>Lactobacillus</i>) ও গোলাকারের শিকল (<i>Streptococcus</i>) দেখা যায়; এরা গ্রাম পজিটিভ।</li>
+    </ul>
+
+    <h3>৪.৩ ম্যালেরিয়ার পরজীবী (<i>Plasmodium</i>) ⭐⭐⭐</h3>
+    <ul>
+      <li><b>পরিচয়:</b> প্রোটিস্টা রাজ্যের প্রোটোজোয়া, অ্যাপিকমপ্লেক্সা পর্বের অন্তঃকোষীয় রক্তপরজীবী। মানুষে চারটি প্রজাতি (পরিস্ফুটন কাল): <i>P. vivax</i>, বিনাইন টারশিয়ান (৪৮ ঘণ্টা); <i>P. ovale</i>, মৃদু টারশিয়ান (৪৮ ঘণ্টা); <i>P. falciparum</i>, ম্যালিগন্যান্ট টারশিয়ান, সবচেয়ে মারাত্মক (৩৬–৪৮ ঘণ্টা); <i>P. malariae</i>, কোয়ার্টান (৭২ ঘণ্টা)। malaria শব্দ এসেছে ইতালীয় mal (দূষিত) ও aria (বাতাস) থেকে।</li>
+      <li><b>আবিষ্কারের ইতিহাস:</b> ল্যাভেরন (১৮৮০) রোগীর লোহিত কণিকায় পরজীবী দেখেন (নোবেল ১৯০৭); প্যাট্রিক ম্যানসন মশার সাথে সম্পর্কের ধারণা দেন; রোনাল্ড রস (১৮৯৭) প্রমাণ করেন স্ত্রী <i>Anopheles</i> মশা পরজীবী বহন করে (নোবেল ১৯০২); শর্ট ও গারনহাম (১৯৪৮) যকৃতে প্রি-এরিথ্রোসাইটিক দশা আবিষ্কার করেন।</li>
+      <li><b>দুই পোষক (জনুক্রম):</b> মানুষে অযৌন জনন (সাইজোগনি), তাই মানুষ <b>মাধ্যমিক পোষক</b>; স্ত্রী <i>Anopheles</i> মশায় যৌন জনন (গ্যামেটোগনি ও স্পোরোগনি), তাই মশা <b>মুখ্য পোষক</b> ও বাহক।</li>
+      <li><b>মানবদেহে জীবনচক্র (গলজি চক্র):</b> মশার লালার সাথে সুতার মতো <b>স্পোরোজয়েট</b> রক্তে ঢুকে ৩০ মিনিটের মধ্যে যকৃতে যায়। (ক) <b>প্রি-এরিথ্রোসাইটিক সাইজোগনি</b>: যকৃৎ কোষে ক্রিপ্টোজয়েট হয়ে বহুবিভাজনে হাজার হাজার <b>মেরোজয়েট</b> তৈরি হয়। (খ) <b>এক্সো-এরিথ্রোসাইটিক সাইজোগনি</b>: কিছু মেরোজয়েট আবার যকৃৎ কোষে চক্র চালায়; <i>P. vivax</i>-এ সুপ্ত <b>হিপনোজয়েট</b> পরে রোগ ফিরিয়ে আনে (রিল্যাপস)। (গ) <b>এরিথ্রোসাইটিক সাইজোগনি</b>: মেরোজয়েট লোহিত কণিকায় ঢুকে আংটির মতো <b>সিগনেট রিং</b> → অ্যামিবয়েড <b>ট্রফোজয়েট</b> (কণিকায় শুফনারের দানা দেখা যায়) → <b>সাইজন্ট</b> → ১২–২৪টি মেরোজয়েট (রোজেট দশা) → কণিকা ফেটে মেরোজয়েট ও বিষাক্ত <b>হিমোজয়েন</b> রক্তে আসে, তখনই কাঁপুনি দিয়ে জ্বর। প্রতি ৪৮ ঘণ্টায় এটা ঘটে। (ঘ) কিছু মেরোজয়েট পুং ও স্ত্রী <b>গ্যামেটোসাইটে</b> পরিণত হয়, যারা মশার দেহে না গেলে মানবদেহে আর বাড়ে না।</li>
+      <li><b>মশার দেহে জীবনচক্র (রস চক্র):</b> (ক) <b>গ্যামেটোগনি</b>: রক্ত শোষণের পর পাকস্থলীতে মাইক্রোগ্যামেটোসাইট এক্সফ্ল্যাজেলেশনে ৪–৮টি পুং গ্যামেট আর ম্যাক্রোগ্যামেটোসাইট একটি স্ত্রী গ্যামেট তৈরি করে; নিষেকে ডিপ্লয়েড <b>জাইগোট</b> → চলনক্ষম <b>উকিনেট</b>, যা পাকস্থলীর প্রাচীরে ঢুকে গোল <b>উসিস্ট</b> হয়। (খ) <b>স্পোরোগনি</b>: উসিস্টের ভেতরে মিয়োসিস ও বহুবিভাজনে হাজার হাজার স্পোরোজয়েট; উসিস্ট ফেটে এরা দেহগহ্বর হয়ে <b>লালাগ্রন্থিতে</b> জমা হয়। মশার দেহে চক্র শেষ হতে ১০–২১ দিন লাগে।</li>
+      <li><b>সুপ্তাবস্থা (ইনকিউবেশন):</b> পরজীবী ঢোকার পর থেকে প্রথম লক্ষণ পর্যন্ত সময়: <i>P. vivax</i> ১২–২০ দিন, <i>P. falciparum</i> ৮–১৫ দিন, <i>P. malariae</i> ১৮–৪০ দিন, <i>P. ovale</i> ১১–১৬ দিন।</li>
+      <li><b>লক্ষণ:</b> নির্দিষ্ট সময় অন্তর কাঁপুনি দিয়ে জ্বর: শীত দশা (প্রবল কাঁপুনি) → উষ্ণ দশা (১০৪–১০৬°F জ্বর, মাথাব্যথা) → ঘর্ম দশা (ঘাম দিয়ে জ্বর ছাড়ে); রক্তশূন্যতা, প্লীহা ও যকৃৎ বড় হওয়া। ফ্যালসিপেরাম মস্তিষ্কে (সেরিব্রাল ম্যালেরিয়া) ও কিডনিতে জটিলতা ঘটাতে পারে।</li>
+      <li><b>সংক্রমণ ও প্রতিকার:</b> স্ত্রী <i>Anopheles</i> মশার কামড়ে ছড়ায় (রক্ত সঞ্চালন ও মা থেকে শিশুতেও সম্ভব)। প্রতিরোধ: কীটনাশকযুক্ত মশারি, জমে থাকা পানি ও ঝোপঝাড় পরিষ্কার, লার্ভাভোজী মাছ (গাপ্পি, গাম্বুসিয়া), ঘরে কীটনাশক স্প্রে, শরীর ঢাকা পোশাক ও মশা নিরোধক, আক্রান্ত রোগীর দ্রুত চিকিৎসা (যাতে মশা নতুন পরজীবী না পায়)। চিকিৎসায় কুইনিন, ক্লোরোকুইন, আর্টেমিসিনিনভিত্তিক ওষুধ; রিল্যাপস ঠেকাতে প্রাইমাকুইন। বাংলাদেশে পার্বত্য ও সীমান্ত জেলাগুলোতে ঝুঁকি বেশি।</li>
+    </ul>
+    <div class="key">🧮 <b>সংখ্যাগত সূত্র:</b> খালি চোখে দেখতে প্রয়োজনীয় বিবর্ধন ≈ ১০০ µm ÷ বস্তুর আকার। আলোক অণুবীক্ষণের বিভেদন সীমা প্রায় ২০০ nm। ব্যাকটেরিয়ার বৃদ্ধি: N = N₀ × ২ⁿ, যেখানে প্রজন্ম n = t ÷ g; উল্টো দিকে g = t ÷ log₂(N/N₀)। ফাজ: k বার চক্রে ফাজ সংখ্যা = (বার্স্ট সাইজ)ᵏ; প্লাক পরীক্ষায় টাইটার (PFU/mL) = প্লাকের সংখ্যা ÷ (তরলীকরণ × নেওয়া আয়তন)। ম্যালেরিয়া: জ্বর আসে প্রতি পরিস্ফুটন কাল পরপর (৪৮ বা ৭২ ঘণ্টা); আক্রান্ত লোহিত কণিকা ≈ যকৃতের মেরোজয়েট × mᵏ। পানিশূন্যতায় ঘাটতি (লিটার) = ওজন (কেজি) × ঘাটতির শতাংশ ÷ ১০০।</div>
+    <div class="warn">ℹ️ নোটগুলো পাঠ্যবইয়ের বিষয়বস্তু অনুসরণ করে নিজের ভাষায় সাজানো; পরীক্ষার আগে নিজের পাঠ্যবইয়ের সাথে মিলিয়ে নিও। রোগ সংক্রান্ত অংশ শেখার জন্য, চিকিৎসার পরামর্শ নয়।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🔬 ল্যাব ১: অণুজীব কত ছোট?</h2>
+    <div class="pr sm" id="m1"></div>
+    <div class="ctl2"><label>অণুবীক্ষণের বিবর্ধন (×)<br><input id="mg1" value="১০০০"></label></div>
+    <canvas class="cv" id="c1" width="540" height="260"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>⚖️ ল্যাব ২: ভাইরাস জীব না জড়?</h2>
+    <div id="g2"></div>
+    <div class="fb" id="o2"></div>
+    <div class="pr"><button class="btn alt" id="r2">🔄 আবার খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🧊 ল্যাব ৩: ভাইরাসের আকৃতি ও গঠন</h2>
+    <div class="pr sm" id="m3"></div>
+    <canvas class="cv" id="c3" width="540" height="280"></canvas>
+    <div class="pcard" id="o3"></div>
+    <div class="ctl2"><label>ত্রিভুজ সংখ্যা T (২০-তলকীয় ক্যাপসিড)<br><input id="t3" value="২৫"></label><button class="btn" id="b3">🧮 ক্যাপসোমিয়ার গোনো</button></div>
+    <div class="pcard" id="p3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>💉 ল্যাব ৪: ব্যাকটেরিওফাজের জীবনচক্র</h2>
+    <div class="pr" id="m4"></div>
+    <div class="pr"><button class="btn alt" id="p4">⏮️ আগের ধাপ</button><button class="btn" id="a4">▶️ চালাও</button><button class="btn alt" id="n4">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c4" width="540" height="300"></canvas>
+    <div class="pcard" id="o4"></div>
+    <div class="ctl2"><label>বার্স্ট সাইজ (প্রতি কোষে নতুন ফাজ)<br><input id="bs4" value="২০০"></label><label>চক্রের সংখ্যা<br><input id="k4" value="৩"></label><label>এক চক্রের সময় (মিনিট)<br><input id="tm4" value="২৫"></label><button class="btn" id="cb4">🧮 হিসাব করো</button></div>
+    <div class="pcard" id="q4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧫 ল্যাব ৫: প্লাক গণনা ও এক-ধাপ বৃদ্ধি রেখা</h2>
+    <div class="pr" id="m5"></div>
+    <div id="w5a">
+      <p>অজানা ফাজ দ্রবণ থেকে তরলীকরণ বেছে ০.১ mL ব্যাকটেরিয়ার আস্তরণে ছড়াও। ৩০–৩০০টি প্লাকের প্লেট গোনার জন্য সবচেয়ে ভালো।</p>
+      <div class="pr sm" id="d5"></div>
+      <div class="ctl2"><label>তোমার হিসাবে টাইটার (PFU/mL)<br><input id="g5" placeholder="যেমন 4.2e9"></label><button class="btn" id="ck5">✅ যাচাই করো</button><button class="btn alt" id="nw5">🔄 নতুন নমুনা</button></div>
+    </div>
+    <div id="w5b" style="display:none" class="ctl2"><label>সুপ্ত কাল (মিনিট)<br><input id="lt5" value="২২"></label><label>বার্স্ট সাইজ<br><input id="bz5" value="১০০"></label></div>
+    <canvas class="cv" id="c5" width="540" height="280"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>⚖️ ল্যাব ৬: ভাইরাস উপকারী না ক্ষতিকর?</h2>
+    <div id="g6"></div>
+    <div class="fb" id="o6"></div>
+    <div class="pr"><button class="btn alt" id="r6">🔄 আবার খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🌿 ল্যাব ৭: কোন ভাইরাসে কোন রোগ?</h2>
+    <div id="g7"></div>
+    <div class="fb" id="o7"></div>
+    <div class="pr"><button class="btn alt" id="r7">🔄 আবার খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🌾 ল্যাব ৮: মাঠে রোগ ছড়ানো ও দমন</h2>
+    <div class="pr" id="m8"></div>
+    <div class="ctl2" id="k8"></div>
+    <div class="pr"><button class="btn" id="r8">▶️ মৌসুম চালাও</button></div>
+    <canvas class="cv" id="c8" width="540" height="300"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🟡 ল্যাব ৯: হেপাটাইটিস ভাইরাসের ধরন</h2>
+    <div class="pr sm" id="m9"></div>
+    <canvas class="cv" id="c9" width="540" height="250"></canvas>
+    <div class="pcard" id="o9"></div>
+    <div class="ctl2"><label>রক্তে মোট বিলিরুবিন (mg/dL)<br><input id="bl9" value="৩.৫"></label><button class="btn" id="bb9">🧮 যাচাই করো</button></div>
+    <div class="pcard" id="p9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🦟 ল্যাব ১০: ডেঙ্গু: এডিসের প্রজননস্থল ও সতর্ক সংকেত</h2>
+    <p>ছবিতে পানি জমা পাত্রগুলোতে ক্লিক করে খালি করো, দেখো এডিস মশার সম্ভাব্য সংখ্যা কেমন কমে।</p>
+    <canvas class="cv" id="c10" width="540" height="270" style="cursor:pointer"></canvas>
+    <div class="pr"><button class="btn alt" id="rf10">💧 আবার বৃষ্টি হলো</button></div>
+    <div class="pcard" id="o10"></div>
+    <div id="sy10"></div>
+    <div class="ctl2"><label>অণুচক্রিকা (প্রতি µL)<br><input id="pl10" value="৯০০০০"></label><button class="btn" id="b10">🩺 মূল্যায়ন করো</button></div>
+    <div class="pcard" id="p10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🔵 ল্যাব ১১: ব্যাকটেরিয়ার আকৃতি ও বিন্যাস</h2>
+    <div class="pr" id="s11"></div>
+    <div class="pr sm" id="a11"></div>
+    <canvas class="cv" id="c11" width="540" height="250"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>〰️ ল্যাব ১২: ফ্ল্যাজেলার বিন্যাস</h2>
+    <div class="pr sm" id="m12"></div>
+    <canvas class="cv" id="c12" width="540" height="240"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🧩 ল্যাব ১৩: ব্যাকটেরিয়া কোষের গঠন</h2>
+    <div class="pr sm" id="m13"></div>
+    <canvas class="cv" id="c13" width="540" height="280"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🟣 ল্যাব ১৪: ব্যবহারিক: গ্রাম রঞ্জন ও টক দইয়ের ব্যাকটেরিয়া</h2>
+    <div class="pr sm" id="m14"></div>
+    <div class="pr"><button class="btn" id="n14">➡️ পরের ধাপ</button><button class="btn alt" id="r14">🔄 নতুন স্লাইড</button></div>
+    <canvas class="cv" id="c14" width="540" height="280"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>📈 ল্যাব ১৫: দ্বিবিভাজন ও বৃদ্ধি রেখা</h2>
+    <div class="ctl2"><label>শুরুর কোষ N₀<br><input id="n15" value="১০০"></label><label>প্রজন্ম কাল g (মিনিট)<br><input id="g15" value="২০"></label><label>সময় t (মিনিট)<br><input id="t15" value="১৮০"></label><label>ল্যাগ দশা (মিনিট)<br><input id="l15" value="৬০"></label></div>
+    <div class="ctl2"><label>অথবা শেষে কোষ N (g বের করতে)<br><input id="f15" value=""></label><button class="btn" id="b15">🧮 হিসাব করো</button></div>
+    <canvas class="cv" id="c15" width="540" height="270"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🔀 ল্যাব ১৬: ব্যাকটেরিয়ায় জিনগত পুনর্বিন্যাস</h2>
+    <div class="pr" id="m16"></div>
+    <canvas class="cv" id="c16" width="540" height="260"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>⚖️ ল্যাব ১৭: ব্যাকটেরিয়া উপকারী না ক্ষতিকর?</h2>
+    <div id="g17"></div>
+    <div class="fb" id="o17"></div>
+    <div class="pr"><button class="btn alt" id="r17">🔄 আবার খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>💧 ল্যাব ১৮: কলেরা ও খাবার স্যালাইন</h2>
+    <div class="pr" id="m18"></div>
+    <canvas class="cv" id="c18" width="540" height="260"></canvas>
+    <div class="ctl2"><label>ওজন (কেজি)<br><input id="w18" value="২০"></label><label>পানিশূন্যতা<br><select id="d18"><option value="0">লক্ষণ নেই (&lt;৫%)</option><option value="1" selected>কিছুটা (৫–১০%)</option><option value="2">মারাত্মক (&gt;১০%)</option></select></label><button class="btn" id="b18">🧮 হিসাব করো</button></div>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🆚 ল্যাব ১৯: ভাইরাস বনাম ব্যাকটেরিয়া</h2>
+    <div id="g19"></div>
+    <div class="fb" id="o19"></div>
+    <div class="pr"><button class="btn alt" id="r19">🔄 আবার খেলো</button></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>🌡️ ল্যাব ২০: ম্যালেরিয়ার জ্বরের ছন্দ</h2>
+    <div class="pr sm" id="m20"></div>
+    <div class="ctl2"><label>মশা কামড়ানোর দিন (তারিখের দিন)<br><input id="bt20" value="১"></label><label>প্রথম জ্বর শুরু (দিন, ঘণ্টা)<br><input id="fd20" value="১৫" style="width:70px"> <input id="fh20" value="১০" style="width:70px"></label></div>
+    <canvas class="cv" id="c20" width="540" height="260"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>🔁 ল্যাব ২১: <i>Plasmodium vivax</i>-এর জীবনচক্র</h2>
+    <div class="pr"><button class="btn alt" id="p21">⏮️ আগের ধাপ</button><button class="btn" id="a21">▶️ চালাও</button><button class="btn alt" id="n21">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c21" width="540" height="300"></canvas>
+    <div class="pcard" id="o21"></div>
+    <div class="ctl2"><label>স্পোরোজয়েট<br><input id="sz21" value="১০"></label><label>যকৃতের প্রতি সাইজন্টে মেরোজয়েট<br><input id="lm21" value="১০০০০"></label><label>লোহিত কণিকায় প্রতি সাইজন্টে মেরোজয়েট<br><input id="m21" value="১৬"></label><label>এরিথ্রোসাইটিক চক্র<br><input id="k21" value="৩"></label><button class="btn" id="b21">🧮 হিসাব করো</button></div>
+    <div class="pcard" id="q21"></div>
+  </section>
+
+  <section class="panel" id="lab22">
+    <h2>🛡️ ল্যাব ২২: ম্যালেরিয়ার সংক্রমণ ঠেকাও</h2>
+    <div class="ctl2"><label>কীটনাশকযুক্ত মশারি: <span id="bn22v"></span>%<br><input type="range" id="bn22" min="0" max="100" value="0"></label><label>জমা পানি ও লার্ভা দমন: <span id="lv22v"></span>%<br><input type="range" id="lv22" min="0" max="100" value="0"></label><label><input type="checkbox" id="sp22"> ঘরে কীটনাশক স্প্রে</label><label><input type="checkbox" id="tr22"> রোগীর দ্রুত পরীক্ষা ও চিকিৎসা</label><button class="btn" id="r22">▶️ ২০০ দিন চালাও</button></div>
+    <canvas class="cv" id="c22" width="540" height="280"></canvas>
+    <div class="pcard" id="o22"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; অণুজীব (জীববিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৪)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+/* ---------- অধ্যায় ৪ সহায়ক ---------- */
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function rodP(x,X,Y,L,W,ang){x.save();x.translate(X,Y);x.rotate(ang||0);var r=W/2;x.beginPath();x.moveTo(-L/2+r,-r);x.lineTo(L/2-r,-r);x.arc(L/2-r,0,r,-Math.PI/2,Math.PI/2);x.lineTo(-L/2+r,r);x.arc(-L/2+r,0,r,Math.PI/2,Math.PI*1.5);x.closePath();x.restore();}
+function rod(x,X,Y,L,W,ang,fill,stroke){rodP(x,X,Y,L,W,ang);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke();}}
+/* T₂ ফাজ: ভিত্তিফলক (0,0); s = স্কেল; sh = শিথের সংকোচন ০–১; full = মাথায় DNA আছে কি না */
+function phage(x,X,Y,s,ang,full,sh){x.save();x.translate(X,Y);x.rotate(ang||0);x.scale(s,s);var L=24*(1-0.45*(sh||0));
+  x.strokeStyle='#cbd5e1';x.lineWidth=1.6;[-1,1].forEach(function(d){x.beginPath();x.moveTo(d*7,-1);x.lineTo(d*17,7);x.lineTo(d*21,16);x.stroke();x.beginPath();x.moveTo(d*4,0);x.lineTo(d*10,10);x.stroke();});
+  x.fillStyle='#94a3b8';x.fillRect(-9,-3,18,3);x.fillStyle='#64748b';x.fillRect(-4.5,-3-L,9,L);x.strokeStyle='#334155';x.lineWidth=1;for(var i=1;i<6;i++){var yy=-3-L*i/6;x.beginPath();x.moveTo(-4.5,yy);x.lineTo(4.5,yy);x.stroke();}
+  var hy=-3-L;x.fillStyle='#94a3b8';x.fillRect(-7,hy-3,14,3);hy-=3;
+  x.beginPath();x.moveTo(0,hy-32);x.lineTo(13,hy-24);x.lineTo(13,hy-8);x.lineTo(0,hy);x.lineTo(-13,hy-8);x.lineTo(-13,hy-24);x.closePath();x.fillStyle=full===false?'rgba(96,165,250,.18)':'rgba(96,165,250,.55)';x.fill();x.strokeStyle='#93c5fd';x.lineWidth=1.6;x.stroke();
+  if(full!==false){x.strokeStyle=AMB;x.lineWidth=1.5;x.beginPath();for(var k=0;k<=40;k++){var a=k/40*Math.PI*6,px=Math.sin(a)*8,py=hy-16+Math.cos(a*0.5)*9;k?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();}
+  x.restore();}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+
+/* ---------- ল্যাব ১: আকারের তুলনা ---------- */
+(function(){
+  var IT=[['প্রিয়ন',10,'#f472b6','নিউক্লিক এসিডহীন প্রোটিন কণা, গরুর ম্যাড কাউ রোগ ঘটায়।'],['পোলিও ভাইরাস',30,'#a78bfa','ছোট গোলাকার RNA ভাইরাস।'],['ইনফ্লুয়েঞ্জা ভাইরাস',100,'#60a5fa','আবরণীযুক্ত গোলাকার RNA ভাইরাস।'],['HIV',120,'#38bdf8','রেট্রোভাইরাস, এইডস ঘটায়।'],['T₂ ফাজ',200,'#22d3ee','মাথা ও লেজ মিলিয়ে প্রায় ২০০ nm।'],['TMV',300,'#34d399','৩০০ nm লম্বা কিন্তু মাত্র ১৮ nm চওড়া দণ্ড।'],['মাইকোপ্লাজমা',300,'#a3e635','সবচেয়ে ছোট কোষী জীব (প্রায় ০.৩ µm), কোষপ্রাচীর নেই।'],['E. coli',2000,'#fbbf24','সাধারণ দণ্ডাকার ব্যাকটেরিয়া, প্রায় ২ µm লম্বা।'],['P. vivax (রিং দশা)',2500,'#fb923c','লোহিত কণিকার প্রায় এক-তৃতীয়াংশ।'],['লোহিত রক্তকণিকা',7500,'#f87171','প্রায় ৭.৫ µm ব্যাস।'],['চুলের প্রস্থ',80000,'#e5e7eb','প্রায় ৮০ µm; খালি চোখে সীমা প্রায় ১০০ µm।']];
+  var cv=$('c1'),x=cv.getContext('2d'),sel=7;
+  btnGroup('m1',IT.map(function(i){return i[0];}),function(i){sel=i;draw();},7);$('mg1').oninput=draw;
+  function X(v){return 30+Math.log10(v)/5*480;}
+  function unit(v){return v>=1000?fx(v/1000,v%1000?1:0)+' µm':bn(v)+' nm';}
+  function draw(){bg(x,cv);var it=IT[sel],M=num('mg1',1000);
+    x.fillStyle='rgba(96,165,250,.08)';x.fillRect(X(1),60,X(200)-X(1),120);x.fillStyle='rgba(52,211,153,.08)';x.fillRect(X(200),60,X(100000)-X(200),120);
+    T(x,'ইলেকট্রন অণুবীক্ষণ লাগে',(X(1)+X(200))/2,78,'#93c5fd',12,'center','700');T(x,'আলোক অণুবীক্ষণে দেখা যায়',(X(200)+X(100000))/2,78,'#6ee7b7',12,'center','700');
+    x.strokeStyle='#64748b';x.lineWidth=2;x.beginPath();x.moveTo(X(1),180);x.lineTo(X(100000),180);x.stroke();
+    [[1,'১ nm'],[10,'১০ nm'],[100,'১০০ nm'],[1000,'১ µm'],[10000,'১০ µm'],[100000,'১০০ µm']].forEach(function(t){x.beginPath();x.moveTo(X(t[0]),175);x.lineTo(X(t[0]),185);x.stroke();T(x,t[1],X(t[0]),200,DIM,11,'center');});
+    IT.forEach(function(r,i){var px=X(r[1]),py=i%2?150:110,on=i===sel;x.strokeStyle=rgba([148,163,184],on?0.9:0.3);x.lineWidth=1;x.beginPath();x.moveTo(px,py+6);x.lineTo(px,178);x.stroke();dot(x,px,py,r[2],on?8:5);if(on)T(x,r[0],px,py-12,AMB,13,'center','800');});
+    var app=it[1]*M;T(x,it[0]+' : '+unit(it[1])+' → ×'+bn(M)+' এ দেখাবে '+(app>=1e6?fx(app/1e6,2)+' mm':unit(app)),270,236,INK,14,'center','700');
+    var need=100000/it[1];
+    $('o1').innerHTML='<b>'+it[0]+'</b> ('+unit(it[1])+'): '+it[3]+'<br>🧮 খালি চোখে স্পষ্ট দেখতে ছবিকে অন্তত ১০০ µm বানাতে হয়: প্রয়োজনীয় বিবর্ধন ≈ ১০০০০০ nm ÷ '+bn(it[1])+' nm = <b>'+big(Math.round(need))+'×</b>। '+
+      (it[1]<200?'আলোক অণুবীক্ষণের বিভেদন সীমা প্রায় ২০০ nm, বিবর্ধন যতই বাড়াও দুটি কাছের বিন্দু আলাদা দেখা যাবে না; তাই <b>ইলেকট্রন অণুবীক্ষণ</b> লাগবে। এ কারণেই ভাইরাস আবিষ্কারের পরও ১৯৩৯ সালে ইলেকট্রন অণুবীক্ষণে প্রথম TMV দেখা যায়।':'আলোক অণুবীক্ষণে (সর্বোচ্চ প্রায় ১০০০–১৫০০×, তেল নিমজ্জন) দেখা সম্ভব।')+
+      '<br>×'+bn(M)+' বিবর্ধনে আপাত আকার = '+unit(it[1])+' × '+bn(M)+' = <b>'+(app>=1e6?fx(app/1e6,2)+' mm':unit(app))+'</b>।';}
+  draw();
+})();
+
+/* ---------- ল্যাব ২: জীব না জড় ---------- */
+$('r2').onclick=sortGame('g2','o2',[['জীবিত পোষক কোষের ভেতরে বংশবৃদ্ধি করে','l'],['কেলাস আকারে বোতলে রাখা যায় (স্ট্যানলি, TMV)','n','কেলাসিত হওয়া জড় রাসায়নিক বস্তুর ধর্ম।'],['নিউক্লিক এসিড (DNA বা RNA) থাকে','l'],['মিউটেশন ঘটে, নতুন স্ট্রেইন তৈরি হয়','l','যেমন প্রতি বছর ইনফ্লুয়েঞ্জার নতুন রূপ।'],['নিজস্ব বিপাক বা শ্বসন নেই','n'],['কোষপ্রাচীর, সাইটোপ্লাজম, রাইবোজোম নেই','n'],['নির্দিষ্ট পোষকে নির্দিষ্ট রোগ ঘটায়','l'],['কোষের বাইরে সম্পূর্ণ নিষ্ক্রিয় কণা','n'],['অপত্য ভাইরাস মাতৃ ভাইরাসের মতোই হয় (বংশগতি)','l'],['খাদ্য গ্রহণ ও আকারে বৃদ্ধি নেই','n'],['অ্যান্টিবায়োটিকে নষ্ট হয় না','n','অ্যান্টিবায়োটিক কোষপ্রাচীর বা রাইবোজোমে কাজ করে, যা ভাইরাসের নেই।'],['পোষক কোষ চিনে তাতে সংযুক্ত হয়','l']],{l:'জীবের বৈশিষ্ট্য',n:'জড়ের বৈশিষ্ট্য'},10);
+
+/* ---------- ল্যাব ৩: ভাইরাসের আকৃতি ---------- */
+(function(){
+  var V=[['TMV','দণ্ডাকার (হেলিক্যাল)','এক সূত্রক RNA','নগ্ন','তামাকের মোজাইক রোগ। প্রায় ২১৩০টি একই রকম ক্যাপসোমিয়ার RNA সূত্রকে ঘিরে সর্পিলভাবে সাজানো, ৩০০ × ১৮ nm। স্ট্যানলি একে প্রথম কেলাসিত করেন।'],
+    ['অ্যাডেনোভাইরাস','২০-তলকীয় (বহুতলকীয়)','দ্বিসূত্রক DNA','নগ্ন','সর্দি-কাশি ও চোখ ওঠা। ২০টি সমবাহু ত্রিভুজ তল, ১২টি শীর্ষে তন্তু; মোট ২৫২টি ক্যাপসোমিয়ার।'],
+    ['T₂ ফাজ','ব্যাঙাচি আকার (জটিল)','দ্বিসূত্রক DNA','নগ্ন','E. coli আক্রমণকারী ব্যাকটেরিওফাজ: ষড়ভুজাকার মাথা, কলার, সংকোচনশীল লেজ, ভিত্তিফলক ও ৬টি লেজ-তন্তু।'],
+    ['ইনফ্লুয়েঞ্জা','গোলাকার','এক সূত্রক RNA (৮ খণ্ড)','আবরণীযুক্ত','ফ্লু। আবরণীতে দুই রকম স্পাইক: হিমাগ্লুটিনিন (H) ও নিউরামিনিডেজ (N); এদের ধরন থেকেই H5N1, H1N1 নাম।'],
+    ['HIV','গোলাকার','এক সূত্রক RNA (২ কপি)','আবরণীযুক্ত','এইডস। ভেতরে শঙ্কু আকারের ক্যাপসিড, সাথে রিভার্স ট্রান্সক্রিপটেজ এনজাইম যা RNA থেকে DNA বানায় (রেট্রোভাইরাস)। আবরণীর gp120 স্পাইক দিয়ে CD4 লিম্ফোসাইটে যুক্ত হয়।'],
+    ['ইবোলা','সূত্রাকার','এক সূত্রক RNA','আবরণীযুক্ত','ইবোলা রক্তক্ষরণ জ্বর। লম্বা সুতার মতো, প্রায়ই এক প্রান্ত বাঁকানো (রাখালের লাঠির মতো)।'],
+    ['র‍্যাবিস','বুলেট আকার','এক সূত্রক RNA','আবরণীযুক্ত','জলাতঙ্ক; কুকুর, বিড়াল, বাদুড়ের কামড়ে ছড়ায়।']];
+  var cv=$('c3'),x=cv.getContext('2d'),md=0;btnGroup('m3',V.map(function(v){return v[0];}),function(i){md=i;});
+  function spikes(cx,cy,r,n,t,c){for(var i=0;i<n;i++){var a=i/n*Math.PI*2+t*0.2;x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.lineTo(cx+Math.cos(a)*(r+12),cy+Math.sin(a)*(r+12));x.stroke();dot(x,cx+Math.cos(a)*(r+13),cy+Math.sin(a)*(r+13),c,3);}}
+  loop(cv,function(t){bg(x,cv);var cx=200,cy=140,v=V[md];
+    if(md===0){var L=320;for(var i=0;i<52;i++){var px=cx-L/2+i*L/52,ph=i*0.9+t;x.fillStyle=rgba([52,211,153],0.45+0.35*Math.cos(ph));x.beginPath();x.ellipse(px,cy+Math.sin(ph)*16,4,18,0,0,7);x.fill();}
+      x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();for(var k=0;k<=200;k++){var px2=cx-L/2+k*L/200;x.lineTo(px2,cy+Math.sin(k*0.18+t)*8);}x.stroke();T(x,'ক্যাপসোমিয়ার',cx-120,cy-34,'#6ee7b7',12,'center');T(x,'RNA',cx+150,cy+40,AMB,12,'center','700');}
+    else if(md===1){var R=78,pts=[];for(var j=0;j<6;j++){var a=Math.PI/6+j*Math.PI/3+t*0.15;pts.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R]);}
+      x.fillStyle='rgba(167,139,250,.25)';x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.closePath();x.fill();x.strokeStyle='#c4b5fd';x.lineWidth=2;x.stroke();
+      pts.forEach(function(p,i){var q=pts[(i+1)%6];x.beginPath();x.moveTo(cx,cy);x.lineTo(p[0],p[1]);x.stroke();x.beginPath();x.moveTo((p[0]+cx)/2,(p[1]+cy)/2);x.lineTo((q[0]+cx)/2,(q[1]+cy)/2);x.stroke();
+        var dx=p[0]-cx,dy=p[1]-cy;x.strokeStyle='#e9d5ff';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+dx*0.35,p[1]+dy*0.35);x.stroke();dot(x,p[0]+dx*0.37,p[1]+dy*0.37,'#e9d5ff',4);x.strokeStyle='#c4b5fd';});
+      for(var m=0;m<30;m++){var a2=m*2.4,rr=Math.sqrt(m)*12;dot(x,cx+Math.cos(a2)*rr,cy+Math.sin(a2)*rr,'rgba(196,181,253,.6)',3.5);}T(x,'শীর্ষের তন্তু',cx+110,cy-80,'#e9d5ff',12,'center');}
+    else if(md===2){phage(x,cx,cy+80,2.2,Math.sin(t)*0.05,true,0);T(x,'মাথা (DNA)',cx+80,cy-60,'#93c5fd',12);T(x,'কলার',cx+30,cy-12,DIM,11);T(x,'লেজের আবরণ (শিথ)',cx+30,cy+30,DIM,11);T(x,'ভিত্তিফলক ও লেজ-তন্তু',cx+40,cy+98,DIM,11);}
+    else if(md===3||md===4){var r=62;spikes(cx,cy,r,md===3?22:14,t,md===3?'#fbbf24':'#f472b6');x.fillStyle='rgba(56,189,248,.22)';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle='#7dd3fc';x.lineWidth=4;x.stroke();
+      if(md===3){for(var s=0;s<8;s++){var a3=s/8*Math.PI*2+t*0.3;x.strokeStyle=AMB;x.lineWidth=3;x.beginPath();x.arc(cx+Math.cos(a3)*28,cy+Math.sin(a3)*28,8,0,4);x.stroke();}T(x,'৮টি RNA খণ্ড',cx,cy+100,AMB,12,'center');}
+      else{x.fillStyle='rgba(167,139,250,.5)';x.beginPath();x.moveTo(cx-14,cy-30);x.lineTo(cx+14,cy-30);x.lineTo(cx+26,cy+30);x.lineTo(cx-26,cy+30);x.closePath();x.fill();x.strokeStyle=AMB;x.lineWidth=2;[-6,6].forEach(function(d){x.beginPath();for(var k=0;k<=20;k++)x.lineTo(cx+d+Math.sin(k*0.9+t)*3,cy-22+k*2.4);x.stroke();});dot(x,cx,cy+20,'#34d399',4);T(x,'শঙ্কু ক্যাপসিড + RNA + রিভার্স ট্রান্সক্রিপটেজ',cx,cy+102,INK,11,'center');}
+      T(x,'আবরণী (লিপিড)',cx-90,cy-70,'#7dd3fc',12,'center');}
+    else if(md===5){x.strokeStyle='#f87171';x.lineWidth=14;x.lineCap='round';x.beginPath();for(var k2=0;k2<=100;k2++){var px3=60+k2*2.8,py3=cy+Math.sin(k2*0.06+t*0.6)*30;x.lineTo(px3,py3);}x.stroke();x.beginPath();x.arc(340,cy+Math.sin(100*0.06+t*0.6)*30-26,26,Math.PI/2,-Math.PI/2,true);x.stroke();x.lineCap='butt';x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();for(var k3=0;k3<=100;k3++){x.lineTo(60+k3*2.8,cy+Math.sin(k3*0.06+t*0.6)*30);}x.stroke();}
+    else{x.fillStyle='rgba(251,146,60,.35)';x.beginPath();x.moveTo(cx-90,cy-32);x.lineTo(cx+50,cy-32);x.arc(cx+50,cy,32,-Math.PI/2,Math.PI/2);x.lineTo(cx-90,cy+32);x.closePath();x.fill();x.strokeStyle='#fdba74';x.lineWidth=3;x.stroke();for(var q2=0;q2<14;q2++){var sx=cx-85+q2*11;x.beginPath();x.moveTo(sx,cy-32);x.lineTo(sx,cy-42);x.moveTo(sx,cy+32);x.lineTo(sx,cy+42);x.stroke();}x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();for(var k4=0;k4<=60;k4++)x.lineTo(cx-80+k4*2.3,cy+Math.sin(k4*0.8+t)*14);x.stroke();}
+    T(x,v[0],440,60,AMB,18,'center','800');T(x,v[1],440,92,INK,13,'center','700');T(x,v[2],440,118,INK,12,'center');T(x,v[3],440,142,v[3]==='নগ্ন'?'#6ee7b7':'#7dd3fc',12,'center','700');
+    if($('o3').dataset.m!==String(md)){$('o3').dataset.m=md;$('o3').innerHTML='<b>'+v[0]+'</b> · '+v[1]+' · '+v[2]+' · '+v[3]+'<br>'+v[4];}});
+  $('b3').onclick=function(){var T3=Math.max(1,Math.round(num('t3',25))),C=10*T3+2;$('p3').innerHTML='২০-তলকীয় ক্যাপসিডে ১২টি শীর্ষে সবসময় ১২টি পেন্টোন (৫ প্রতিবেশী), বাকিগুলো হেক্সোন (৬ প্রতিবেশী)।<br>🧮 মোট ক্যাপসোমিয়ার = ১০T + ২ = ১০ × '+bn(T3)+' + ২ = <b>'+bn(C)+'</b> (হেক্সোন '+bn(C-12)+', পেন্টোন ১২)। '+(T3===25?'অ্যাডেনোভাইরাসের ২৫২টি ক্যাপসোমিয়ার এভাবেই মেলে।':T3===3?'পোলিও-জাতীয় ছোট ভাইরাসে T = ৩।':T3===16?'হার্পিস ভাইরাসে T = ১৬, ১৬২টি ক্যাপসোমিয়ার।':'');};$('b3').onclick();
+})();
+
+/* ---------- ল্যাব ৪: ফাজের জীবনচক্র ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),lyso=0;
+  var LY=[['১. সংযুক্তি','লেজ-তন্তু দিয়ে ফাজ E. coli-র প্রাচীরের নির্দিষ্ট গ্রাহক প্রোটিনে আটকে যায়। গ্রাহক না মিললে আক্রমণ হয় না, তাই ফাজ পোষক-নির্দিষ্ট।'],['২. অনুপ্রবেশ','লেজের লাইসোজাইম প্রাচীরে ছিদ্র করে, শিথ সংকুচিত হয়ে কেন্দ্রীয় নল ঢুকে যায়, মাথার DNA সিরিঞ্জের মতো কোষে প্রবেশ করে। খালি প্রোটিন খোলস (ঘোস্ট) বাইরে থাকে।'],['৩. সংশ্লেষণ','ফাজের DNA পোষকের DNA ভেঙে ফেলে এবং পোষকের রাইবোজোম, ATP ও এনজাইম দখল করে নিজের DNA-র অনেক কপি ও মাথা-লেজের প্রোটিন বানায়। এ সময় কোষে কোনো পূর্ণাঙ্গ ফাজ নেই: গ্রহণ কাল (ইক্লিপস)।'],['৪. একত্রীকরণ','মাথায় DNA ভরে লেজ, ভিত্তিফলক ও তন্তু জুড়ে পূর্ণাঙ্গ নতুন ফাজ তৈরি হয় (পরিপক্বতা)।'],['৫. বিদারণ (লাইসিস)','ফাজের লাইসোজাইম ভেতর থেকে প্রাচীর গলিয়ে দেয়, কোষ ফেটে প্রায় ২০০–৩০০টি নতুন ফাজ বের হয়ে নতুন কোষ আক্রমণ করে। পুরো চক্র প্রায় ২০–৩০ মিনিট।']];
+  var LG=[['১. সংযুক্তি ও অনুপ্রবেশ','নাতিশীতোষ্ণ ফাজ (যেমন λ ফাজ) একইভাবে লেগে DNA ঢোকায়।'],['২. DNA বৃত্তাকার হয়','ফাজের রৈখিক DNA-র দুই প্রান্ত জুড়ে বৃত্ত তৈরি করে। এখন লাইটিক না লাইসোজেনিক পথে যাবে তা কোষের অবস্থার ওপর নির্ভর করে।'],['৩. সংযোজন: প্রোফাজ','ফাজের DNA পোষকের ক্রোমোজোমের নির্দিষ্ট স্থানে ঢুকে যায়; একে প্রোফাজ বলে, আর এমন কোষকে লাইসোজেনিক কোষ। ফাজের জিন চুপ থাকে, কোষ মরে না।'],['৪. বিভাজনে প্রোফাজের বিস্তার','পোষক কোষ যতবার দ্বিবিভাজিত হয়, প্রোফাজও ক্রোমোজোমের সাথে প্রতিলিপি হয়ে সব অপত্য কোষে যায়। n বার বিভাজনে ২ⁿটি কোষে প্রোফাজ।'],['৫. আবেশন (ইনডাকশন)','অতিবেগুনি রশ্মি বা রাসায়নিক পীড়নে প্রোফাজ ক্রোমোজোম থেকে বেরিয়ে আসে এবং লাইটিক চক্রে ঢুকে কোষ ফাটিয়ে দেয়।']];
+  var st=stepper('4',5,3.2);btnGroup('m4',['💥 লাইটিক চক্র','😴 লাইসোজেনিক চক্র'],function(i){lyso=i;st.reset(5);});
+  var cx=270,cy=185,W=300,H=130;
+  function cell(X,Y,w,h,broken){x.save();rod(x,X,Y,w,h,0,'rgba(251,191,36,.12)',broken?null:'#fbbf24');if(broken){x.strokeStyle='#fbbf24';x.lineWidth=2;x.setLineDash([14,10]);rodP(x,X,Y,w*(1+broken*0.15),h*(1+broken*0.3),0);x.stroke();x.setLineDash([]);}x.restore();}
+  function chrom(X,Y,s,alpha,pro){x.strokeStyle=rgba([226,232,240],alpha);x.lineWidth=2;x.beginPath();for(var k=0;k<=80;k++){var a=k/80*Math.PI*2;x.lineTo(X+Math.cos(a)*(34+Math.sin(a*5)*6)*s,Y+Math.sin(a)*(18+Math.cos(a*4)*4)*s);}x.stroke();if(pro){x.strokeStyle=AMB;x.lineWidth=4;x.beginPath();for(var k2=0;k2<=12;k2++){var a2=-0.6+k2/12*1.2;x.lineTo(X+Math.cos(a2)*(34+Math.sin(a2*5)*6)*s,Y+Math.sin(a2)*(18+Math.cos(a2*4)*4)*s);}x.stroke();}}
+  loop(cv,function(t,dt){st.tick(dt);var s=st.s,u=st.u,D=lyso?LG:LY;bg(x,cv);
+    if(!lyso){
+      if(s<4)cell(cx,cy,W,H,0);
+      if(s===0){[200,270,340].forEach(function(px,i){var y=lerp(40,cy-H/2-2,sm(0,0.8,u+i*0.05));phage(x,px,y,1.1,0,true,0);});chrom(cx,cy+10,1,1);}
+      else if(s===1){[200,270,340].forEach(function(px){phage(x,px,cy-H/2-2,1.1,0,u<0.6,sm(0,0.4,u));x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();var len=sm(0.2,1,u)*70;for(var k=0;k<=30;k++){var yy=cy-H/2+k/30*len;x.lineTo(px+Math.sin(k*0.8)*5,yy);}x.stroke();});chrom(cx,cy+10,1,1);}
+      else if(s===2){chrom(cx,cy+10,1,1-u);for(var q=0;q<Math.floor(3+u*14);q++){var qx=cx-120+(q*53)%240,qy=cy-40+(q*37)%80;x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();for(var k2=0;k2<=10;k2++)x.lineTo(qx+k2*2.5,qy+Math.sin(k2+t*2)*3);x.stroke();}
+        for(var p=0;p<Math.floor(u*10);p++){var px2=cx-110+(p*61)%220,py2=cy-30+(p*29)%60;x.fillStyle='rgba(96,165,250,.5)';x.beginPath();x.arc(px2,py2,6,0,7);x.fill();x.fillStyle='#64748b';x.fillRect(px2+14,py2-6,4,14);}}
+      else if(s===3){var n=Math.floor(2+u*12);for(var a=0;a<n;a++){phage(x,cx-120+(a%7)*40,cy-8+Math.floor(a/7)*48,0.55,0,true,0);}}
+      else{cell(cx,cy,W,H,u);for(var b=0;b<16;b++){var ang=b/16*Math.PI*2,r=sm(0,1,u)*170;phage(x,cx+Math.cos(ang)*r,cy+Math.sin(ang)*r*0.6,0.55,ang+Math.PI/2,true,0);}}
+    }else{
+      if(s<3)cell(cx,cy,W,H,0);
+      if(s===0){phage(x,270,cy-H/2-2,1.1,0,u<0.6,sm(0.3,0.7,u));x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();for(var k3=0;k3<=30;k3++)x.lineTo(270+Math.sin(k3*0.8)*5,cy-H/2+k3/30*sm(0.4,1,u)*60);x.stroke();chrom(cx,cy+15,1,1);}
+      else if(s===1){x.strokeStyle=AMB;x.lineWidth=2.5;x.beginPath();var close=sm(0,0.8,u);x.arc(270,cy-25,16,0,Math.PI*2*(0.5+0.5*close));x.stroke();chrom(cx,cy+15,1,1);}
+      else if(s===2){var mv=sm(0,0.7,u);x.strokeStyle=rgba([255,209,102],1-mv);x.lineWidth=2.5;x.beginPath();x.arc(lerp(270,300,mv),lerp(cy-25,cy+10,mv),16,0,7);x.stroke();chrom(cx,cy+15,1,1,u>0.7);if(u>0.7)T(x,'প্রোফাজ',cx+70,cy+8,AMB,12,'center','700');}
+      else if(s===3){var sp=sm(0,1,u);cell(cx-sp*80,cy,W/2+40*(1-sp),H,0);cell(cx+sp*80,cy,W/2+40*(1-sp),H,0);chrom(cx-sp*80,cy+15,0.7,1,true);chrom(cx+sp*80,cy+15,0.7,1,true);T(x,'দুটি অপত্য কোষেই প্রোফাজ',cx,cy+H/2+28,AMB,12,'center','700');}
+      else{var bk=sm(0.5,1,u);cell(cx,cy,W,H,bk);if(u<0.5){chrom(cx,cy+15,1,1,true);for(var z=0;z<6;z++){x.strokeStyle='#c084fc';x.lineWidth=2;x.beginPath();x.moveTo(60+z*30,20);x.lineTo(80+z*30,60);x.stroke();}T(x,'UV',40,40,'#c084fc',14,'left','800');}
+        else for(var b2=0;b2<14;b2++){var ang2=b2/14*Math.PI*2,r2=bk*170;phage(x,cx+Math.cos(ang2)*r2,cy+Math.sin(ang2)*r2*0.6,0.55,ang2+Math.PI/2,true,0);}}
+    }
+    T(x,D[s][0],270,24,AMB,16,'center','800');
+    var key=lyso+'-'+s;if($('o4').dataset.k!==key){$('o4').dataset.k=key;$('o4').innerHTML='<b>'+D[s][0]+'</b>: '+D[s][1]+(lyso?'':'')+(s===4&&!lyso?'<br>💡 হার্শে ও চেজ (১৯৫২) তেজস্ক্রিয় ³²P (DNA) ও ³⁵S (প্রোটিন) দিয়ে দেখান কেবল DNA-ই কোষে ঢোকে, তাই DNA-ই বংশগতির বস্তু।':'');}});
+  $('cb4').onclick=function(){var b=num('bs4',200),k=Math.max(1,Math.round(num('k4',3))),tm=num('tm4',25),N=Math.pow(b,k);
+    $('q4').innerHTML='🧮 একটি ফাজ দিয়ে শুরু, প্রতিটি নতুন ফাজ একটি করে নতুন কোষ সংক্রমণ করলে '+bn(k)+' চক্রে ফাজ = '+bn(b)+sup(k)+' = <b>'+big(N)+'</b>টি, সময় লাগবে '+bn(k)+' × '+bn(tm)+' = <b>'+bn(k*tm)+' মিনিট</b>। ধ্বংস হবে ১ + '+bn(b)+' + … = প্রায় '+big(Math.round((N-1)/(b-1)))+'টি ব্যাকটেরিয়া কোষ।<br>অন্যদিকে লাইসোজেনিক অবস্থায় একই '+bn(k*tm)+' মিনিটে (প্রজন্ম কাল ২০ মিনিট ধরলে) পোষক দ্বিবিভাজিত হয় '+fx(k*tm/20,1)+' বার, তাই প্রোফাজবাহী কোষ ≈ ২'+sup(Math.floor(k*tm/20))+' = '+big(Math.pow(2,Math.floor(k*tm/20)))+'টি।';};$('cb4').onclick();
+})();
+
+/* ---------- ল্যাব ৫: প্লাক ও বৃদ্ধি রেখা ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),md=0,titre,dil=6,P=[],cnt=0,plated=false;
+  function gauss(){return Math.sqrt(-2*Math.log(Math.random()||1e-9))*Math.cos(2*Math.PI*Math.random());}
+  function fresh(){titre=Math.round((2+Math.random()*7)*10)/10*1e9;plated=false;P=[];$('g5').value='';$('o5').innerHTML='একটি তরলীকরণ বোতাম চাপো (প্লেট তৈরি হবে)।';draw();}
+  btnGroup('m5',['🧫 প্লাক গণনা','📈 এক-ধাপ বৃদ্ধি রেখা'],function(i){md=i;$('w5a').style.display=i?'none':'';$('w5b').style.display=i?'':'none';draw();});
+  var DL=[4,5,6,7,8,9];$('d5').innerHTML=DL.map(function(d){return '<button class="btn" data-d="'+d+'">১০'+sup('-'+d)+'</button>';}).join('');
+  $('d5').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('d5').querySelectorAll('button').forEach(function(q){q.classList.toggle('on',q===b);});dil=+b.dataset.d;var lam=titre*Math.pow(10,-dil)*0.1;
+    cnt=lam>1500?Infinity:Math.max(0,Math.round(lam+Math.sqrt(lam)*gauss()));P=[];var m=Math.min(isFinite(cnt)?cnt:0,700);for(var i=0;i<m;i++){var a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*108;P.push([150+Math.cos(a)*r,140+Math.sin(a)*r,2+Math.random()*2.5]);}plated=true;
+    $('o5').innerHTML='তরলীকরণ ১০'+sup('-'+dil)+', ০.১ mL ছড়ানো হয়েছে। প্লাক: <b>'+(isFinite(cnt)?bn(cnt):'অগণিত (পুরো আস্তরণ পরিষ্কার)')+'</b>। '+(!isFinite(cnt)||cnt>300?'⚠️ ৩০০ এর বেশি: প্লাক একটার ওপর আরেকটা পড়ে, গোনা নির্ভরযোগ্য নয়; আরও তরল করো।':cnt<30?'⚠️ ৩০ এর কম: পরিসংখ্যানগত ভুল বেশি; কম তরল করো।':'✅ গোনার জন্য উপযুক্ত প্লেট। এবার টাইটার হিসাব করে লেখো।');draw();};
+  $('ck5').onclick=function(){var g=parseFloat(en($('g5').value).replace(/[×x]\s*10\^?/i,'e').replace(/,/g,''));if(!plated||!isFinite(cnt)||cnt<1){$('o5').innerHTML+='<br>আগে গোনার মতো একটি প্লেট তৈরি করো।';return;}var est=cnt/(Math.pow(10,-dil)*0.1),ok=g>0&&Math.abs(g-est)/est<0.05;
+    $('o5').innerHTML='🧮 টাইটার = প্লাক ÷ (তরলীকরণ × আয়তন) = '+bn(cnt)+' ÷ (১০'+sup('-'+dil)+' × ০.১) = <b>'+big(est)+' PFU/mL</b>। '+(isNaN(g)?'':ok?'✅ তোমার উত্তর ঠিক!':'❌ তোমার উত্তর '+big(g)+'; সূত্রটা আবার দেখো।')+'<br>নমুনার আসল টাইটার ছিল '+big(titre)+' PFU/mL; একটি প্লেটের দৈব তারতম্যের জন্য সামান্য পার্থক্য স্বাভাবিক। প্রতিটি প্লাক = একটি মূল ফাজ থেকে শুরু হওয়া ফাজ-বিদারণের গোল পরিষ্কার জায়গা।';};
+  $('nw5').onclick=fresh;['lt5','bz5'].forEach(function(id){$(id).oninput=draw;});
+  function draw(){bg(x,cv);
+    if(md===0){x.fillStyle='#e7d7a8';x.beginPath();x.arc(150,140,115,0,7);x.fill();x.strokeStyle='rgba(220,235,255,.8)';x.lineWidth=4;x.stroke();
+      if(plated&&!isFinite(cnt)){x.fillStyle='rgba(15,27,43,.75)';x.beginPath();x.arc(150,140,110,0,7);x.fill();}else P.forEach(function(p){x.fillStyle='rgba(15,27,43,.85)';x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill();});
+      T(x,'ব্যাকটেরিয়ার আস্তরণ (লন)',150,276,DIM,11,'center');T(x,plated?(isFinite(cnt)?bn(cnt)+'টি প্লাক':'অগণিত'):'প্লেট খালি',400,120,AMB,20,'center','800');T(x,plated?'তরলীকরণ ১০'+sup('-'+dil)+' · ০.১ mL':'তরলীকরণ বাছো',400,150,INK,13,'center');}
+    else{var L=num('lt5',22),B=num('bz5',100),o=G(x,{L:60,R:520,T:30,B:225,x0:0,x1:60,y0:0,y1:Math.log10(B)*1.15+0.2,xt:[0,10,20,30,40,50,60],yt:[0,1,2,3].filter(function(v){return v<=Math.log10(B)*1.15+0.2;}),yf:function(v){return '১০'+sup(v);},xl:'সংক্রমণের পর সময় (মিনিট)',yl:'মুক্ত ফাজ (আপেক্ষিক, লগ স্কেল)'});
+      curve(x,o,function(v){return Math.log10(1+(B-1)*sm(L,L+10,v));},0,60,'#60a5fa',3);var E=L*0.55;curve(x,o,function(v){return Math.log10(1+(B-1)*sm(E,L+6,v))*1;},0,60,'#f472b6',2,[5,4]);
+      x.fillStyle='rgba(255,209,102,.12)';x.fillRect(o.X(0),o.T,o.X(E)-o.X(0),o.B-o.T);T(x,'ইক্লিপস',o.X(E/2),o.T+14,AMB,11,'center','700');T(x,'সুপ্ত কাল',o.X(L/2),o.B-8,'#93c5fd',11,'center','700');T(x,'বার্স্ট',o.X(L+12),o.Y(Math.log10(B))-8,'#93c5fd',11,'center','700');
+      $('o5').innerHTML='নীল রেখা: কোষের বাইরে মুক্ত ফাজ; গোলাপি ড্যাশ: কোষ ভেঙে গুনলে ভেতরের পূর্ণাঙ্গ ফাজসহ মোট। সংক্রমণের পর প্রথম '+bn(L)+' মিনিট (<b>সুপ্ত কাল</b>) বাইরে নতুন ফাজ আসে না; এর প্রথম প্রায় '+fx(E,0)+' মিনিট (<b>ইক্লিপস</b>) ভেতরেও কোনো পূর্ণাঙ্গ ফাজ থাকে না। তারপর কোষ ফেটে সংখ্যা '+bn(B)+' গুণ হয় (<b>বার্স্ট সাইজ</b> = '+bn(B)+')।';}}
+  fresh();
+})();
+
+/* ---------- ল্যাব ৬: ভাইরাসের গুরুত্ব ---------- */
+$('r6').onclick=sortGame('g6','o6',[['জিন প্রকৌশলে বাহক হিসেবে জিন বহন','b'],['পোলিও, হাম, বসন্তের টিকা তৈরি','b','দুর্বল বা মৃত ভাইরাস দিয়েই টিকা বানানো হয়।'],['ক্ষতিকর ব্যাকটেরিয়া ধ্বংস (ফাজ থেরাপি)','b'],['নিউক্লিয়ার পলিহেড্রোসিস ভাইরাস দিয়ে পোকা দমন','b'],['অস্ট্রেলিয়ায় মিক্সোমা ভাইরাস দিয়ে খরগোশ নিয়ন্ত্রণ','b','জৈবিক নিয়ন্ত্রণ।'],['টিউলিপ ফুলের পাপড়িতে বাহারি ডোরা','b'],['সমুদ্রে ব্যাকটেরিয়া ভেঙে পুষ্টি ও কার্বন চক্র সচল রাখা','b'],['ধানের টুংরো রোগে ফলন কমা','h'],['এইডস, ডেঙ্গু, জলাতঙ্ক রোগ','h'],['গবাদিপশুর ক্ষুরা (ফুট অ্যান্ড মাউথ) রোগ','h'],['দই-পনির কারখানায় উপকারী ব্যাকটেরিয়া নষ্ট','h','ফাজ উপকারী ল্যাকটিক এসিড ব্যাকটেরিয়াও মেরে ফেলে।'],['ক্যান্সার সৃষ্টিকারী অনকোজেনিক ভাইরাস (যেমন HPV)','h']],{b:'উপকারী',h:'ক্ষতিকর'},10);
+
+/* ---------- ল্যাব ৭: ভাইরাস ও রোগ ---------- */
+(function(){
+  var D=[['টোবাকো মোজাইক ভাইরাস (তামাক)','tmv'],['বিন মোজাইক ভাইরাস (শিম)','bmv'],['টুংরো ভাইরাস (ধান)','tun'],['বানচি টপ ভাইরাস (কলা)','bbt'],['পটেটো ভাইরাস X/Y (আলু)','pot'],['PRSV-P (পেঁপে)','prs'],['ভেরিওলা ভাইরাস (মানুষ)','smx'],['রুবিওলা ভাইরাস (মানুষ)','mea'],['র‍্যাবিস ভাইরাস','rab'],['ফ্ল্যাভিভাইরাস (এডিস বাহিত)','den'],['HIV','aid'],['ভ্যাক্সিনিয়া ভাইরাস (গরু)','cpx'],['ইয়েলো ফিভার ভাইরাস','yf'],['হার্পিস সিমপ্লেক্স','her']];
+  var L={tmv:'তামাকের মোজাইক রোগ',bmv:'শিমের মোজাইক রোগ',tun:'ধানের টুংরো রোগ',bbt:'কলার বানচি টপ',pot:'আলুর মোজাইক রোগ',prs:'পেঁপের রিং স্পট',smx:'গুটিবসন্ত',mea:'হাম',rab:'জলাতঙ্ক',den:'ডেঙ্গু জ্বর',aid:'এইডস',cpx:'গো-বসন্ত',yf:'পীতজ্বর',her:'হার্পিস (ঠোঁটে ফোসকা)'};
+  $('r7').onclick=sortGame('g7','o7',D,L,8,function(q){return shuffle([q[1]].concat(shuffle(Object.keys(L).filter(function(k){return k!==q[1];})).slice(0,2)));});
+})();
+
+/* ---------- ল্যাব ৮: মাঠে রোগ ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),dz=0,C=16,R=8,S=[],wk=0,run=false,acc=0,hist=[];
+  var DZ=[{n:'পেঁপের রিং স্পট (PRSV)',w:16,near:0.22,far:0.006,seed:2,ctl:[['net','চারা জাল দিয়ে ঢাকা',0.15,'আক্রান্ত হওয়ার সম্ভাবনা ৮৫% কম: জাবপোকা ঢুকতে পারে না'],['ins','জাবপোকা দমনে কীটনাশক',0.45,''],['rog','আক্রান্ত গাছ তুলে পুড়িয়ে ফেলা',1,''],['res','প্রতিরোধী জাত',0.06,'']]},
+            {n:'ধানের ব্যাকটেরিয়াল ব্লাইট',w:12,near:0.26,far:0.004,seed:7,ctl:[['sd','রোগমুক্ত/শোধিত বীজ',1,''],['fer','সুষম সার (বেশি ইউরিয়া নয়)',0.55,''],['wat','আক্রান্ত খেতের পানি আটকানো',0.5,''],['res','প্রতিরোধী জাত',0.12,'']]}];
+  btnGroup('m8',DZ.map(function(d){return d.n;}),function(i){dz=i;ctls();reset();});
+  function ctls(){$('k8').innerHTML=DZ[dz].ctl.map(function(c){return '<label><input type="checkbox" id="k8'+c[0]+'"> '+c[1]+'</label>';}).join('');}
+  function on(k){var e=$('k8'+k);return e&&e.checked;}
+  function reset(){S=[];for(var i=0;i<C*R;i++)S.push({s:0,age:0});var d=DZ[dz],n=dz===1&&on('sd')?1:d.seed;for(var j=0;j<n;j++)S[Math.floor(Math.random()*C*R)].s=1;wk=0;hist=[count()];draw();}
+  function count(){return S.filter(function(c){return c.s===1;}).length;}
+  function step(){var d=DZ[dz],f=1;d.ctl.forEach(function(c){if(on(c[0])&&c[2]<1)f*=c[2];});var nr=d.near*f*(dz===1&&on('wat')?0.6:1),fr=d.far*f,tot=count(),N=S.map(function(c){return c.s;});
+    for(var r=0;r<R;r++)for(var c=0;c<C;c++){var i=r*C+c,cell=S[i];if(cell.s===1){cell.age++;if(dz===0&&on('rog')&&cell.age>=2){cell.s=3;}continue;}if(cell.s!==0)continue;var k=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dd){var rr=r+dd[0],cc=c+dd[1];if(rr>=0&&rr<R&&cc>=0&&cc<C&&N[rr*C+cc]===1)k++;});
+      var p=1-Math.pow(1-nr,k)*Math.pow(1-fr,tot);if(Math.random()<p){cell.s=1;cell.age=0;}}wk++;hist.push(count());}
+  $('r8').onclick=function(){reset();run=true;acc=0;};
+  loop(cv,function(t,dt){if(run){acc+=dt;if(acc>0.45){acc=0;step();if(wk>=DZ[dz].w){run=false;report();}draw();}}});
+  function draw(){bg(x,cv);var d=DZ[dz];for(var r=0;r<R;r++)for(var c=0;c<C;c++){var cell=S[r*C+c],X=28+c*30,Y=38+r*28;
+      if(cell.s===3){x.strokeStyle='#92400e';x.lineWidth=2;x.beginPath();x.moveTo(X-6,Y-6);x.lineTo(X+6,Y+6);x.moveTo(X+6,Y-6);x.lineTo(X-6,Y+6);x.stroke();continue;}
+      var col=cell.s===1?(dz?'#fef3c7':'#facc15'):'#22c55e';
+      if(dz===0){x.fillStyle=col;x.beginPath();x.arc(X,Y,9,0,7);x.fill();if(cell.s===1){x.strokeStyle='#365314';x.lineWidth=1.5;x.beginPath();x.arc(X,Y,4,0,7);x.stroke();}}
+      else{x.strokeStyle='#22c55e';x.lineWidth=2;[-5,0,5].forEach(function(o){x.beginPath();x.moveTo(X+o*0.4,Y+11);x.quadraticCurveTo(X+o,Y,X+o*1.6,Y-10);x.stroke();});if(cell.s===1){x.strokeStyle=col;x.lineWidth=3;[-5,0,5].forEach(function(o){x.beginPath();x.moveTo(X+o*1.2,Y-3);x.lineTo(X+o*1.6,Y-10);x.stroke();});}}}
+    var inf=count(),rem=S.filter(function(c){return c.s===3;}).length;T(x,d.n+' · সপ্তাহ '+bn(wk)+'/'+bn(d.w),270,20,AMB,14,'center','700');T(x,'আক্রান্ত '+bn(inf)+(rem?' · উপড়ানো '+bn(rem):'')+' / '+bn(C*R),270,276,INK,13,'center','700');
+    x.strokeStyle='#f87171';x.lineWidth=2;x.beginPath();hist.forEach(function(h,i){var px=380+i/d.w*150,py=290-h/(C*R)*40;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();}
+  function report(){var d=DZ[dz],inf=count(),rem=S.filter(function(c){return c.s===3;}).length,tot=C*R,healthy=tot-inf-rem,yieldP=(healthy+inf*(dz?0.4:0.25))/tot*100,used=d.ctl.filter(function(c){return on(c[0]);}).map(function(c){return c[1];});
+    $('o8').innerHTML='<b>'+d.n+'</b>: '+bn(d.w)+' সপ্তাহ শেষে আক্রান্ত '+bn(inf)+'টি'+(rem?', উপড়ানো '+bn(rem)+'টি':'')+', সুস্থ '+bn(healthy)+'টি। আনুমানিক ফলন: <b>'+fx(yieldP,0)+'%</b>।<br>ব্যবহৃত দমন: '+(used.length?used.join(', '):'কিছুই না')+'।<br>'+(dz?'💡 ব্লাইটের জীবাণু Xanthomonas oryzae বীজ, নাড়া ও সেচের পানিতে ছড়ায়, পাতার কিনারার ক্ষত দিয়ে ঢোকে; বেশি নাইট্রোজেন গাছকে নরম ও রোগপ্রবণ করে।':'💡 PRSV ছড়ায় জাবপোকা: আক্রান্ত গাছের রস চুষে কয়েক মিনিটেই পাশের সুস্থ গাছে ভাইরাস দেয়, তাই কীটনাশক পুরো থামাতে পারে না; জাল, আক্রান্ত গাছ সরানো আর প্রতিরোধী জাত মিলিয়ে সবচেয়ে ভালো ফল।')+' একাধিক উপায় একসাথে ব্যবহার করে আবার চালাও।';}
+  ctls();reset();$('o8').textContent='দমনের উপায় বেছে "মৌসুম চালাও" চাপো; প্রতি টিক = ১ সপ্তাহ।';
+})();
+
+/* ---------- ল্যাব ৯: হেপাটাইটিস ---------- */
+(function(){
+  var H=[['A','RNA','দূষিত পানি ও খাবার (মল-মুখ পথ)','না, সাধারণত সেরে যায়','আছে','শিশুদের মধ্যে বেশি; ভালো স্যানিটেশন ও নিরাপদ পানিতে প্রতিরোধ।'],['B','DNA (একমাত্র DNA হেপাটাইটিস ভাইরাস)','রক্ত, সুচ, অনিরাপদ যৌনতা, মা থেকে শিশু','হ্যাঁ, সিরোসিস ও যকৃতের ক্যান্সার হতে পারে','আছে (EPI-তে শিশুদের দেওয়া হয়)','সবচেয়ে বেশি মানুষ দীর্ঘমেয়াদি বাহক; রক্তে HBsAg পরীক্ষায় শনাক্ত।'],['C','RNA','মূলত রক্ত ও দূষিত সুচ','হ্যাঁ, প্রায় ৭০% ক্ষেত্রে দীর্ঘমেয়াদি','নেই (তবে কার্যকর ওষুধ আছে)','লক্ষণ ছাড়াই বছরের পর বছর যকৃৎ নষ্ট করে, তাই "নীরব ঘাতক"।'],['D','RNA (অসম্পূর্ণ)','রক্ত; শুধু B-আক্রান্তদের','হ্যাঁ, B-কে আরও মারাত্মক করে','B-এর টিকাই রক্ষা করে','নিজের আবরণ বানাতে পারে না, B-এর আবরণ ধার নেয়।'],['E','RNA','দূষিত পানি (বন্যার পর বেশি)','না','সীমিত','গর্ভবতী নারীর জন্য বিপজ্জনক; বাংলাদেশে জন্ডিসের বড় কারণ।']];
+  var cv=$('c9'),x=cv.getContext('2d'),md=0;btnGroup('m9',H.map(function(h){return 'হেপাটাইটিস '+h[0];}),function(i){md=i;});
+  loop(cv,function(t){bg(x,cv);var h=H[md],fecal=md===0||md===4,chr=md>=1&&md<=3;
+    x.fillStyle=chr?'#b45309':'#c2410c';x.beginPath();x.moveTo(60,110);x.bezierCurveTo(80,60,220,50,260,80);x.bezierCurveTo(280,100,250,150,200,170);x.bezierCurveTo(140,190,60,170,60,110);x.fill();
+    if(chr){x.fillStyle='rgba(120,53,15,.8)';for(var i=0;i<14;i++){x.beginPath();x.arc(90+(i*37)%160,90+(i*23)%70,4+i%3,0,7);x.fill();}}
+    T(x,chr?'দীর্ঘমেয়াদি: যকৃতে ক্ষত (সিরোসিস)':'তীব্র প্রদাহ, পরে সেরে ওঠে',160,205,INK,12,'center','700');
+    x.fillStyle='#fef9c3';x.beginPath();x.ellipse(400,90,48,26,0,0,7);x.fill();x.fillStyle=rgba([234,179,8],0.6+0.2*Math.sin(t*2));x.beginPath();x.ellipse(400,90,48,26,0,0,7);x.fill();x.fillStyle='#78350f';x.beginPath();x.arc(400,90,16,0,7);x.fill();T(x,'চোখ হলুদ (জন্ডিস)',400,140,AMB,12,'center','700');
+    var Y=175;if(fecal){T(x,'💧🍲 → 🧍',400,Y+10,INK,22,'center');T(x,'মল-মুখ পথ',400,Y+38,DIM,12,'center');}else{T(x,'🩸💉 → 🧍',400,Y+10,INK,22,'center');T(x,'রক্ত ও দেহরস',400,Y+38,DIM,12,'center');}
+    T(x,'হেপাটাইটিস '+h[0],160,30,AMB,18,'center','800');
+    if($('o9').dataset.m!==String(md)){$('o9').dataset.m=md;$('o9').innerHTML='<b>হেপাটাইটিস '+h[0]+'</b> · নিউক্লিক এসিড: '+h[1]+'<br>ছড়ায়: '+h[2]+'<br>দীর্ঘমেয়াদি? '+h[3]+' · টিকা: '+h[4]+'<br>💡 '+h[5];}});
+  $('bb9').onclick=function(){var b=num('bl9',3.5);$('p9').innerHTML='🧮 মোট বিলিরুবিন '+fx(b,1)+' mg/dL → '+(b<=1.2?'স্বাভাবিক সীমায় (প্রায় ০.৩–১.২)।':b<2.5?'স্বাভাবিকের চেয়ে বেশি, তবে চোখে হলুদ ভাব এখনো ধরা পড়ে না (সুপ্ত জন্ডিস)।':'চোখ ও ত্বক হলুদ দেখায় (প্রায় ২.৫–৩ এর ওপরে), অর্থাৎ <b>দৃশ্যমান জন্ডিস</b>।')+' স্বাভাবিকের প্রায় '+fx(b/1.2,1)+' গুণ।<br>💡 লোহিত কণিকা ভাঙলে হিমোগ্লোবিন থেকে বিলিরুবিন তৈরি হয়; সুস্থ যকৃৎ একে পিত্তে বের করে দেয়। হেপাটাইটিসে যকৃৎ কোষ ক্ষতিগ্রস্ত হলে বিলিরুবিন রক্তে জমে। (শেখার উদাহরণ, চিকিৎসার পরামর্শ নয়।)';};$('bb9').onclick();
+})();
+
+/* ---------- ল্যাব ১০: ডেঙ্গু ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d');
+  var K=[['ফুলের টব',70,140,40],['পুরোনো টায়ার',175,200,70],['ডাবের খোসা',270,140,30],['এসির পানির ট্রে',370,200,45],['খোলা বালতি',465,150,60],['ছাদের জমা পানি',120,70,55],['প্লাস্টিকের কাপ',330,70,20],['ফ্রিজের নিচের ট্রে',450,70,25]];
+  var W=[];function rain(){W=K.map(function(){return 1;});upd();}
+  cv.onclick=function(e){var p=cxy(cv,e);K.forEach(function(k,i){if(Math.hypot(p[0]-k[1],p[1]-k[2])<34)W[i]=0;});upd();};$('rf10').onclick=rain;
+  function upd(){var lar=K.reduce(function(s,k,i){return s+k[3]*W[i];},0),full=K.reduce(function(s,k){return s+k[3];},0),ad=Math.round(lar*0.6);
+    $('o10').innerHTML='পানি জমা পাত্র: '+bn(W.filter(function(w){return w;}).length)+'/'+bn(K.length)+' · লার্ভা ≈ '+bn(lar)+' → এক সপ্তাহে প্রাপ্তবয়স্ক এডিস ≈ <b>'+bn(ad)+'</b> ('+fx(full?lar/full*100:0,0)+'%)।<br>💡 <i>Aedes aegypti</i> জমে থাকা <b>পরিষ্কার</b> পানিতে ডিম পাড়ে; ডিম থেকে প্রাপ্তবয়স্ক মশা হতে প্রায় ৭–১০ দিন লাগে, তাই সপ্তাহে অন্তত একবার পাত্রের পানি ফেলে দিলে চক্র ভেঙে যায়। কেবল স্ত্রী মশা রক্ত খায় এবং দিনে কামড়ায়।';}
+  loop(cv,function(t){bg(x,cv);K.forEach(function(k,i){var X=k[1],Y=k[2];x.fillStyle='#475569';x.beginPath();x.ellipse(X,Y+8,30,14,0,0,7);x.fill();x.fillStyle=W[i]?'rgba(56,189,248,.8)':'rgba(71,85,105,.9)';x.beginPath();x.ellipse(X,Y,26,10,0,0,7);x.fill();
+      if(W[i]){for(var l=0;l<Math.min(6,Math.ceil(k[3]/12));l++){var lx=X-16+l*6,ly=Y-2+Math.sin(t*4+l)*3;x.strokeStyle='#1e293b';x.lineWidth=2;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+3,ly+5);x.stroke();}}
+      T(x,k[0],X,Y+34,W[i]?INK:DIM,11,'center','700');});
+    var n=Math.round(W.reduce(function(s,w,i){return s+w*K[i][3];},0)/25);for(var m=0;m<n;m++){var mx=270+Math.cos(t*0.7+m*1.7)*230*((m%3+1)/3),my=135+Math.sin(t*1.1+m*2.3)*110*((m%2+1)/2);x.fillStyle='#e2e8f0';x.beginPath();x.ellipse(mx,my,4,2,0,0,7);x.fill();x.fillStyle='#0f172a';x.fillRect(mx-2,my-1,1,2);x.fillRect(mx+1,my-1,1,2);x.strokeStyle='rgba(226,232,240,.6)';x.beginPath();x.moveTo(mx,my);x.lineTo(mx-3,my-5+Math.sin(t*30+m)*2);x.moveTo(mx,my);x.lineTo(mx+3,my-5+Math.sin(t*30+m)*2);x.stroke();}
+    T(x,'পাত্রে ক্লিক করে পানি ফেলে দাও',270,18,AMB,13,'center','700');});
+  var SY=[['হঠাৎ তীব্র জ্বর',0],['তীব্র মাথাব্যথা ও চোখের পেছনে ব্যথা',0],['হাড়, পেশি ও গিঁটে তীব্র ব্যথা',0],['ত্বকে লালচে র‍্যাশ',0],['পেটে তীব্র ব্যথা',1],['বারবার বমি',1],['মাড়ি বা নাক দিয়ে রক্ত, কালো পায়খানা',1],['অস্থিরতা বা অতিরিক্ত ঝিমুনি',1],['হাত-পা ঠান্ডা, প্রস্রাব কমে যাওয়া',1]];
+  $('sy10').innerHTML='<div class="ctl2">'+SY.map(function(s,i){return '<label><input type="checkbox" id="sy10'+i+'"> '+s[0]+(s[1]?' ⚠️':'')+'</label>';}).join('')+'</div>';
+  $('b10').onclick=function(){var c=0,w=0;SY.forEach(function(s,i){if($('sy10'+i).checked){if(s[1])w++;else c++;}});var p=num('pl10',90000);
+    $('p10').innerHTML=(w?'🚨 <b>'+bn(w)+'টি সতর্ক সংকেত</b>: এখনই হাসপাতালে যেতে হবে; এগুলো ডেঙ্গু হেমোরেজিক জ্বর বা শক সিনড্রোমের আগাম লক্ষণ হতে পারে।':c>=2?'🤒 সাধারণ ডেঙ্গুর লক্ষণের সাথে মেলে: ডাক্তার দেখাও, NS1/রক্ত পরীক্ষা, বিশ্রাম, প্রচুর তরল আর জ্বরে কেবল প্যারাসিটামল; অ্যাসপিরিন ও ব্যথানাশক NSAID নয় (রক্তক্ষরণ বাড়ায়)।':'লক্ষণ বেছে মূল্যায়ন করো।')+
+      '<br>🧮 অণুচক্রিকা '+big(p)+'/µL → '+(p>=150000?'স্বাভাবিক (১.৫–৪.৫ লক্ষ)।':p>=100000?'সামান্য কম; নজরে রাখো।':p>=20000?'উল্লেখযোগ্যভাবে কম (১ লক্ষের নিচে): প্রতিদিন পরীক্ষা ও চিকিৎসকের তত্ত্বাবধান দরকার।':'খুব কম (২০ হাজারের নিচে): রক্তক্ষরণের ঝুঁকি বেশি, হাসপাতালে চিকিৎসা জরুরি।')+' স্বাভাবিকের নিম্নসীমার '+fx(p/150000*100,0)+'%।<br>⚠️ এটি শেখার উদাহরণ; প্রকৃত রোগীর জন্য অবশ্যই চিকিৎসকের পরামর্শ নাও।';};
+  rain();$('b10').onclick();
+})();
+
+/* ---------- ল্যাব ১১: আকৃতি ও বিন্যাস ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),sh=0,ar=0;
+  var SH=['🔵 কক্কাস (গোলাকার)','💊 ব্যাসিলাস (দণ্ডাকার)','🌙 ভিব্রিও (কমা)','🌀 স্পাইরিলাম (সর্পিল)'];
+  var AR=[[['মনোকক্কাস','একা একা থাকে','Micrococcus flavus'],['ডিপ্লোকক্কাস','বিভাজনের পর জোড়ায় থাকে','Diplococcus pneumoniae (নিউমোনিয়া)'],['স্ট্রেপ্টোকক্কাস','একই তলে বারবার বিভাজনে শিকল','Streptococcus lactis (দই)'],['টেট্রাকক্কাস','দুটি লম্ব তলে বিভাজনে চারটি','Gaffkya tetragena'],['সারসিনা','তিনটি লম্ব তলে বিভাজনে ৮টির ঘনক','Sarcina lutea'],['স্ট্যাফাইলোকক্কাস','এলোমেলো তলে বিভাজনে আঙুরের থোকা','Staphylococcus aureus (ফোড়া, খাদ্যে বিষক্রিয়া)']],
+    [['মনোব্যাসিলাস','একক দণ্ড','Escherichia coli, Bacillus subtilis'],['ডিপ্লোব্যাসিলাস','দুটি দণ্ড জোড়ায়','Moraxella lacunata'],['স্ট্রেপ্টোব্যাসিলাস','দণ্ডের শিকল','Bacillus anthracis (অ্যানথ্রাক্স), Streptobacillus']],
+    [['ভিব্রিও','কমা (,) আকারের বাঁকা দণ্ড, এক প্রান্তে একটি ফ্ল্যাজেলা','Vibrio cholerae (কলেরা)']],
+    [['স্পাইরিলাম','শক্ত সর্পিল প্যাঁচানো','Spirillum minus (ইঁদুর কামড় জ্বর); নমনীয় সর্পিলকে স্পাইরোকিট বলে, যেমন Treponema pallidum (সিফিলিস)']]];
+  btnGroup('s11',SH,function(i){sh=i;ar=0;arr();});
+  function arr(){btnGroup('a11',AR[sh].map(function(a){return a[0];}),function(i){ar=i;},0);}
+  function cell(X,Y,a,c){if(sh===0){x.fillStyle=c;x.beginPath();x.arc(X,Y,11,0,7);x.fill();x.strokeStyle='#fde68a';x.lineWidth=1.5;x.stroke();}else if(sh===1){rod(x,X,Y,40,16,a||0,c,'#fde68a');}
+    else if(sh===2){x.strokeStyle=c;x.lineWidth=10;x.lineCap='round';x.beginPath();x.arc(X,Y+20,26,-2.3,-0.85);x.stroke();x.lineCap='butt';}
+    else{x.strokeStyle=c;x.lineWidth=7;x.lineCap='round';x.beginPath();for(var k=0;k<=40;k++)x.lineTo(X-70+k*3.5,Y+Math.sin(k*0.45)*12);x.stroke();x.lineCap='butt';}}
+  loop(cv,function(t){bg(x,cv);var C='#f59e0b',w=Math.sin(t*2)*2,a=AR[sh][ar],cx=270,cy=125;
+    if(sh===0){var P=[[[0,0]],[[-11,0],[11,0]],[[-88,0],[-66,0],[-44,0],[-22,0],[0,0],[22,0],[44,0],[66,0],[88,0]],[[-11,-11],[11,-11],[-11,11],[11,11]],[[-11,-11],[11,-11],[-11,11],[11,11],[1,-21],[23,-21],[1,1],[23,1]],[[0,0],[22,0],[-22,0],[11,-19],[-11,-19],[11,19],[-11,19],[33,-19],[-33,19],[0,-38],[22,-38],[-22,38],[44,0],[33,19]]][ar];
+      if(ar===4){P.slice(4).forEach(function(p){x.globalAlpha=0.55;cell(cx+p[0]+w,cy+p[1],0,'#b45309');x.globalAlpha=1;});P.slice(0,4).forEach(function(p){cell(cx+p[0]+w,cy+p[1],0,C);});}else P.forEach(function(p,i){cell(cx+p[0]+(i%2?w:-w)*0.5,cy+p[1],0,C);});}
+    else if(sh===1){var Q=[[[0,0]],[[-21,0],[21,0]],[[-105,0],[-63,0],[-21,0],[21,0],[63,0],[105,0]]][ar];Q.forEach(function(p,i){cell(cx+p[0],cy+p[1]+(i%2?w:-w),0,C);});}
+    else{cell(cx,cy,0,C);if(sh===2){x.strokeStyle='#fde68a';x.lineWidth=1.5;x.beginPath();for(var k=0;k<=30;k++)x.lineTo(cx+18+k*2.5,cy-15+Math.sin(k*0.6-t*8)*4);x.stroke();}}
+    T(x,a[0],270,24,AMB,17,'center','800');T(x,a[1],270,215,INK,13,'center','700');
+    var key=sh+'-'+ar;if($('o11').dataset.k!==key){$('o11').dataset.k=key;$('o11').innerHTML='<b>'+SH[sh].replace(/^\S+\s/,'')+' → '+a[0]+'</b>: '+a[1]+'।<br>উদাহরণ: <i>'+a[2]+'</i>।'+(sh===0?'<br>💡 বিন্যাস নির্ভর করে কোষ কোন তলে বিভাজিত হয় আর বিভাজনের পর অপত্য কোষগুলো আলাদা হয় কি না তার ওপর।':'');}});
+  arr();
+})();
+
+/* ---------- ল্যাব ১২: ফ্ল্যাজেলা ---------- */
+(function(){
+  var F=[['অ্যাট্রাইকাস','কোনো ফ্ল্যাজেলা নেই, চলতে পারে না','Lactobacillus, Micrococcus',[]],['মনোট্রাইকাস','এক প্রান্তে একটি ফ্ল্যাজেলা','Vibrio cholerae',[[1,0]]],['লোফোট্রাইকাস','এক প্রান্তে একগুচ্ছ ফ্ল্যাজেলা','Pseudomonas fluorescens',[[1,-0.5],[1,-0.17],[1,0.17],[1,0.5]]],['অ্যামফিট্রাইকাস','দুই প্রান্তে একটি করে (বা একগুচ্ছ)','Spirillum volutans (Nitrosomonas)',[[1,0],[-1,0]]],['পেরিট্রাইকাস','সারা দেহের চারপাশে অনেক ফ্ল্যাজেলা','Escherichia coli, Salmonella typhi',[[0,-1,-0.6],[0,-1,0],[0,-1,0.6],[0,1,-0.6],[0,1,0],[0,1,0.6],[1,0],[-1,0]]]];
+  var cv=$('c12'),x=cv.getContext('2d'),md=1;btnGroup('m12',F.map(function(f){return f[0];}),function(i){md=i;},1);
+  loop(cv,function(t){bg(x,cv);var f=F[md],mv=f[3].length?Math.sin(t*0.6)*60:0,cx=250+mv,cy=125,L=130,W=56;
+    f[3].forEach(function(p){var sx,sy,dir;if(p[0]===0){sx=cx+p[2]*L*0.45;sy=cy+p[1]*W/2;dir=p[1]>0?Math.PI/2+0.5:-Math.PI/2-0.5;}else{sx=cx+p[0]*L/2;sy=cy+(p[1]||0)*W*0.6;dir=p[0]>0?(p[1]||0)*0.6:Math.PI-(p[1]||0)*0.6;}
+      x.strokeStyle='#fde68a';x.lineWidth=2;x.beginPath();for(var k=0;k<=40;k++){var d=k*2.6,ph=k*0.45-t*10,px=sx+Math.cos(dir)*d-Math.sin(dir)*Math.sin(ph)*6,py=sy+Math.sin(dir)*d+Math.cos(dir)*Math.sin(ph)*6;k?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();});
+    rod(x,cx,cy,L,W,0,'#f59e0b','#fde68a');T(x,f[0],270,26,AMB,17,'center','800');T(x,f[1],270,222,INK,13,'center','700');
+    if($('o12').dataset.m!==String(md)){$('o12').dataset.m=md;$('o12').innerHTML='<b>'+f[0]+'</b>: '+f[1]+'। উদাহরণ: <i>'+f[2]+'</i>।<br>💡 ব্যাকটেরিয়ার ফ্ল্যাজেলা ফ্ল্যাজেলিন প্রোটিনের ফাঁপা সুতা, গোড়ার মোটরের মতো ঘুরে কোষকে ঠেলে নেয় (প্রকৃতকোষী ফ্ল্যাজেলার মতো ৯+২ গঠন নেই)। সাধারণত দণ্ডাকার ও সর্পিল ব্যাকটেরিয়ায় থাকে, অধিকাংশ কক্কাস ফ্ল্যাজেলাবিহীন।';}});
+})();
+
+/* ---------- ল্যাব ১৩: কোষের গঠন ---------- */
+(function(){
+  var P=[['ক্যাপসুল','কোষপ্রাচীরের বাইরে পলিস্যাকারাইডের পিচ্ছিল আবরণ; শুকিয়ে যাওয়া ও শ্বেতকণিকার ভক্ষণ থেকে রক্ষা করে, রোগ সৃষ্টির ক্ষমতা বাড়ায় (নিউমোনিয়ার S-স্ট্রেইন)।'],['কোষপ্রাচীর','পেপটিডোগ্লাইকান (মিউরিন) দিয়ে তৈরি দৃঢ় আবরণ; আকৃতি দেয় ও ফেটে যাওয়া রোধ করে। পেনিসিলিন এর গঠনে বাধা দেয়।'],['কোষঝিল্লি','প্রাচীরের ভেতরের প্রভেদক ভেদ্য লিপো-প্রোটিন পর্দা; শ্বসনের এনজাইম এখানেই থাকে (মাইটোকন্ড্রিয়া নেই)।'],['মেসোজোম','কোষঝিল্লির ভেতরের দিকে ভাঁজ; শ্বসন ও কোষ বিভাজনের সময় DNA ভাগে সাহায্য করে।'],['নিউক্লিয়য়েড','পর্দাবিহীন জায়গায় একটি বৃত্তাকার দ্বিসূত্রক DNA (প্রোটিনমুক্ত); একে ব্যাকটেরিয়াল ক্রোমোজোমও বলে।'],['প্লাজমিড','মূল DNA-র বাইরে ছোট বৃত্তাকার DNA, স্বাধীনভাবে প্রতিলিপি হয়; অ্যান্টিবায়োটিক প্রতিরোধী জিন বহন করে; জিন প্রকৌশলে বাহক।'],['রাইবোজোম','৭০S রাইবোজোম (৫০S + ৩০S), প্রোটিন সংশ্লেষণ করে; স্ট্রেপ্টোমাইসিন ও টেট্রাসাইক্লিন এখানে কাজ করে।'],['সঞ্চিত দানা','গ্লাইকোজেন, ভলিউটিন (পলিফসফেট), চর্বির দানা হিসেবে খাদ্য সঞ্চয়।'],['পিলি','প্রাচীর থেকে বের হওয়া ছোট সরু প্রোটিন রোম; পৃষ্ঠে আটকে থাকতে সাহায্য করে; সেক্স পিলি দিয়ে কনজুগেশনে DNA যায়।'],['ফ্ল্যাজেলা','লম্বা ঘূর্ণায়মান প্রোটিন সুতা; চলন অঙ্গ।'],['এন্ডোস্পোর','প্রতিকূল অবস্থায় কোষের ভেতরে পুরু প্রাচীরের সুপ্ত রেণু; তাপ, শুষ্কতা ও রাসায়নিকে টিকে থাকে (Bacillus, Clostridium)।']];
+  var cv=$('c13'),x=cv.getContext('2d'),sel=-1;btnGroup('m13',['সব দেখো'].concat(P.map(function(p){return p[0];})),function(i){sel=i-1;$('o13').innerHTML=i?'<b>'+P[i-1][0]+':</b> '+P[i-1][1]:'একটি অংশ বেছে নাও; সেটি উজ্জ্বল হবে।';});$('o13').textContent='একটি অংশ বেছে নাও; সেটি উজ্জ্বল হবে।';
+  function A(i){return sel<0||sel===i?1:0.22;}
+  loop(cv,function(t){bg(x,cv);var cx=255,cy=150,L=360,W=150;
+    x.globalAlpha=A(9);x.strokeStyle='#fde68a';x.lineWidth=2.5;x.beginPath();for(var k=0;k<=50;k++){var px=cx+L/2+8+k*2.4;x.lineTo(px,cy+Math.sin(k*0.4-t*8)*8);}x.stroke();
+    x.globalAlpha=A(8);x.strokeStyle='#e5e7eb';x.lineWidth=1.5;for(var p=0;p<22;p++){var a=p/22*Math.PI*2,rx=Math.cos(a)*(L/2+14),ry=Math.sin(a)*(W/2+14);x.beginPath();x.moveTo(cx+rx*0.93,cy+ry*0.93);x.lineTo(cx+rx*1.08,cy+ry*1.12);x.stroke();}
+    x.globalAlpha=A(0);rod(x,cx,cy,L+20,W+20,0,'rgba(167,139,250,.25)','#c4b5fd');
+    x.globalAlpha=A(1);rodP(x,cx,cy,L,W,0);x.strokeStyle='#f59e0b';x.lineWidth=6;x.stroke();
+    x.globalAlpha=1;rod(x,cx,cy,L-14,W-14,0,'rgba(52,211,153,.10)',null);
+    x.globalAlpha=A(2);rodP(x,cx,cy,L-14,W-14,0);x.strokeStyle='#34d399';x.lineWidth=2.5;x.stroke();
+    x.globalAlpha=A(3);x.strokeStyle='#34d399';x.lineWidth=2.5;x.beginPath();x.moveTo(cx-40,cy-W/2+7);x.bezierCurveTo(cx-60,cy-30,cx-10,cy-30,cx-30,cy-W/2+7);x.stroke();x.beginPath();x.arc(cx-38,cy-36,9,0,7);x.stroke();
+    x.globalAlpha=A(4);x.strokeStyle='#60a5fa';x.lineWidth=2;x.beginPath();for(var q=0;q<=160;q++){var b=q/160*Math.PI*2;x.lineTo(cx-20+Math.cos(b)*(55+Math.sin(b*7+t)*10),cy+15+Math.sin(b)*(28+Math.cos(b*5)*8));}x.stroke();
+    x.globalAlpha=A(5);x.strokeStyle='#f472b6';x.lineWidth=2;[[cx+95,cy-25],[cx+115,cy+30],[cx-120,cy+35]].forEach(function(c){x.beginPath();x.arc(c[0],c[1],9,0,7);x.stroke();});
+    x.globalAlpha=A(6);for(var r=0;r<60;r++)dot(x,cx-150+(r*53)%300,cy-50+(r*37)%100,'#cbd5e1',1.8);
+    x.globalAlpha=A(7);[[cx+60,cy-40,8],[cx+140,cy+5,6],[cx-140,cy-20,7]].forEach(function(g){dot(x,g[0],g[1],'#fbbf24',g[2]);});
+    x.globalAlpha=A(10);x.fillStyle='rgba(255,255,255,.15)';x.beginPath();x.ellipse(cx+50,cy+35,24,14,0,0,7);x.fill();x.strokeStyle='#f8fafc';x.lineWidth=3;x.stroke();
+    x.globalAlpha=1;if(sel>=0)T(x,P[sel][0],270,272,AMB,15,'center','800');else T(x,'ব্যাকটেরিয়া কোষের গঠন (দণ্ডাকার, আদিকোষী)',270,272,AMB,14,'center','700');});
+})();
+
+/* ---------- ল্যাব ১৪: গ্রাম রঞ্জন ---------- */
+(function(){
+  var SM=[['টক দই',[['rod',1,14],['chain',1,6]],'বেগুনি দণ্ড = Lactobacillus, বেগুনি গোলাকারের শিকল = Streptococcus; দুটোই গ্রাম পজিটিভ। এরাই দুধের ল্যাকটোজ থেকে ল্যাকটিক এসিড বানিয়ে দুধকে দই করে।'],['E. coli',[['rod',-1,22]],'গোলাপি দণ্ড: গ্রাম নেগেটিভ।'],['Staphylococcus aureus',[['clus',1,6]],'বেগুনি গোলাকারের থোকা: গ্রাম পজিটিভ।'],['Vibrio cholerae',[['comma',-1,18]],'গোলাপি কমা আকার: গ্রাম নেগেটিভ।'],['মিশ্র নমুনা',[['rod',1,8],['rod',-1,10],['clus',1,3]],'একই স্লাইডে বেগুনি (গ্রাম +) ও গোলাপি (গ্রাম −) দুই রকমই দেখা যাচ্ছে; গ্রাম রঞ্জনে এভাবেই দ্রুত আলাদা করা যায়।']];
+  var STEP=[['স্মিয়ার তৈরি','পরিষ্কার স্লাইডে এক ফোঁটা পানিতে নমুনা মিশিয়ে পাতলা প্রলেপ দাও, বাতাসে শুকাও। এখন কোষ প্রায় বর্ণহীন, দেখা কঠিন।'],['তাপে আটকানো (হিট ফিক্স)','স্লাইড শিখার ওপর দিয়ে ২–৩ বার টেনে নাও; কোষ মরে স্লাইডে আটকে যায়।'],['ক্রিস্টাল ভায়োলেট (১ মিনিট)','প্রাথমিক রঞ্জক: সব কোষ বেগুনি হয়; পানিতে হালকা ধুয়ে নাও।'],['গ্রামের আয়োডিন (১ মিনিট)','মর্ডান্ট: রঞ্জকের সাথে বড় ক্রিস্টাল ভায়োলেট-আয়োডিন জটিল তৈরি করে, যা পুরু প্রাচীরে আটকে যায়।'],['৯৫% অ্যালকোহল দিয়ে রং তোলা (১০–২০ সেকেন্ড)','মূল ধাপ: গ্রাম নেগেটিভের বাইরের লিপিড ঝিল্লি গলে যায়, পাতলা পেপটিডোগ্লাইকান রং ধরে রাখতে পারে না, কোষ বর্ণহীন হয়। গ্রাম পজিটিভের পুরু প্রাচীর পানি হারিয়ে সংকুচিত হয়, রং আটকে থাকে।'],['স্যাফরানিন (৩০ সেকেন্ড), শুকিয়ে দেখা','প্রতি-রঞ্জক: বর্ণহীন গ্রাম নেগেটিভ কোষ লাল-গোলাপি হয়; বেগুনি গ্রাম পজিটিভ কোষে পার্থক্য হয় না। এখন তেল নিমজ্জন (১০০×) লেন্সে দেখো।']];
+  var cv=$('c14'),x=cv.getContext('2d'),sm_=0,st=0,C=[];
+  function gen(){C=[];SM[sm_][1].forEach(function(g){for(var i=0;i<g[2];i++){var a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*95;C.push({k:g[0],gr:g[1],x:150+Math.cos(a)*r,y:140+Math.sin(a)*r,a:Math.random()*Math.PI});}});}
+  btnGroup('m14',SM.map(function(s){return s[0];}),function(i){sm_=i;st=0;gen();show();});
+  $('n14').onclick=function(){if(st<5)st++;show();};$('r14').onclick=function(){st=0;gen();show();};
+  function col(gr){if(st<2)return 'rgba(203,213,225,.35)';if(st===2)return '#7c3aed';if(st===3)return '#5b21b6';if(gr>0)return '#5b21b6';return st===4?'rgba(203,213,225,.25)':'#f472b6';}
+  function show(){$('o14').innerHTML='<b>ধাপ '+bn(st+1)+'/৬: '+STEP[st][0]+'</b><br>'+STEP[st][1]+(st===5?'<br>🔬 ফল: '+SM[sm_][2]:'');}
+  loop(cv,function(t){bg(x,cv);x.save();x.beginPath();x.arc(150,140,118,0,7);x.clip();x.fillStyle=st>=5?'#fdf4ff':'#f1f5f9';x.fillRect(30,20,240,240);
+    C.forEach(function(c){var co=col(c.gr);if(c.k==='rod')rod(x,c.x,c.y,22,8,c.a,co,null);else if(c.k==='comma'){x.strokeStyle=co;x.lineWidth=6;x.lineCap='round';x.beginPath();x.arc(c.x,c.y,10,c.a,c.a+1.6);x.stroke();x.lineCap='butt';}
+      else if(c.k==='chain'){for(var j=0;j<6;j++){dot(x,c.x+Math.cos(c.a)*j*8,c.y+Math.sin(c.a)*j*8,co,4);}}else{for(var j2=0;j2<7;j2++){dot(x,c.x+[0,7,-7,3,-3,10,-10][j2],c.y+[0,0,0,6,6,6,-5][j2],co,4);}}});x.restore();
+    x.strokeStyle='#334155';x.lineWidth=10;x.beginPath();x.arc(150,140,122,0,7);x.stroke();T(x,'তেল নিমজ্জন ১০০০×',150,274,DIM,11,'center');
+    function wall(X,lab,pos){T(x,lab,X+55,30,pos?'#c4b5fd':'#f9a8d4',13,'center','800');if(pos){x.fillStyle=col(1);x.fillRect(X,48,110,70);T(x,'পুরু পেপটিডোগ্লাইকান',X+55,88,'#fff',11,'center','700');x.fillStyle='#34d399';x.fillRect(X,122,110,10);T(x,'কোষঝিল্লি',X+55,148,DIM,10,'center');}
+      else{x.fillStyle=st===4?'rgba(250,204,21,.15)':'#facc15';x.fillRect(X,48,110,14);T(x,st===4?'বাইরের ঝিল্লি গলে গেছে':'বাইরের ঝিল্লি (LPS)',X+55,76,DIM,10,'center');x.fillStyle=col(-1);x.fillRect(X,84,110,12);T(x,'পাতলা পেপটিডোগ্লাইকান',X+55,110,DIM,10,'center');x.fillStyle='#34d399';x.fillRect(X,122,110,10);T(x,'কোষঝিল্লি',X+55,148,DIM,10,'center');}}
+    wall(300,'গ্রাম পজিটিভ',true);wall(420,'গ্রাম নেগেটিভ',false);T(x,'ধাপ '+bn(st+1)+': '+STEP[st][0],415,200,AMB,12,'center','700');T(x,'(হ্যান্স ক্রিশ্চিয়ান গ্রাম, ১৮৮৪)',415,222,DIM,11,'center');});
+  gen();show();
+})();
+
+/* ---------- ল্যাব ১৫: বৃদ্ধি ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d');
+  function run(){var N0=Math.max(1,num('n15',100)),g=Math.max(1,num('g15',20)),t=Math.max(0,num('t15',180)),lag=Math.max(0,num('l15',60)),Nf=num('f15',NaN),l0=Math.log10(N0),k=Math.log10(2)/g,ts=lag+Math.max(0,(9-l0)/k);
+    function lN(tt){if(tt<lag)return l0;if(tt<ts)return l0+(tt-lag)*k;if(tt<ts+120)return 9;return Math.max(l0,9-(tt-ts-120)/250);}
+    var tm=Math.max(t*1.3,ts+300),o=G(x,{L:55,R:520,T:30,B:220,x0:0,x1:tm,y0:Math.floor(l0),y1:10,xt:[0,tm/4,tm/2,3*tm/4,tm].map(Math.round),yt:[Math.floor(l0),Math.ceil((Math.floor(l0)+10)/2),9],yf:function(v){return '১০'+sup(v);},xl:'সময় (মিনিট)',yl:'কোষ সংখ্যা (লগ স্কেল)'});
+    bg(x,cv);o=G(x,o);[[0,lag,'ল্যাগ','rgba(148,163,184,.12)'],[lag,ts,'লগ','rgba(52,211,153,.12)'],[ts,ts+120,'স্থির','rgba(96,165,250,.12)'],[ts+120,tm,'মৃত্যু','rgba(248,113,113,.12)']].forEach(function(p){if(p[1]>p[0]){x.fillStyle=p[3];x.fillRect(o.X(p[0]),o.T,o.X(Math.min(p[1],tm))-o.X(p[0]),o.B-o.T);T(x,p[2],(o.X(p[0])+o.X(Math.min(p[1],tm)))/2,o.T+14,DIM,11,'center','700');}});
+    curve(x,o,lN,0,tm,'#34d399',3);dot(x,o.X(t),o.Y(lN(t)),AMB,7);
+    var n=t/g,N=N0*Math.pow(2,n),nl=Math.max(0,(t-lag)/g),NL=Math.min(1e9,N0*Math.pow(2,nl)),h='🧮 ল্যাগ বাদ দিয়ে (বইয়ের সূত্র): প্রজন্ম n = t ÷ g = '+bn(t)+' ÷ '+bn(g)+' = '+fx(n,1)+'; N = N₀ × ২ⁿ = '+bn(N0)+' × ২'+sup(Math.round(n*10)/10)+' = <b>'+big(Math.round(N))+'</b>টি কোষ।<br>'+bn(lag)+' মিনিট ল্যাগ ধরলে: n = ('+bn(t)+' − '+bn(lag)+') ÷ '+bn(g)+' = '+fx(nl,1)+' → N ≈ <b>'+big(Math.round(NL))+'</b>'+(NL>=1e9?' (পুষ্টি ফুরিয়ে স্থির দশায় পৌঁছেছে)':'')+'।';
+    if(!isNaN(Nf)&&Nf>N0){var gg=t/(Math.log(Nf/N0)/Math.log(2));h+='<br>🧮 '+bn(N0)+' থেকে '+big(Nf)+' কোষ হতে '+bn(t)+' মিনিট লাগলে: n = log₂(N/N₀) = '+fx(Math.log(Nf/N0)/Math.log(2),2)+', তাই প্রজন্ম কাল g = t ÷ n = <b>'+fx(gg,1)+' মিনিট</b>।';}
+    h+='<br>💡 দ্বিবিভাজনে একটি কোষ থেকে দুটি, দুটি থেকে চারটি… তাই বৃদ্ধি সূচকীয়। E. coli অনুকূল অবস্থায় প্রায় ২০ মিনিটে, যক্ষ্মার জীবাণু প্রায় ১৫–২০ ঘণ্টায় একবার বিভাজিত হয়। লগ স্কেলে লগ দশা সোজা রেখা।';$('o15').innerHTML=h;}
+  $('b15').onclick=run;['n15','g15','t15','l15','f15'].forEach(function(id){$(id).oninput=run;});run();
+})();
+
+/* ---------- ল্যাব ১৬: পুনর্বিন্যাস ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),md=0;
+  var D=['<b>কনজুগেশন</b> (লেডারবার্গ ও টাটাম, ১৯৪৬): F-প্লাজমিডবাহী দাতা (F⁺) কোষ সেক্স পিলি দিয়ে গ্রহীতা (F⁻) কোষকে টেনে কাছে আনে, দুই কোষের মধ্যে সেতু তৈরি হয়। প্লাজমিডের একটি সূত্রক গ্রহীতায় যায়, দুই কোষেই পরিপূরক সূত্রক তৈরি হয়; ফলে গ্রহীতাও F⁺ হয়। এভাবেই অ্যান্টিবায়োটিক প্রতিরোধী জিন দ্রুত ছড়ায়।','<b>ট্রান্সফরমেশন</b> (গ্রিফিথ, ১৯২৮): মৃত ক্যাপসুলযুক্ত মারাত্মক S-স্ট্রেইনের DNA খণ্ড পরিবেশ থেকে জীবিত নিরীহ R-স্ট্রেইন গ্রহণ করে নিজের DNA-তে জুড়ে নেয়, ফলে R কোষও ক্যাপসুলযুক্ত মারাত্মক S-এ রূপান্তরিত হয়। (গ্রিফিথের ইঁদুর পরীক্ষা; পরে অ্যাভেরি, ম্যাকলিওড ও ম্যাককার্টি ১৯৪৪ সালে দেখান এই রূপান্তরকারী বস্তু DNA।)','<b>ট্রান্সডাকশন</b> (জিন্ডার ও লেডারবার্গ, ১৯৫২): ফাজ দাতা কোষে বংশবৃদ্ধির সময় ভুল করে দাতার DNA-র একটি খণ্ড নিজের মাথায় ভরে নেয়। এই ফাজ নতুন কোষ সংক্রমণ করলে সেই খণ্ড গ্রহীতার ক্রোমোজোমে যুক্ত হয়।'];
+  btnGroup('m16',['🤝 কনজুগেশন','🧬 ট্রান্সফরমেশন','💉 ট্রান্সডাকশন'],function(i){md=i;$('o16').innerHTML=D[i];});$('o16').innerHTML=D[0];
+  loop(cv,function(t){bg(x,cv);var u=(t*0.13)%1,cap='';
+    if(md===0){var gap=lerp(180,120,sm(0.2,0.4,u)),L=270-gap/2-70,R=270+gap/2+70,rec=u>0.82;rod(x,L,130,140,70,0,'rgba(96,165,250,.3)','#60a5fa');rod(x,R,130,140,70,0,rec?'rgba(96,165,250,.3)':'rgba(248,113,113,.25)',rec?'#60a5fa':'#f87171');
+      x.strokeStyle='#e5e7eb';x.lineWidth=u<0.4?2:6;x.beginPath();x.moveTo(L+70,130);x.lineTo(L+70+(R-70-L-70)*Math.min(1,sm(0,0.2,u)),130);x.stroke();
+      x.strokeStyle=AMB;x.lineWidth=2.5;x.beginPath();x.arc(L-10,125,16,0,7);x.stroke();if(u>0.4&&u<0.85){var px=lerp(L+60,R-20,sm(0.45,0.8,u));x.beginPath();x.arc(px,130,8,0,7);x.stroke();}if(rec){x.beginPath();x.arc(R+10,125,16,0,7);x.stroke();}
+      T(x,'দাতা F⁺',L,190,'#93c5fd',13,'center','700');T(x,rec?'এখন F⁺':'গ্রহীতা F⁻',R,190,rec?'#93c5fd':'#fca5a5',13,'center','700');cap=u<0.2?'সেক্স পিলি বাড়ছে':u<0.45?'পিলি সংকুচিত হয়ে কোষ কাছে আসে':u<0.82?'প্লাজমিডের কপি সেতু দিয়ে যাচ্ছে':'গ্রহীতাও এখন দাতা';}
+    else if(md===1){var dead=sm(0,0.25,u);x.globalAlpha=1-dead*0.6;rod(x,140,130,130,66,0,'rgba(148,163,184,.25)','#94a3b8');x.globalAlpha=1;x.strokeStyle='#c4b5fd';x.setLineDash([6,5]);rodP(x,140,130,150,86,0);x.stroke();x.setLineDash([]);T(x,'মৃত S-কোষ (ক্যাপসুল)',140,200,DIM,12,'center','700');
+      for(var f=0;f<5;f++){var fx0=120+f*10,fy0=120+(f%2)*14,k=sm(0.25,0.75,u),tx=f===2?380:300+f*25,ty=f===2?130:200,X=lerp(fx0,tx,k),Y=lerp(fy0,ty,k);x.strokeStyle=f===2?AMB:'#a78bfa';x.lineWidth=2.5;x.beginPath();for(var q=0;q<=8;q++)x.lineTo(X+q*3,Y+Math.sin(q+t*3)*3);x.stroke();}
+      var gain=sm(0.78,0.95,u);rod(x,400,130,130,66,0,'rgba(52,211,153,.25)','#34d399');if(gain>0){x.globalAlpha=gain;x.strokeStyle='#c4b5fd';x.setLineDash([6,5]);rodP(x,400,130,150,86,0);x.stroke();x.setLineDash([]);x.globalAlpha=1;}T(x,gain>0.5?'রূপান্তরিত: এখন S (ক্যাপসুলযুক্ত)':'জীবিত R-কোষ (ক্যাপসুল নেই)',400,200,gain>0.5?'#c4b5fd':'#6ee7b7',12,'center','700');cap=u<0.25?'তাপে মারা S-কোষ DNA ছেড়ে দেয়':u<0.75?'DNA খণ্ড পরিবেশে ভাসছে':'R-কোষ ক্যাপসুল জিন গ্রহণ করল';}
+    else{var b1=sm(0,0.3,u);rod(x,120,150,130,66,0,'rgba(248,113,113,.2)',b1<1?'#f87171':null);if(b1>=1){x.strokeStyle='#f87171';x.setLineDash([8,8]);rodP(x,120,150,140,80,0);x.stroke();x.setLineDash([]);}
+      x.strokeStyle='#f87171';x.lineWidth=3;x.beginPath();x.moveTo(90,150);x.lineTo(150,150);x.stroke();T(x,'দাতা কোষ',120,205,'#fca5a5',12,'center','700');
+      var m=sm(0.3,0.7,u),PX=lerp(150,380,m),PY=lerp(110,88,m);phage(x,PX,PY,1,m>0.98?0:-0.3,true,0);x.strokeStyle='#f87171';x.lineWidth=3;x.beginPath();x.moveTo(PX-6,PY-48);x.lineTo(PX+6,PY-48);x.stroke();
+      var got=sm(0.75,0.95,u);rod(x,380,150,130,66,0,'rgba(96,165,250,.25)','#60a5fa');x.strokeStyle='#e2e8f0';x.lineWidth=2;x.beginPath();x.moveTo(340,160);x.lineTo(420,160);x.stroke();if(got>0){x.strokeStyle=rgba([248,113,113],got);x.lineWidth=4;x.beginPath();x.moveTo(370,160);x.lineTo(392,160);x.stroke();}T(x,'গ্রহীতা কোষ',380,205,'#93c5fd',12,'center','700');cap=u<0.3?'ফাজ দাতা কোষ ফাটায়, একটি ফাজে দাতার জিন ঢুকে যায়':u<0.72?'জিনবাহী ফাজ নতুন কোষের দিকে':'দাতার জিন গ্রহীতার ক্রোমোজোমে যুক্ত';}
+    T(x,cap,270,240,AMB,14,'center','700');});
+})();
+
+/* ---------- ল্যাব ১৭: ব্যাকটেরিয়ার গুরুত্ব ---------- */
+$('r17').onclick=sortGame('g17','o17',[['Rhizobium শিমের মূলে নাইট্রোজেন সংবন্ধন','b'],['Lactobacillus দিয়ে দুধ থেকে দই','b'],['Streptomyces থেকে স্ট্রেপ্টোমাইসিন','b'],['পাটের আঁশ ছাড়ানো (রেটিং)','b','পানিতে পচিয়ে ব্যাকটেরিয়া পেকটিন ভাঙে।'],['E. coli দিয়ে মানব ইনসুলিন তৈরি','b'],['Bacillus thuringiensis দিয়ে পোকা দমন (Bt)','b'],['মৃতদেহ পচিয়ে খনিজ মাটিতে ফেরত','b'],['Acetobacter দিয়ে ভিনেগার','b'],['Xanthomonas oryzae ধানের পাতা ঝলসায়','h'],['Clostridium tetani ধনুষ্টংকার ঘটায়','h'],['Mycobacterium tuberculosis যক্ষ্মা ঘটায়','h'],['Clostridium botulinum খাবার বিষাক্ত করে','h'],['ডিনাইট্রিফাইং ব্যাকটেরিয়া মাটির নাইট্রেট কমায়','h'],['Salmonella typhi টাইফয়েড ঘটায়','h']],{b:'উপকারী',h:'ক্ষতিকর'},10);
+
+/* ---------- ল্যাব ১৮: কলেরা ও ORS ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),md=0;btnGroup('m18',['🦠 কলেরা টক্সিনের প্রভাব','🥤 ORS কীভাবে কাজ করে'],function(i){md=i;});
+  var Pt=[];for(var i=0;i<40;i++)Pt.push([Math.random(),Math.random(),Math.random()]);
+  loop(cv,function(t){bg(x,cv);x.fillStyle='rgba(56,189,248,.08)';x.fillRect(0,30,540,80);T(x,'অন্ত্রের নালি (লুমেন)',10,48,'#7dd3fc',12);
+    for(var c=0;c<6;c++){var X=20+c*86;x.fillStyle='rgba(251,146,60,.25)';x.fillRect(X,112,82,80);x.strokeStyle='#fdba74';x.lineWidth=2;x.strokeRect(X,112,82,80);for(var v=0;v<6;v++){x.beginPath();x.moveTo(X+6+v*13,112);x.lineTo(X+6+v*13,104);x.stroke();}dot(x,X+41,165,'#9a3412',7);}
+    x.fillStyle='rgba(248,113,113,.15)';x.fillRect(0,196,540,40);T(x,'রক্তনালি',10,226,'#fca5a5',12);
+    if(md===0){for(var b=0;b<5;b++){var bx=60+b*100+Math.sin(t+b)*20,by=72+Math.cos(t*1.3+b)*12;x.strokeStyle='#fde68a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.arc(bx,by+10,12,-2.3,-0.85);x.stroke();x.lineCap='butt';x.lineWidth=1.2;x.beginPath();for(var k=0;k<=12;k++)x.lineTo(bx+10+k*2,by-3+Math.sin(k-t*9)*2);x.stroke();dot(x,bx-4,by+24+((t*30+b*7)%10),'#f472b6',3);}
+      Pt.forEach(function(p,i){var ph=(p[0]+t*0.25)%1,X=20+p[1]*510,Y=lerp(188,40,ph);T(x,i%3===0?'Cl⁻':i%3===1?'Na⁺':'H₂O',X,Y,i%3===2?'#7dd3fc':'#e2e8f0',10,'center','700');});
+      T(x,'টক্সিন → কোষে cAMP বাড়ে → লবণ ও পানি লুমেনে বেরিয়ে যায় → চালধোয়া পানির মতো পায়খানা',270,252,AMB,11,'center','700');}
+    else{Pt.forEach(function(p,i){var ph=(p[0]+t*0.22)%1,X=20+p[1]*510,Y=lerp(50,225,ph);if(i%3===0){x.fillStyle='#fbbf24';x.beginPath();x.arc(X,Y,4,0,7);x.fill();}else T(x,i%3===1?'Na⁺':'H₂O',X,Y,i%3===2?'#7dd3fc':'#e2e8f0',10,'center','700');});
+      T(x,'গ্লুকোজ (হলুদ) + Na⁺ একসাথে কোষে ঢোকে (কো-ট্রান্সপোর্ট), পিছু পিছু পানি শোষিত হয়',270,252,AMB,11,'center','700');}});
+  $('b18').onclick=function(){var W=num('w18',20),d=+$('d18').value,pc=[3,7.5,10][d],def=W*pc/100,h='🧮 আনুমানিক ঘাটতি = '+fx(W,0)+' কেজি × '+fx(pc,1)+'% = <b>'+fx(def,2)+' লিটার</b>।<br>';
+    if(d===0)h+='পরিকল্পনা A (বাড়িতে): প্রতিবার পাতলা পায়খানার পর ORS: ২ বছরের কম শিশু ৫০–১০০ mL, ২–১০ বছর ১০০–২০০ mL, বড়রা যত খেতে পারে; স্বাভাবিক খাবার ও বুকের দুধ চলবে।';
+    else if(d===1){var v=75*W;h+='পরিকল্পনা B: প্রথম ৪ ঘণ্টায় ৭৫ mL/কেজি = ৭৫ × '+fx(W,0)+' = <b>'+bn(v)+' mL</b> ORS (আধা লিটারের প্যাকেট লাগবে '+bn(Math.ceil(v/500))+'টি), অল্প অল্প করে চামচে বা কাপে। তারপর আবার মূল্যায়ন।';}
+    else{var iv=100*W;h+='পরিকল্পনা C: <b>জরুরি হাসপাতালে</b> শিরায় স্যালাইন (রিঙ্গার্স ল্যাকটেট), প্রায় ১০০ mL/কেজি = '+bn(iv)+' mL, ৩–৬ ঘণ্টায়; খেতে পারলে সাথে ORS, প্রয়োজনে অ্যান্টিবায়োটিক।';}
+    h+='<br>🥤 প্যাকেট না থাকলে: আধা লিটার ফুটানো ঠান্ডা পানিতে এক মুঠো গুড় বা চিনি আর তিন আঙুলের এক চিমটি লবণ (লবণ-গুড়ের শরবত)। বেশি লবণ ক্ষতিকর, তাই মাপ ঠিক রাখো।<br>⚠️ শেখার উদাহরণ; প্রকৃত রোগীর জন্য চিকিৎসকের পরামর্শ নাও।';$('o18').innerHTML=h;};
+  $('b18').onclick();
+})();
+
+/* ---------- ল্যাব ১৯: ভাইরাস বনাম ব্যাকটেরিয়া ---------- */
+$('r19').onclick=sortGame('g19','o19',[['অকোষীয়: প্রোটিন আবরণে নিউক্লিক এসিড','v'],['আদিকোষী কোষ, প্রাচীর ও কোষঝিল্লি আছে','b'],['DNA অথবা RNA, যেকোনো একটি','v'],['DNA ও RNA দুটোই থাকে','b'],['কেবল জীবিত কোষের ভেতরে বংশবৃদ্ধি','v'],['কৃত্রিম আগার মাধ্যমে চাষ করা যায়','b'],['দ্বিবিভাজনে জনন','b'],['কেলাসিত করা যায়','v'],['নিজস্ব এনজাইম ও ৭০S রাইবোজোম আছে','b'],['অ্যান্টিবায়োটিকে মারা যায়','b'],['১০–৩০০ nm, ইলেকট্রন অণুবীক্ষণ লাগে','v'],['প্রতিকূল অবস্থায় এন্ডোস্পোর তৈরি করে','b'],['পোষকের বাইরে জড়ের মতো','v'],['ইন্টারফেরন এদের বংশবৃদ্ধিতে বাধা দেয়','v']],{v:'ভাইরাস',b:'ব্যাকটেরিয়া'},10);
+
+/* ---------- ল্যাব ২০: জ্বরের ছন্দ ---------- */
+(function(){
+  var S=[['P. vivax','বিনাইন টারশিয়ান',[48],12,20],['P. ovale','মৃদু টারশিয়ান',[48],11,16],['P. falciparum','ম্যালিগন্যান্ট টারশিয়ান',[36,44,40,38,46],8,15],['P. malariae','কোয়ার্টান',[72],18,40]];
+  var cv=$('c20'),x=cv.getContext('2d'),md=0;btnGroup('m20',S.map(function(s){return s[0];}),function(i){md=i;draw();});['bt20','fd20','fh20'].forEach(function(id){$(id).oninput=draw;});
+  function starts(s,H){var r=[0],i=0;while(r[r.length-1]<H){r.push(r[r.length-1]+s[2][i%s[2].length]);i++;}return r;}
+  function draw(){var s=S[md],st=starts(s,240),o=G(x,{L:50,R:525,T:30,B:215,x0:0,x1:240,y0:36,y1:41.5,xt:[0,48,96,144,192,240],xf:function(v){return 'দিন '+bn(v/24);},yt:[37,39,41],yl:'তাপমাত্রা (°C)',xl:'প্রথম জ্বর থেকে সময়'});
+    function temp(h){var v=37;st.forEach(function(s0){var d=h-s0;if(d>=0&&d<1)v=Math.max(v,37+1.5*d);else if(d>=1&&d<5)v=Math.max(v,38.5+2*sm(1,2.5,d));else if(d>=5&&d<9)v=Math.max(v,40.5-3.8*sm(5,9,d));});return v;}
+    bg(x,cv);G(x,o);x.strokeStyle='rgba(255,209,102,.4)';x.setLineDash([3,4]);x.beginPath();x.moveTo(o.L,o.Y(37));x.lineTo(o.R,o.Y(37));x.stroke();x.setLineDash([]);curve(x,o,temp,0,240,'#f87171',2.5);
+    st.filter(function(v){return v<=240;}).forEach(function(v,i){T(x,bn(i+1),o.X(v+3),o.Y(40.9)-6,AMB,11,'center','800');});
+    var bt=num('bt20',1),fd=num('fd20',15),fh=num('fh20',10),a=bt+s[3],b=bt+s[4],list=st.slice(0,5).map(function(h){var tot=fd*24+fh+h;return 'দিন '+bn(Math.floor(tot/24))+', '+bn(Math.round(tot%24))+'টা';});
+    $('o20').innerHTML='<b>'+s[0]+'</b> → '+s[1]+' ম্যালেরিয়া; এরিথ্রোসাইটিক চক্র '+(md===2?'অনিয়মিত ৩৬–৪৮':bn(s[2][0]))+' ঘণ্টা, তাই জ্বর আসে '+(md===3?'প্রতি চতুর্থ দিনে (মাঝে দুই দিন বিরতি)':md===2?'অনিয়মিত, প্রায় প্রতিদিন বা একদিন পরপর':'প্রতি তৃতীয় দিনে (একদিন পরপর)')+'।<br>🧮 '+bn(bt)+' তারিখে কামড়, সুপ্তাবস্থা '+bn(s[3])+'–'+bn(s[4])+' দিন → প্রথম জ্বর হওয়ার কথা দিন <b>'+bn(a)+' থেকে '+bn(b)+'</b>-এর মধ্যে'+(fd<a||fd>b?' (তোমার দেওয়া দিন '+bn(fd)+' এই সীমার বাইরে)':' ✅')+'। পরের জ্বরগুলো: '+list.join(' → ')+'।<br>💡 প্রতিটি জ্বরের সময় অসংখ্য লোহিত কণিকা একসাথে ফেটে মেরোজয়েট ও বিষাক্ত হিমোজয়েন রক্তে আসে: শীত দশা (কাঁপুনি) → উষ্ণ দশা (৪০–৪১°C) → ঘর্ম দশা।';}
+  draw();
+})();
+
+/* ---------- ল্যাব ২১: Plasmodium জীবনচক্র ---------- */
+(function(){
+  var D=[['১. মশার কামড়ে স্পোরোজয়েট প্রবেশ','স্ত্রী Anopheles মশা রক্ত খাওয়ার সময় লালার সাথে সুতার মতো স্পোরোজয়েট রক্তে ঢোকায়; প্রায় ৩০ মিনিটের মধ্যে এরা যকৃতে পৌঁছায়।','মানুষ'],['২. প্রি-এরিথ্রোসাইটিক সাইজোগনি','যকৃৎ কোষে স্পোরোজয়েট গোল হয়ে ক্রিপ্টোজয়েট হয়, বড় হয়ে সাইজন্টে পরিণত হয় এবং বহুবিভাজনে হাজার হাজার মেরোজয়েট তৈরি করে (P. vivax-এ প্রায় ৮ দিন)। এ সময় কোনো লক্ষণ থাকে না।','মানুষ (যকৃৎ)'],['৩. এক্সো-এরিথ্রোসাইটিক চক্র ও হিপনোজয়েট','কিছু মেরোজয়েট আবার নতুন যকৃৎ কোষে ঢুকে একই চক্র চালায়। P. vivax ও P. ovale-এর কিছু স্পোরোজয়েট সুপ্ত হিপনোজয়েট হয়ে মাসের পর মাস থাকে, পরে জেগে রিল্যাপস ঘটায়।','মানুষ (যকৃৎ)'],['৪. লোহিত কণিকায়: সিগনেট রিং','মেরোজয়েট লোহিত কণিকায় ঢুকে বড় খাদ্য-গহ্বরসহ আংটির মতো সিগনেট রিং দশা হয়; হিমোগ্লোবিন খেয়ে বাঁচে।','মানুষ (রক্ত)'],['৫. ট্রফোজয়েট → সাইজন্ট','রিং বড় হয়ে অ্যামিবার মতো ট্রফোজয়েট হয়; কণিকায় লালচে শুফনারের দানা দেখা যায়। পরে নিউক্লিয়াস বারবার বিভাজিত হয়ে সাইজন্ট তৈরি হয়।','মানুষ (রক্ত)'],['৬. রোজেট ও কণিকা বিদারণ: জ্বর','১২–২৪টি মেরোজয়েট ফুলের পাপড়ির মতো সাজানো (রোজেট)। কণিকা ফেটে মেরোজয়েট ও বিষাক্ত হিমোজয়েন রক্তে আসে, কাঁপুনি দিয়ে জ্বর হয়; মেরোজয়েটগুলো নতুন কণিকা আক্রমণ করে। P. vivax-এ এ চক্র ৪৮ ঘণ্টা।','মানুষ (রক্ত)'],['৭. গ্যামেটোসাইট তৈরি','কয়েক চক্র পর কিছু মেরোজয়েট পুং (মাইক্রো) ও স্ত্রী (ম্যাক্রো) গ্যামেটোসাইটে পরিণত হয়। মশা রক্ত না খেলে এরা মানবদেহে আর বাড়ে না।','মানুষ (রক্ত)'],['৮. মশার পাকস্থলীতে গ্যামেটোগনি ও নিষেক','মশা রক্ত খেলে অন্য সব দশা হজম হয়, কেবল গ্যামেটোসাইট টিকে থাকে। মাইক্রোগ্যামেটোসাইট এক্সফ্ল্যাজেলেশনে ৪–৮টি পুংগ্যামেট দেয়, ম্যাক্রোগ্যামেটোসাইট একটি স্ত্রীগ্যামেট। নিষেকে জাইগোট → লম্বা চলনক্ষম উকিনেট।','মশা'],['৯. উসিস্ট, স্পোরোগনি ও লালাগ্রন্থি','উকিনেট পাকস্থলীর প্রাচীরে ঢুকে গোল উসিস্ট হয়; ভেতরে মিয়োসিস ও বহুবিভাজনে হাজার হাজার স্পোরোজয়েট (স্পোরোগনি)। উসিস্ট ফেটে এরা লালাগ্রন্থিতে জমে; এখন মশা সংক্রামক। মশার দেহে প্রায় ১০–২১ দিন লাগে।','মশা']];
+  var cv=$('c21'),x=cv.getContext('2d'),st=stepper('21',9,3.5);
+  function rbc(X,Y,r,a){x.fillStyle=rgba([220,38,38],a==null?0.85:a);x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.fillStyle='rgba(127,29,29,.35)';x.beginPath();x.arc(X,Y,r*0.45,0,7);x.fill();}
+  function liver(X,Y,r){x.fillStyle='rgba(180,83,9,.35)';x.strokeStyle='#d97706';x.lineWidth=2;x.beginPath();for(var i=0;i<6;i++){var a=i*Math.PI/3;i?x.lineTo(X+Math.cos(a)*r,Y+Math.sin(a)*r):x.moveTo(X+Math.cos(a)*r,Y+Math.sin(a)*r);}x.closePath();x.fill();x.stroke();dot(x,X-r*0.4,Y+r*0.3,'#78350f',r*0.15);}
+  function spz(X,Y,a){x.strokeStyle='#a3e635';x.lineWidth=2.5;x.lineCap='round';x.beginPath();x.arc(X,Y,10,a,a+1.4);x.stroke();x.lineCap='butt';}
+  loop(cv,function(t,dt){st.tick(dt);var s=st.s,u=st.u;bg(x,cv);
+    if(s===0){x.fillStyle='rgba(248,113,113,.15)';x.fillRect(0,160,540,60);T(x,'রক্তনালি',20,212,'#fca5a5',11);x.fillStyle='#fcd34d';x.fillRect(0,120,540,40);T(x,'ত্বক',20,140,'#78350f',11,'left','700');
+      x.strokeStyle='#94a3b8';x.lineWidth=3;x.beginPath();x.moveTo(140,30);x.lineTo(150,170);x.stroke();x.fillStyle='#475569';x.beginPath();x.ellipse(120,20,40,14,-0.3,0,7);x.fill();T(x,'Anopheles',80,60,DIM,11);
+      for(var i=0;i<8;i++){var k=sm(0,1,u*1.2-i*0.04),X=lerp(150,520,k)+i*4,Y=k<0.05?165:185+Math.sin(i+t*3)*8;spz(X,Y,t*2+i);}T(x,'→ যকৃৎ',490,250,AMB,12,'center','700');}
+    else if(s===1){liver(270,150,90);var g=sm(0,0.6,u);if(u<0.85){x.fillStyle='rgba(163,230,53,.35)';x.beginPath();x.arc(270,140,8+g*55,0,7);x.fill();for(var n=0;n<Math.floor(g*60);n++)dot(x,270+Math.cos(n*2.4)*Math.sqrt(n)*7,140+Math.sin(n*2.4)*Math.sqrt(n)*7,'#3f6212',2);T(x,g<0.2?'ক্রিপ্টোজয়েট':'সাইজন্ট (বহু নিউক্লিয়াস)',270,270,AMB,13,'center','700');}
+      else{for(var m=0;m<40;m++){var a=m*2.4,r=sm(0.85,1,u)*170*(0.4+(m%5)/8);dot(x,270+Math.cos(a)*r,140+Math.sin(a)*r*0.7,'#a3e635',3);}T(x,'হাজার হাজার মেরোজয়েট রক্তে',270,270,AMB,13,'center','700');}}
+    else if(s===2){liver(160,140,70);liver(380,140,70);dot(x,160,135,'#a3e635',6+sm(0,1,u)*20);T(x,'নতুন সাইজন্ট',160,240,'#bef264',12,'center','700');x.fillStyle='rgba(163,230,53,.6)';x.beginPath();x.arc(380,135,9,0,7);x.fill();T(x,'z z z',395+Math.sin(t*2)*3,110-((t*10)%20),'#cbd5e1',13,'left','800');T(x,'হিপনোজয়েট (সুপ্ত)',380,240,'#bef264',12,'center','700');}
+    else if(s===3){var e=sm(0,0.5,u);rbc(270,150,80);dot(x,lerp(100,250,e),lerp(80,140,e),'#a3e635',5);if(u>0.5){x.strokeStyle='#a3e635';x.lineWidth=4;x.beginPath();x.arc(262,145,22,0,7);x.stroke();dot(x,270,124,'#365314',6);T(x,'সিগনেট রিং',270,260,AMB,13,'center','700');}}
+    else if(s===4){rbc(270,150,90);for(var d2=0;d2<24;d2++)dot(x,270+Math.cos(d2*1.7)*70*((d2%3+1)/3),150+Math.sin(d2*1.7)*70*((d2%3+1)/3),'#fca5a5',2);var sc=sm(0.5,1,u);x.fillStyle='rgba(163,230,53,.45)';x.beginPath();for(var q=0;q<=40;q++){var aa=q/40*Math.PI*2,rr=38+(1-sc)*Math.sin(aa*5+t*3)*12;x.lineTo(270+Math.cos(aa)*rr,150+Math.sin(aa)*rr);}x.fill();
+      var nn=sc<0.1?1:Math.min(16,Math.floor(2+sc*16));for(var z=0;z<nn;z++)dot(x,270+(nn>1?Math.cos(z/nn*6.28)*22:0),150+(nn>1?Math.sin(z/nn*6.28)*22:0),'#365314',4);T(x,sc<0.1?'অ্যামিবয়েড ট্রফোজয়েট (শুফনারের দানা)':'সাইজন্ট: নিউক্লিয়াস বিভাজন',270,262,AMB,13,'center','700');}
+    else if(s===5){var br=sm(0.4,0.8,u);if(br<1)rbc(270,150,90,0.85*(1-br));for(var p=0;p<16;p++){var ap=p/16*Math.PI*2,R0=lerp(35,170,br);dot(x,270+Math.cos(ap)*R0,150+Math.sin(ap)*R0*0.8,'#a3e635',6);}dot(x,270,150,'#1c1917',8+br*4);T(x,'হিমোজয়েন',270,186,DIM,11,'center');x.fillStyle='#f87171';x.fillRect(500,60,10,140);x.fillStyle='#ef4444';x.fillRect(500,200-br*130,10,br*130);T(x,br>0.5?'জ্বর!':'',505,50,'#fca5a5',13,'center','800');T(x,'রোজেট → কণিকা বিদারণ',230,272,AMB,13,'center','700');}
+    else if(s===6){rbc(170,150,80);rbc(380,150,80);x.fillStyle='rgba(96,165,250,.75)';x.beginPath();x.arc(170,150,50,0,7);x.fill();dot(x,170,150,'#1e3a8a',14);x.fillStyle='rgba(244,114,182,.75)';x.beginPath();x.arc(380,150,55,0,7);x.fill();dot(x,395,140,'#831843',7);T(x,'মাইক্রোগ্যামেটোসাইট (পুং)',170,252,'#93c5fd',12,'center','700');T(x,'ম্যাক্রোগ্যামেটোসাইট (স্ত্রী)',380,252,'#f9a8d4',12,'center','700');}
+    else if(s===7){x.fillStyle='rgba(71,85,105,.35)';x.beginPath();x.ellipse(270,140,250,110,0,0,7);x.fill();T(x,'মশার পাকস্থলী',270,44,DIM,12,'center');var f=sm(0,0.4,u);x.fillStyle='rgba(96,165,250,.75)';x.beginPath();x.arc(130,140,26,0,7);x.fill();for(var fl=0;fl<6;fl++){var af=fl/6*Math.PI*2;x.strokeStyle='#93c5fd';x.lineWidth=2;x.beginPath();for(var w=0;w<=12;w++){var dd=26+w*f*3.5;x.lineTo(130+Math.cos(af)*dd+Math.sin(w+t*8)*2,140+Math.sin(af)*dd);}x.stroke();}
+      var mg=sm(0.4,0.7,u);dot(x,lerp(170,300,mg),lerp(140,140,mg),'#93c5fd',4);x.fillStyle='rgba(244,114,182,.8)';x.beginPath();x.arc(310,140,24,0,7);x.fill();if(u>0.7){var ok2=sm(0.7,1,u);x.strokeStyle='#f472b6';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(330,140);x.quadraticCurveTo(380,140-30*ok2,330+90*ok2,150);x.stroke();x.lineCap='butt';T(x,'উকিনেট',420,190,'#f9a8d4',12,'center','700');}T(x,u<0.4?'এক্সফ্ল্যাজেলেশন':u<0.7?'নিষেক → জাইগোট':'জাইগোট → উকিনেট',270,240,AMB,13,'center','700');}
+    else{x.fillStyle='rgba(71,85,105,.35)';x.fillRect(0,150,540,90);T(x,'পাকস্থলীর প্রাচীর',20,230,DIM,11);var gr=sm(0,0.6,u),R=20+gr*45;if(u<0.65){x.fillStyle='rgba(244,114,182,.35)';x.beginPath();x.arc(180,150,R,0,7);x.fill();x.strokeStyle='#f9a8d4';x.lineWidth=2;x.stroke();for(var sp=0;sp<Math.floor(gr*30);sp++)spz(180+Math.cos(sp*2.4)*Math.sqrt(sp)*7,150+Math.sin(sp*2.4)*Math.sqrt(sp)*7,sp);T(x,'উসিস্ট',180,85-gr*20,'#f9a8d4',12,'center','700');}
+      else{var mv=sm(0.65,1,u);for(var sp2=0;sp2<24;sp2++)spz(lerp(180+Math.cos(sp2)*30,440+Math.cos(sp2*2)*30,mv),lerp(150+Math.sin(sp2)*30,70+Math.sin(sp2*3)*20,mv),sp2+t);}
+      x.fillStyle='rgba(250,204,21,.25)';x.beginPath();x.ellipse(450,70,55,32,0,0,7);x.fill();T(x,'লালাগ্রন্থি',450,118,AMB,12,'center','700');}
+    T(x,D[s][0],270,20,AMB,15,'center','800');T(x,'পোষক: '+D[s][2],530,40,DIM,11,'right');
+    if($('o21').dataset.s!==String(s)){$('o21').dataset.s=s;$('o21').innerHTML='<b>'+D[s][0]+'</b> ('+D[s][2]+'): '+D[s][1]+(s<7?'<br>মানুষে অযৌন জনন (সাইজোগনি), তাই মানুষ মাধ্যমিক পোষক।':'<br>মশায় যৌন জনন (গ্যামেটোগনি ও স্পোরোগনি), তাই মশা মুখ্য পোষক ও বাহক।');}});
+  $('b21').onclick=function(){var s=num('sz21',10),L=num('lm21',10000),m=num('m21',16),k=Math.max(1,Math.round(num('k21',3))),M0=s*L,inf=M0*Math.pow(m,k-1),rel=M0*Math.pow(m,k),RBC=2.5e13,pct=inf/RBC*100;
+    $('q21').innerHTML='🧮 যকৃৎ থেকে রক্তে আসা মেরোজয়েট = '+bn(s)+' × '+big(L)+' = <b>'+big(M0)+'</b>।<br>প্রতিটি একটি কণিকা আক্রমণ করলে এরিথ্রোসাইটিক চক্র '+bn(k)+'-এ আক্রান্ত কণিকা = '+big(M0)+' × '+bn(m)+sup(k-1)+' = <b>'+big(inf)+'</b>, ওই চক্র শেষে মুক্ত মেরোজয়েট = '+big(rel)+'। সময় ≈ '+bn(k*2)+' দিন (৪৮ ঘণ্টা/চক্র)।<br>মানবদেহে মোট লোহিত কণিকা প্রায় ২.৫ × ১০¹³, তাই পরজীবী-ঘনত্ব ≈ <b>'+(pct<0.001?big(pct):fx(Math.min(100,pct),pct<1?4:1))+'%</b>। বাস্তবে অনেক মেরোজয়েট রোগপ্রতিরোধ ব্যবস্থায় মারা যায়, তাই সংখ্যা এর চেয়ে কম থাকে; তবু জ্যামিতিক হারে বাড়ে বলে কয়েক দিনেই রক্তশূন্যতা দেখা দেয়।';};$('b21').onclick();
+})();
+
+/* ---------- ল্যাব ২২: সংক্রমণ ঠেকাও ---------- */
+(function(){
+  var cv=$('c22'),x=cv.getContext('2d'),series=[],shown=0,ord=shuffle(Array.apply(null,{length:60}).map(function(_,i){return i;}));
+  function par(){var bnv=+$('bn22').value/100,lv=+$('lv22').value/100,sp=$('sp22').checked,tr=$('tr22').checked;$('bn22v').textContent=bn(Math.round(bnv*100));$('lv22v').textContent=bn(Math.round(lv*100));
+    var m=10*(1-0.8*lv),a=0.3*(1-0.7*bnv),g=sp?0.25:0.1,r=tr?0.1:0.01,b=0.3,c=0.5,p=Math.exp(-g*10);return {m:m,a:a,g:g,r:r,b:b,c:c,p:p,R0:m*a*a*b*c*p/(r*g)};}
+  function sim(){var P=par(),H=0.02,M=0,out=[H];for(var d=1;d<=200;d++){var dH=P.m*P.a*P.b*M*P.p*(1-H)-P.r*H,dM=P.a*P.c*H*(1-M)-P.g*M;H=Math.min(1,Math.max(0,H+dH));M=Math.min(1,Math.max(0,M+dM));out.push(H);}return out;}
+  $('r22').onclick=function(){series=sim();shown=0;};['bn22','lv22'].forEach(function(id){$(id).oninput=par;});par();
+  loop(cv,function(t,dt){if(series.length&&shown<200)shown=Math.min(200,shown+dt*40);bg(x,cv);var H=series.length?series[Math.floor(shown)]:0.02;
+    for(var i=0;i<60;i++){var X=30+(i%10)*22,Y=60+Math.floor(i/10)*30,sick=ord.indexOf(i)<Math.round(H*60);x.fillStyle=sick?'#f87171':'#34d399';x.beginPath();x.arc(X,Y-6,5,0,7);x.fill();x.fillRect(X-4,Y,8,10);}
+    T(x,'গ্রামের মানুষ (লাল = আক্রান্ত)',130,262,DIM,11,'center');T(x,'দিন '+bn(Math.floor(shown)),130,30,AMB,14,'center','800');
+    var o=G(x,{L:290,R:525,T:30,B:225,x0:0,x1:200,y0:0,y1:1,xt:[0,100,200],yt:[0,0.5,1],yf:function(v){return fx(v*100,0)+'%';},xl:'দিন',yl:'আক্রান্ত'});
+    if(series.length){x.strokeStyle='#f87171';x.lineWidth=2.5;x.beginPath();for(var d=0;d<=Math.floor(shown);d++){var px=o.X(d),py=o.Y(series[d]);d?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();}
+    if(series.length&&shown>=200&&$('o22').dataset.done!=='1'){$('o22').dataset.done='1';var P=par(),pk=Math.max.apply(null,series);
+      $('o22').innerHTML='🧮 মৌলিক পুনরুৎপাদন সংখ্যা R₀ = m·a²·b·c·e<sup>−gn</sup> ÷ (r·g) ≈ <b>'+fx(P.R0,P.R0<1?2:1)+'</b> '+(P.R0<1?'✅ (১ এর কম: সংক্রমণ ধীরে ধীরে নিভে যায়)':'⚠️ (১ এর বেশি: সংক্রমণ টিকে থাকে ও ছড়ায়)')+'।<br>২০০ দিনে সর্বোচ্চ আক্রান্ত '+fx(pk*100,0)+'%, শেষে '+fx(series[200]*100,0)+'%।<br>এখানে m = প্রতি মানুষে মশা ('+fx(P.m,1)+'), a = প্রতিদিন কামড়ের হার ('+fx(P.a,2)+'), g = মশার দৈনিক মৃত্যুহার ('+fx(P.g,2)+'), r = রোগীর সেরে ওঠার হার ('+fx(P.r,2)+'), n = মশার দেহে পরজীবীর পরিস্ফুটনের ১০ দিন। a দুবার আসে (মানুষ থেকে মশায়, মশা থেকে মানুষে), তাই মশারি সবচেয়ে কার্যকর; স্প্রে মশার আয়ু কমায় বলে সংক্রামক হওয়ার আগেই অনেক মশা মরে।';}
+    if(series.length&&shown<200)$('o22').dataset.done='';});
+  $('o22').textContent='উপায়গুলো ঠিক করে "২০০ দিন চালাও" চাপো। আগে কোনো উপায় ছাড়া একবার চালিয়ে তুলনা করো।';
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['ভাইরাস শব্দের অর্থ কী?','বিষ',['জীবাণু','ক্ষুদ্র কোষ','জীবন'],'লাতিন virus।'],
+ ['তামাকের মোজাইক রোগের রস ছাঁকনি পেরিয়েও রোগ ছড়ায়, প্রথম দেখান কে?','আইভানোস্কি',['স্ট্যানলি','বেইজেরিংক','ডি\'হেরেলি'],'১৮৯২ সালে।'],
+ ['কে প্রথম TMV কে কেলাসিত করেন?','স্ট্যানলি',['আইভানোস্কি','টোয়র্ট','হার্শে'],'১৯৩৫ সালে।'],
+ ['ভাইরাসের প্রোটিন আবরণের একককে কী বলে?','ক্যাপসোমিয়ার',['ক্যাপসিড','পেপলোমার','ভিরিয়ন'],'অনেক ক্যাপসোমিয়ার মিলে ক্যাপসিড।'],
+ ['কোনটি দণ্ডাকার ভাইরাস?','TMV',['পোলিও','অ্যাডেনো','HIV'],'৩০০ × ১৮ nm।'],
+ ['T₂ ফাজ কোন ব্যাকটেরিয়া আক্রমণ করে?','Escherichia coli',['Vibrio cholerae','Bacillus subtilis','Streptococcus'],'ব্যাকটেরিওফাজ।'],
+ ['T₂ ফাজে কোন নিউক্লিক এসিড থাকে?','দ্বিসূত্রক DNA',['এক সূত্রক RNA','দ্বিসূত্রক RNA','DNA ও RNA দুটোই'],'মাথার ভেতরে।'],
+ ['লাইটিক চক্রে নতুন ফাজ কোন ধাপে বের হয়?','বিদারণ (লাইসিস)',['সংযুক্তি','অনুপ্রবেশ','সংশ্লেষণ'],'লাইসোজাইম প্রাচীর গলায়।'],
+ ['পোষকের ক্রোমোজোমে যুক্ত ফাজ DNA-কে কী বলে?','প্রোফাজ',['প্লাজমিড','ক্যাপসিড','প্রিয়ন'],'লাইসোজেনিক চক্র।'],
+ ['নিউক্লিক এসিডহীন সংক্রামক প্রোটিন কণা কোনটি?','প্রিয়ন',['ভিরয়েড','ফাজ','প্লাজমিড'],'ম্যাড কাউ রোগ।'],
+ ['পেঁপের রিং স্পট রোগের বাহক কে?','জাবপোকা (এফিড)',['এডিস মশা','সাদা মাছি','বীজ'],'বীজে ছড়ায় না।'],
+ ['কোন হেপাটাইটিস ভাইরাস DNA ভাইরাস?','হেপাটাইটিস B',['হেপাটাইটিস A','হেপাটাইটিস C','হেপাটাইটিস E'],'বাকিগুলো RNA।'],
+ ['দূষিত পানির মাধ্যমে কোন হেপাটাইটিস ছড়ায়?','হেপাটাইটিস E',['হেপাটাইটিস B','হেপাটাইটিস C','হেপাটাইটিস D'],'A ও E মল-মুখ পথে।'],
+ ['ডেঙ্গুর বাহক কোনটি?','Aedes aegypti',['Anopheles','Culex','মাছি'],'দিনে কামড়ায়।'],
+ ['ডেঙ্গু জ্বরে কোন ওষুধ এড়িয়ে চলতে হয়?','অ্যাসপিরিন',['প্যারাসিটামল','ORS','পানি'],'রক্তক্ষরণ বাড়ায়।'],
+ ['HIV কোন ধরনের ভাইরাস?','রেট্রোভাইরাস',['ব্যাকটেরিওফাজ','DNA ভাইরাস','ভিরয়েড'],'RNA থেকে DNA।'],
+ ['ব্যাকটেরিওলজির জনক কে?','লিউয়েনহুক',['পাস্তুর','কখ','গ্রাম'],'১৬৭৫ সালে প্রথম দেখেন।'],
+ ['ব্যাকটেরিয়ার কোষপ্রাচীর প্রধানত কী দিয়ে তৈরি?','পেপটিডোগ্লাইকান',['সেলুলোজ','কাইটিন','লিগনিন'],'মিউরিনও বলে।'],
+ ['আঙুরের থোকার মতো সাজানো কক্কাস কোনটি?','স্ট্যাফাইলোকক্কাস',['স্ট্রেপ্টোকক্কাস','সারসিনা','ডিপ্লোকক্কাস'],'S. aureus।'],
+ ['৮টি কক্কাস ঘনকের মতো সাজানো থাকে কোনটিতে?','সারসিনা',['টেট্রাকক্কাস','স্ট্যাফাইলোকক্কাস','মনোকক্কাস'],'তিন তলে বিভাজন।'],
+ ['কমা আকারের ব্যাকটেরিয়া কোনটি?','Vibrio cholerae',['E. coli','Bacillus subtilis','Spirillum'],'কলেরার জীবাণু।'],
+ ['সারা দেহে ফ্ল্যাজেলা থাকলে তাকে কী বলে?','পেরিট্রাইকাস',['মনোট্রাইকাস','লোফোট্রাইকাস','অ্যাট্রাইকাস'],'যেমন E. coli।'],
+ ['গ্রাম রঞ্জনে গ্রাম নেগেটিভ ব্যাকটেরিয়া কোন রং দেখায়?','লাল-গোলাপি',['বেগুনি','নীল','সবুজ'],'স্যাফরানিন রং।'],
+ ['গ্রাম রঞ্জনে রং তোলার কাজ করে কোনটি?','অ্যালকোহল',['আয়োডিন','স্যাফরানিন','ক্রিস্টাল ভায়োলেট'],'৯৫% ইথানল।'],
+ ['টক দইয়ে কোন ব্যাকটেরিয়া দেখা যায়?','Lactobacillus',['Vibrio','Clostridium','Xanthomonas'],'সাথে Streptococcus।'],
+ ['ব্যাকটেরিয়ার সাধারণ জনন পদ্ধতি কোনটি?','দ্বিবিভাজন',['মিয়োসিস','স্পোরোগনি','কনজুগেশন'],'প্রায় ২০ মিনিটে একবার।'],
+ ['২০ মিনিট প্রজন্ম কালে ১টি কোষ থেকে ২ ঘণ্টায় কয়টি কোষ?','৬৪',['১২','৩২','১২৮'],'n = ৬, ২⁶ = ৬৪।'],
+ ['পিলির মাধ্যমে DNA স্থানান্তর কোনটি?','কনজুগেশন',['ট্রান্সফরমেশন','ট্রান্সডাকশন','দ্বিবিভাজন'],'লেডারবার্গ ও টাটাম।'],
+ ['ফাজের মাধ্যমে ব্যাকটেরিয়ার জিন স্থানান্তরকে কী বলে?','ট্রান্সডাকশন',['ট্রান্সফরমেশন','কনজুগেশন','ট্রান্সক্রিপশন'],'জিন্ডার ও লেডারবার্গ, ১৯৫২।'],
+ ['শিমের মূলে নাইট্রোজেন সংবন্ধন করে কোনটি?','Rhizobium',['Acetobacter','Clostridium tetani','Vibrio'],'মূলের অর্বুদে থাকে।'],
+ ['ধানের ব্যাকটেরিয়াল ব্লাইটের জীবাণু কোনটি?','Xanthomonas oryzae',['Vibrio cholerae','Pseudomonas','PRSV'],'পাতা ঝলসায়।'],
+ ['কলেরা রোগীর পায়খানা কেমন হয়?','চালধোয়া পানির মতো',['রক্তমিশ্রিত','শক্ত','কালো'],'প্রচুর পানি ও লবণ বেরিয়ে যায়।'],
+ ['মানুষে ম্যালেরিয়ার পরজীবী কোন পোষকে যৌন জনন করে?','স্ত্রী Anopheles মশা',['মানুষ','পুরুষ Anopheles','Aedes মশা'],'মশা মুখ্য পোষক।'],
+ ['মশার কামড়ে মানুষের রক্তে প্রবেশ করে কোন দশা?','স্পোরোজয়েট',['মেরোজয়েট','গ্যামেটোসাইট','উসিস্ট'],'লালার সাথে।'],
+ ['P. vivax-এর এরিথ্রোসাইটিক চক্র কত ঘণ্টায় হয়?','৪৮ ঘণ্টা',['২৪ ঘণ্টা','৩৬ ঘণ্টা','৭২ ঘণ্টা'],'বিনাইন টারশিয়ান।'],
+ ['কোয়ার্টান ম্যালেরিয়ার পরজীবী কোনটি?','P. malariae',['P. vivax','P. falciparum','P. ovale'],'৭২ ঘণ্টা পরপর জ্বর।'],
+ ['মশা ও ম্যালেরিয়ার সম্পর্ক প্রমাণ করে নোবেল পান কে?','রোনাল্ড রস',['ল্যাভেরন','ম্যানসন','গ্রাসি'],'১৯০২ সালে।'],
+ ['মশার পাকস্থলীর প্রাচীরে গোল দশাটি কী?','উসিস্ট',['উকিনেট','সাইজন্ট','ক্রিপ্টোজয়েট'],'ভেতরে স্পোরোগনি।'],
+ ['P. vivax-এ রিল্যাপসের জন্য দায়ী কোন দশা?','হিপনোজয়েট',['সিগনেট রিং','গ্যামেটোসাইট','স্পোরোজয়েট'],'যকৃতে সুপ্ত থাকে।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. ভাইরাসকে জড় ও জীবের সেতুবন্ধ বলা হয় কেন?','ভাইরাসে জীবের কিছু বৈশিষ্ট্য আছে: নিউক্লিক এসিড (DNA বা RNA) থাকে, জীবিত পোষক কোষে বংশবৃদ্ধি করে, অপত্য ভাইরাস মাতৃ ভাইরাসের মতো হয়, মিউটেশন ঘটে, নির্দিষ্ট পোষকে রোগ সৃষ্টি করে। আবার জড়ের বৈশিষ্ট্যও আছে: কোনো কোষীয় গঠন, সাইটোপ্লাজম বা রাইবোজোম নেই, নিজস্ব বিপাক ও এনজাইমতন্ত্র নেই, খাদ্যগ্রহণ ও বৃদ্ধি নেই, কেলাসিত করে বোতলে রাখা যায়, পোষকের বাইরে সম্পূর্ণ নিষ্ক্রিয়। দুই রকম বৈশিষ্ট্যের সমাহার থাকায় ভাইরাসকে জড় ও জীবের মাঝের সেতু বলা হয়।'],
+ ['২. একটি ভাইরাসের সাধারণ গঠন বর্ণনা করো।','(১) ক্যাপসিড: প্রোটিনের আবরণ, অনেকগুলো একক ক্যাপসোমিয়ার দিয়ে তৈরি; সর্পিল (TMV), ২০-তলকীয় (অ্যাডেনো) বা জটিল (ফাজ) সজ্জা হয়। এটি নিউক্লিক এসিডকে রক্ষা করে ও পোষক চেনে। (২) নিউক্লিক এসিড বা কোর: DNA অথবা RNA, এক বা দ্বিসূত্রক; বংশগতির ধারক। ক্যাপসিড ও কোর মিলে নিউক্লিওক্যাপসিড। (৩) কিছু ভাইরাসে নিউক্লিওক্যাপসিডের বাইরে পোষক কোষঝিল্লি থেকে পাওয়া লিপোপ্রোটিনের আবরণী থাকে, তার ওপর গ্লাইকোপ্রোটিনের স্পাইক বা পেপলোমার (ইনফ্লুয়েঞ্জা, HIV)। কিছু ভাইরাসে নিজস্ব এনজাইমও থাকে (HIV-এর রিভার্স ট্রান্সক্রিপটেজ, ফাজের লাইসোজাইম)।'],
+ ['৩. T₂ ফাজের গঠন লেখো।','T₂ ফাজ ব্যাঙাচি আকৃতির, প্রায় ২০০ nm লম্বা। মাথা: লম্বাটে ষড়ভুজাকার প্রিজমের মতো, প্রোটিনের আবরণে ঘেরা, ভেতরে প্যাঁচানো দ্বিসূত্রক DNA। কলার: মাথা ও লেজের সংযোগস্থলে পাতলা চাকতি। লেজ: ভেতরে ফাঁপা কেন্দ্রীয় নল, বাইরে সংকোচনশীল প্রোটিন আবরণ (শিথ)। ভিত্তিফলক: লেজের শেষ প্রান্তে ষড়ভুজাকার প্লেট, এর ছয় কোণে ছয়টি ছোট কাঁটা। লেজ-তন্তু: ভিত্তিফলক থেকে ছয়টি লম্বা বাঁকানো তন্তু, যা পোষকের গ্রাহক স্থান চেনে ও আটকে যায়।'],
+ ['৪. ব্যাকটেরিওফাজের লাইটিক চক্র বর্ণনা করো।','(১) সংযুক্তি: লেজ-তন্তু দিয়ে ফাজ E. coli-র প্রাচীরের নির্দিষ্ট গ্রাহক স্থানে লেগে যায়, ভিত্তিফলক প্রাচীরে বসে। (২) অনুপ্রবেশ: লেজের লাইসোজাইম প্রাচীরের একটি অংশ গলায়, শিথ সংকুচিত হয়ে কেন্দ্রীয় নল কোষে ঢোকে এবং মাথার DNA কোষে প্রবেশ করে; প্রোটিন খোলস বাইরে থাকে। (৩) সংশ্লেষণ: ফাজের DNA পোষকের DNA ভেঙে দেয় ও পোষকের রাইবোজোম, এনজাইম ও কাঁচামাল ব্যবহার করে নিজের DNA-র অনেক কপি ও আবরণী প্রোটিন তৈরি করে। (৪) একত্রীকরণ: মাথায় DNA ভরে লেজ ও তন্তু জুড়ে নতুন ফাজ তৈরি হয়। (৫) বিদারণ: লাইসোজাইম প্রাচীর গলিয়ে দেয়, কোষ ফেটে ২০০–৩০০টি ফাজ বেরিয়ে নতুন কোষ আক্রমণ করে। সময় লাগে প্রায় ২০–৩০ মিনিট।'],
+ ['৫. লাইটিক ও লাইসোজেনিক চক্রের পার্থক্য লেখো।','লাইটিক চক্রে ফাজের DNA পোষকের ক্রোমোজোমে যুক্ত হয় না, লাইসোজেনিকে যুক্ত হয়ে প্রোফাজ হয়। লাইটিকে পোষক কোষ ফেটে মারা যায়, লাইসোজেনিকে কোষ বেঁচে থাকে ও স্বাভাবিকভাবে বিভাজিত হয়। লাইটিকে দ্রুত অনেক নতুন ফাজ তৈরি হয়, লাইসোজেনিকে নতুন ফাজ তৈরি হয় না, প্রোফাজ শুধু অপত্য কোষে বাহিত হয়। লাইটিক চক্র ঘটায় ভিরুলেন্ট ফাজ (T₂), লাইসোজেনিক ঘটায় নাতিশীতোষ্ণ ফাজ (λ)। UV রশ্মির মতো উদ্দীপনায় লাইসোজেনিক চক্র লাইটিকে বদলে যেতে পারে।'],
+ ['৬. পেঁপের রিং স্পট রোগের লক্ষণ ও প্রতিকার লেখো।','জীবাণু PRSV-P, সূত্রাকার RNA ভাইরাস। লক্ষণ: কচি পাতায় হলুদ-সবুজ মোজাইক ছোপ ও বিকৃতি, পাতা কুঁকড়ে সরু হয়ে যায়; পাতার বোঁটা ও কাণ্ডে গাঢ় সবুজ তেলতেলে দাগ; ফলের গায়ে গোল আংটির মতো দাগ; গাছ খর্বাকার হয়, ফল ছোট ও কম মিষ্টি হয়। রোগ ছড়ায় জাবপোকা। প্রতিকার: আক্রান্ত গাছ তুলে পুড়িয়ে ফেলা; চারা জাল দিয়ে ঢেকে রাখা; জাবপোকা দমনে কীটনাশক; পেঁপে বাগানের কাছে কুমড়া জাতীয় ফসল না রাখা; রোগমুক্ত চারা ও প্রতিরোধী জাত (যেমন জিন প্রকৌশলে তৈরি রেইনবো পেঁপে) ব্যবহার।'],
+ ['৭. ডেঙ্গু রোগের কারণ, লক্ষণ ও প্রতিরোধের উপায় লেখো।','কারণ: ফ্ল্যাভিভাইরাস (ডেঙ্গু ভাইরাস, চার সেরোটাইপ), যা স্ত্রী Aedes aegypti মশার কামড়ে ছড়ায়। লক্ষণ: হঠাৎ তীব্র জ্বর, তীব্র মাথাব্যথা ও চোখের পেছনে ব্যথা, হাড়-পেশি-গিঁটে প্রচণ্ড ব্যথা, ত্বকে র‍্যাশ, বমিভাব, অণুচক্রিকা কমে যাওয়া; মারাত্মক হলে মাড়ি-নাক দিয়ে রক্তপাত, পেটে ব্যথা, রক্তচাপ নেমে শক। প্রতিরোধ: ফুলের টব, টায়ার, ডাবের খোসা, এসির ট্রে ইত্যাদিতে জমা পানি সপ্তাহে অন্তত একবার ফেলে দেওয়া; দিনেও মশারি ব্যবহার; শরীর ঢাকা পোশাক ও মশা নিরোধক; আক্রান্ত রোগীকে মশারির ভেতর রাখা; সম্মিলিত মশক নিধন।'],
+ ['৮. আকৃতি অনুযায়ী ব্যাকটেরিয়ার শ্রেণিবিন্যাস লেখো।','(১) কক্কাস বা গোলাকার: মনোকক্কাস (একক, Micrococcus), ডিপ্লোকক্কাস (জোড়ায়, Diplococcus pneumoniae), স্ট্রেপ্টোকক্কাস (শিকল, Streptococcus lactis), টেট্রাকক্কাস (চারটি), সারসিনা (৮টির ঘনক, Sarcina), স্ট্যাফাইলোকক্কাস (থোকা, Staphylococcus aureus)। (২) ব্যাসিলাস বা দণ্ডাকার: মনোব্যাসিলাস (E. coli), ডিপ্লোব্যাসিলাস, স্ট্রেপ্টোব্যাসিলাস (শিকল)। (৩) ভিব্রিও বা কমা আকার: Vibrio cholerae। (৪) স্পাইরিলাম বা সর্পিল: Spirillum; নমনীয় সর্পিলকে স্পাইরোকিট বলে, যেমন Treponema pallidum।'],
+ ['৯. একটি আদর্শ ব্যাকটেরিয়া কোষের গঠন লেখো।','বাইরে থেকে ভেতরে: ফ্ল্যাজেলা (চলন) ও পিলি (সংযুক্তি ও কনজুগেশন); ক্যাপসুল বা স্লাইম স্তর (সুরক্ষা); পেপটিডোগ্লাইকানের দৃঢ় কোষপ্রাচীর; প্রভেদক ভেদ্য কোষঝিল্লি, যার ভাঁজ মেসোজোম (শ্বসন ও বিভাজনে সহায়ক); সাইটোপ্লাজম, যাতে ৭০S রাইবোজোম, সঞ্চিত খাদ্যদানা ও প্লাজমিড থাকে; পর্দাবিহীন নিউক্লিয়য়েড অঞ্চলে একটি বৃত্তাকার দ্বিসূত্রক DNA। মাইটোকন্ড্রিয়া, প্লাস্টিড, গলগি বা এন্ডোপ্লাজমিক জালিকার মতো ঝিল্লিবেষ্টিত অঙ্গাণু নেই। কিছু ব্যাকটেরিয়া প্রতিকূল অবস্থায় এন্ডোস্পোর তৈরি করে।'],
+ ['১০. মানুষের জন্য ব্যাকটেরিয়ার পাঁচটি উপকারী ভূমিকা লেখো।','(১) কৃষি: Rhizobium ও Azotobacter বায়ুর নাইট্রোজেন সংবন্ধন করে মাটির উর্বরতা বাড়ায়; পচনকারী ব্যাকটেরিয়া মৃতদেহ ভেঙে খনিজ ফিরিয়ে দেয়। (২) খাদ্য: Lactobacillus ও Streptococcus দিয়ে দই ও পনির, Acetobacter দিয়ে ভিনেগার। (৩) ওষুধ: Streptomyces থেকে স্ট্রেপ্টোমাইসিন, টেট্রাসাইক্লিনের মতো অ্যান্টিবায়োটিক; ভিটামিন B₁₂ তৈরি। (৪) শিল্প: পাটের আঁশ ছাড়ানো, চামড়া পাকা করা, বায়োগ্যাস। (৫) জৈবপ্রযুক্তি: E. coli দিয়ে ইনসুলিন ও গ্রোথ হরমোন তৈরি, Bacillus thuringiensis দিয়ে জৈব কীটনাশক ও Bt ফসল, তেল দূষণ পরিষ্কার।'],
+ ['১১. কলেরা রোগের কারণ, লক্ষণ ও প্রতিরোধ লেখো।','কারণ: কমা আকৃতির গ্রাম নেগেটিভ ব্যাকটেরিয়া Vibrio cholerae, দূষিত পানি ও খাবারের মাধ্যমে মুখ দিয়ে অন্ত্রে ঢোকে; এর টক্সিন অন্ত্রের কোষ থেকে প্রচুর লবণ ও পানি বের করে দেয়। লক্ষণ: বারবার চালধোয়া পানির মতো পাতলা পায়খানা, বমি, তীব্র পানিশূন্যতা, পিপাসা, চোখ বসে যাওয়া, ত্বক কুঁচকে যাওয়া, পায়ে খিল, প্রস্রাব কমে যাওয়া; চিকিৎসা না পেলে কয়েক ঘণ্টায় মৃত্যু হতে পারে। চিকিৎসা: খাবার স্যালাইন (ORS), মারাত্মক হলে শিরায় স্যালাইন ও অ্যান্টিবায়োটিক। প্রতিরোধ: ফুটানো বা বিশুদ্ধ পানি পান, খাওয়ার আগে ও পায়খানার পর সাবান দিয়ে হাত ধোয়া, ঢাকা ও টাটকা খাবার, স্বাস্থ্যসম্মত পায়খানা, মুখে খাওয়ার কলেরা টিকা।'],
+ ['১২. মানবদেহে ম্যালেরিয়ার পরজীবীর জীবনচক্র সংক্ষেপে লেখো।','স্ত্রী Anopheles মশা কামড়ালে লালার সাথে স্পোরোজয়েট রক্তে ঢুকে যকৃতে যায়। (ক) প্রি-এরিথ্রোসাইটিক সাইজোগনি: যকৃৎ কোষে স্পোরোজয়েট ক্রিপ্টোজয়েট → সাইজন্ট হয়ে বহুবিভাজনে হাজার হাজার মেরোজয়েট তৈরি করে। (খ) এক্সো-এরিথ্রোসাইটিক সাইজোগনি: কিছু মেরোজয়েট আবার যকৃৎ কোষে একই চক্র চালায়; P. vivax-এ সুপ্ত হিপনোজয়েট রিল্যাপস ঘটায়। (গ) এরিথ্রোসাইটিক সাইজোগনি: মেরোজয়েট লোহিত কণিকায় ঢুকে সিগনেট রিং → ট্রফোজয়েট → সাইজন্ট → ১২–২৪টি মেরোজয়েট (রোজেট); কণিকা ফেটে মেরোজয়েট ও হিমোজয়েন রক্তে আসে, তখন কাঁপুনি দিয়ে জ্বর হয়; P. vivax-এ প্রতি ৪৮ ঘণ্টায়। (ঘ) গ্যামেটোসাইট তৈরি: কিছু মেরোজয়েট পুং ও স্ত্রী গ্যামেটোসাইট হয়, যারা মশার দেহে গিয়ে যৌন চক্র শুরু করে। মানুষে কেবল অযৌন জনন হয়, তাই মানুষ মাধ্যমিক পোষক।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
