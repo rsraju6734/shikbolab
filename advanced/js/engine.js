@@ -70,7 +70,7 @@
  /* ---------- বিষয়ের পেজ (বাম তালিকা + ডানে পরীক্ষা) ---------- */
  AL.subjectPage=function(subj){
   var list=d.getElementById('advList'),main=d.getElementById('advMain'),ex=AL.bySubj(subj);
-  function upd(){var st=load(),cur=decodeURIComponent(location.hash.slice(1));list.innerHTML='<h4 style="margin:4px 8px 8px;color:#ffd166">'+SUBJ[subj].n+' · '+bn(ex.length)+'টি</h4>'+ex.map(function(e){var dn=st.done[e.id],sp=(st.steps[e.id]||[]).length;return '<a href="#'+e.id+'"'+(e.id===cur?' aria-current="true"':'')+'>'+e.title.replace(/<[^>]+>/g,'')+'<span class="st">'+(dn?'✅':sp?'⏳':'')+'</span></a>';}).join('');}
+  function upd(){var st=load(),cur=decodeURIComponent(location.hash.slice(1));var grs=[],gm={};ex.forEach(function(e){var g=e.grp||'';if(!gm[g]){gm[g]=[];grs.push(g);}gm[g].push(e);});grs.sort(function(p,q){return (p?1:0)-(q?1:0);});list.innerHTML='<h4 style="margin:4px 8px 8px;color:#ffd166">'+SUBJ[subj].n+' · '+bn(ex.length)+'টি</h4>'+grs.map(function(g){return (grs.length>1?'<div class="adv-grp">'+(g?esc(g):'সাধারণ ইন্টারেক্টিভ ল্যাব')+'</div>':'')+gm[g].map(function(e){var dn=st.done[e.id],sp=(st.steps[e.id]||[]).length;return '<a href="#'+e.id+'"'+(e.id===cur?' aria-current="true"':'')+'>'+e.title.replace(/<[^>]+>/g,'')+'<span class="st">'+(dn?'✅':sp?'⏳':'')+'</span></a>';}).join('');}).join('');}
   function go(){var id=decodeURIComponent(location.hash.slice(1)),e=ex.filter(function(q){return q.id===id;})[0]||ex[0];if(!e){main.innerHTML='<p>এখনো কোনো পরীক্ষা নেই।</p>';return;}
    if(location.hash.slice(1)!==e.id)history.replaceState(null,'','#'+e.id);renderExp(main,e,upd);upd();if(id)main.scrollIntoView({block:'start'});}
   window.addEventListener('hashchange',go);go();
