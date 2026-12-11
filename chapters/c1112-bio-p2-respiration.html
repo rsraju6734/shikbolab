@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2Tlz8jrsMn4cNtP2Qte6s4VD9Ch4s3YKFhpplgJWFzs='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শ্বসন ও শ্বাসক্রিয়া - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🫁 একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ২য় পত্র অধ্যায় ৫ (মানব শারীরতত্ত্ব: শ্বসন ও শ্বাসক্রিয়া) — শ্বসনতন্ত্র, প্রশ্বাস-নিঃশ্বাস, ফুসফুসের আয়তন, শ্বাস নিয়ন্ত্রণ, O₂ ও CO₂ পরিবহন, শ্বসন রঞ্জক, সাইনুসাইটিস, ওটাইটিস মিডিয়া, ধূমপায়ীর এক্স-রে, কৃত্রিম শ্বাসপ্রশ্বাস ও ফুসফুসের স্লাইড ব্যবহারিকের বাংলা নোট, ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=9"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৫</div>
+  <h1 class="title">🫁 মানব শারীরতত্ত্ব: শ্বসন ও শ্বাসক্রিয়া</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#lab22">🧪 ল্যাব ২২</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> শ্বসনতন্ত্রের অংশ ও তাদের কাজ; প্রশ্বাস-নিঃশ্বাসের কৌশল ও নিয়ন্ত্রণ; রক্তে O₂ ও CO₂ পরিবহন; শ্বসন রঞ্জক; সাইনুসাইটিস ও ওটাইটিস মিডিয়া; ধূমপায়ী ও অধূমপায়ীর ফুসফুসের এক্স-রে তুলনা; মুখ থেকে মুখে কৃত্রিম শ্বাসপ্রশ্বাস; ব্যবহারিক: ফুসফুসের অনুচ্ছেদের স্থায়ী স্লাইড।</div>
+    <p>যে জৈব রাসায়নিক প্রক্রিয়ায় পরিবেশ থেকে নেওয়া O₂ দিয়ে কোষের খাদ্য (গ্লুকোজ) জারিত হয়ে শক্তি মুক্ত হয় এবং উপজাত হিসেবে CO₂ ও পানি তৈরি হয় তাকে <b>শ্বসন</b> বলে। আর ফুসফুসে বাতাস ঢোকা-বের হওয়ার যান্ত্রিক কাজটি হলো <b>শ্বাসক্রিয়া</b> (প্রশ্বাস ও নিঃশ্বাস)।</p>
+
+    <h3>৫.১ মানুষের শ্বসনতন্ত্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>(ক) বায়ু গ্রহণ ও ত্যাগ অঞ্চল:</b> সম্মুখ নাসারন্ধ্র → নাসাগহ্বর (লোম ও মিউকাস ধুলা আটকায়, রক্তনালি বাতাস গরম ও আর্দ্র করে, ঘ্রাণ) → পশ্চাৎ নাসারন্ধ্র → গলবিল (খাদ্য ও বাতাসের মিলিত পথ) → স্বরযন্ত্র (ল্যারিংক্স: তরুণাস্থির বাক্স, ভেতরে স্বররজ্জু; মুখ ঢাকে এপিগ্লটিস)।</li>
+      <li><b>(খ) বায়ু পরিবহন অঞ্চল:</b> শ্বাসনালি বা <b>ট্রাকিয়া</b> (~১০–১২ সেমি, ১৬–২০টি C আকৃতির তরুণাস্থির বলয় নালিকে খোলা রাখে, পেছনের খোলা অংশ অন্ননালির দিকে); দুটি প্রধান <b>ব্রঙ্কাস</b>; ক্রমাগত শাখা হয়ে <b>ব্রঙ্কিওল</b> ও প্রান্তীয় ব্রঙ্কিওল। ভেতরে সিলিয়াযুক্ত আবরণী ও গবলেট কোষ: মিউকাসে আটকা ধুলা-জীবাণু সিলিয়ার ঢেউয়ে গলার দিকে ঠেলে দেয় (মিউকোসিলিয়ারি এসকেলেটর)।</li>
+      <li><b>(গ) শ্বসন অঞ্চল:</b> শ্বসন ব্রঙ্কিওল → অ্যালভিওলার নালি → অ্যাট্রিয়াম → অ্যালভিওলার থলি → <b>অ্যালভিওলাই</b>। প্রতিটি ফুসফুসে প্রায় ৩০ কোটি অ্যালভিওলাস; মোট বিনিময়তল প্রায় ৭০–১০০ বর্গমিটার। অ্যালভিওলাসের প্রাচীর একস্তরী চ্যাপ্টা কোষ, চারপাশে ঘন কৈশিক জালিকা; গ্যাসকে মাত্র ~০.৫ µm পথ পেরোতে হয়। ভেতরে <b>সারফ্যাক্ট্যান্ট</b> পৃষ্ঠটান কমিয়ে অ্যালভিওলাসকে চুপসে যেতে দেয় না।</li>
+      <li><b>ফুসফুস:</b> বক্ষগহ্বরে হৃৎপিণ্ডের দুপাশে স্পঞ্জের মতো একজোড়া অঙ্গ; ডান ফুসফুস তিন খণ্ড, বাম দুই খণ্ড (হৃৎপিণ্ডের জায়গা রাখতে)। দুই স্তরের <b>প্লুরা</b> আবরণ, মাঝে প্লুরাল রস ঘর্ষণ কমায়। নিচে গম্বুজাকার পেশির <b>মধ্যচ্ছদা (ডায়াফ্রাম)</b>, চারপাশে পাঁজর ও ইন্টারকস্টাল পেশি।</li>
+      <li><b>শ্বসনতন্ত্রের কাজ:</b> গ্যাস বিনিময়, শক্তি উৎপাদনে O₂ জোগান, নিঃশ্বাসে দিনে ৪০০–৬০০ mL পানি বের করে পানিসাম্য, কিছু তাপ ত্যাগ, CO₂ বের করে pH নিয়ন্ত্রণ, স্বর তৈরি, উদ্বায়ী পদার্থ (অ্যালকোহল, ইথার) বের করা, জীবাণু ও ধুলা প্রবেশে বাধা।</li>
+    </ul>
+
+    <h3>৫.২ ব্যবহারিক: ফুসফুসের অনুচ্ছেদ (পাঠ ২) ⭐⭐⭐</h3>
+    <ul>
+      <li>অনুচ্ছেদে বুদবুদের মতো অসংখ্য <b>অ্যালভিওলাই</b>; অ্যালভিওলাইগুলো পাতলা পর্দা <b>ট্রাবেকুলি</b> দিয়ে পৃথক; সিলিয়াযুক্ত সরু বায়ু নালিকা <b>ব্রঙ্কিওল</b> ও অ্যালভিওলার নালি দেখা যায়; অ্যালভিওলাই ও ব্রঙ্কিওলের ফাঁকে <b>রক্তনালি</b> (ফুসফুসীয় ধমনির শাখা)।</li>
+    </ul>
+
+    <h3>৫.৩ শ্বাসক্রিয়ার কৌশল ⭐⭐⭐</h3>
+    <ul>
+      <li><b>বহিঃশ্বসন:</b> ফুসফুসে বাতাস ও রক্তের মধ্যে গ্যাস বিনিময় (ভৌত প্রক্রিয়া, এনজাইম লাগে না, শক্তি তৈরি হয় না)। <b>অন্তঃশ্বসন:</b> রক্ত ও টিস্যুকোষের মধ্যে গ্যাস বিনিময় এবং কোষের ভেতরে খাদ্যের জারণ (কোষীয় শ্বসন)।</li>
+      <li><b>প্রশ্বাস (সক্রিয়):</b> মধ্যচ্ছদা সংকুচিত হয়ে চ্যাপ্টা হয়ে নিচে নামে; বহিঃস্থ ইন্টারকস্টাল পেশি সংকুচিত হয়ে পাঁজর ও স্টার্নাম ওপরে-সামনে তোলে → বক্ষগহ্বরের আয়তন বাড়ে → ফুসফুসের ভেতরের চাপ বাইরের বায়ুচাপের চেয়ে কমে (~৩ mmHg) → বাতাস ঢোকে (বয়েলের সূত্র)।</li>
+      <li><b>নিঃশ্বাস (সাধারণত নিষ্ক্রিয়):</b> মধ্যচ্ছদা ও বহিঃস্থ ইন্টারকস্টাল পেশি শিথিল হয়; ফুসফুসের স্থিতিস্থাপক টানে আয়তন কমে, চাপ বাড়ে, বাতাস বের হয়। জোরে নিঃশ্বাসে অন্তঃস্থ ইন্টারকস্টাল ও পেটের পেশিও কাজ করে।</li>
+      <li><b>ফুসফুসের আয়তন:</b> শ্বাসবায়ু (টাইডাল) ~৫০০ mL; প্রশ্বাস সংরক্ষিত বায়ু ~৩০০০ mL; নিঃশ্বাস সংরক্ষিত বায়ু ~১১০০ mL; অবশিষ্ট বায়ু ~১২০০ mL (জোর করেও বের হয় না); <b>প্রাণক্ষমতা (ভাইটাল ক্যাপাসিটি)</b> = টাইডাল + প্রশ্বাস ও নিঃশ্বাস সংরক্ষিত ≈ ৪৬০০ mL; মোট ফুসফুস ক্ষমতা ≈ ৫৮০০ mL। প্রাপ্তবয়স্কের শ্বাসের হার মিনিটে ১২–১৮ বার। শ্বাসপথের ~১৫০ mL বাতাস বিনিময়ে অংশ নেয় না (মৃত স্থান)।</li>
+    </ul>
+
+    <h3>৫.৪ শ্বাসক্রিয়ার নিয়ন্ত্রণ ⭐⭐</h3>
+    <ul>
+      <li><b>শ্বসন কেন্দ্র:</b> মস্তিষ্ককাণ্ডের মেডুলায় ছন্দ তৈরিকারী কেন্দ্র (পৃষ্ঠীয় ও অঙ্কীয় নিউরন গুচ্ছ) এবং পন্সে নিউমোট্যাক্সিক (প্রশ্বাস থামিয়ে হার বাড়ায়) ও অ্যাপনিউস্টিক কেন্দ্র। ফ্রেনিক স্নায়ু মধ্যচ্ছদায়, ইন্টারকস্টাল স্নায়ু পাঁজরের পেশিতে সংকেত নেয়।</li>
+      <li><b>রাসায়নিক নিয়ন্ত্রণ:</b> রক্তে <b>CO₂ বাড়লে</b> (H⁺ বাড়ে, pH কমে) মেডুলার কেন্দ্রীয় রসায়ন-গ্রাহক উদ্দীপিত হয়ে শ্বাসের হার ও গভীরতা বাড়ায়: এটিই প্রধান নিয়ামক। O₂ অনেক কমে গেলে (যেমন উঁচু পাহাড়ে) ক্যারোটিড বডি ও অ্যাওর্টিক বডির পরিধীয় রসায়ন-গ্রাহক সাড়া দেয়।</li>
+      <li><b>হেরিং-ব্রয়ার প্রতিবর্ত:</b> ফুসফুস বেশি ফুললে প্রসারণ-গ্রাহক ভেগাসের মাধ্যমে প্রশ্বাস থামিয়ে দেয়। ইচ্ছা করে কিছুক্ষণ শ্বাস আটকে রাখা যায় (সেরিব্রাল কর্টেক্স), কিন্তু CO₂ জমে গেলে আর পারা যায় না।</li>
+    </ul>
+
+    <h3>৫.৫ রক্তে গ্যাস পরিবহন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>আংশিক চাপ:</b> অ্যালভিওলাসে PO₂ ~১০৪, PCO₂ ~৪০ mmHg; ফুসফুসে আসা শিরা-রক্তে PO₂ ~৪০, PCO₂ ~৪৫; টিস্যুতে PO₂ ~৪০ বা কম। গ্যাস সব সময় বেশি আংশিক চাপ থেকে কমের দিকে ব্যাপিত হয়।</li>
+      <li><b>O₂ পরিবহন:</b> ~৯৭% <b>অক্সিহিমোগ্লোবিন</b> হিসেবে (Hb + 4O₂ ⇌ Hb(O₂)₄; একটি হিমোগ্লোবিনে চারটি হিম, প্রতিটিতে একটি Fe²⁺), মাত্র ~৩% রক্তরসে দ্রবীভূত। ১ গ্রাম Hb ~১.৩৪ mL O₂ বহন করে; ১০০ mL রক্তে ~২০ mL O₂। ফুসফুসে উচ্চ PO₂-তে Hb প্রায় ৯৭–৯৮% সম্পৃক্ত হয়, টিস্যুতে কম PO₂-তে O₂ ছেড়ে দেয়।</li>
+      <li><b>O₂-বিযোজন রেখা:</b> PO₂ বনাম সম্পৃক্তি S আকৃতির (সিগময়েড)। CO₂, তাপমাত্রা ও H⁺ বাড়লে (pH কমলে) রেখা ডানে সরে, Hb সহজে O₂ ছাড়ে: এটাই <b>বোর প্রভাব</b>; সক্রিয় পেশিতে তাই বেশি O₂ মুক্ত হয়।</li>
+      <li><b>CO₂ পরিবহন:</b> (১) ~৭০% <b>বাইকার্বনেট আয়ন</b> হিসেবে: লোহিত কণিকার কার্বনিক অ্যানহাইড্রেজ এনজাইম CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻; HCO₃⁻ রক্তরসে বের হয়, তার বদলে Cl⁻ কণিকায় ঢোকে (<b>ক্লোরাইড শিফট</b>); H⁺ হিমোগ্লোবিনে আটকে বাফার হয়; (২) ~২৩% হিমোগ্লোবিনের সাথে <b>কার্বামিনো-হিমোগ্লোবিন</b>; (৩) ~৭% রক্তরসে দ্রবীভূত। ফুসফুসে সব বিক্রিয়া উল্টো দিকে চলে CO₂ বের হয়।</li>
+      <li><b>কার্বন মনোক্সাইড (CO):</b> হিমোগ্লোবিনের সাথে O₂-এর চেয়ে প্রায় ২০০–২৫০ গুণ বেশি আসক্তি নিয়ে যুক্ত হয়ে কার্বক্সিহিমোগ্লোবিন বানায়; O₂ বহন কমে যায় (বদ্ধ ঘরে গ্যাসের চুলা বা জেনারেটর, ধূমপান)।</li>
+    </ul>
+
+    <h3>৫.৬ শ্বসন রঞ্জক ⭐⭐</h3>
+    <ul>
+      <li>রক্তে যে রঙিন প্রোটিন O₂ বহন করে তাকে শ্বসন রঞ্জক বলে। <b>হিমোগ্লোবিন</b>: Fe, লাল; মেরুদণ্ডী ও কেঁচো। <b>হিমোসায়ানিন</b>: Cu, নীল; শামুক, চিংড়ি, কাঁকড়া (মলাস্কা ও আর্থ্রোপোডা)। <b>ক্লোরোক্রুওরিন</b>: Fe, সবুজ; কিছু পলিকিট অ্যানেলিড (Sabella)। <b>হিমোইরাইথ্রিন</b>: Fe (হিম ছাড়া), বেগুনি-লাল; কিছু অ্যানেলিড (Sipunculus)। <b>পিন্নাগ্লোবিন</b>: Mn, বাদামি; Pinna (ঝিনুক)। <b>ভ্যানাডিয়াম ক্রোমোজেন</b>: V, সবুজ; অ্যাসিডিয়ান (সমুদ্র-স্কোয়ার্ট)। পেশিতে <b>মায়োগ্লোবিন</b> O₂ জমা রাখে।</li>
+    </ul>
+
+    <h3>৫.৭ শ্বাসনালির সমস্যা ⭐⭐</h3>
+    <ul>
+      <li><b>সাইনুসাইটিস:</b> নাকের চারপাশের হাড়ের ফাঁপা গহ্বর (ফ্রন্টাল, ম্যাক্সিলারি, এথময়েড, স্ফেনয়েড সাইনাস) প্রদাহে ফুলে নাকে পানি নামার পথ বন্ধ হয়ে যাওয়া। কারণ: ঠান্ডা লাগা ও ভাইরাস, ব্যাকটেরিয়া, অ্যালার্জি, নাকের হাড় বাঁকা বা পলিপ, ধূমপান-ধুলা। লক্ষণ: নাক বন্ধ, ঘন হলুদ-সবুজ শ্লেষ্মা, কপাল-গাল-চোখের চারপাশে ব্যথা ও চাপ (মাথা নিচু করলে বাড়ে), ঘ্রাণ কমা, জ্বর, মাথাব্যথা। প্রতিকার: গরম পানির ভাপ, লবণ-পানিতে নাক পরিষ্কার, প্রচুর পানি, চিকিৎসকের পরামর্শে ডিকনজেস্ট্যান্ট বা অ্যান্টিবায়োটিক; দীর্ঘস্থায়ী হলে অস্ত্রোপচার।</li>
+      <li><b>ওটাইটিস মিডিয়া:</b> মধ্যকর্ণের প্রদাহ, শিশুদের বেশি হয় কারণ তাদের <b>ইউস্টেশিয়ান নালি</b> (গলবিল-মধ্যকর্ণ সংযোগ) ছোট ও আনুভূমিক; ঠান্ডা-সর্দি বা গলার সংক্রমণ সহজে কানে পৌঁছায়। লক্ষণ: কানে তীব্র ব্যথা, জ্বর, কম শোনা, কানপর্দা ফেটে পুঁজ পড়া, শিশু কান টানে ও কাঁদে। প্রতিকার: চিকিৎসকের পরামর্শে ব্যথানাশক ও অ্যান্টিবায়োটিক, কানে পানি ঢুকতে না দেওয়া, শুয়ে বোতলে দুধ না খাওয়ানো; বারবার হলে কানের পর্দায় নল বসানো।</li>
+    </ul>
+
+    <h3>৫.৮ ধূমপায়ী ও অধূমপায়ীর ফুসফুস ⭐⭐</h3>
+    <ul>
+      <li><b>অধূমপায়ীর এক্স-রে:</b> দুই ফুসফুসের ক্ষেত্র কালো (বাতাসে ভরা) ও পরিষ্কার, স্বাভাবিক রক্তনালির হালকা দাগ, মধ্যচ্ছদা গম্বুজাকার, হৃৎপিণ্ডের ছায়া স্বাভাবিক।</li>
+      <li><b>ধূমপায়ীর এক্স-রে:</b> ব্রঙ্কাসের দেয়াল মোটা হওয়ায় বেশি দাগ (ব্রঙ্কাইটিস); অ্যালভিওলাই ভেঙে বড় ফাঁপা থলি (এমফাইসিমা), ফুসফুস অতিরিক্ত ফোলা ও মধ্যচ্ছদা চ্যাপ্টা; সাদা দাগ বা গুটি (টিউমার, ক্যান্সার) থাকতে পারে। সামনাসামনি দেখলে ধূমপায়ীর ফুসফুস আলকাতরা জমে কালচে।</li>
+      <li>সিগারেটের ধোঁয়ায় ৭০০০-এর বেশি রাসায়নিক, যার মধ্যে নিকোটিন (আসক্তি), আলকাতরা (টার; ক্যান্সার সৃষ্টিকারী), কার্বন মনোক্সাইড (O₂ বহন কমায়)। ধোঁয়া সিলিয়া অচল করে, তাই ধূমপায়ীর কাশি; দীর্ঘমেয়াদে COPD, ফুসফুসের ক্যান্সার, হৃদরোগ।</li>
+    </ul>
+
+    <h3>৫.৯ কৃত্রিম শ্বাসপ্রশ্বাস ⭐⭐</h3>
+    <ul>
+      <li>পানিতে ডোবা, বিদ্যুৎস্পৃষ্ট হওয়া, বিষাক্ত গ্যাস ইত্যাদিতে শ্বাস বন্ধ হলে বাইরে থেকে ফুসফুসে বাতাস পৌঁছানোকে কৃত্রিম শ্বাসপ্রশ্বাস বলে। পদ্ধতি: মুখ থেকে মুখে, মুখ থেকে নাকে, শিশুর মুখ ও নাক একসাথে, মুখোশ (মাস্ক), বেলুনের মতো অ্যাম্বু ব্যাগ, যান্ত্রিক ভেন্টিলেটর।</li>
+      <li><b>মুখ থেকে মুখে (ধাপ):</b> (১) চিৎকার করে অ্যাম্বুলেন্স বা ডাক্তার ডাকতে বলো; (২) রোগীকে চিৎ করে শুইয়ে মুখ-গলায় কিছু আটকে থাকলে আঙুলে বের করো; (৩) কপাল পেছনে হেলিয়ে থুতনি তুলে শ্বাসপথ খোলো; (৪) নাক চেপে ধরে মুখে মুখ লাগিয়ে প্রায় ১ সেকেন্ড ধরে ফুঁ দাও, বুক উঠছে কিনা দেখো; (৫) মুখ সরিয়ে বুক নামতে দাও; প্রতি ৫–৬ সেকেন্ডে একবার (মিনিটে ১০–১২ বার) চালিয়ে যাও; নাড়ি না থাকলে প্রশিক্ষিত ব্যক্তি বুকে চাপ (৩০ বার) ও ২ বার শ্বাস মিলিয়ে CPR দেবেন; (৬) রোগী নিজে শ্বাস নিলে পাশ ফিরিয়ে শুইয়ে রাখো।</li>
+    </ul>
+    <div class="key">🧮 <b>সংখ্যাগত তথ্য:</b> ট্রাকিয়ায় ১৬–২০টি C বলয়; ডান ফুসফুস ৩ খণ্ড, বাম ২; অ্যালভিওলাস প্রতি ফুসফুসে ~৩০ কোটি; বিনিময়তল ৭০–১০০ m²; টাইডাল ৫০০ mL, প্রাণক্ষমতা ~৪৬০০ mL, অবশিষ্ট ১২০০ mL, মোট ক্ষমতা ~৫৮০০ mL; মৃত স্থান ১৫০ mL; শ্বাসের হার ১২–১৮/মিনিট; অ্যালভিওলাসে PO₂ ১০৪, PCO₂ ৪০ mmHg; O₂ ৯৭% অক্সিহিমোগ্লোবিন; CO₂ ৭০% বাইকার্বনেট, ২৩% কার্বামিনো, ৭% দ্রবীভূত; CO-এর আসক্তি O₂-এর ২০০–২৫০ গুণ; কৃত্রিম শ্বাস মিনিটে ১০–১২ বার।</div>
+    <div class="warn">ℹ️ নোটগুলো পাঠ্যবইয়ের বিষয়বস্তু অনুসরণ করে নিজের ভাষায় সাজানো; বোর্ড পরীক্ষার আগে শিক্ষকের নির্দেশনা ও পাঠ্যবই মিলিয়ে নাও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🗺️ ল্যাব ১: শ্বসনতন্ত্রের মানচিত্র</h2>
+    <p>যেকোনো অংশে ক্লিক করো; বাতাসের কণা নাক থেকে অ্যালভিওলাস পর্যন্ত ঘুরে দেখাবে। রং দিয়ে তিনটি অঞ্চল আলাদা করা।</p>
+    <canvas class="cv" id="c1" width="540" height="360" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🧹 ল্যাব ২: শ্বাসপথের ঝাড়ুদার: মিউকাস ও সিলিয়া</h2>
+    <p>ধুলা ও জীবাণু শ্বাসনালিতে ঢুকছে। সিলিয়ার ঢেউ মিউকাসকে কীভাবে গলার দিকে ঠেলে দেয় দেখো; "ধূমপান" চালু করলে কী হয়?</p>
+    <div class="ctl2"><label><input type="checkbox" id="sm2"> 🚬 ধূমপান (সিলিয়া অচল)</label><label>ধুলা: <span id="du2v"></span><br><input type="range" id="du2" min="0" max="100" value="40"></label></div>
+    <canvas class="cv" id="c2" width="540" height="240"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🫧 ল্যাব ৩: অ্যালভিওলাসে গ্যাস বিনিময়</h2>
+    <p>আংশিক চাপের পার্থক্যে O₂ রক্তে আর CO₂ বাতাসে যায়। প্রাচীরের পুরুত্ব ও অ্যালভিওলাসের PO₂ বদলে দেখো।</p>
+    <div class="ctl2"><label>অ্যালভিওলাসে PO₂: <span id="po3v"></span> mmHg<br><input type="range" id="po3" min="40" max="150" value="104"></label><label>প্রাচীরের পুরুত্ব: <span id="th3v"></span> µm<br><input type="range" id="th3" min="0.3" max="3" value="0.5" step="0.1"></label></div>
+    <canvas class="cv" id="c3" width="540" height="260"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>📐 ল্যাব ৪: ৬০ কোটি অ্যালভিওলাসের পৃষ্ঠতল</h2>
+    <p>অ্যালভিওলাসের সংখ্যা ও ব্যাস বদলাও: মোট বিনিময়তল হিসাব করো। এমফাইসিমায় দেয়াল ভেঙে কয়েকটি মিলে বড় থলি হলে কী হয়?</p>
+    <div class="ctl2"><label>অ্যালভিওলাসের সংখ্যা: <span id="n4v"></span> কোটি<br><input type="range" id="n4" min="5" max="60" value="60"></label><label>ব্যাস: <span id="d4v"></span> µm<br><input type="range" id="d4" min="150" max="400" value="250" step="10"></label><label>এমফাইসিমা (কয়টি মিলে একটি): <span id="m4v"></span><br><input type="range" id="m4" min="1" max="20" value="1"></label></div>
+    <canvas class="cv" id="c4" width="540" height="220"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🎈 ল্যাব ৫: বেল-জার মডেল: প্রশ্বাস কেন হয়?</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#bell-jar" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>রবারের পর্দা (মধ্যচ্ছদা) নিচে টানো বা ওপরে ঠেলো। জারের ভেতরের চাপ কমলে বেলুন (ফুসফুস) কী করে দেখো।</p>
+    <div class="ctl2"><label>পর্দার অবস্থান: <span id="dp5v"></span><br><input type="range" id="dp5" min="-30" max="30" value="0"></label><label><input type="checkbox" id="hl5"> জারে ছিদ্র (নিউমোথোরাক্স)</label></div>
+    <canvas class="cv" id="c5" width="540" height="300"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🫁 ল্যাব ৬: প্রশ্বাস ও নিঃশ্বাসে পেশি আর পাঁজর</h2>
+    <p>ধাপে ধাপে দেখো মধ্যচ্ছদা, ইন্টারকস্টাল পেশি, পাঁজর আর চাপ কীভাবে বদলায়।</p>
+    <div class="pr"><button class="btn alt" id="p6">⏮️ আগের ধাপ</button><button class="btn" id="a6">▶️ চালাও</button><button class="btn alt" id="n6">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c6" width="540" height="300"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>📊 ল্যাব ৭: স্পাইরোমিটারে ফুসফুসের আয়তন</h2>
+    <p>স্বাভাবিক শ্বাস নিতে থাকো, মাঝে "যত গভীর পারো প্রশ্বাস" বা "যত পারো নিঃশ্বাস" চাপো। রেখা থেকে বিভিন্ন আয়তন চেনো।</p>
+    <div class="pr"><button class="btn" id="ti7">🌬️ যত গভীর পারো প্রশ্বাস</button><button class="btn" id="te7">💨 যত পারো নিঃশ্বাস</button><button class="btn alt" id="r7">🔄 আবার</button></div>
+    <div class="pr sm" id="m7"></div>
+    <canvas class="cv" id="c7" width="540" height="270"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>⏱️ ল্যাব ৮: দ্রুত অগভীর নাকি ধীর গভীর শ্বাস?</h2>
+    <p>মিনিটে মোট বাতাস একই রেখে শ্বাসের হার ও গভীরতা বদলাও। মৃত স্থানের (১৫০ mL) কারণে অ্যালভিওলাসে আসলে কতটা বাতাস পৌঁছায় দেখো।</p>
+    <div class="ctl2"><label>শ্বাসের হার: <span id="rr8v"></span>/মিনিট<br><input type="range" id="rr8" min="6" max="40" value="12"></label><label>প্রতি শ্বাসে বাতাস: <span id="tv8v"></span> mL<br><input type="range" id="tv8" min="150" max="1500" value="500" step="25"></label></div>
+    <canvas class="cv" id="c8" width="540" height="220"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🧠 ল্যাব ৯: শ্বাস নিয়ন্ত্রণ: CO₂ আসল চালক</h2>
+    <p>রক্তে CO₂ ও O₂ বদলাও, অথবা "শ্বাস আটকাও" চাপো: মেডুলার শ্বসন কেন্দ্র হার ও গভীরতা কীভাবে বদলায় দেখো।</p>
+    <div class="ctl2"><label>রক্তে PCO₂: <span id="c9v"></span> mmHg<br><input type="range" id="c9s" min="30" max="70" value="40"></label><label>রক্তে PO₂: <span id="o9v"></span> mmHg<br><input type="range" id="o9s" min="30" max="110" value="95"></label><button class="btn" id="h9">🤐 শ্বাস আটকাও</button></div>
+    <canvas class="cv" id="c9" width="540" height="240"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🔴 ল্যাব ১০: হিমোগ্লোবিনে O₂ বাঁধা</h2>
+    <p>PO₂ বাড়াও: একটি হিমোগ্লোবিনের চারটি হিম একে একে O₂ ধরে, আর প্রতিটির পর পরেরটি ধরা সহজ হয় (সহযোগী বন্ধন)।</p>
+    <div class="ctl2"><label>PO₂: <span id="p10v"></span> mmHg<br><input type="range" id="p10" min="0" max="110" value="40"></label></div>
+    <canvas class="cv" id="c10" width="540" height="240"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>📈 ল্যাব ১১: O₂-বিযোজন রেখা ও বোর প্রভাব</h2>
+    <p>PCO₂, তাপমাত্রা ও pH বদলাও: রেখা ডানে-বামে সরে। ফুসফুস (PO₂ ১০০) ও টিস্যুতে (PO₂ ৪০ বা ২০) কত O₂ ছাড়ে দেখো।</p>
+    <div class="ctl2"><label>PCO₂: <span id="c11v"></span> mmHg<br><input type="range" id="c11" min="20" max="80" value="40"></label><label>তাপমাত্রা: <span id="t11v"></span>°C<br><input type="range" id="t11" min="34" max="42" value="37" step="0.5"></label><label>টিস্যুর PO₂: <span id="pt11v"></span><br><input type="range" id="pt11" min="10" max="60" value="40"></label></div>
+    <canvas class="cv" id="c11c" width="540" height="270"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🫧 ল্যাব ১২: CO₂ পরিবহন ও ক্লোরাইড শিফট</h2>
+    <p>টিস্যু থেকে CO₂ লোহিত কণিকায় ঢুকছে। ধাপে ধাপে দেখো বাইকার্বনেট তৈরি আর Cl⁻ ঢোকা; "ফুসফুসে" বেছে উল্টো দিক দেখো।</p>
+    <div class="pr sm" id="m12"></div>
+    <canvas class="cv" id="c12" width="540" height="270"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>☠️ ল্যাব ১৩: কার্বন মনোক্সাইড বিষক্রিয়া</h2>
+    <p>বাতাসে CO-এর পরিমাণ বাড়াও: হিমোগ্লোবিনের কতটা CO দখল করে নেয় আর টিস্যুতে কতটা O₂ পৌঁছায় দেখো।</p>
+    <div class="ctl2"><label>বাতাসে CO: <span id="co13v"></span> ppm<br><input type="range" id="co13" min="0" max="1000" value="0" step="10"></label><label>সময়: <span id="h13v"></span> ঘণ্টা<br><input type="range" id="h13" min="0" max="8" value="2" step="0.5"></label></div>
+    <canvas class="cv" id="c13" width="540" height="230"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🎨 ল্যাব ১৪: শ্বসন রঞ্জক: কার রক্ত কোন রঙের?</h2>
+    <p>একটি প্রাণী বেছে নাও: তার শ্বসন রঞ্জক, ধাতু আর রক্তের রং দেখো। তারপর নিচে মেলানোর খেলা খেলো।</p>
+    <div class="pr sm" id="m14"></div>
+    <canvas class="cv" id="c14" width="540" height="200"></canvas>
+    <div class="pcard" id="o14"></div>
+    <div id="s14"></div><div class="pr"><button class="btn alt" id="r14">🔄 নতুন সেট</button></div><div class="score" id="sc14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🏔️ ল্যাব ১৫: উঁচু পাহাড়ে শ্বাস</h2>
+    <p>উচ্চতা বাড়াও: বাতাসের চাপ ও PO₂ কমে, রক্তের সম্পৃক্তি কমে। কয়েক সপ্তাহ থাকলে দেহ কীভাবে মানিয়ে নেয় দেখো।</p>
+    <div class="ctl2"><label>উচ্চতা: <span id="al15v"></span> মিটার<br><input type="range" id="al15" min="0" max="8848" value="0" step="100"></label><label>পাহাড়ে থাকার সময়: <span id="wk15v"></span> সপ্তাহ<br><input type="range" id="wk15" min="0" max="8" value="0"></label></div>
+    <canvas class="cv" id="c15" width="540" height="240"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🤧 ল্যাব ১৬: সাইনুসাইটিস</h2>
+    <p>মুখের সামনের দৃশ্যে চারটি সাইনাসে ক্লিক করো। "প্রদাহ" চালু করলে সাইনাসের মুখ বন্ধ হয়ে শ্লেষ্মা আটকে যায়: চাপ কোথায় ব্যথা দেয় দেখো।</p>
+    <div class="ctl2"><label><input type="checkbox" id="in16"> 🔥 প্রদাহ (সাইনুসাইটিস)</label><button class="btn alt" id="st16">♨️ গরম ভাপ নাও</button></div>
+    <canvas class="cv" id="c16" width="540" height="300" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>👂 ল্যাব ১৭: ওটাইটিস মিডিয়া: গলার সংক্রমণ কানে যায় কেন?</h2>
+    <p>শিশু ও প্রাপ্তবয়স্কের ইউস্টেশিয়ান নালি তুলনা করো, তারপর "সর্দি-গলাব্যথা" শুরু করো।</p>
+    <div class="pr sm" id="m17"></div>
+    <div class="pr"><button class="btn" id="g17">🦠 সর্দি-গলাব্যথা শুরু</button><button class="btn alt" id="r17">🔄 আবার</button></div>
+    <canvas class="cv" id="c17" width="540" height="260" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🩻 ল্যাব ১৮: ধূমপায়ী বনাম অধূমপায়ীর ফুসফুসের এক্স-রে</h2>
+    <p>দুটি বুকের এক্স-রে পাশাপাশি। ধূমপায়ীর এক্স-রেতে অস্বাভাবিক জায়গাগুলোতে ক্লিক করে খুঁজে বের করো (৪টি)।</p>
+    <canvas class="cv" id="c18" width="540" height="300" style="cursor:pointer"></canvas>
+    <div class="pr"><button class="btn alt" id="r18">👁️ উত্তর দেখাও</button></div>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🚬 ল্যাব ১৯: প্যাক-ইয়ার: ধূমপানের হিসাব</h2>
+    <p>দিনে কত শলাকা আর কত বছর: প্যাক-ইয়ার, টাকার খরচ, ফুসফুসে জমা আলকাতরা আর ঝুঁকি দেখো।</p>
+    <div class="ctl2"><label>দিনে শলাকা: <span id="c19v"></span><br><input type="range" id="c19" min="0" max="40" value="10"></label><label>বছর: <span id="y19v"></span><br><input type="range" id="y19" min="0" max="40" value="10"></label><label>প্রতি শলাকার দাম: <span id="p19v"></span> টাকা<br><input type="range" id="p19" min="5" max="30" value="15"></label></div>
+    <canvas class="cv" id="c19c" width="540" height="220"></canvas>
+    <div class="pcard" id="o19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>⛑️ ল্যাব ২০: মুখ থেকে মুখে কৃত্রিম শ্বাসপ্রশ্বাস</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#rescue-breath" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>ক) ধাপগুলো সঠিক ক্রমে সাজাও। খ) তারপর ছন্দ অনুশীলন: প্রতি ৫–৬ সেকেন্ডে একবার "ফুঁ দাও" চাপো।</p>
+    <div class="pr" id="k20"></div>
+    <div class="pr"><button class="btn" id="b20">😮‍💨 ফুঁ দাও</button><button class="btn alt" id="r20">🔄 আবার শুরু</button></div>
+    <canvas class="cv" id="c20" width="540" height="260"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>🔬 ল্যাব ২১: ব্যবহারিক (পাঠ ২): ফুসফুসের অনুচ্ছেদের স্থায়ী স্লাইড পর্যবেক্ষণ</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#lung-slide" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>অণুবীক্ষণে ফুসফুসের অনুচ্ছেদ। নির্দেশিত অংশটি খুঁজে ক্লিক করো; সবগুলো পেলে শনাক্তকারী বৈশিষ্ট্য দেখাবে।</p>
+    <canvas class="cv" id="c21" width="540" height="330" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="lab22">
+    <h2>🧪 ল্যাব ২২: নিঃশ্বাসে CO₂ আছে: চুনের পানি পরীক্ষা</h2>
+    <p>দুটি টেস্টটিউবে স্বচ্ছ চুনের পানি। একটিতে স্ট্র দিয়ে ফুঁ দাও (নিঃশ্বাস), অন্যটিতে পাম্পে সাধারণ বাতাস দাও। কোনটি আগে ঘোলা হয়?</p>
+    <div class="pr"><button class="btn" id="e22">😮‍💨 নিঃশ্বাস দাও</button><button class="btn" id="a22">🎈 সাধারণ বাতাস দাও</button><button class="btn alt" id="r22">🔄 নতুন টিউব</button></div>
+    <canvas class="cv" id="c22" width="540" height="240"></canvas>
+    <div class="pcard" id="o22"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; মানব শারীরতত্ত্ব: শ্বসন ও শ্বাসক্রিয়া (জীববিজ্ঞান ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৫)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+/* ---------- অধ্যায় ৫ সহায়ক ---------- */
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+/* ফ্ল্যাজেলা: (X,Y) থেকে ang দিকে দোলায়মান রেখা */
+function flag(x,X,Y,ang,len,t,col){x.strokeStyle=col||'#cbd5e1';x.lineWidth=1.3;x.beginPath();for(var k=0;k<=14;k++){var d=k/14*len,w=Math.sin(k*0.9-t*12)*3*k/14;x.lineTo(X+Math.cos(ang)*d-Math.sin(ang)*w,Y+Math.sin(ang)*d+Math.cos(ang)*w);}x.stroke();}
+/* চলনশীল কোষ (জুস্পোর/গ্যামেট): nf = ফ্ল্যাজেলার সংখ্যা */
+function swimmer(x,X,Y,r,ang,nf,t,col){ell(x,X,Y,r,r*0.8,rgba(col||[52,211,153],0.55),rgba(col||[52,211,153],1),1.2);var b=ang+Math.PI;for(var i=0;i<nf;i++){var a=b+(i-(nf-1)/2)*0.45;flag(x,X+Math.cos(b)*r*0.9,Y+Math.sin(b)*r*0.9,a,r*2.4,t+i,'#cbd5e1');}}
+function drChlamy(x,X,Y,s,t){x.save();x.translate(X,Y);x.scale(s,s);
+  ell(x,0,0,30,40,'rgba(52,211,153,.12)',GR,2);x.strokeStyle='rgba(52,211,153,.85)';x.lineWidth=12;x.beginPath();x.ellipse(0,4,23,31,0,0.1*Math.PI,0.9*Math.PI);x.stroke();
+  ell(x,0,28,6,5,'#fde68a');ell(x,0,-4,7,7,'rgba(147,197,253,.7)','#93c5fd',1);ell(x,20,-14,3,4,'#ef4444');
+  flag(x,-3,-40,-Math.PI/2-0.55,48,t);flag(x,3,-40,-Math.PI/2+0.55,48,t+1);x.restore();}
+/* সূত্রাকার শৈবাল: style = girdle | spiral | net | none; hold = গোড়ায় আসঞ্জক কোষ */
+function drFil(x,X0,Y0,n,cw,ch,t,amp,style,hold,caps){
+  for(var i=0;i<n;i++){var cx=X0+i*cw,cy=Y0+Math.sin(i*0.35+t)*amp;
+    if(hold&&i===0){x.fillStyle='rgba(226,232,240,.10)';x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();x.moveTo(cx+cw,cy-ch/2);x.lineTo(cx+8,cy-ch/2+3);x.quadraticCurveTo(cx-8,cy,cx+4,cy+ch/2+10);x.lineTo(cx+cw,cy+ch/2);x.closePath();x.fill();x.stroke();continue;}
+    x.fillStyle='rgba(52,211,153,.07)';x.fillRect(cx,cy-ch/2,cw,ch);x.strokeStyle=GR;x.lineWidth=1.5;x.strokeRect(cx,cy-ch/2,cw,ch);
+    if(style==='girdle'){x.fillStyle='rgba(52,211,153,.55)';x.fillRect(cx+3,cy-ch*0.34,cw-6,ch*0.68);ell(x,cx+cw*0.3,cy,3,3,'#fde68a');ell(x,cx+cw*0.7,cy,3,3,'#fde68a');ell(x,cx+cw/2,cy,4,4,'rgba(147,197,253,.9)');}
+    else if(style==='spiral'){x.strokeStyle='rgba(52,211,153,.9)';x.lineWidth=3.5;x.beginPath();for(var k=0;k<=24;k++){var xx=cx+k/24*cw;x.lineTo(xx,cy+Math.sin(k/24*Math.PI*3+t*1.5+i)*ch*0.36);}x.stroke();for(var p=0;p<3;p++){var px=cx+(p+0.5)/3*cw;ell(x,px,cy+Math.sin((p+0.5)/3*Math.PI*3+t*1.5+i)*ch*0.36,2.5,2.5,'#fde68a');}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');}
+    else if(style==='net'){x.strokeStyle='rgba(52,211,153,.8)';x.lineWidth=2;for(var q=0;q<4;q++){x.beginPath();x.moveTo(cx+2,cy-ch/2+4+q*ch/4);x.lineTo(cx+cw-2,cy-ch/2+ch/4*(q+0.5)+2);x.stroke();x.beginPath();x.moveTo(cx+3+q*cw/4,cy-ch/2+2);x.lineTo(cx+cw/4*(q+0.6),cy+ch/2-2);x.stroke();}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');
+      if(caps&&i%4===2){x.strokeStyle='#e2e8f0';x.lineWidth=1;for(var c=0;c<3;c++){x.beginPath();x.moveTo(cx+cw-2-c*3,cy-ch/2);x.lineTo(cx+cw-2-c*3,cy-ch/2+5);x.stroke();}}}
+  }}
+function drVolvox(x,X,Y,R,t){ell(x,X,Y,R,R,'rgba(52,211,153,.06)',GR,1.5);var N=150;
+  for(var i=0;i<N;i++){var zz=1-2*(i+0.5)/N,r=Math.sqrt(1-zz*zz),a=i*2.39996+t*0.5,px=Math.cos(a)*r,pz=Math.sin(a)*r;ell(x,X+px*R*0.95,Y+zz*R*0.95,2.4,2.4,rgba([52,211,153],pz>0?0.95:0.25));}
+  [[-0.35,-0.2,0.28],[0.3,0.25,0.24],[0.05,0.4,0.18]].forEach(function(d,k){ell(x,X+d[0]*R+Math.sin(t+k)*3,Y+d[1]*R,d[2]*R,d[2]*R,'rgba(52,211,153,.35)','#6ee7b7',1);});}
+
+/* ---------- অধ্যায় ৬ সহায়ক ---------- */
+/* Riccia থ্যালাস: (X,Y) থেকে ang দিকে, d বার দ্বিবিভাজন */
+function thal(x,X,Y,ang,L,W,d,lab,t){var ex=X+Math.cos(ang)*L,ey=Y+Math.sin(ang)*L;x.lineCap='round';x.strokeStyle='#15803d';x.lineWidth=W+3;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.strokeStyle='#4ade80';x.lineWidth=W;x.stroke();
+  x.strokeStyle='rgba(20,83,45,.9)';x.lineWidth=Math.max(1,W*0.18);x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.lineCap='butt';
+  if(d>0){var sp=0.42+Math.sin(t||0)*0.02;thal(x,ex,ey,ang-sp,L*0.78,W*0.86,d-1,lab,t);thal(x,ex,ey,ang+sp,L*0.78,W*0.86,d-1,lab,t);}
+  else{var nx=ex+Math.cos(ang)*W*0.3,ny=ey+Math.sin(ang)*W*0.3;x.fillStyle='#0b1424';x.beginPath();x.moveTo(nx,ny);x.lineTo(ex+Math.cos(ang+2.4)*W*0.55,ey+Math.sin(ang+2.4)*W*0.55);x.lineTo(ex+Math.cos(ang-2.4)*W*0.55,ey+Math.sin(ang-2.4)*W*0.55);x.closePath();x.fill();if(lab)lab.push([ex,ey]);}}
+/* ফার্নের পাতা (ফ্রন্ড) */
+function frond(x,X,Y,ang,L,np,pl,t,sori){var a=ang+Math.sin(t*0.8+X)*0.03,ex=X+Math.cos(a)*L,ey=Y+Math.sin(a)*L;x.strokeStyle='#65a30d';x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();
+  for(var i=0;i<np;i++){var k=0.3+0.68*i/np,px=X+Math.cos(a)*L*k,py=Y+Math.sin(a)*L*k,len=pl*(1-0.45*i/np);[-1,1].forEach(function(sd){x.save();x.translate(px,py);x.rotate(a+sd*1.05);ell(x,len/2,0,len/2,Math.max(2,len*0.11),'rgba(74,222,128,.85)','#16a34a',1);if(sori){x.strokeStyle='#92400e';x.lineWidth=1.6;x.beginPath();x.moveTo(len*0.15,len*0.09);x.lineTo(len*0.85,len*0.04);x.moveTo(len*0.15,-len*0.09);x.lineTo(len*0.85,-len*0.04);x.stroke();}x.restore();});}
+  x.save();x.translate(ex,ey);x.rotate(a);ell(x,pl*0.3,0,pl*0.3,pl*0.08,'rgba(74,222,128,.85)','#16a34a',1);x.restore();}
+/* জীবনচক্রের বৃত্ত */
+function cycleRing(x,RX,RY,R,S,s){x.strokeStyle='#334155';x.lineWidth=2;x.beginPath();x.arc(RX,RY,R,0,7);x.stroke();var N=S.length;
+  for(var j=0;j<N;j++){var aa=-Math.PI/2+j/N*Math.PI*2,px=RX+Math.cos(aa)*R,py=RY+Math.sin(aa)*R;dot(x,px,py,j===s?AMB:(S[j][2]?'#a78bfa':'#334155'),j===s?12:9);T(x,bn(j+1),px,py+4,j===s?'#0b1424':INK,11,'center','800');}
+  T(x,'বেগুনি = 2n',RX,RY-4,'#c4b5fd',11,'center','700');T(x,'ধূসর = n',RX,RY+14,DIM,11,'center');}
+function heart(x,X,Y,s,fill,stroke){x.beginPath();x.moveTo(X,Y-28*s);x.bezierCurveTo(X+12*s,Y-58*s,X+72*s,Y-50*s,X+62*s,Y+2*s);x.bezierCurveTo(X+52*s,Y+42*s,X+16*s,Y+52*s,X,Y+64*s);x.bezierCurveTo(X-16*s,Y+52*s,X-52*s,Y+42*s,X-62*s,Y+2*s);x.bezierCurveTo(X-72*s,Y-50*s,X-12*s,Y-58*s,X,Y-28*s);x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke();}}
+function sperm(x,X,Y,ang,t,nf,col){x.strokeStyle=col||'#93c5fd';x.lineWidth=2;x.beginPath();for(var k=0;k<=12;k++){var a=k*0.7,r=1+k*0.35;x.lineTo(X+Math.cos(ang)*(-k*0.6)+Math.cos(a+t*8)*r*0.6,Y+Math.sin(ang)*(-k*0.6)+Math.sin(a+t*8)*r*0.6);}x.stroke();for(var f=0;f<(nf||2);f++)flag(x,X,Y,ang+Math.PI+(f-(nf-1)/2)*0.4,9,t+f,'#cbd5e1');}
+
+
+/* ---------- অধ্যায় ৮ সহায়ক ---------- */
+function ring(x,CX,CY,r0,r1,fill){x.beginPath();x.arc(CX,CY,r1,0,7);x.arc(CX,CY,r0,0,7,true);x.fillStyle=fill;x.fill();}
+function cellsRing(x,CX,CY,r0,r1,size,col){for(var r=r0+size/2;r<r1;r+=size){var n=Math.floor(2*Math.PI*r/size);for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(r*0.37%1);ell(x,CX+Math.cos(a)*r,CY+Math.sin(a)*r,size*0.46,size*0.46,null,col,0.8);}}}
+function hl8(on,t){return on?rgba([255,209,102],0.35+0.35*(0.5+0.5*Math.sin(t*4))):null;}
+/* মূলের প্রস্থচ্ছেদ; mono = একবীজপত্রী; sel = নির্বাচিত অংশ */
+function rootTS(x,CX,CY,R,mono,sel,t){var n=mono?10:4,re=R*0.44,rp=mono?R*0.2:0;
+  for(var h=0;h<22;h++){var a=h/22*Math.PI*2+0.1;x.strokeStyle=sel==='hair'?AMB:'#cbd5e1';x.lineWidth=1.6;x.beginPath();x.moveTo(CX+Math.cos(a)*R,CY+Math.sin(a)*R);x.quadraticCurveTo(CX+Math.cos(a+0.06)*(R+10),CY+Math.sin(a+0.06)*(R+10),CX+Math.cos(a+0.12)*(R+16),CY+Math.sin(a+0.12)*(R+16));x.stroke();}
+  ring(x,CX,CY,R-6,R,hl8(sel==='epi',t)||'#e2e8f0');ring(x,CX,CY,re+3,R-6,hl8(sel==='cortex',t)||'rgba(226,232,240,.12)');cellsRing(x,CX,CY,re+3,R-6,9,'rgba(203,213,225,.35)');
+  ring(x,CX,CY,re-2,re+3,hl8(sel==='endo',t)||'#a16207');ring(x,CX,CY,re-7,re-2,hl8(sel==='peri',t)||'#fde68a');
+  ell(x,CX,CY,re-7,re-7,hl8(sel==='stele',t)||'rgba(226,232,240,.08)');
+  if(mono){ell(x,CX,CY,rp,rp,hl8(sel==='pith',t)||'rgba(241,245,249,.18)','#94a3b8',1);cellsRing(x,CX,CY,0,rp,8,'rgba(203,213,225,.35)');}
+  for(var i=0;i<n;i++){var a2=i/n*Math.PI*2-Math.PI/2,ap=a2+Math.PI/n,rx=re-12;
+    if(mono){ell(x,CX+Math.cos(a2)*(rx-2),CY+Math.sin(a2)*(rx-2),3,3,hl8(sel==='xyl',t)||'#ef4444');ell(x,CX+Math.cos(a2)*(rp+8),CY+Math.sin(a2)*(rp+8),6,6,hl8(sel==='xyl',t)||'#dc2626','#7f1d1d',1);}
+    else{x.strokeStyle=hl8(sel==='xyl',t)||'#dc2626';x.lineWidth=10;x.beginPath();x.moveTo(CX,CY);x.lineTo(CX+Math.cos(a2)*rx,CY+Math.sin(a2)*rx);x.stroke();for(var k=0;k<4;k++)ell(x,CX+Math.cos(a2)*(rx-k*10),CY+Math.sin(a2)*(rx-k*10),2+k*1.3,2+k*1.3,'#fecaca');}
+    ell(x,CX+Math.cos(ap)*(re-16),CY+Math.sin(ap)*(re-16),mono?6:10,mono?5:8,hl8(sel==='phl',t)||'#3b82f6');}}
+function rootRegion(dx,dy,R,mono){var r=Math.sqrt(dx*dx+dy*dy),re=R*0.44,n=mono?10:4,rp=mono?R*0.2:0;if(r>R)return r<R+18?'hair':null;if(r>R-6)return'epi';if(r>re+3)return'cortex';if(r>re-2)return'endo';if(r>re-7)return'peri';
+  if(mono&&r<rp)return'pith';var a=Math.atan2(dy,dx)+Math.PI/2;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);var f=(a/(2*Math.PI/n))%1;return (f<0.25||f>0.75)?'xyl':'phl';}
+/* একবীজপত্রী কাণ্ডের বান্ডল */
+var MSB=(function(){var L=[],s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280;}for(var i=0;i<60;i++){var r=Math.sqrt(rnd())*0.86,a=rnd()*Math.PI*2;if(L.every(function(b){return Math.hypot(b[0]-Math.cos(a)*r,b[1]-Math.sin(a)*r)>0.13;}))L.push([Math.cos(a)*r,Math.sin(a)*r,0.5+0.5*(1-r)]);}return L;})();
+function bsz(b){return 0.7+0.35*(Math.hypot(b[0],b[1])<0.5?1.3:0.9);}
+function msBundle(x,X,Y,s,ang,sel,t){x.save();x.translate(X,Y);x.rotate(ang);ell(x,0,0,11*s,14*s,hl8(sel==='sheath',t)||'#a8a29e','#57534e',1);ell(x,0,-5*s,6*s,5*s,hl8(sel==='bphl',t)||'#60a5fa');
+  ell(x,-6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,0,6*s,2*s,2*s,hl8(sel==='bxyl',t)||'#f87171');ell(x,0,10*s,2.6*s,2.2*s,hl8(sel==='cav',t)||'#0b1424');x.restore();}
+function monoStemTS(x,CX,CY,R,sel,t){ell(x,CX,CY,R,R,hl8(sel==='epi',t)||'#e2e8f0');ell(x,CX,CY,R-4,R-4,hl8(sel==='hypo',t)||'#78716c');ell(x,CX,CY,R-13,R-13,hl8(sel==='ground',t)||'rgba(241,245,249,.15)');cellsRing(x,CX,CY,0,R-13,10,'rgba(203,213,225,.25)');
+  MSB.forEach(function(b){msBundle(x,CX+b[0]*(R-16),CY+b[1]*(R-16),bsz(b),Math.atan2(b[1],b[0])+Math.PI/2,sel,t);});}
+function monoStemRegion(dx,dy,R){var r=Math.hypot(dx,dy);if(r>R)return null;if(r>R-4)return'epi';if(r>R-13)return'hypo';
+  for(var i=0;i<MSB.length;i++){var b=MSB[i],bx=b[0]*(R-16),by=b[1]*(R-16),s=bsz(b),a=Math.atan2(b[1],b[0])+Math.PI/2,lx=(dx-bx)*Math.cos(-a)-(dy-by)*Math.sin(-a),ly=(dx-bx)*Math.sin(-a)+(dy-by)*Math.cos(-a);
+    if((lx*lx)/(121*s*s)+(ly*ly)/(196*s*s)<=1){if(ly<-1*s)return Math.hypot(lx,ly+5*s)<6*s?'bphl':'sheath';if(ly>8*s)return'cav';return Math.abs(lx)<9*s?'bxyl':'sheath';}}return'ground';}
+function dicotStemTS(x,CX,CY,R,t){for(var h=0;h<16;h++){var a=h/16*Math.PI*2;x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();for(var k=0;k<4;k++)x.lineTo(CX+Math.cos(a)*(R+k*4),CY+Math.sin(a)*(R+k*4)+(k%2)*2);x.stroke();}
+  ell(x,CX,CY,R,R,'#e2e8f0');ell(x,CX,CY,R-4,R-4,'#86efac');ell(x,CX,CY,R-14,R-14,'rgba(241,245,249,.15)');cellsRing(x,CX,CY,R*0.62,R-14,8,'rgba(203,213,225,.3)');ring(x,CX,CY,R*0.6,R*0.62,'#a16207');
+  for(var i=0;i<12;i++){var b=i/12*Math.PI*2;x.save();x.translate(CX+Math.cos(b)*R*0.46,CY+Math.sin(b)*R*0.46);x.rotate(b+Math.PI/2);ell(x,0,-9,8,6,'#78716c');ell(x,0,-3,8,5,'#60a5fa');x.fillStyle='#fde047';x.fillRect(-8,1,16,2);ell(x,0,8,7,7,'#dc2626');x.restore();}
+  ell(x,CX,CY,R*0.32,R*0.32,'rgba(241,245,249,.2)');cellsRing(x,CX,CY,0,R*0.32,8,'rgba(203,213,225,.3)');}
+
+
+/* ---------- সহায়ক: চক্রের নোড ---------- */
+function node9(x,X,Y,s,col,on){x.fillStyle=on?'rgba(255,209,102,.25)':'rgba(30,41,59,.9)';x.strokeStyle=on?AMB:col;x.lineWidth=on?2.5:1.5;x.beginPath();x.ellipse(X,Y,Math.max(34,s.length*3.4),15,0,0,7);x.fill();x.stroke();T(x,s,X,Y+4,on?AMB:col,10,'center','700');}
+function ledger(x,X,Y,rows){x.fillStyle='rgba(30,41,59,.85)';x.fillRect(X,Y,150,rows.length*20+12);x.strokeStyle='#475569';x.strokeRect(X,Y,150,rows.length*20+12);rows.forEach(function(r,i){T(x,r[0],X+8,Y+20+i*20,r[2]||INK,11);T(x,String(r[1]),X+142,Y+20+i*20,r[2]||INK,11,'right','800');});}
+
+
+/* ---------- ২য় পত্র অধ্যায় ১ সহায়ক: প্রাণী আঁকা ---------- */
+function ANI(x,k,X,Y,s,t){s=s||1;t=t||0;x.save();x.translate(X,Y);x.scale(s,s);var sw=Math.sin(t*2);
+  if(k==='sponge'){x.fillStyle='#fde68a';x.beginPath();x.moveTo(-22,50);x.quadraticCurveTo(-34,0,-14,-50);x.lineTo(14,-50);x.quadraticCurveTo(34,0,22,50);x.closePath();x.fill();x.strokeStyle='#a16207';x.lineWidth=2;x.stroke();for(var i=0;i<26;i++)dot(x,-16+((i*37)%32),-40+((i*53)%86),'#a16207',2);ell(x,0,-50,14,4,'#0b1424');}
+  else if(k==='hydra'){x.strokeStyle='#86efac';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(0,60);x.quadraticCurveTo(sw*4,10,0,-30);x.stroke();x.lineCap='butt';ell(x,0,62,10,4,'#4ade80');ell(x,0,-34,7,6,'#4ade80');for(var j=0;j<6;j++){var a=-Math.PI/2+(j-2.5)*0.35;x.strokeStyle='#bbf7d0';x.lineWidth=2;x.beginPath();x.moveTo(0,-36);x.quadraticCurveTo(Math.cos(a)*30,-40+Math.sin(a)*30,Math.cos(a)*44+sw*4,-36+Math.sin(a)*58);x.stroke();}x.strokeStyle='#86efac';x.lineWidth=5;x.beginPath();x.moveTo(4,20);x.lineTo(22,8);x.stroke();for(var b=0;b<3;b++){x.lineWidth=1.5;x.beginPath();x.moveTo(22,8);x.lineTo(30+b*3,-4);x.stroke();}}
+  else if(k==='jelly'){x.fillStyle='rgba(196,181,253,.6)';x.beginPath();x.arc(0,0,40,Math.PI,0);x.quadraticCurveTo(0,14,-40,0);x.fill();for(var c=0;c<8;c++){x.strokeStyle='rgba(196,181,253,.8)';x.lineWidth=2;x.beginPath();x.moveTo(-34+c*10,4);x.quadraticCurveTo(-34+c*10+sw*6,40,-34+c*10,70);x.stroke();}}
+  else if(k==='tape'){x.strokeStyle='#f5f5f4';x.lineWidth=1;for(var p=0;p<40;p++){var px=-100+p*5,py=Math.sin(p*0.3+t)*10;x.fillStyle='#e7e5e4';x.fillRect(px,py-3-p*0.08,5,6+p*0.16);x.strokeRect(px,py-3-p*0.08,5,6+p*0.16);}ell(x,-104,Math.sin(t)*10,5,4,'#fef3c7','#a8a29e',1);}
+  else if(k==='ascaris'){x.strokeStyle='#fecaca';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(-90,0);for(var q=0;q<=36;q++)x.lineTo(-90+q*5,Math.sin(q*0.25+t)*12);x.stroke();x.lineCap='butt';}
+  else if(k==='earthworm'){for(var e=0;e<34;e++){var ex=-90+e*5.5,ey=Math.sin(e*0.25+t*2)*8;ell(x,ex,ey,3.5,6,e>=12&&e<=15?'#be185d':'#f472b6');}}
+  else if(k==='cockroach'){ell(x,0,0,26,46,'#92400e','#451a03',2);ell(x,0,-48,12,10,'#78350f');x.strokeStyle='#a16207';x.lineWidth=1.5;[-1,1].forEach(function(d){x.beginPath();x.moveTo(d*4,-56);x.quadraticCurveTo(d*30,-90,d*44+sw*3,-110);x.stroke();for(var l=0;l<3;l++){x.beginPath();x.moveTo(d*18,-14+l*16);x.lineTo(d*40,-20+l*22);x.lineTo(d*52,-6+l*26);x.stroke();}});x.strokeStyle='#451a03';x.beginPath();x.moveTo(0,-36);x.lineTo(0,44);x.stroke();}
+  else if(k==='snail'){ell(x,10,20,46,10,'#d6d3d1');for(var r=0;r<40;r++){var a2=r*0.35,rr=34-r*0.8;dot(x,Math.cos(a2)*rr,Math.sin(a2)*rr-6,'#a16207',4);}ell(x,0,-6,36,32,null,'#78350f',3);x.strokeStyle='#d6d3d1';x.lineWidth=2;x.beginPath();x.moveTo(50,16);x.lineTo(60,0);x.moveTo(48,16);x.lineTo(52,-2);x.stroke();}
+  else if(k==='starfish'){x.fillStyle='#f97316';x.beginPath();for(var v=0;v<10;v++){var a3=-Math.PI/2+v*Math.PI/5,rr2=v%2?18:52;x.lineTo(Math.cos(a3)*rr2,Math.sin(a3)*rr2);}x.closePath();x.fill();x.strokeStyle='#9a3412';x.lineWidth=2;x.stroke();for(var d2=0;d2<18;d2++)dot(x,Math.cos(d2*2.4)*Math.sqrt(d2)*7,Math.sin(d2*2.4)*Math.sqrt(d2)*7,'#fde68a',1.6);}
+  else if(k==='shark'||k==='rohu'||k==='lungfish'||k==='hagfish'){var col={shark:'#64748b',rohu:'#cbd5e1',lungfish:'#a16207',hagfish:'#f9a8d4'}[k];ell(x,0,0,70,k==='hagfish'?10:22,col,'#1e293b',1.5);dot(x,48,-5,'#0b1424',3);
+    if(k==='shark'){x.fillStyle=col;x.beginPath();x.moveTo(-60,0);x.lineTo(-100,-40);x.lineTo(-84,0);x.lineTo(-96,18);x.closePath();x.fill();x.beginPath();x.moveTo(-6,-20);x.lineTo(8,-46);x.lineTo(20,-20);x.fill();for(var g=0;g<5;g++){x.strokeStyle='#1e293b';x.beginPath();x.moveTo(30-g*5,-8);x.lineTo(28-g*5,8);x.stroke();}}
+    else if(k==='rohu'){x.fillStyle=col;x.beginPath();x.moveTo(-64,0);x.lineTo(-96,-24);x.lineTo(-86,0);x.lineTo(-96,24);x.closePath();x.fill();for(var sc=0;sc<20;sc++){x.strokeStyle='rgba(30,41,59,.4)';x.beginPath();x.arc(-40+(sc%7)*12,-10+Math.floor(sc/7)*10,5,-1,1);x.stroke();}x.strokeStyle='#1e293b';x.beginPath();x.arc(36,0,14,-1.2,1.2);x.stroke();x.strokeStyle='#f87171';x.beginPath();x.moveTo(-60,0);x.lineTo(40,0);x.stroke();}
+    else if(k==='lungfish'){x.fillStyle=col;x.beginPath();x.moveTo(-60,-14);x.quadraticCurveTo(-110,0,-60,14);x.fill();}
+    else{for(var hg=0;hg<4;hg++){x.strokeStyle='#be185d';x.beginPath();x.moveTo(70,-3+hg*2);x.lineTo(82,-6+hg*4);x.stroke();}}}
+  else if(k==='frog'){ell(x,0,0,34,24,'#65a30d','#365314',2);ell(x,26,-10,14,12,'#65a30d');dot(x,32,-18,'#facc15',4);dot(x,32,-18,'#0b1424',2);x.strokeStyle='#4d7c0f';x.lineWidth=6;x.beginPath();x.moveTo(-20,10);x.lineTo(-50,24);x.lineTo(-30,36);x.lineTo(-60,40);x.moveTo(20,14);x.lineTo(30,34);x.stroke();}
+  else if(k==='lizard'){ell(x,0,0,40,12,'#a3a35a','#4d4d1a',1.5);ell(x,44,-2,14,9,'#a3a35a');x.strokeStyle='#a3a35a';x.lineWidth=5;x.beginPath();x.moveTo(-38,0);x.quadraticCurveTo(-80,8+sw*6,-110,-4);x.stroke();x.lineWidth=3;[[-20,1],[20,1],[-20,-1],[20,-1]].forEach(function(o){x.beginPath();x.moveTo(o[0],o[1]*8);x.lineTo(o[0]+8,o[1]*24);x.stroke();});dot(x,50,-6,'#0b1424',2);}
+  else if(k==='bird'){ell(x,0,0,30,18,'#0b1424','#e2e8f0',1);ell(x,26,-14,11,10,'#0b1424');x.fillStyle='#fde047';x.beginPath();x.moveTo(36,-14);x.lineTo(50,-12);x.lineTo(36,-10);x.fill();x.fillStyle='#f8fafc';x.beginPath();x.moveTo(-6,-6);x.quadraticCurveTo(-16,-30-sw*10,-34,-24);x.quadraticCurveTo(-20,-10,-6,-6);x.fill();x.fillStyle='#0b1424';x.beginPath();x.moveTo(-26,4);x.lineTo(-60,-6);x.lineTo(-58,10);x.closePath();x.fill();x.strokeStyle='#a8a29e';x.lineWidth=2;x.beginPath();x.moveTo(0,16);x.lineTo(-2,32);x.moveTo(8,16);x.lineTo(8,32);x.stroke();dot(x,30,-16,'#f8fafc',1.5);}
+  else if(k==='rat'){ell(x,0,0,38,20,'#a8a29e','#57534e',1.5);ell(x,38,-6,16,12,'#a8a29e');ell(x,30,-18,6,8,'#f9a8d4','#57534e',1);dot(x,46,-8,'#0b1424',2);x.strokeStyle='#f9a8d4';x.lineWidth=2;x.beginPath();x.moveTo(-36,4);x.quadraticCurveTo(-70,20,-100,0);x.stroke();x.strokeStyle='#e7e5e4';x.lineWidth=1;for(var w=0;w<3;w++){x.beginPath();x.moveTo(52,-4);x.lineTo(66,-8+w*5);x.stroke();}}
+  else if(k==='octopus'){ell(x,0,-20,30,28,'#e879f9','#86198f',2);for(var o2=0;o2<8;o2++){x.strokeStyle='#e879f9';x.lineWidth=5;x.beginPath();x.moveTo(-24+o2*7,0);x.quadraticCurveTo(-40+o2*11+sw*6,30,-50+o2*14,50);x.stroke();}dot(x,-10,-22,'#0b1424',3);dot(x,10,-22,'#0b1424',3);}
+  x.restore();}
+
+
+/* ---------- ২য় পত্র অধ্যায় ৫ সহায়ক ---------- */
+function H5(sel,k,t,c){if(c===undefined&&typeof t==='string'){c=t;t=performance.now()/1000;}return hl8(sel===k,t)||c;}
+function line5(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function along5(P,f){var L=0,i;for(i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L*=f;for(i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(L<=d){var k=d?L/d:0;return [lerp(P[i-1][0],P[i][0],k),lerp(P[i-1][1],P[i][1],k)];}L-=d;}return P[P.length-1];}
+function hbSat(p,sh){sh=sh||0;var p50=26.8+sh;return Math.pow(p,2.7)/(Math.pow(p,2.7)+Math.pow(p50,2.7));}
+/* ফুসফুসের জোড়া (X,Y = শ্বাসনালির নিচের প্রান্ত) */
+function lungs5(x,X,Y,s,inf,sel,t){x.save();x.translate(X,Y);x.scale(s,s);var k=1+0.08*inf;
+  x.fillStyle=H5(sel,'rl',t,'rgba(244,114,182,.55)');x.beginPath();x.moveTo(-14,-20);x.quadraticCurveTo(-110*k,-40,-100*k,120*k);x.quadraticCurveTo(-60,140*k,-16,110);x.closePath();x.fill();
+  x.fillStyle=H5(sel,'ll',t,'rgba(244,114,182,.55)');x.beginPath();x.moveTo(14,-20);x.quadraticCurveTo(105*k,-40,95*k,120*k);x.quadraticCurveTo(55,140*k,30,100);x.quadraticCurveTo(22,70,14,60);x.closePath();x.fill();
+  x.strokeStyle='rgba(157,23,77,.5)';x.lineWidth=1.5;x.beginPath();x.moveTo(-95*k,20);x.lineTo(-30,40);x.moveTo(-95*k,70);x.lineTo(-35,80);x.moveTo(90*k,50);x.lineTo(35,40);x.stroke();
+  line5(x,[[0,-70],[0,0]],H5(sel,'tra',t,'#e2e8f0'),12);for(var r=0;r<6;r++){x.strokeStyle='#94a3b8';x.lineWidth=2;x.beginPath();x.moveTo(-6,-66+r*11);x.lineTo(6,-66+r*11);x.stroke();}
+  line5(x,[[0,0],[-30,25],[-55,60]],H5(sel,'br',t,'#e2e8f0'),7);line5(x,[[0,0],[30,25],[55,55]],H5(sel,'br',t,'#e2e8f0'),7);
+  [[-55,60,-1],[55,55,1]].forEach(function(b){for(var j=0;j<4;j++){var a=(j-1.5)*0.5+(b[2]<0?2.2:0.9);line5(x,[[b[0],b[1]],[b[0]+Math.cos(a)*28,b[1]+Math.sin(a)*28]],H5(sel,'bro',t,'#cbd5e1'),2.5);ell(x,b[0]+Math.cos(a)*32,b[1]+Math.sin(a)*32,5*k,5*k,H5(sel,'alv',t,'#fda4af'));}});
+  x.fillStyle=H5(sel,'dia',t,'#b45309');x.beginPath();x.moveTo(-120,150);x.quadraticCurveTo(0,100-inf*-20+(inf?20:0)*0,120,150);x.lineTo(120,158);x.quadraticCurveTo(0,108+inf*18,-120,158);x.closePath();x.fill();
+  x.restore();}
+
+/* ---------- ল্যাব ১: শ্বসনতন্ত্রের মানচিত্র ---------- */
+(function(){
+  var I={nose:['নাসারন্ধ্র ও নাসাগহ্বর','লোম ও মিউকাস ধুলা আটকায়; ঘন রক্তনালি বাতাস গরম ও আর্দ্র করে; ছাদে ঘ্রাণ-কোষ। (বায়ু গ্রহণ অঞ্চল)'],ph:['গলবিল (ফ্যারিংক্স)','খাদ্য ও বাতাসের মিলিত পথ; নাসা-গলবিলে ইউস্টেশিয়ান নালি খোলে। (বায়ু গ্রহণ অঞ্চল)'],lar:['স্বরযন্ত্র (ল্যারিংক্স)','তরুণাস্থির বাক্স; ভেতরে স্বররজ্জুর কম্পনে শব্দ; গেলার সময় এপিগ্লটিস মুখ ঢাকে। পুরুষে থাইরয়েড তরুণাস্থি উঁচু (কণ্ঠমণি)।'],tra:['শ্বাসনালি (ট্রাকিয়া)','~১০–১২ সেমি; ১৬–২০টি C আকৃতির তরুণাস্থির বলয় একে চুপসে যেতে দেয় না; ভেতরে সিলিয়া ও মিউকাস। (বায়ু পরিবহন অঞ্চল)'],br:['প্রধান ব্রঙ্কাস','শ্বাসনালি দুই ভাগ হয়ে দুই ফুসফুসে; ডানটি খাটো, চওড়া ও খাড়া, তাই গলে যাওয়া বস্তু বেশি ডানে ঢোকে।'],bro:['ব্রঙ্কিওল','তরুণাস্থিহীন সরু নালি; মসৃণ পেশি সংকুচিত হলে হাঁপানির শ্বাসকষ্ট।'],alv:['অ্যালভিওলাই','শ্বসন অঞ্চলের শেষ থলি; একস্তরী প্রাচীর ও ঘন কৈশিক জালিকা; এখানেই গ্যাস বিনিময়।'],rl:['ডান ফুসফুস','তিন খণ্ড; বামটির চেয়ে বড়।'],ll:['বাম ফুসফুস','দুই খণ্ড; হৃৎপিণ্ডের জন্য খাঁজ (কার্ডিয়াক নচ)।'],dia:['মধ্যচ্ছদা (ডায়াফ্রাম)','বক্ষ ও উদরের মাঝের গম্বুজাকার পেশি; সংকুচিত হয়ে চ্যাপ্টা হলে প্রশ্বাস হয়।']};
+  var cv=$('c1'),x=cv.getContext('2d'),sel='alv',X=270,Y=190;
+  var Z=[['nose',X-30,42,22],['ph',X,80,14],['lar',X,108,12],['tra',X,150,14],['dia',X,330,26],['alv',X-88,252,16],['alv',X+86,246,16],['bro',X-62,232,14],['bro',X+62,226,14],['br',X-22,205,12],['br',X+22,205,12],['rl',X-75,170,40],['ll',X+70,170,40]];
+  function info(){$('o1').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1]+'<br>💡 পথ: নাসারন্ধ্র → নাসাগহ্বর → গলবিল → স্বরযন্ত্র → শ্বাসনালি → ব্রঙ্কাস → ব্রঙ্কিওল → শ্বসন ব্রঙ্কিওল → অ্যালভিওলার নালি → অ্যালভিওলার থলি → অ্যালভিওলাস।';}
+  cv.onclick=function(e){var p=cxy(cv,e);for(var i=0;i<Z.length;i++)if(Math.hypot(p[0]-Z[i][1],p[1]-Z[i][2])<Z[i][3]){sel=Z[i][0];break;}info();};info();
+  loop(cv,function(t){var inf=0.5+0.5*Math.sin(t*1.4);bg(x,cv);x.fillStyle='rgba(148,163,184,.12)';x.beginPath();x.ellipse(X,60,55,50,0,0,7);x.fill();
+    x.fillStyle=H5(sel,'nose',t,'rgba(56,189,248,.35)');x.beginPath();x.moveTo(X-50,30);x.quadraticCurveTo(X-60,55,X-40,60);x.lineTo(X-5,60);x.lineTo(X-5,35);x.closePath();x.fill();
+    line5(x,[[X-10,60],[X,80],[X,100]],H5(sel,'ph',t,'#38bdf8'),10);ell(x,X,108,10,8,H5(sel,'lar',t,'#22d3ee'));lungs5(x,X,190,1,inf,sel,t);
+    var P=[[X-45,48],[X-10,60],[X,80],[X,190],[X-30,215],[X-55,250],[X-88,252]];for(var d=0;d<6;d++){var f=((t*0.18+d/6)%1),p=along5(P,f);dot(x,p[0],p[1],'#fef08a',3);}
+    T(x,'বায়ু গ্রহণ',30,60,'#7dd3fc',11);T(x,'বায়ু পরিবহন',30,150,'#cbd5e1',11);T(x,'শ্বসন অঞ্চল',30,250,'#fda4af',11);T(x,I[sel][0],520,30,AMB,15,'right','800');});
+})();
+
+/* ---------- ল্যাব ২: মিউকাস ও সিলিয়া ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),P=[],mov=0;
+  loop(cv,function(t,dt){var sm=$('sm2').checked,du=num('du2',40);$('du2v').textContent=bn(du);if(Math.random()<dt*du/12)P.push({x:Math.random()*520+10,y:20,vy:40+Math.random()*30,stuck:0});
+    var v=sm?3:45;mov+=dt*v;bg(x,cv);x.fillStyle='rgba(56,189,248,.06)';x.fillRect(0,0,540,120);x.fillStyle='rgba(250,204,21,.25)';x.fillRect(0,120,540,22);
+    for(var i=0;i<54;i++){var X=8+i*10,ph=sm?0.1:Math.sin(t*10-i*0.5);x.strokeStyle=sm?'#64748b':'#86efac';x.lineWidth=2;x.beginPath();x.moveTo(X,175);x.quadraticCurveTo(X+ph*6,160,X+ph*10,144);x.stroke();}
+    x.fillStyle='#fda4af';for(var c=0;c<18;c++){x.fillRect(c*30+1,175,28,50);ell(x,c*30+15,200,6,6,'#9f1239');}for(var g=0;g<4;g++){ell(x,60+g*130,198,9,18,'#e0f2fe');}
+    P.forEach(function(p){if(!p.stuck){p.y+=p.vy*dt;if(p.y>=128){p.y=128;p.stuck=1;}}else p.x-=v*dt;dot(x,p.x,p.y,'#78350f',2.5);});P=P.filter(function(p){return p.x>-5;});
+    var stuck=P.filter(function(p){return p.stuck;}).length;T(x,'← গলার দিকে (গিলে বা কেশে ফেলা)',20,112,DIM,11);T(x,'মিউকাস',520,136,'#fde68a',10,'right');T(x,'সিলিয়া',520,160,'#86efac',10,'right');T(x,'গবলেট কোষ (সাদা) মিউকাস বানায়',520,236,DIM,10,'right');
+    $('o2').innerHTML=(sm?'🚬 ধূমপানে সিলিয়া প্রায় অচল: মিউকাসে আটকে থাকা কণা ('+bn(stuck)+'টি) সরছে না; জমে থাকা মিউকাস বের করতে বারবার কাশি লাগে (ধূমপায়ীর কাশি), জীবাণু সংক্রমণ বাড়ে (ব্রঙ্কাইটিস)।':'✅ গবলেট কোষের আঠালো মিউকাস ধুলা-জীবাণু ধরে; সিলিয়া মিনিটে প্রায় ১ সেমি গতিতে একে গলার দিকে ঠেলে দেয় ("মিউকোসিলিয়ারি এসকেলেটর")।')+'<br>💡 নাকের লোম বড় কণা আটকায়; ছোট কণা মিউকাস-সিলিয়ায়; সবচেয়ে ক্ষুদ্র কণা অ্যালভিওলাসে পৌঁছালে ম্যাক্রোফেজ খায়।';});
+})();
+
+/* ---------- ল্যাব ৩: গ্যাস বিনিময় ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),O=[],C=[];
+  loop(cv,function(t,dt){var po=num('po3',104),th=num('th3',0.5);$('po3v').textContent=bn(po);$('th3v').textContent=fx(th,1);var ro=Math.max(0,(po-40))/th*0.02,rc=5/th*0.05,eqO=40+(po-40)*(1-Math.exp(-0.6/th));
+    if(Math.random()<dt*ro*3)O.push({x:60+Math.random()*420,y:40,d:1});if(Math.random()<dt*rc*6)C.push({x:60+Math.random()*420,y:210,d:-1});
+    bg(x,cv);x.fillStyle='rgba(56,189,248,.1)';x.fillRect(0,0,540,100);T(x,'অ্যালভিওলাসের বাতাস: PO₂ '+bn(po)+', PCO₂ ৪০',270,22,'#7dd3fc',12,'center','700');var wt=8+th*14;x.fillStyle='#fda4af';x.fillRect(0,100,540,wt);T(x,'প্রাচীর '+fx(th,1)+' µm',530,100+wt/2+4,'#831843',10,'right');
+    x.fillStyle='rgba(239,68,68,.15)';x.fillRect(0,100+wt,540,140-wt);T(x,'কৈশিক রক্ত: আসছে PO₂ ৪০, PCO₂ ৪৫ → যাচ্ছে PO₂ ≈ '+bn(Math.round(eqO)),270,250,'#fca5a5',12,'center','700');
+    for(var r=0;r<5;r++)bcellLite(x,((t*30+r*110)%560)-20,200);
+    O.forEach(function(p){p.y+=60*dt;dot(x,p.x,p.y,'#38bdf8',3.5);});C.forEach(function(p){p.y-=60*dt;dot(x,p.x,p.y,'#a3a3a3',3.5);});O=O.filter(function(p){return p.y<230;});C=C.filter(function(p){return p.y>30;});
+    T(x,'● O₂ নিচে',20,70,'#38bdf8',11);T(x,'● CO₂ ওপরে',20,90,'#d4d4d4',11);
+    $('o3').innerHTML='ব্যাপনের হার ∝ (চাপের পার্থক্য × ক্ষেত্রফল) ÷ পুরুত্ব (ফিকের সূত্র)। এখন O₂-এর চাপের পার্থক্য '+bn(Math.max(0,po-40))+' mmHg, CO₂-এর মাত্র ৫ mmHg; তবু CO₂ পানিতে প্রায় ২০ গুণ বেশি দ্রবণীয় বলে সমান দ্রুত বিনিময় হয়।<br>'+(th>1.2?'⚠️ প্রাচীর পুরু (যেমন ফুসফুসের ফাইব্রোসিস, নিউমোনিয়ায় তরল জমা): রক্ত পুরো O₂ পাওয়ার আগেই কৈশিক পার হয়ে যায়, শ্বাসকষ্ট।':po<70?'⚠️ অ্যালভিওলাসে O₂ কম (উঁচু পাহাড়, বদ্ধ ঘর): রক্ত কম O₂ পায়।':'✅ স্বাভাবিক: রক্ত কৈশিকের এক-তৃতীয়াংশ পথ যেতেই প্রায় পুরো O₂ পেয়ে যায়।');});
+})();
+function bcellLite(x,X,Y){ell(x,X,Y,11,11,'#f87171','#b91c1c',1);ell(x,X,Y,5,5,'rgba(254,202,202,.8)');}
+
+/* ---------- ল্যাব ৪: পৃষ্ঠতল ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d');
+  loop(cv,function(t){var n=num('n4',60),d=num('d4',250),m=num('m4',1);$('n4v').textContent=bn(n);$('d4v').textContent=bn(d);$('m4v').textContent=bn(m);var N=n*1e7/m,D=d*Math.cbrt(m)*1e-6,A=N*Math.PI*D*D;bg(x,cv);
+    var base=600e6*Math.PI*Math.pow(250e-6,2);x.fillStyle='#334155';x.fillRect(40,60,460,26);x.fillStyle=A/base>0.7?'#34d399':'#f87171';x.fillRect(40,60,460*Math.min(1.4,A/base)/1.4,26);T(x,'মোট বিনিময়তল ≈ '+fx(A,0)+' m²',270,50,AMB,15,'center','800');
+    var tc=Math.sqrt(A/261);T(x,'≈ '+fx(A/261,2)+'টি ব্যাডমিন্টন কোর্ট',270,110,INK,12,'center');
+    for(var i=0;i<Math.min(60,Math.round(60/m));i++){var r=6*Math.cbrt(m);ell(x,60+(i%20)*(22*Math.cbrt(m)),150+Math.floor(i/20)*22*Math.cbrt(m),r,r,'#fda4af','#9d174d',1);}
+    $('o4').innerHTML='অ্যালভিওলাস '+fx(N/1e7,0)+' কোটি, প্রতিটির ব্যাস ~'+bn(Math.round(d*Math.cbrt(m)))+' µm → ক্ষেত্রফল ≈ সংখ্যা × πd² = <b>'+fx(A,0)+' m²</b>।'+(m>1?'<br>⚠️ এমফাইসিমায় (প্রধান কারণ ধূমপান) দেয়াল ভেঙে '+bn(m)+'টি মিলে একটি বড় থলি হয়েছে: মোট আয়তন একই থাকলেও বিনিময়তল কমে '+bn(Math.round(A/base*100))+'%; সামান্য পরিশ্রমেই শ্বাসকষ্ট।':'<br>💡 অনেক ছোট থলিতে ভাগ হওয়ায় একই আয়তনে বিশাল তল: একটা মাত্র বড় থলি হলে তল হতো কয়েকশো ভাগের এক ভাগ।');});
+})();
+
+/* ---------- ল্যাব ৫: বেল-জার মডেল ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),vol=0;
+  loop(cv,function(t,dt){var dp=num('dp5',0),hl=$('hl5').checked;$('dp5v').textContent=dp>0?'নিচে টানা':dp<0?'ওপরে ঠেলা':'মাঝে';var target=hl?0:dp/30;vol+=(target-vol)*Math.min(1,dt*4);var P=-dp*0.1*(hl?0.05:1);bg(x,cv);
+    var X=200,Y=40;x.strokeStyle='#e2e8f0';x.lineWidth=3;x.beginPath();x.moveTo(X-100,Y+60);x.quadraticCurveTo(X-100,Y,X,Y);x.quadraticCurveTo(X+100,Y,X+100,Y+60);x.lineTo(X+100,Y+200);x.moveTo(X-100,Y+60);x.lineTo(X-100,Y+200);x.stroke();
+    x.fillStyle='#78350f';x.fillRect(X-12,Y-20,24,30);line5(x,[[X,Y-20],[X,Y+70]],'#e2e8f0',6);line5(x,[[X,Y+70],[X-40,Y+100]],'#e2e8f0',4);line5(x,[[X,Y+70],[X+40,Y+100]],'#e2e8f0',4);
+    var br=22+vol*14;ell(x,X-45,Y+120,br,br*1.1,'rgba(244,114,182,.75)','#9d174d',2);ell(x,X+45,Y+120,br,br*1.1,'rgba(244,114,182,.75)','#9d174d',2);
+    var my=Y+200+dp*1.2;x.strokeStyle='#b45309';x.lineWidth=5;x.beginPath();x.moveTo(X-100,Y+200);x.quadraticCurveTo(X,my+(dp>0?20:-10),X+100,Y+200);x.stroke();line5(x,[[X,my+10],[X,my+40]],'#92400e',4);ell(x,X,my+44,8,6,'#92400e');
+    if(hl){x.fillStyle='#0b1424';x.fillRect(X+96,Y+110,8,14);T(x,'ছিদ্র',X+110,Y+120,'#fca5a5',11);}
+    var flow=(target-vol);for(var i=0;i<4;i++){if(Math.abs(flow)>0.02){var ph=((t*1.5+i/4)%1),yy=flow>0?lerp(Y-40,Y+60,ph):lerp(Y+60,Y-40,ph);dot(x,X+(i-1.5)*4,yy,'#7dd3fc',3);}}
+    T(x,'জারের ভেতরের চাপ:',360,40,DIM,11);T(x,(P<0?'বাইরের চেয়ে কম ('+fx(P,1)+')':P>0?'বাইরের চেয়ে বেশি (+'+fx(P,1)+')':'বাইরের সমান'),360,60,P<0?'#86efac':P>0?'#fca5a5':INK,12,'left','700');T(x,'বেলুন: '+(vol>0.15?'ফুলছে (প্রশ্বাস)':vol<-0.15?'চুপসে যাচ্ছে (নিঃশ্বাস)':'স্থির'),360,90,INK,13,'left','700');
+    T(x,'জার = বক্ষপিঞ্জর',360,150,DIM,11);T(x,'Y নল = শ্বাসনালি ও ব্রঙ্কাস',360,170,DIM,11);T(x,'বেলুন = ফুসফুস',360,190,DIM,11);T(x,'রবারের পর্দা = মধ্যচ্ছদা',360,210,DIM,11);
+    $('o5').innerHTML=hl?'⚠️ জারে ছিদ্র থাকলে পর্দা টানলেও বাইরের বাতাস ছিদ্র দিয়ে ঢুকে চাপ সমান করে দেয়, বেলুন ফোলে না। বুকে ক্ষত হয়ে প্লুরার ফাঁকে বাতাস ঢুকলে (নিউমোথোরাক্স) ফুসফুসও এভাবে চুপসে যায়।':'পর্দা নিচে টানলে জারের আয়তন বাড়ে → ভেতরের চাপ কমে (বয়েলের সূত্র: PV ধ্রুবক) → বাইরের বাতাস নল দিয়ে বেলুনে ঢোকে। মধ্যচ্ছদা সংকুচিত হয়ে নিচে নামলে ফুসফুসেও ঠিক এটাই ঘটে।<br>💡 মডেলের সীমাবদ্ধতা: আসল বক্ষে পাঁজরও নড়ে, আর ফুসফুস প্লুরা দিয়ে বক্ষপ্রাচীরের সাথে লেগে থাকে।';});
+})();
+
+/* ---------- ল্যাব ৬: প্রশ্বাস-নিঃশ্বাস ---------- */
+(function(){
+  var ST=[['বিশ্রাম','মধ্যচ্ছদা গম্বুজাকার, পাঁজর নিচে; ফুসফুসের ভেতরের চাপ = বায়ুমণ্ডলের চাপ (৭৬০ mmHg)।',0,0],['প্রশ্বাস: মধ্যচ্ছদা','মধ্যচ্ছদা সংকুচিত হয়ে চ্যাপ্টা হয়, প্রায় ১.৫ সেমি নিচে নামে: বক্ষের লম্বা দিকে আয়তন বাড়ে।',1,0],['প্রশ্বাস: পাঁজর','বহিঃস্থ ইন্টারকস্টাল পেশি সংকুচিত হয়ে পাঁজর ও স্টার্নাম ওপরে-সামনে তোলে (বালতির হাতলের মতো): পাশ ও সামনের দিকে আয়তন বাড়ে।',1,1],['প্রশ্বাস: বাতাস ঢোকে','আয়তন বাড়ায় ফুসফুসের ভেতরের চাপ ~৭৫৭ mmHg (৩ কম) → বাতাস ঢোকে যতক্ষণ না চাপ সমান হয়।',1,1],['নিঃশ্বাস','পেশিগুলো শিথিল; ফুসফুসের স্থিতিস্থাপক টানে আয়তন কমে, চাপ ~৭৬৩ mmHg (৩ বেশি) → বাতাস বের হয়। সাধারণ নিঃশ্বাস নিষ্ক্রিয় (শক্তি খরচ নেই)।',0,0],['জোরে নিঃশ্বাস','কাশি, দৌড় বা ফুঁ দিলে অন্তঃস্থ ইন্টারকস্টাল পেশি পাঁজর নিচে টানে আর পেটের পেশি অঙ্গগুলো ঠেলে মধ্যচ্ছদা আরও ওপরে তোলে।',-0.4,-0.5]];
+  var S=stepper('6',ST.length,3),cv=$('c6'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){S.tick(dt);var st=ST[S.s],pv=S.s?ST[S.s-1]:ST[0],u=sm(0,1,S.u),d=lerp(pv[2],st[2],u),r=lerp(pv[3],st[3],u);$('o6').innerHTML='<b>ধাপ '+bn(S.s+1)+'/'+bn(ST.length)+': '+st[0]+'</b><br>'+st[1];bg(x,cv);
+    var X=200,Y=40;for(var i=0;i<7;i++){var yy=Y+40+i*26,lift=r*(8-i);x.strokeStyle='#e2e8f0';x.lineWidth=5;x.beginPath();x.moveTo(X,yy-lift*1.4);x.quadraticCurveTo(X-110-r*10,yy+10-lift,X-130-r*12,yy+30-lift*0.5);x.moveTo(X,yy-lift*1.4);x.quadraticCurveTo(X+110+r*10,yy+10-lift,X+130+r*12,yy+30-lift*0.5);x.stroke();}
+    x.fillStyle='#cbd5e1';x.fillRect(X-6,Y+30-r*10,12,190);lungs5(x,X,Y+70,0.9,Math.max(0,d),null,t);
+    var dy=Y+235+d*25;x.strokeStyle='#b45309';x.lineWidth=7;x.beginPath();x.moveTo(X-140,Y+235);x.quadraticCurveTo(X,dy-60+d*55,X+140,Y+235);x.stroke();T(x,'মধ্যচ্ছদা',X+150,Y+240,'#fdba74',11);
+    var p=d>0.5&&S.s===3?757:S.s===4?763:S.s===5?768:760;T(x,'ফুসফুসের চাপ: '+bn(p)+' mmHg',380,80,p<760?'#86efac':p>760?'#fca5a5':INK,14,'left','800');T(x,'বাইরে: ৭৬০ mmHg',380,105,DIM,12);
+    if(S.s===3||S.s===4||S.s===5){for(var k=0;k<4;k++){var ph=((t*1.5+k/4)%1),yy2=S.s===3?lerp(0,Y+60,ph):lerp(Y+60,0,ph);dot(x,X+(k-1.5)*5,yy2,'#7dd3fc',3);}}T(x,st[0],380,40,AMB,15,'left','800');});
+})();
+
+/* ---------- ল্যাব ৭: স্পাইরোগ্রাম ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),H=[],ev=null,t0=null,sel=0,base=2400;
+  var V=[['শ্বাসবায়ু (টাইডাল)',500,'স্বাভাবিক এক শ্বাসে নেওয়া বা ছাড়া বাতাস।'],['প্রশ্বাস সংরক্ষিত বায়ু (IRV)',3000,'স্বাভাবিক প্রশ্বাসের পর জোর করে আরও যতটা নেওয়া যায়।'],['নিঃশ্বাস সংরক্ষিত বায়ু (ERV)',1100,'স্বাভাবিক নিঃশ্বাসের পর জোর করে আরও যতটা বের করা যায়।'],['অবশিষ্ট বায়ু (RV)',1200,'জোর করে বের করার পরও ফুসফুসে থেকে যায়; অ্যালভিওলাস চুপসে যেতে দেয় না। স্পাইরোমিটারে মাপা যায় না।'],['প্রাণক্ষমতা (VC)',4600,'= TV + IRV + ERV; সর্বোচ্চ প্রশ্বাসের পর সর্বোচ্চ নিঃশ্বাসে যতটা বের হয়। খেলোয়াড় ও গায়কদের বেশি।'],['মোট ফুসফুস ক্ষমতা (TLC)',5800,'= VC + RV।']];
+  btnGroup('m7',V.map(function(v){return v[0].split(' (')[0];}),function(i){sel=i;info();},0);
+  function info(){$('o7').innerHTML='<b>'+V[sel][0]+'</b> ≈ '+bn(V[sel][1])+' mL: '+V[sel][2]+'<br>💡 পুরুষে মান বেশি, নারীতে ~২০–২৫% কম; বয়স, উচ্চতা ও প্রশিক্ষণে বদলায়।';}info();
+  $('ti7').onclick=function(){ev='in';t0=null;};$('te7').onclick=function(){ev='ex';t0=null;};$('r7').onclick=function(){H=[];ev=null;};
+  loop(cv,function(t,dt){if(ev&&t0===null)t0=t;var v=base+250+250*Math.sin(t*1.6);if(ev){var e=t-t0;if(e<2.5){var k=Math.sin(e/2.5*Math.PI);v=ev==='in'?lerp(v,5800,k):lerp(v,1200,k);}else ev=null;}H.push(v);if(H.length>460)H.shift();bg(x,cv);
+    var Y=function(val){return 250-val/6000*230;};[[1200,'RV'],[2300,'ERV'],[2400,''],[2900,'TV'],[5800,'TLC']].forEach(function(l){x.strokeStyle='#1e293b';x.beginPath();x.moveTo(40,Y(l[0]));x.lineTo(500,Y(l[0]));x.stroke();T(x,bn(l[0]),36,Y(l[0])+4,DIM,9,'right');});
+    x.strokeStyle='#34d399';x.lineWidth=2;x.beginPath();H.forEach(function(val,i){var X=40+i;i?x.lineTo(X,Y(val)):x.moveTo(X,Y(val));});x.stroke();
+    var bands=[[2400,2900,'#60a5fa'],[2900,5900,'#86efac'],[1300,2400,'#fbbf24'],[0,1200,'#a78bfa'],[1300,5900,'#f472b6'],[0,5900,'#e2e8f0']],b=bands[sel];x.fillStyle=rgba([255,209,102],0.15);x.fillRect(505,Y(b[1]),25,Y(b[0])-Y(b[1]));x.strokeStyle=AMB;x.strokeRect(505,Y(b[1]),25,Y(b[0])-Y(b[1]));T(x,'mL',20,14,DIM,10);});
+})();
+
+/* ---------- ল্যাব ৮: হার বনাম গভীরতা ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d');
+  loop(cv,function(t){var rr=num('rr8',12),tv=num('tv8',500);$('rr8v').textContent=bn(rr);$('tv8v').textContent=bn(tv);var mv=rr*tv,av=rr*Math.max(0,tv-150);bg(x,cv);
+    x.fillStyle='#334155';x.fillRect(40,40,460,26);x.fillRect(40,110,460,26);var mx=12000;x.fillStyle='#60a5fa';x.fillRect(40,40,460*Math.min(1,mv/mx),26);x.fillStyle=av<3500?'#f87171':'#34d399';x.fillRect(40,110,460*Math.min(1,av/mx),26);
+    T(x,'মিনিট ভেন্টিলেশন = '+bn(rr)+' × '+bn(tv)+' = '+bn(mv)+' mL/মিনিট',40,32,'#93c5fd',12,'left','700');T(x,'অ্যালভিওলার ভেন্টিলেশন = '+bn(rr)+' × ('+bn(tv)+' − ১৫০) = '+bn(av)+' mL/মিনিট',40,102,av<3500?'#fca5a5':'#86efac',12,'left','700');
+    var ph=(t*rr/60)%1,fill=Math.sin(ph*Math.PI);x.fillStyle='#e2e8f0';x.fillRect(150,170,140,14);x.fillStyle='#fbbf24';x.fillRect(150,170,140*Math.min(1,fill*tv/Math.max(tv,150)*Math.min(1,150/tv+0.0001)*0+Math.min(1,fill*tv/150)),14);T(x,'মৃত স্থান ১৫০ mL',220,200,DIM,10,'center');ell(x,380,178,24*(0.5+fill*Math.max(0,tv-150)/1350),18*(0.5+fill*Math.max(0,tv-150)/1350),'rgba(244,114,182,.6)');T(x,'অ্যালভিওলাস',380,212,DIM,10,'center');
+    $('o8').innerHTML=(tv<=150?'❌ প্রতি শ্বাস মৃত স্থানের সমান বা কম: কোনো তাজা বাতাস অ্যালভিওলাসে পৌঁছাচ্ছে না!':av<3500?'⚠️ দ্রুত অগভীর শ্বাসে মোট বাতাস যথেষ্ট মনে হলেও অ্যালভিওলাসে পৌঁছায় কম।':'✅ অ্যালভিওলাসে যথেষ্ট তাজা বাতাস যাচ্ছে।')+'<br>💡 নাক থেকে ব্রঙ্কিওল পর্যন্ত পথে ~১৫০ mL বাতাস প্রতিবার আটকে থাকে, বিনিময়ে অংশ নেয় না (শারীরস্থানিক মৃত স্থান)। তাই ধীর-গভীর শ্বাস দ্রুত-অগভীর শ্বাসের চেয়ে কার্যকর।';});
+})();
+
+/* ---------- ল্যাব ৯: শ্বাস নিয়ন্ত্রণ ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),hold=0,hc=40,ph=0,tr=[];
+  $('h9').onclick=function(){hold=hold?0:1;hc=num('c9s',40);this.textContent=hold?'😮‍💨 ছেড়ে দাও':'🤐 শ্বাস আটকাও';};
+  loop(cv,function(t,dt){var c=num('c9s',40),o=num('o9s',95);if(hold){hc+=dt*1.2;c=hc;if(hc>55){hold=0;$('h9').textContent='🤐 শ্বাস আটকাও';}}$('c9v').textContent=bn(Math.round(c));$('o9v').textContent=bn(o);
+    var drive=Math.max(0.3,1+(c-40)*0.12)+(o<60?(60-o)*0.04:0),rate=hold?0:Math.min(40,12*Math.sqrt(drive)),depth=hold?0:Math.min(3,Math.sqrt(drive));ph+=dt*rate/60;var v=hold?0:Math.sin(ph*Math.PI*2)*depth;tr.push(v);if(tr.length>300)tr.shift();bg(x,cv);
+    x.fillStyle='#334155';x.beginPath();x.ellipse(90,70,60,40,0,0,7);x.fill();T(x,'মেডুলা',90,74,INK,12,'center','700');var fire=Math.min(1,drive/3);for(var i=0;i<6;i++){if(((t*6*drive)+i)%6<1)dot(x,60+i*12,100,'#fde047',4);}
+    T(x,'কেন্দ্রীয় রসায়ন-গ্রাহক: '+(c>45?'⬆️ সক্রিয়':'স্বাভাবিক'),20,140,c>45?'#fca5a5':DIM,11);T(x,'ক্যারোটিড/অ্যাওর্টিক বডি: '+(o<60?'⬆️ সক্রিয়':'নিষ্ক্রিয়'),20,160,o<60?'#fca5a5':DIM,11);
+    x.strokeStyle='#22c55e';x.lineWidth=2;x.beginPath();tr.forEach(function(val,i){var X=200+i*1.1,Y=120-val*30;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();T(x,'শ্বাস: '+bn(Math.round(rate))+'/মিনিট',520,30,AMB,14,'right','800');
+    $('o9').innerHTML=(hold?'🤐 শ্বাস আটকে আছ: রক্তে CO₂ জমছে ('+bn(Math.round(c))+' mmHg)। ~৫৫ mmHg-এ ইচ্ছা ছাপিয়ে শ্বাস নিতেই হবে (ব্রেকিং পয়েন্ট)।':'হার '+bn(Math.round(rate))+'/মিনিট, গভীরতা ~'+fx(depth,1)+' গুণ।')+'<br>💡 CO₂ বাড়লে মস্তিষ্কের তরলে H⁺ বাড়ে, মেডুলার কেন্দ্রীয় রসায়ন-গ্রাহক এতে খুব সংবেদনশীল; তাই CO₂ শ্বাসের প্রধান চালক। O₂ ৬০ mmHg-এর নিচে নামলে তবেই ক্যারোটিড ও অ্যাওর্টিক বডি জোরালো সাড়া দেয়।';});
+})();
+
+/* ---------- ল্যাব ১০: হিমোগ্লোবিন ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d');
+  loop(cv,function(t){var p=num('p10',40);$('p10v').textContent=bn(p);var s=hbSat(p),n=s*4;bg(x,cv);var C=[[150,80],[230,80],[150,160],[230,160]];
+    x.fillStyle='rgba(239,68,68,.15)';x.beginPath();x.ellipse(190,120,120,95,0,0,7);x.fill();C.forEach(function(c,i){var on=n>i+0.5||(n>i&&n-i>Math.sin(t*3+i)*0.5+0.5);x.fillStyle=i<2?'#b91c1c':'#9f1239';x.beginPath();x.ellipse(c[0],c[1],36,30,0,0,7);x.fill();ell(x,c[0],c[1],10,10,'#7c2d12');T(x,'Fe²⁺',c[0],c[1]+4,'#fde68a',9,'center','700');if(on){ell(x,c[0]+18,c[1]-18,7,5,'#38bdf8');ell(x,c[0]+26,c[1]-18,7,5,'#38bdf8');}});
+    T(x,'α',100,60,DIM,12);T(x,'β',100,200,DIM,12);T(x,'বাঁধা O₂: '+fx(n,1)+'/৪',420,60,AMB,16,'center','800');T(x,'সম্পৃক্তি: '+bn(Math.round(s*100))+'%',420,95,INK,14,'center','700');x.fillStyle='#334155';x.fillRect(360,120,120,16);x.fillStyle='#f87171';x.fillRect(360,120,120*s,16);
+    $('o10').innerHTML='PO₂ '+bn(p)+' mmHg → হিমোগ্লোবিন '+bn(Math.round(s*100))+'% সম্পৃক্ত।'+(p>=90?' (ফুসফুসের অবস্থা)':p<=45&&p>=35?' (বিশ্রামরত টিস্যু: প্রায় ২৫% O₂ ছেড়ে দিয়েছে)':p<25?' (কর্মরত পেশি: বেশিরভাগ O₂ ছেড়ে দিয়েছে)':'')+'<br>💡 হিমোগ্লোবিনে ২টি α ও ২টি β শিকল, প্রতিটিতে একটি হিম ও তাতে একটি Fe²⁺: মোট ৪টি O₂ বাঁধতে পারে। প্রথম O₂ বাঁধলে অণুর আকৃতি বদলে পরেরগুলো সহজে বাঁধে (সহযোগিতা); এজন্যই রেখা S আকৃতির।';});
+})();
+
+/* ---------- ল্যাব ১১: বিযোজন রেখা ---------- */
+(function(){
+  var cv=$('c11c'),x=cv.getContext('2d');
+  loop(cv,function(){var c=num('c11',40),tp=num('t11',37),pt=num('pt11',40);$('c11v').textContent=bn(c);$('t11v').textContent=fx(tp,1);$('pt11v').textContent=bn(pt);var sh=(c-40)*0.18+(tp-37)*1.4;bg(x,cv);
+    var o={L:50,R:510,T:20,B:230,x0:0,x1:110,y0:0,y1:100,xt:[0,20,40,60,80,100],yt:[0,25,50,75,100],xl:'PO₂ (mmHg)',yl:'Hb সম্পৃক্তি %'};G(x,o);curve(x,o,function(p){return hbSat(p)*100;},0,110,'#64748b',2,[5,4]);curve(x,o,function(p){return hbSat(p,sh)*100;},0,110,sh>0.5?'#f87171':sh<-0.5?'#60a5fa':'#34d399',3);
+    var sl=hbSat(100,sh)*100,st=hbSat(pt,sh)*100;dot(x,o.X(100),o.Y(sl),'#fbbf24',5);dot(x,o.X(pt),o.Y(st),'#f472b6',5);x.strokeStyle='rgba(255,209,102,.5)';x.setLineDash([3,3]);x.beginPath();x.moveTo(o.X(pt),o.Y(st));x.lineTo(o.X(100),o.Y(st));x.lineTo(o.X(100),o.Y(sl));x.stroke();x.setLineDash([]);
+    T(x,'ফুসফুস',o.X(100),o.Y(sl)-10,'#fde68a',10,'center');T(x,'টিস্যু',o.X(pt),o.Y(st)+18,'#f9a8d4',10,'center');
+    $('o11').innerHTML='ফুসফুসে সম্পৃক্তি '+bn(Math.round(sl))+'%, টিস্যুতে '+bn(Math.round(st))+'% → প্রতি ১০০ mL রক্ত টিস্যুকে প্রায় <b>'+fx((sl-st)/100*20,1)+' mL O₂</b> দিচ্ছে।<br>'+(sh>0.5?'➡️ রেখা ডানে সরেছে (CO₂/তাপ বেশি, pH কম): একই PO₂-তে Hb বেশি O₂ ছাড়ে। এটাই <b>বোর প্রভাব</b>; ব্যায়ামরত পেশির জন্য সুবিধাজনক।':sh<-0.5?'⬅️ রেখা বামে সরেছে: Hb O₂ শক্ত করে ধরে রাখে, টিস্যুতে কম ছাড়ে (ভ্রূণের হিমোগ্লোবিনের রেখাও বামে, তাই মায়ের রক্ত থেকে O₂ টেনে নিতে পারে)।':'স্বাভাবিক অবস্থা (ধূসর ড্যাশ = স্বাভাবিক রেখা)।');});
+})();
+
+/* ---------- ল্যাব ১২: CO₂ পরিবহন ---------- */
+(function(){
+  var M=['🫀 টিস্যুতে (CO₂ নেওয়া)','🫁 ফুসফুসে (CO₂ ছাড়া)'],m=0,cv=$('c12'),x=cv.getContext('2d');
+  btnGroup('m12',M,function(i){m=i;},0);
+  loop(cv,function(t){var ph=(t*0.25)%1,rev=m===1;bg(x,cv);x.fillStyle='rgba(239,68,68,.18)';x.beginPath();x.ellipse(290,135,170,105,0,0,7);x.fill();x.strokeStyle='#f87171';x.lineWidth=2;x.stroke();T(x,'লোহিত রক্তকণিকা',290,50,'#fca5a5',12,'center','700');
+    x.fillStyle=rev?'rgba(56,189,248,.12)':'rgba(251,146,60,.12)';x.fillRect(0,0,100,270);T(x,rev?'অ্যালভিওলাস':'টিস্যু',50,20,INK,12,'center','700');T(x,'রক্তরস',500,20,DIM,11,'center');
+    var S=[['CO₂',60,135],['CO₂ + H₂O',190,100],['H₂CO₃',290,100],['H⁺ + HCO₃⁻',390,100],['HCO₃⁻',520,100]];T(x,'কার্বনিক অ্যানহাইড্রেজ',240,80,'#86efac',10,'center');
+    S.forEach(function(s,i){T(x,s[0],s[1],s[2],INK,13,'center','800');if(i<S.length-1){x.strokeStyle='#64748b';x.lineWidth=2;x.beginPath();x.moveTo(s[1]+40,s[2]-4);x.lineTo(S[i+1][1]-40,S[i+1][2]-4);x.stroke();x.fillStyle='#64748b';var ax=rev?s[1]+40:S[i+1][1]-40;x.beginPath();x.moveTo(ax,s[2]-4);x.lineTo(ax+(rev?8:-8),s[2]-9);x.lineTo(ax+(rev?8:-8),s[2]+1);x.fill();}});
+    var pp=rev?1-ph:ph,p=pp<0.2?[lerp(60,190,pp/0.2),135]:pp<0.5?[lerp(190,390,(pp-0.2)/0.3),110]:[lerp(390,520,(pp-0.5)/0.5),110];dot(x,p[0],p[1]+10,'#fbbf24',5);
+    var cp=rev?ph:1-ph;dot(x,lerp(400,520,cp),170,'#a3e635',5);T(x,'Cl⁻ '+(rev?'বেরিয়ে যায় →':'← ঢোকে'),460,195,'#a3e635',11,'center','700');T(x,'H⁺ + Hb → HHb (বাফার)',300,170,'#c4b5fd',11,'center');T(x,'CO₂ + Hb → কার্বামিনো-Hb (~২৩%)',240,230,'#fde68a',11,'center');
+    x.fillStyle='#334155';x.fillRect(440,215,90,10);x.fillStyle='#60a5fa';x.fillRect(440,215,63,10);x.fillStyle='#fbbf24';x.fillRect(503,215,21,10);x.fillStyle='#e2e8f0';x.fillRect(524,215,6,10);T(x,'৭০ : ২৩ : ৭',485,245,DIM,10,'center');
+    $('o12').innerHTML=(rev?'ফুসফুসে PCO₂ কম, তাই সব বিক্রিয়া উল্টো দিকে চলে: HCO₃⁻ আবার কণিকায় ঢোকে (Cl⁻ বেরিয়ে যায়), H⁺-এর সাথে H₂CO₃ হয়ে কার্বনিক অ্যানহাইড্রেজে CO₂ + H₂O হয়; CO₂ ব্যাপনে অ্যালভিওলাসে যায়।':'টিস্যুর CO₂ লোহিত কণিকায় ঢুকে কার্বনিক অ্যানহাইড্রেজের সাহায্যে খুব দ্রুত H₂CO₃ হয়, যা ভেঙে H⁺ ও HCO₃⁻। HCO₃⁻ রক্তরসে বেরিয়ে যায়, আর বৈদ্যুতিক ভারসাম্য রাখতে Cl⁻ কণিকায় ঢোকে: <b>ক্লোরাইড শিফট (হ্যামবার্গার শিফট)</b>। H⁺ হিমোগ্লোবিন ধরে রাখে, তাই রক্তের pH বেশি বদলায় না।')+'<br>💡 CO₂ পরিবহন: ~৭০% বাইকার্বনেট, ~২৩% কার্বামিনো-হিমোগ্লোবিন, ~৭% রক্তরসে দ্রবীভূত।';});
+})();
+
+/* ---------- ল্যাব ১৩: CO বিষক্রিয়া ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d');
+  loop(cv,function(t){var co=num('co13',0),h=num('h13',2);$('co13v').textContent=bn(co);$('h13v').textContent=fx(h,1);var eq=co/(co+500),cohb=Math.min(0.8,eq*(1-Math.exp(-h/1.5))),o2=(1-cohb)*0.97;bg(x,cv);
+    for(var i=0;i<20;i++){var X=40+(i%10)*28,Y=60+Math.floor(i/10)*60,isCO=i<Math.round(cohb*20);ell(x,X,Y,12,12,isCO?'#f472b6':'#dc2626','#7f1d1d',1);if(isCO)T(x,'CO',X,Y+4,'#fff',8,'center','700');}
+    T(x,'গোলাপি = CO-দখল করা Hb (কার্বক্সিহিমোগ্লোবিন)',40,175,'#f9a8d4',11);x.fillStyle='#334155';x.fillRect(360,60,140,18);x.fillStyle='#f472b6';x.fillRect(360,60,140*cohb,18);T(x,'COHb '+bn(Math.round(cohb*100))+'%',430,52,INK,12,'center','700');x.fillStyle='#334155';x.fillRect(360,120,140,18);x.fillStyle='#38bdf8';x.fillRect(360,120,140*o2,18);T(x,'O₂ বহন '+bn(Math.round(o2*100))+'%',430,112,INK,12,'center','700');
+    var sym=cohb<0.1?['স্বাভাবিক (অধূমপায়ী <২%, ধূমপায়ী ৫–১০%)','#86efac']:cohb<0.2?['মাথাব্যথা, ক্লান্তি','#fde047']:cohb<0.4?['তীব্র মাথাব্যথা, বমি, মাথা ঘোরা, বিভ্রান্তি','#fb923c']:['অজ্ঞান, খিঁচুনি, মৃত্যুর ঝুঁকি!','#f87171'];T(x,sym[0],270,215,sym[1],13,'center','800');
+    $('o13').innerHTML='CO-এর আসক্তি O₂-এর চেয়ে ~২০০–২৫০ গুণ, তাই সামান্য CO-ই অনেক হিমোগ্লোবিন দখল করে; সাথে বাকি Hb-ও O₂ ছাড়তে চায় না। CO গন্ধ-রংহীন বলে টের পাওয়া যায় না।<br>💡 বদ্ধ ঘরে গ্যাসের চুলা জ্বালিয়ে ঘুমানো, ঘরের ভেতর জেনারেটর, গাড়ির ধোঁয়া এবং সিগারেট CO-এর উৎস। প্রতিকার: খোলা বাতাসে নেওয়া, বিশুদ্ধ O₂ দেওয়া।';});
+})();
+
+/* ---------- ল্যাব ১৪: শ্বসন রঞ্জক ---------- */
+(function(){
+  var P=[['মানুষ','হিমোগ্লোবিন','Fe','লাল','#dc2626','মেরুদণ্ডী, কেঁচো; লোহিত কণিকার ভেতরে'],['শামুক/চিংড়ি','হিমোসায়ানিন','Cu','নীল','#3b82f6','মলাস্কা ও আর্থ্রোপোডা; রক্তরসে দ্রবীভূত; O₂-হীন অবস্থায় বর্ণহীন'],['Sabella (পলিকিট)','ক্লোরোক্রুওরিন','Fe','সবুজ','#22c55e','কিছু সামুদ্রিক অ্যানেলিড'],['Sipunculus','হিমোইরাইথ্রিন','Fe (হিম ছাড়া)','বেগুনি-লাল','#a855f7','কিছু অ্যানেলিড ও ব্র্যাকিওপড'],['Pinna (ঝিনুক)','পিন্নাগ্লোবিন','Mn','বাদামি','#92400e','কিছু বাইভালভ মলাস্ক'],['অ্যাসিডিয়ান','ভ্যানাডিয়াম ক্রোমোজেন','V','সবুজ','#65a30d','সমুদ্র-স্কোয়ার্ট (ইউরোকর্ডাটা)']],k=0,cv=$('c14'),x=cv.getContext('2d');
+  btnGroup('m14',P.map(function(p){return p[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var p=P[k];bg(x,cv);for(var i=0;i<16;i++){var X=40+((t*40+i*37)%300),Y=60+Math.sin(t*2+i)*30+(i%3)*30;ell(x,X,Y,9,7,p[4]);}x.strokeStyle='#64748b';x.lineWidth=2;x.strokeRect(30,30,320,140);T(x,'রক্তনালি',190,190,DIM,10,'center');
+    T(x,p[1],450,60,AMB,16,'center','800');T(x,'ধাতু: '+p[2],450,95,INK,13,'center','700');T(x,'রং: '+p[3],450,125,p[4],13,'center','800');
+    $('o14').innerHTML='<b>'+p[0]+'</b>: শ্বসন রঞ্জক <b>'+p[1]+'</b>, ধাতু '+p[2]+', রং '+p[3]+'; '+p[5]+'।<br>💡 পেশির মায়োগ্লোবিন (Fe) O₂ জমা রাখে; এর আসক্তি হিমোগ্লোবিনের চেয়ে বেশি।';});
+  var go=function(){sortGame('s14','sc14',[['হিমোগ্লোবিন','Fe','লাল রং'],['হিমোসায়ানিন','Cu','নীল রং'],['ক্লোরোক্রুওরিন','Fe','সবুজ রং'],['হিমোইরাইথ্রিন','Fe','বেগুনি রং, হিম ছাড়া'],['পিন্নাগ্লোবিন','Mn','বাদামি রং'],['ভ্যানাডিয়াম ক্রোমোজেন','V','সবুজ রং'],['মায়োগ্লোবিন','Fe','পেশির লাল রঞ্জক']],{Fe:'⚙️ লোহা (Fe)',Cu:'🟦 তামা (Cu)',Mn:'🟫 ম্যাঙ্গানিজ (Mn)',V:'🟩 ভ্যানাডিয়াম (V)'},6);};go();$('r14').onclick=go;
+})();
+
+/* ---------- ল্যাব ১৫: উঁচু পাহাড় ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d');
+  loop(cv,function(t){var a=num('al15',0),w=num('wk15',0);$('al15v').textContent=bn(a);$('wk15v').textContent=bn(w);var pb=760*Math.exp(-a/8000),pio=(pb-47)*0.21,pa=Math.max(20,pio-40/0.8*(1-w*0.04)),s=hbSat(pa,-w*0.3),hb=15*(1+Math.min(0.35,w*0.045*a/4000)),rr=12+Math.max(0,(100-pa))*0.25;bg(x,cv);
+    x.fillStyle='#475569';x.beginPath();x.moveTo(20,220);x.lineTo(150,40);x.lineTo(280,220);x.fill();x.fillStyle='#f8fafc';x.beginPath();x.moveTo(150,40);x.lineTo(130,68);x.lineTo(170,68);x.fill();var hy=220-a/8848*180;dot(x,lerp(20,150,(220-hy)/180)+20,hy,AMB,7);T(x,'🧗',lerp(20,150,(220-hy)/180)+20,hy-10,'#fff',16,'center');
+    [['বায়ুচাপ',pb,760,'mmHg'],['অ্যালভিওলার PO₂',pa,105,'mmHg'],['Hb সম্পৃক্তি',s*100,100,'%'],['হিমোগ্লোবিন',hb,22,'g/dL'],['শ্বাসের হার',rr,30,'/মিনিট']].forEach(function(r,i){var y=30+i*40;T(x,r[0],310,y,DIM,11);x.fillStyle='#334155';x.fillRect(310,y+6,170,12);x.fillStyle=i===2&&s<0.85?'#f87171':'#34d399';x.fillRect(310,y+6,170*Math.min(1,r[1]/r[2]),12);T(x,fx(r[1],0)+' '+r[3],530,y+16,INK,11,'right','700');});
+    $('o15').innerHTML=bn(a)+' মিটারে বায়ুচাপ ~'+bn(Math.round(pb))+' mmHg; বাতাসে O₂-এর শতকরা হার একই (২১%), কিন্তু আংশিক চাপ কম, তাই রক্ত কম সম্পৃক্ত (~'+bn(Math.round(s*100))+'%)।'+(s<0.85&&w<1?'<br>⚠️ হঠাৎ উঠলে মাথাব্যথা, বমিভাব, শ্বাসকষ্ট: উচ্চতাজনিত অসুস্থতা (অ্যাকিউট মাউন্টেন সিকনেস)।':'')+(w>0?'<br>✅ '+bn(w)+' সপ্তাহে মানিয়ে নেওয়া: বৃক্ক থেকে এরিথ্রোপয়েটিন বেড়ে লোহিত কণিকা ও হিমোগ্লোবিন বাড়ে, শ্বাস গভীর হয়।':'')+'<br>💡 এভারেস্টের চূড়ায় (৮৮৪৮ মি) বায়ুচাপ সমুদ্রপৃষ্ঠের প্রায় এক-তৃতীয়াংশ।';});
+})();
+
+/* ---------- ল্যাব ১৬: সাইনুসাইটিস ---------- */
+(function(){
+  var I={fr:['ফ্রন্টাল সাইনাস','কপালের হাড়ে, ভ্রুর ওপরে; প্রদাহে কপালে ব্যথা।'],et:['এথময়েড সাইনাস','দুই চোখের মাঝে নাকের গোড়ায় অনেকগুলো ছোট প্রকোষ্ঠ; চোখের কোণে ব্যথা।'],mx:['ম্যাক্সিলারি সাইনাস','গালের হাড়ে, সবচেয়ে বড়; গালে ও ওপরের দাঁতে ব্যথা; সবচেয়ে বেশি আক্রান্ত হয় (নিষ্কাশন-ছিদ্র ওপরের দিকে)।'],sp:['স্ফেনয়েড সাইনাস','মাথার গভীরে নাকের পেছনে; মাথার পেছনে বা চূড়ায় ব্যথা।']};
+  var cv=$('c16'),x=cv.getContext('2d'),sel='mx',stm=0;
+  $('st16').onclick=function(){stm=4;};
+  function info(){var inf=$('in16').checked;$('o16').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1]+'<br>'+(inf?'🔥 প্রদাহে মিউকোসা ফুলে সাইনাসের সরু নিষ্কাশন-মুখ বন্ধ; শ্লেষ্মা জমে চাপ ও ব্যথা, জীবাণু বাড়ে। লক্ষণ: নাক বন্ধ, হলুদ-সবুজ শ্লেষ্মা, মুখে চাপ ও ব্যথা (মাথা নিচু করলে বাড়ে), ঘ্রাণ কমা, জ্বর।':'সাইনাস হলো খুলির হাড়ের বাতাসে ভরা ফাঁপা প্রকোষ্ঠ: খুলি হালকা রাখে, স্বরে অনুরণন দেয়, মিউকাস তৈরি করে যা ছোট ছিদ্র দিয়ে নাকে নামে।')+(stm>0?'<br>♨️ গরম ভাপে শ্লেষ্মা পাতলা হয়ে বেরিয়ে যাচ্ছে।':'')+'<br>💡 প্রতিকার: ভাপ, লবণ-পানিতে নাক পরিষ্কার, প্রচুর পানি, চিকিৎসকের পরামর্শে ওষুধ; ধূমপান ও ধুলা এড়াও।';}
+  cv.onclick=function(e){var p=cxy(cv,e);var Z=[['fr',270,75,40],['et',270,125,18],['mx',215,165,32],['mx',325,165,32],['sp',270,145,10]];var best=null,bd=99;Z.forEach(function(z){var d=Math.hypot(p[0]-z[1],p[1]-z[2]);if(d<z[3]&&d<bd){bd=d;best=z[0];}});if(best)sel=best;info();};
+  $('in16').onchange=info;info();
+  loop(cv,function(t,dt){if(stm>0)stm-=dt;var inf=$('in16').checked&&stm<=0;bg(x,cv);x.fillStyle='#e7c39a';x.beginPath();x.ellipse(270,160,130,150,0,0,7);x.fill();ell(x,220,115,18,10,'#fff');ell(x,320,115,18,10,'#fff');ell(x,220,115,7,7,'#1e293b');ell(x,320,115,7,7,'#1e293b');x.fillStyle='#d6a06c';x.beginPath();x.moveTo(270,110);x.lineTo(255,195);x.lineTo(285,195);x.fill();x.strokeStyle='#b45309';x.lineWidth=3;x.beginPath();x.arc(270,240,30,0.2,Math.PI-0.2);x.stroke();
+    var col=function(k,base){return H5(sel,k,t,inf?'rgba(250,204,21,.85)':base);};
+    x.fillStyle=col('fr','rgba(56,189,248,.5)');x.beginPath();x.moveTo(235,90);x.quadraticCurveTo(250,50,270,70);x.quadraticCurveTo(290,50,305,90);x.closePath();x.fill();
+    x.fillStyle=col('et','rgba(56,189,248,.5)');for(var i=0;i<6;i++)ell(x,262+(i%2)*16,112+Math.floor(i/2)*10,6,4,x.fillStyle);
+    [[215,165],[325,165]].forEach(function(m){x.fillStyle=col('mx','rgba(56,189,248,.5)');x.beginPath();x.ellipse(m[0],m[1],32,26,0,0,7);x.fill();});ell(x,270,145,8,6,col('sp','rgba(56,189,248,.4)'));
+    if(stm>0){for(var s=0;s<8;s++){var ph=((t*0.8+s/8)%1);ell(x,240+s*8,300-ph*120,6+ph*6,4+ph*4,'rgba(226,232,240,'+(0.6-ph*0.5)+')');}}
+    if(inf){for(var d=0;d<6;d++)T(x,'⚡',200+((d*47)%140),70+((d*61)%120),'#ef4444',14,'center');}T(x,I[sel][0],520,30,AMB,14,'right','800');});
+})();
+
+/* ---------- ল্যাব ১৭: ওটাইটিস মিডিয়া ---------- */
+(function(){
+  var M=['🧒 শিশু','🧑 প্রাপ্তবয়স্ক'],m=0,go=0,t0=0,cv=$('c17'),x=cv.getContext('2d'),sel=null;
+  btnGroup('m17',M,function(i){m=i;go=0;},0);$('g17').onclick=function(){go=1;t0=-1;};$('r17').onclick=function(){go=0;};
+  var I={ear:['কানপর্দা (টিমপ্যানিক মেমব্রেন)','বাইরের ও মধ্যকর্ণের মাঝের পর্দা; মধ্যকর্ণে পুঁজ জমলে ফুলে লাল হয়, ফেটে পুঁজ বের হতে পারে।'],mid:['মধ্যকর্ণ','তিনটি ছোট অস্থি (ম্যালিয়াস, ইনকাস, স্টেপিস) শব্দ বাড়িয়ে অন্তঃকর্ণে পাঠায়; ওটাইটিস মিডিয়ায় এখানেই প্রদাহ ও তরল জমে।'],tube:['ইউস্টেশিয়ান নালি','মধ্যকর্ণকে নাসা-গলবিলের সাথে যুক্ত করে, দুই পাশের চাপ সমান রাখে; শিশুতে ছোট, চওড়া ও আনুভূমিক।'],thr:['নাসা-গলবিল','সর্দি-গলাব্যথার জীবাণু এখানে থাকে।']};
+  cv.onclick=function(e){var p=cxy(cv,e);sel=p[0]<190?'ear':p[0]<260?'mid':p[0]<420?'tube':'thr';info();};
+  function info(){var c=m===0;$('o17').innerHTML=(sel?'<b>'+I[sel][0]+'</b>: '+I[sel][1]+'<br>':'')+(go?(c?'🦠 শিশুর নালি ছোট ও প্রায় আনুভূমিক: জীবাণু সহজে মধ্যকর্ণে পৌঁছে গেল; মধ্যকর্ণে পুঁজ জমে কানপর্দায় চাপ: তীব্র কানব্যথা, জ্বর, কম শোনা, শিশু কান টানে। এটাই <b>ওটাইটিস মিডিয়া</b>।':'🧑 প্রাপ্তবয়স্কের নালি লম্বা ও ঢালু: জীবাণু ওপরে উঠতে কষ্ট হয়, তরলও সহজে গলায় নেমে যায়; তাই ঝুঁকি কম।'):'"সর্দি-গলাব্যথা শুরু" চাপো।')+'<br>💡 প্রতিকার: চিকিৎসকের পরামর্শে ব্যথানাশক ও অ্যান্টিবায়োটিক; শিশুকে শুইয়ে বোতলে দুধ না খাওয়ানো; কানে পানি বা কাঠি না ঢোকানো।';}
+  info();
+  loop(cv,function(t){if(t0<0)t0=t;var e=go?t-t0:0,c=m===0,L=c?180:240,ang=c?0.1:0.6;bg(x,cv);
+    x.fillStyle='#e7c39a';x.fillRect(20,60,140,60);T(x,'কর্ণকুহর',90,140,DIM,10,'center');x.strokeStyle=H5(sel,'ear',t,go&&c&&e>3?'#ef4444':'#fda4af');x.lineWidth=5;x.beginPath();x.moveTo(165,55);x.lineTo(165+(go&&c&&e>3?8:0),90);x.lineTo(165,125);x.stroke();
+    x.fillStyle=H5(sel,'mid',t,go&&c&&e>2.5?'rgba(250,204,21,.7)':'rgba(186,230,253,.35)');x.fillRect(172,55,70,70);T(x,'মধ্যকর্ণ',207,48,DIM,10,'center');[[185,80],[205,90],[225,85]].forEach(function(o){ell(x,o[0],o[1],5,8,'#f8fafc');});
+    var ex=242+Math.cos(ang)*L,ey=110+Math.sin(ang)*L;x.strokeStyle=H5(sel,'tube',t,'#f472b6');x.lineWidth=c?14:9;x.beginPath();x.moveTo(242,110);x.lineTo(ex,ey);x.stroke();T(x,'ইউস্টেশিয়ান নালি',(242+ex)/2,(110+ey)/2-14,'#f9a8d4',10,'center');
+    x.fillStyle=H5(sel,'thr',t,'rgba(251,113,133,.4)');x.fillRect(ex-10,ey-10,100,90);T(x,'নাসা-গলবিল',ex+40,ey+95,DIM,10,'center');
+    if(go){var reach=c?Math.min(1,e/2.5):Math.min(0.45,e/5);for(var b=0;b<8;b++){var f=Math.min(reach,((b*0.13+e*0.2)%1)*reach);dot(x,lerp(ex+20,242,f)+(b%3)*3,lerp(ey+20,110,f),'#22c55e',4);}}T(x,M[m],520,30,AMB,14,'right','800');});
+})();
+
+/* ---------- ল্যাব ১৮: এক্স-রে ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),F={},show=0;
+  var S=[['nod',438,110,18,'সাদা গুটি (নডিউল): টিউমার বা ক্যান্সারের সন্দেহ; সিটি স্ক্যানে নিশ্চিত হতে হয়।'],['emp',470,175,22,'কালো ফাঁকা এলাকা: অ্যালভিওলাই ভেঙে বড় থলি (এমফাইসিমা, বুলা)।'],['dia',405,245,30,'চ্যাপ্টা, নিচে নামা মধ্যচ্ছদা: অতিরিক্ত ফোলা ফুসফুস (হাইপারইনফ্লেশন)।'],['mk',370,150,18,'হিলামের চারপাশে মোটা দাগ: ব্রঙ্কাসের দেয়াল মোটা (দীর্ঘস্থায়ী ব্রঙ্কাইটিস)।']];
+  function info(m){var n=Object.keys(F).length;$('o18').innerHTML=(m?m+'<br>':'')+'পাওয়া গেছে '+bn(n)+'/৪।'+(n>=4||show?'<br>📋 তুলনা: অধূমপায়ীর ফুসফুস ক্ষেত্র পরিষ্কার ও কালো (বাতাসে ভরা), সরু রক্তনালির দাগ, গম্বুজাকার মধ্যচ্ছদা। ধূমপায়ীর ফুসফুসে বেশি দাগ, ফাঁপা থলি, চ্যাপ্টা মধ্যচ্ছদা, গুটি থাকতে পারে; বাস্তবে ফুসফুসের টিস্যু আলকাতরায় কালচে।':'');}
+  cv.onclick=function(e){var p=cxy(cv,e);if(p[0]<280){info('এটা অধূমপায়ীর স্বাভাবিক এক্স-রে; ডানেরটিতে খোঁজো।');return;}var hit=null;S.forEach(function(s){if(Math.hypot(p[0]-s[1],p[1]-s[2])<s[3]+8)hit=s;});if(hit){F[hit[0]]=1;info('✅ '+hit[4]);}else info('এখানে বিশেষ কিছু নেই।');};
+  $('r18').onclick=function(){show=1;info();};info();
+  function xray(X,smoke,t){x.fillStyle='#111';x.fillRect(X,20,250,260);x.fillStyle='#e5e7eb';for(var r=0;r<9;r++){x.strokeStyle='rgba(229,231,235,.55)';x.lineWidth=4;x.beginPath();x.ellipse(X+125,60+r*20,110,40,0,Math.PI*0.05,Math.PI*0.95);x.stroke();}
+    x.fillStyle='rgba(229,231,235,.8)';x.fillRect(X+118,30,14,240);x.beginPath();x.ellipse(X+140,190,45,55,0.3,0,7);x.fill();
+    x.fillStyle='rgba(0,0,0,.6)';x.beginPath();x.ellipse(X+70,150,50,95,0,0,7);x.fill();x.beginPath();x.ellipse(X+185,150,48,95,0,0,7);x.fill();
+    x.strokeStyle=smoke?'rgba(229,231,235,.6)':'rgba(229,231,235,.3)';x.lineWidth=smoke?2.5:1;for(var b=0;b<10;b++){x.beginPath();x.moveTo(X+120,120);x.lineTo(X+40+b*8,80+b*14);x.moveTo(X+132,120);x.lineTo(X+215-b*7,80+b*14);x.stroke();}
+    var dy=smoke?250:232;x.fillStyle='#e5e7eb';x.beginPath();x.moveTo(X,270);x.lineTo(X,dy);x.quadraticCurveTo(X+65,smoke?238:200,X+125,dy);x.quadraticCurveTo(X+190,smoke?238:200,X+250,dy);x.lineTo(X+250,270);x.fill();
+    if(smoke){ell(x,X+168,110,9,8,'rgba(255,255,255,.9)');x.fillStyle='#000';x.beginPath();x.ellipse(X+200,175,20,16,0,0,7);x.fill();}}
+  loop(cv,function(t){bg(x,cv);xray(15,0,t);xray(275,1,t);T(x,'অধূমপায়ী',140,296,'#86efac',12,'center','700');T(x,'ধূমপায়ী (২০ বছর)',400,296,'#fca5a5',12,'center','700');S.forEach(function(s){if(F[s[0]]||show){x.strokeStyle=F[s[0]]?'#22c55e':AMB;x.lineWidth=2.5;x.beginPath();x.arc(s[1],s[2],s[3],0,7);x.stroke();}});});
+})();
+
+/* ---------- ল্যাব ১৯: প্যাক-ইয়ার ---------- */
+(function(){
+  var cv=$('c19c'),x=cv.getContext('2d');
+  loop(cv,function(t){var c=num('c19',10),y=num('y19',10),p=num('p19',15);$('c19v').textContent=bn(c);$('y19v').textContent=bn(y);$('p19v').textContent=bn(p);var py=c/20*y,cost=c*p*365*y,tar=c*10*365*y/1e6,risk=1+py*0.6,life=Math.min(12,py*0.4);bg(x,cv);
+    var dark=Math.min(1,py/40);x.fillStyle=rgba([Math.round(244-dark*180),Math.round(114-dark*90),Math.round(182-dark*150)],1);x.beginPath();x.ellipse(110,110,55,85,0,0,7);x.fill();x.beginPath();x.ellipse(220,110,50,85,0,0,7);x.fill();for(var i=0;i<Math.round(dark*40);i++)dot(x,70+(i*37)%180,40+(i*53)%140,'rgba(0,0,0,.6)',3);
+    [['প্যাক-ইয়ার',fx(py,1)],['মোট খরচ','৳ '+big(Math.round(cost))],['মোট গ্রহণ করা আলকাতরা ~',fx(tar,2)+' kg'],['ফুসফুস ক্যান্সারের ঝুঁকি','~'+fx(risk,1)+' গুণ'],['আয়ু কমতে পারে','~'+fx(life,1)+' বছর']].forEach(function(r,i){T(x,r[0]+': ',300,40+i*36,DIM,12);T(x,r[1],530,40+i*36,i===3&&risk>5?'#f87171':AMB,13,'right','800');});
+    $('o19').innerHTML='প্যাক-ইয়ার = (দিনে শলাকা ÷ ২০) × বছর = <b>'+fx(py,1)+'</b>। '+(py>=20?'⚠️ ২০ প্যাক-ইয়ারের বেশি হলে ফুসফুস ক্যান্সার, COPD ও হৃদরোগের ঝুঁকি অনেক বেশি।':'')+'<br>💡 (আনুমানিক শিক্ষামূলক হিসাব।) ধূমপান ছাড়ার পর থেকেই ঝুঁকি কমতে থাকে: ১ বছরে হৃদরোগের ঝুঁকি প্রায় অর্ধেক, ১০ বছরে ফুসফুস ক্যান্সারের ঝুঁকি প্রায় অর্ধেক। পরোক্ষ ধূমপানও (পাশের মানুষের ধোঁয়া) ক্ষতিকর।';});
+})();
+
+/* ---------- ল্যাব ২০: মুখ থেকে মুখে ---------- */
+(function(){
+  var ST=[['📞 সাহায্যের জন্য চিৎকার করো, অ্যাম্বুলেন্স ডাকতে বলো',0],['👅 চিৎ করে শুইয়ে মুখ-গলায় আটকানো জিনিস আঙুলে বের করো',1],['↩️ কপাল পেছনে হেলিয়ে থুতনি তোলো (শ্বাসপথ খোলা)',2],['🤏 নাক চেপে ধরে মুখে মুখ লাগাও',3],['😮‍💨 ১ সেকেন্ড ধরে ফুঁ দাও, বুক ওঠে কিনা দেখো',4],['👀 মুখ সরিয়ে বুক নামতে দাও; প্রতি ৫–৬ সেকেন্ডে আবার',5]];
+  var cv=$('c20'),x=cv.getContext('2d'),step=0,blows=[],last=-1,chest=0,msg='';
+  function render(){$('k20').innerHTML=step<ST.length?shuffle(ST.slice()).map(function(s){return '<button class="btn" data-s="'+s[1]+'">'+s[0]+'</button>';}).join(''):'';info();}
+  function info(){var good=blows.filter(function(b){return b>=4.5&&b<=7;}).length;$('o20').innerHTML=(msg?msg+'<br>':'')+(step<ST.length?'ধাপ '+bn(step+1)+'/৬: কোনটি এখন করবে?':'✅ ক্রম ঠিক! এবার "ফুঁ দাও" দিয়ে ছন্দ অনুশীলন করো। ব্যবধান: '+(blows.length?blows.map(function(b){return fx(b,1);}).slice(-6).join(', ')+' সে':'—')+' · সঠিক ছন্দে '+bn(good)+'টি।')+'<br>💡 মিনিটে ১০–১২টি শ্বাস। খুব দ্রুত বা জোরে দিলে বাতাস পেটে ঢোকে। নাড়ি না পেলে প্রশিক্ষিত ব্যক্তি বুকের মাঝখানে ৩০ বার চাপ ও ২ বার শ্বাস মিলিয়ে CPR দেন। রোগী নিজে শ্বাস নিলে পাশ ফিরিয়ে শোয়াও।';}
+  $('k20').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(+b.dataset.s===step){step++;msg='✔️ ঠিক।';render();}else{msg='❌ এটা এখন নয়।';info();}};
+  $('b20').onclick=function(){if(step<ST.length){msg='আগে ধাপগুলো ঠিক ক্রমে সাজাও।';info();return;}var now=performance.now()/1000;if(last>0)blows.push(now-last);last=now;chest=1;msg=blows.length&&(blows[blows.length-1]<4.5)?'⏩ খুব তাড়াতাড়ি!':blows.length&&blows[blows.length-1]>7?'⏳ দেরি হয়ে গেছে!':'😮‍💨 বুক উঠল।';info();};
+  $('r20').onclick=function(){step=0;blows=[];last=-1;msg='';render();};render();
+  loop(cv,function(t,dt){chest=Math.max(0,chest-dt*0.9);bg(x,cv);x.fillStyle='#14532d';x.fillRect(0,200,540,60);x.fillStyle='#fde68a';x.beginPath();x.ellipse(270,170-chest*14,110,28+chest*10,0,0,7);x.fill();ell(x,410,170,30,26,'#e7c39a');x.fillStyle='#1e3a8a';x.fillRect(140,165,40,25);
+    var tilt=step>=3;x.save();x.translate(410,170);x.rotate(tilt?-0.3:0);x.fillStyle='#e7c39a';x.fillRect(20,-6,18,10);x.restore();if(step>=4){x.fillStyle='rgba(125,211,252,.8)';T(x,'💨',440,150,'#7dd3fc',20,'center');}
+    var since=last>0?performance.now()/1000-last:0;x.fillStyle='#334155';x.fillRect(40,30,200,14);x.fillStyle=since<4.5?'#64748b':since<=7?'#34d399':'#f87171';x.fillRect(40,30,200*Math.min(1,since/8),14);T(x,'শেষ ফুঁ থেকে '+fx(since,1)+' সে',140,62,INK,11,'center');T(x,step<ST.length?'ধাপ '+bn(step+1):'ছন্দ অনুশীলন',520,30,AMB,14,'right','800');});
+})();
+
+/* ---------- ল্যাব ২১: ব্যবহারিক: ফুসফুসের অনুচ্ছেদ ---------- */
+(function(){
+  var P=[['alv','অ্যালভিওলাই','বুদবুদের মতো অসংখ্য ফাঁকা থলি; একস্তরী চ্যাপ্টা কোষের প্রাচীর।',190,110,22],['tra','ট্রাবেকুলি','অ্যালভিওলাইগুলোকে আলাদা করা পাতলা ব্যবধায়ক পর্দা।',232,92,6],['bro','ব্রঙ্কিওল','সিলিয়াযুক্ত ঘন কোষে আবৃত সরু বায়ু নালিকা; চারপাশে মসৃণ পেশি।',350,120,30],['ad','অ্যালভিওলার নালি','ব্রঙ্কিওল থেকে অ্যালভিওলাসের দিকে যাওয়া সরু পথ।',300,220,16],['bv','রক্তনালি (ফুসফুসীয় ধমনির শাখা)','অ্যালভিওলাই ও ব্রঙ্কিওলের ফাঁকে; ভেতরে রক্তকণিকা।',250,175,16]];
+  var cv=$('c21'),x=cv.getContext('2d'),F={},tgt='alv',sel=null;
+  function pick(){var l=P.filter(function(p){return !F[p[0]];});tgt=l.length?l[Math.floor(Math.random()*l.length)][0]:null;}
+  function info(m){$('o21').innerHTML=(m?m+'<br>':'')+(tgt?'🔎 খুঁজে ক্লিক করো: <b>'+P.filter(function(p){return p[0]===tgt;})[0][1]+'</b> ('+bn(Object.keys(F).length)+'/৫)':'🎉 সব অংশ শনাক্ত!<br>📋 শনাক্তকারী বৈশিষ্ট্য: ১) অনুচ্ছেদে বুদবুদের মতো অসংখ্য অ্যালভিওলাই; ২) অ্যালভিওলাইগুলো ট্রাবেকুলি নামের পাতলা পর্দায় পৃথক; ৩) সিলিয়াযুক্ত সূক্ষ্ম বায়ু নালিকা বা ব্রঙ্কিওল দেখা যায়; ৪) অ্যালভিওলাই ও ব্রঙ্কিওলের ফাঁকে রক্তনালি।<br>📝 খাতায় আঁকো, লেবেল দাও, নিচে লেখো "ফুসফুসের অনুচ্ছেদ (অংশবিশেষ)"।');}
+  cv.onclick=function(e){var p=cxy(cv,e),best=null,bd=99;P.forEach(function(q){var d=Math.hypot(p[0]-q[3],p[1]-q[4]);if(d<q[5]&&d<bd){bd=d;best=q;}});if(!best){info('এখানে চিহ্নিত অংশ নেই; আরেকটু কাছে ক্লিক করো।');return;}sel=best[0];if(best[0]===tgt){F[tgt]=1;pick();info('✅ '+best[1]+': '+best[2]);}else info('এটা '+best[1]+'।');};
+  pick();info();
+  loop(cv,function(t){bg(x,cv);x.save();x.beginPath();x.arc(270,165,160,0,7);x.clip();x.fillStyle='#fdf2f8';x.fillRect(100,0,340,330);
+    for(var i=0;i<70;i++){var hx=Math.sin(i*12.9898)*43758.5453,hy=Math.sin(i*78.233)*12345.678,X=110+(hx-Math.floor(hx))*320,Y=5+(hy-Math.floor(hy))*320;if(Math.hypot(X-350,Y-120)<42||Math.hypot(X-250,Y-175)<22)continue;var r=14+(i%5)*3;x.fillStyle=H5(sel,'alv',t,'#fff');x.strokeStyle=H5(sel,'tra',t,'#be185d');x.lineWidth=3;x.beginPath();x.ellipse(X,Y,r,r*0.85,i,0,7);x.fill();x.stroke();for(var d=0;d<6;d++)dot(x,X+Math.cos(d)*r,Y+Math.sin(d)*r*0.85,'#9d174d',1.6);}
+    x.fillStyle='#fff';x.beginPath();x.ellipse(190,110,22,19,0,0,7);x.fill();x.strokeStyle='#be185d';x.lineWidth=3;x.stroke();
+    ell(x,350,120,34,28,H5(sel,'bro',t,'#f9a8d4'),'#9d174d',2);ell(x,350,120,18,13,'#fff');for(var c=0;c<16;c++){var a=c*0.39;x.strokeStyle='#be185d';x.lineWidth=1;x.beginPath();x.moveTo(350+Math.cos(a)*18,120+Math.sin(a)*13);x.lineTo(350+Math.cos(a)*22,120+Math.sin(a)*16);x.stroke();}
+    ell(x,250,175,16,14,H5(sel,'bv',t,'#fecdd3'),'#9f1239',2);for(var b=0;b<6;b++)dot(x,244+(b%3)*6,170+Math.floor(b/3)*8,'#dc2626',2.5);
+    x.strokeStyle=H5(sel,'ad',t,'#f472b6');x.lineWidth=8;x.beginPath();x.moveTo(330,150);x.quadraticCurveTo(310,200,290,235);x.stroke();
+    x.restore();x.strokeStyle='#1f2937';x.lineWidth=6;x.beginPath();x.arc(270,165,160,0,7);x.stroke();T(x,'১০০× (কম বিবর্ধন)',20,24,AMB,12,'left','700');});
+})();
+
+/* ---------- ল্যাব ২২: চুনের পানি ---------- */
+(function(){
+  var cv=$('c22'),x=cv.getContext('2d'),A=0,E=0,be=0,ba=0;
+  $('e22').onclick=function(){be=1.2;E=Math.min(1,E+0.22);info();};$('a22').onclick=function(){ba=1.2;A=Math.min(1,A+0.004);info();};$('r22').onclick=function(){A=0;E=0;info();};
+  function info(){$('o22').innerHTML='নিঃশ্বাসের টিউব ঘোলা: '+bn(Math.round(E*100))+'% · সাধারণ বাতাসের টিউব: '+bn(Math.round(A*100))+'%<br>'+(E>0.6?'✅ নিঃশ্বাস দেওয়া চুনের পানি দুধের মতো ঘোলা: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O। সাধারণ বাতাসে CO₂ মাত্র ~০.০৪%, নিঃশ্বাসে ~৪%, তাই পার্থক্য।':'দুটিতেই কয়েকবার করে বাতাস দাও।')+'<br>💡 নিঃশ্বাসে O₂ ~১৬%, CO₂ ~৪%; প্রশ্বাসে O₂ ~২১%, CO₂ ~০.০৪%। বেশিক্ষণ ফুঁ দিলে আবার স্বচ্ছ হতে পারে (দ্রবণীয় Ca(HCO₃)₂ তৈরি হয়)।';}
+  info();
+  loop(cv,function(t,dt){be=Math.max(0,be-dt);ba=Math.max(0,ba-dt);bg(x,cv);[[150,E,be,'নিঃশ্বাস (স্ট্র)'],[390,A,ba,'সাধারণ বাতাস (পাম্প)']].forEach(function(tb){var X=tb[0];x.fillStyle=rgba([240,240,240],0.15+tb[1]*0.75);x.fillRect(X-25,80,50,120);x.beginPath();x.arc(X,200,25,0,Math.PI);x.fill();x.strokeStyle='#e2e8f0';x.lineWidth=2;x.beginPath();x.moveTo(X-27,40);x.lineTo(X-27,200);x.arc(X,200,27,Math.PI,0,true);x.lineTo(X+27,40);x.stroke();line5(x,[[X+10,20],[X+10,190]],'#94a3b8',4);
+    if(tb[2]>0)for(var b=0;b<6;b++){var ph=((t*2+b/6)%1);x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1;x.beginPath();x.arc(X+10+Math.sin(b)*6,190-ph*100,3,0,7);x.stroke();}T(x,tb[3],X,235,INK,11,'center','700');});});
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['শ্বসন অঞ্চলের অংশ কোনটি?','অ্যালভিওলাই',['ট্রাকিয়া','স্বরযন্ত্র','নাসাগহ্বর'],'গ্যাস বিনিময় এখানেই।'],
+ ['শ্বাসনালিতে কয়টি C আকৃতির তরুণাস্থির বলয় থাকে?','১৬–২০টি',['৪–৬টি','৩০–৩৫টি','৮টি'],'নালি খোলা রাখে।'],
+ ['ডান ফুসফুস কয়টি খণ্ডে বিভক্ত?','৩টি',['২টি','৪টি','৫টি'],'বাম ফুসফুস ২টি।'],
+ ['ফুসফুসের আবরণের নাম কী?','প্লুরা',['পেরিকার্ডিয়াম','মেনিনজেস','পেরিটোনিয়াম'],'দুই স্তরের।'],
+ ['অ্যালভিওলাসকে চুপসে যেতে দেয় না কোনটি?','সারফ্যাক্ট্যান্ট',['মিউকাস','সিলিয়া','প্লুরাল রস'],'পৃষ্ঠটান কমায়।'],
+ ['স্বরযন্ত্রের অপর নাম কী?','ল্যারিংক্স',['ফ্যারিংক্স','ট্রাকিয়া','ব্রঙ্কাস'],'স্বররজ্জু থাকে।'],
+ ['শ্বাসনালির ধুলা গলার দিকে ঠেলে দেয় কী?','সিলিয়া',['অ্যালভিওলাই','মধ্যচ্ছদা','এপিগ্লটিস'],'মিউকোসিলিয়ারি এসকেলেটর।'],
+ ['ফুসফুসের অনুচ্ছেদে অ্যালভিওলাইকে আলাদা করে কোন পর্দা?','ট্রাবেকুলি',['প্লুরা','সেপ্টাম','মেমব্রেন'],'ব্যবহারিক।'],
+ ['প্রশ্বাসের সময় মধ্যচ্ছদার কী হয়?','সংকুচিত হয়ে চ্যাপ্টা হয়',['শিথিল হয়ে গম্বুজাকার হয়','ওপরে ওঠে','কিছুই হয় না'],'বক্ষের আয়তন বাড়ে।'],
+ ['স্বাভাবিক নিঃশ্বাস কেমন প্রক্রিয়া?','নিষ্ক্রিয়',['সক্রিয়','শক্তি-খরচকারী','ঐচ্ছিক'],'পেশি শিথিল হয়।'],
+ ['টাইডাল বায়ুর পরিমাণ কত?','৫০০ mL',['১৫০ mL','১২০০ mL','৩০০০ mL'],'স্বাভাবিক এক শ্বাস।'],
+ ['জোর করে নিঃশ্বাস ছাড়ার পরও ফুসফুসে থেকে যাওয়া বায়ু কোনটি?','অবশিষ্ট বায়ু',['টাইডাল বায়ু','প্রাণক্ষমতা','প্রশ্বাস সংরক্ষিত বায়ু'],'~১২০০ mL।'],
+ ['প্রাণক্ষমতা কোনটি?','টাইডাল + প্রশ্বাস ও নিঃশ্বাস সংরক্ষিত বায়ু',['টাইডাল + অবশিষ্ট বায়ু','শুধু টাইডাল','মোট ফুসফুস ক্ষমতা + অবশিষ্ট'],'~৪৬০০ mL।'],
+ ['শ্বাসপথের মৃত স্থানের আয়তন কত?','১৫০ mL',['৫০০ mL','১২০০ mL','৫০ mL'],'বিনিময়ে অংশ নেয় না।'],
+ ['প্রাপ্তবয়স্কের স্বাভাবিক শ্বাসের হার কত?','১২–১৮/মিনিট',['৬০–৮০/মিনিট','৩–৫/মিনিট','৩০–৪০/মিনিট'],'বিশ্রামে।'],
+ ['শ্বসন কেন্দ্র কোথায় অবস্থিত?','মেডুলা ও পন্সে',['সেরেব্রামে','সেরিবেলামে','হাইপোথ্যালামাসে'],'মস্তিষ্ককাণ্ড।'],
+ ['শ্বাসের হার নিয়ন্ত্রণের প্রধান রাসায়নিক উদ্দীপক কোনটি?','রক্তে CO₂ বৃদ্ধি',['রক্তে O₂ বৃদ্ধি','রক্তে গ্লুকোজ','রক্তে Na⁺'],'H⁺ বাড়ে।'],
+ ['O₂ কমে যাওয়া টের পায় কোন গ্রাহক?','ক্যারোটিড ও অ্যাওর্টিক বডি',['মেডুলার কেন্দ্রীয় গ্রাহক','অ্যালভিওলাস','প্লুরা'],'পরিধীয় রসায়ন-গ্রাহক।'],
+ ['মধ্যচ্ছদায় সংকেত নেয় কোন স্নায়ু?','ফ্রেনিক স্নায়ু',['ভেগাস','অপটিক','ফেসিয়াল'],'মধ্যচ্ছদার স্নায়ু।'],
+ ['অ্যালভিওলাসে O₂-এর আংশিক চাপ কত?','~১০৪ mmHg',['~৪০ mmHg','~১৬০ mmHg','~৪৫ mmHg'],'শিরা-রক্তে ~৪০।'],
+ ['রক্তে O₂-এর বেশিরভাগ কী রূপে পরিবাহিত হয়?','অক্সিহিমোগ্লোবিন',['দ্রবীভূত O₂','বাইকার্বনেট','কার্বামিনো যৌগ'],'~৯৭%।'],
+ ['একটি হিমোগ্লোবিন অণু সর্বোচ্চ কয়টি O₂ অণু বহন করে?','৪টি',['১টি','২টি','৮টি'],'চারটি হিম।'],
+ ['হিমোগ্লোবিনের হিমে কোন ধাতু থাকে?','Fe²⁺',['Cu²⁺','Mg²⁺','Zn²⁺'],'লোহা।'],
+ ['O₂-বিযোজন রেখার আকৃতি কেমন?','সিগময়েড (S)',['সরলরেখা','অধিবৃত্ত','হাইপারবোলা'],'সহযোগী বন্ধন।'],
+ ['CO₂ বাড়লে O₂-বিযোজন রেখা কোন দিকে সরে?','ডানে',['বামে','ওপরে','সরে না'],'বোর প্রভাব।'],
+ ['রক্তে CO₂-এর বেশিরভাগ কী রূপে পরিবাহিত হয়?','বাইকার্বনেট আয়ন',['কার্বামিনো-হিমোগ্লোবিন','দ্রবীভূত CO₂','কার্বক্সিহিমোগ্লোবিন'],'~৭০%।'],
+ ['লোহিত কণিকায় H₂CO₃ তৈরিতে কোন এনজাইম কাজ করে?','কার্বনিক অ্যানহাইড্রেজ',['ক্যাটালেজ','অ্যামাইলেজ','লাইপেজ'],'খুব দ্রুত।'],
+ ['ক্লোরাইড শিফটে লোহিত কণিকায় কী ঢোকে?','Cl⁻',['HCO₃⁻','Na⁺','K⁺'],'HCO₃⁻ বের হয়।'],
+ ['CO হিমোগ্লোবিনের সাথে যুক্ত হয়ে কী তৈরি করে?','কার্বক্সিহিমোগ্লোবিন',['অক্সিহিমোগ্লোবিন','কার্বামিনো-হিমোগ্লোবিন','মেটহিমোগ্লোবিন'],'O₂-এর চেয়ে ২০০–২৫০ গুণ আসক্তি।'],
+ ['হিমোসায়ানিনে কোন ধাতু থাকে?','তামা (Cu)',['লোহা (Fe)','ম্যাঙ্গানিজ (Mn)','ভ্যানাডিয়াম (V)'],'নীল রং।'],
+ ['চিংড়ি ও শামুকের রক্তের শ্বসন রঞ্জক কোনটি?','হিমোসায়ানিন',['হিমোগ্লোবিন','ক্লোরোক্রুওরিন','হিমোইরাইথ্রিন'],'Cu।'],
+ ['সবুজ রঙের শ্বসন রঞ্জক কোনটি?','ক্লোরোক্রুওরিন',['হিমোসায়ানিন','পিন্নাগ্লোবিন','হিমোগ্লোবিন'],'পলিকিটে।'],
+ ['পিন্নাগ্লোবিনে কোন ধাতু থাকে?','Mn',['Cu','Fe','V'],'বাদামি।'],
+ ['সবচেয়ে বড় সাইনাস কোনটি?','ম্যাক্সিলারি',['ফ্রন্টাল','এথময়েড','স্ফেনয়েড'],'গালের হাড়ে।'],
+ ['সাইনুসাইটিসের লক্ষণ কোনটি?','মুখে চাপ-ব্যথা ও নাক বন্ধ',['কানপর্দা ফাটা','রাতকানা','পায়ে পানি জমা'],'মাথা নিচু করলে বাড়ে।'],
+ ['মধ্যকর্ণকে গলবিলের সাথে যুক্ত করে কোনটি?','ইউস্টেশিয়ান নালি',['কক্লিয়া','কর্ণকুহর','অর্ধবৃত্তাকার নালি'],'চাপ সমান রাখে।'],
+ ['শিশুদের ওটাইটিস মিডিয়া বেশি হয় কেন?','ইউস্টেশিয়ান নালি ছোট ও আনুভূমিক',['কান বড় বলে','কানপর্দা নেই বলে','টনসিল নেই বলে'],'জীবাণু সহজে পৌঁছায়।'],
+ ['এমফাইসিমায় কী ঘটে?','অ্যালভিওলাইয়ের দেয়াল ভেঙে বড় থলি হয়',['ব্রঙ্কিওল সংকুচিত হয়','ফুসফুসে পানি জমে','হিমোগ্লোবিন কমে'],'বিনিময়তল কমে।'],
+ ['সিগারেটের কোন উপাদান আসক্তি তৈরি করে?','নিকোটিন',['আলকাতরা','CO','অ্যামোনিয়া'],'টার ক্যান্সার সৃষ্টিকারী।'],
+ ['২০ বছর ধরে দিনে ১০টি সিগারেট খেলে প্যাক-ইয়ার কত?','১০',['২০','২০০','৫'],'(১০÷২০)×২০।'],
+ ['মুখ থেকে মুখে কৃত্রিম শ্বাসে মিনিটে কতবার শ্বাস দিতে হয়?','১০–১২ বার',['৩০–৪০ বার','২–৩ বার','৬০ বার'],'প্রতি ৫–৬ সেকেন্ডে।'],
+ ['কৃত্রিম শ্বাস দেওয়ার আগে শ্বাসপথ খুলতে কী করা হয়?','কপাল পেছনে হেলিয়ে থুতনি তোলা',['মাথা সামনে ঝোঁকানো','রোগীকে উপুড় করা','পা উঁচু করা'],'হেড টিল্ট-চিন লিফট।'],
+ ['নিঃশ্বাসে চুনের পানি ঘোলা হয় কেন?','CaCO₃ অধঃক্ষেপ তৈরি হয়',['O₂ থাকে বলে','পানি জমে বলে','N₂ থাকে বলে'],'CO₂ প্রমাণ।'],
+ ['বেল-জার মডেলে রবারের পর্দা কী নির্দেশ করে?','মধ্যচ্ছদা',['ফুসফুস','শ্বাসনালি','পাঁজর'],'বেলুন = ফুসফুস।'],
+ ['উঁচু পাহাড়ে দীর্ঘদিন থাকলে রক্তে কী বাড়ে?','লোহিত কণিকা',['অণুচক্রিকা','লিম্ফোসাইট','CO₂'],'এরিথ্রোপয়েটিন বাড়ে।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['শ্বসন ও শ্বাসক্রিয়ার পার্থক্য লেখো।','শ্বাসক্রিয়া হলো ফুসফুসে বাতাস ঢোকা-বের হওয়ার যান্ত্রিক প্রক্রিয়া (প্রশ্বাস-নিঃশ্বাস); এতে শক্তি উৎপন্ন হয় না, এনজাইম লাগে না, ফুসফুসে ঘটে। শ্বসন হলো কোষে O₂ দিয়ে খাদ্য জারিত করে শক্তি মুক্ত করার জৈব রাসায়নিক প্রক্রিয়া; এনজাইম লাগে, ATP তৈরি হয়, প্রতিটি জীবিত কোষে ঘটে।'],
+ ['অ্যালভিওলাস গ্যাস বিনিময়ের উপযোগী কেন?','সংখ্যায় বিপুল (প্রতি ফুসফুসে ~৩০ কোটি), তাই বিশাল বিনিময়তল; প্রাচীর একস্তরী পাতলা (ব্যাপনের পথ ~০.৫ µm); চারপাশে ঘন কৈশিক জালিকা; ভেতর আর্দ্র, তাই গ্যাস দ্রবীভূত হয়ে ব্যাপিত হয়; সারফ্যাক্ট্যান্ট চুপসে যাওয়া রোধ করে; শ্বাসক্রিয়া ও রক্তপ্রবাহ চাপের পার্থক্য বজায় রাখে।'],
+ ['প্রশ্বাসের কৌশল ব্যাখ্যা করো।','মধ্যচ্ছদা সংকুচিত হয়ে চ্যাপ্টা হয়ে নিচে নামে এবং বহিঃস্থ ইন্টারকস্টাল পেশি সংকুচিত হয়ে পাঁজর ও স্টার্নাম ওপরে-সামনে তোলে। ফলে বক্ষগহ্বরের আয়তন বাড়ে, প্লুরার মাধ্যমে ফুসফুসও প্রসারিত হয়, ভেতরের চাপ বায়ুমণ্ডলের চাপের চেয়ে কমে যায় এবং বাইরের বাতাস শ্বাসপথ দিয়ে ফুসফুসে ঢোকে।'],
+ ['প্রাণক্ষমতা কী? এটি কীসের ওপর নির্ভর করে?','সর্বোচ্চ প্রশ্বাস নেওয়ার পর সর্বোচ্চ নিঃশ্বাসে যতটা বাতাস বের করা যায় তাকে প্রাণক্ষমতা বলে (= টাইডাল + প্রশ্বাস সংরক্ষিত + নিঃশ্বাস সংরক্ষিত ≈ ৪৬০০ mL)। এটি লিঙ্গ (পুরুষে বেশি), বয়স, উচ্চতা, শারীরিক প্রশিক্ষণ (খেলোয়াড়, সাঁতারু, গায়কের বেশি) এবং ফুসফুসের রোগের ওপর নির্ভর করে।'],
+ ['শ্বাসক্রিয়ার রাসায়নিক নিয়ন্ত্রণ ব্যাখ্যা করো।','রক্তে CO₂ বাড়লে মস্তিষ্কের তরলে H⁺ বাড়ে; মেডুলার কেন্দ্রীয় রসায়ন-গ্রাহক তা টের পেয়ে শ্বসন কেন্দ্রকে উদ্দীপিত করে, ফ্রেনিক ও ইন্টারকস্টাল স্নায়ুতে বেশি সংকেত যায়, শ্বাসের হার ও গভীরতা বাড়ে, CO₂ বের হয়ে স্বাভাবিক হয়। O₂ অনেক কমে গেলে ক্যারোটিড ও অ্যাওর্টিক বডির পরিধীয় গ্রাহকও শ্বাস বাড়ায়।'],
+ ['রক্তে O₂ কীভাবে পরিবাহিত হয়?','অ্যালভিওলাসে উচ্চ PO₂-এর কারণে O₂ ব্যাপিত হয়ে লোহিত কণিকার হিমোগ্লোবিনের সাথে যুক্ত হয়ে অক্সিহিমোগ্লোবিন তৈরি করে (Hb + 4O₂ ⇌ Hb(O₂)₄); ~৯৭% O₂ এভাবে এবং ~৩% রক্তরসে দ্রবীভূত হয়ে যায়। টিস্যুতে PO₂ কম এবং CO₂, H⁺ ও তাপ বেশি থাকায় অক্সিহিমোগ্লোবিন ভেঙে O₂ মুক্ত হয়।'],
+ ['বোর প্রভাব কী?','রক্তে CO₂, H⁺ (pH কম) বা তাপমাত্রা বাড়লে হিমোগ্লোবিনের O₂-আসক্তি কমে যায়, O₂-বিযোজন রেখা ডানে সরে এবং একই PO₂-তে বেশি O₂ মুক্ত হয়। এর ফলে সক্রিয় টিস্যু (যেখানে CO₂ ও তাপ বেশি) বেশি O₂ পায়।'],
+ ['CO₂ পরিবহনে ক্লোরাইড শিফট ব্যাখ্যা করো।','টিস্যুর CO₂ লোহিত কণিকায় ঢুকে কার্বনিক অ্যানহাইড্রেজের সাহায্যে পানির সাথে মিলে H₂CO₃ হয়, যা H⁺ ও HCO₃⁻-এ বিয়োজিত হয়। HCO₃⁻ কণিকা থেকে রক্তরসে বেরিয়ে যায়; বৈদ্যুতিক ভারসাম্য রাখতে রক্তরস থেকে Cl⁻ কণিকায় ঢোকে। এটাই ক্লোরাইড শিফট। ফুসফুসে উল্টো প্রক্রিয়ায় CO₂ বের হয়।'],
+ ['শ্বসন রঞ্জক কী? দুটির উদাহরণ দাও।','রক্তে থাকা যে রঙিন প্রোটিন O₂ বহন করে তাকে শ্বসন রঞ্জক বলে। হিমোগ্লোবিন: লোহা (Fe) যুক্ত, লাল, মেরুদণ্ডী প্রাণীতে। হিমোসায়ানিন: তামা (Cu) যুক্ত, নীল, চিংড়ি ও শামুকে। অন্যগুলো: ক্লোরোক্রুওরিন (Fe, সবুজ), হিমোইরাইথ্রিন (Fe, বেগুনি), পিন্নাগ্লোবিন (Mn, বাদামি), ভ্যানাডিয়াম ক্রোমোজেন (V, সবুজ)।'],
+ ['সাইনুসাইটিসের কারণ, লক্ষণ ও প্রতিকার লেখো।','কারণ: ঠান্ডা-সর্দির ভাইরাস, ব্যাকটেরিয়া, অ্যালার্জি, নাকের হাড় বাঁকা বা পলিপ, ধূমপান ও ধুলা। লক্ষণ: নাক বন্ধ, ঘন হলুদ-সবুজ শ্লেষ্মা, কপাল-গাল-চোখের চারপাশে ব্যথা ও চাপ, ঘ্রাণ কমা, জ্বর, মাথাব্যথা। প্রতিকার: গরম পানির ভাপ, লবণ-পানিতে নাক পরিষ্কার, প্রচুর পানি পান, চিকিৎসকের পরামর্শে ডিকনজেস্ট্যান্ট ও অ্যান্টিবায়োটিক, প্রয়োজনে অস্ত্রোপচার।'],
+ ['ওটাইটিস মিডিয়া কী? শিশুদের বেশি হয় কেন?','মধ্যকর্ণের প্রদাহকে ওটাইটিস মিডিয়া বলে। সর্দি বা গলার সংক্রমণের জীবাণু ইউস্টেশিয়ান নালি দিয়ে মধ্যকর্ণে পৌঁছে তরল ও পুঁজ জমায়; কানে তীব্র ব্যথা, জ্বর, কম শোনা, কানপর্দা ফেটে পুঁজ পড়া হয়। শিশুদের ইউস্টেশিয়ান নালি ছোট, চওড়া ও আনুভূমিক বলে জীবাণু সহজে কানে যায় এবং তরল নেমে যেতে পারে না।'],
+ ['ধূমপায়ী ও অধূমপায়ীর ফুসফুসের এক্স-রের পার্থক্য লেখো।','অধূমপায়ীর এক্স-রেতে ফুসফুসের ক্ষেত্র পরিষ্কার ও সমানভাবে কালো, রক্তনালির হালকা দাগ, মধ্যচ্ছদা গম্বুজাকার। ধূমপায়ীর এক্স-রেতে ব্রঙ্কাসের দেয়াল মোটা হওয়ায় বেশি দাগ, এমফাইসিমার কারণে বড় কালো ফাঁপা এলাকা, অতিরিক্ত ফোলা ফুসফুস ও চ্যাপ্টা মধ্যচ্ছদা, এবং টিউমারের সাদা গুটি থাকতে পারে।'],
+ ['মুখ থেকে মুখে কৃত্রিম শ্বাসপ্রশ্বাসের ধাপগুলো লেখো।','(১) সাহায্যের জন্য ডাকো, অ্যাম্বুলেন্স ডাকতে বলো; (২) রোগীকে চিৎ করে শুইয়ে মুখ-গলায় আটকানো জিনিস বের করো; (৩) কপাল পেছনে হেলিয়ে থুতনি তুলে শ্বাসপথ খোলো; (৪) নাক চেপে ধরে মুখে মুখ লাগিয়ে প্রায় ১ সেকেন্ড ফুঁ দাও, বুক ওঠে কিনা দেখো; (৫) মুখ সরিয়ে বুক নামতে দাও; প্রতি ৫–৬ সেকেন্ডে একবার চালিয়ে যাও; (৬) রোগী নিজে শ্বাস নিলে পাশ ফিরিয়ে শুইয়ে দাও।'],
+ ['ফুসফুসের অনুচ্ছেদের শনাক্তকারী বৈশিষ্ট্য লেখো। (ব্যবহারিক)','১) অনুচ্ছেদে বুদবুদের মতো অসংখ্য অ্যালভিওলাই থাকে; ২) অ্যালভিওলাইগুলো ট্রাবেকুলি নামের পাতলা ব্যবধায়ক পর্দা দিয়ে পৃথক; ৩) অসংখ্য সূক্ষ্ম সিলিয়াযুক্ত বায়ু নালিকা বা ব্রঙ্কিওল দেখা যায়; ৪) অ্যালভিওলাই ও ব্রঙ্কিওলের ফাঁকে ফাঁকে রক্তনালি থাকে।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
