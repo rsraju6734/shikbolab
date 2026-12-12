@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-I6oYAOpT+0GffldDa1l2F6ypOBoPTLAk0d4JB1/aKBM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>প্রাণীর আচরণ - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🐝 একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ২য় পত্র অধ্যায় ১২ (প্রাণীর আচরণ) — সহজাত আচরণ, ট্যাক্সিস ও কাইনেসিস, ইনস্টিংক্ট, অভিপ্রয়াণ, প্যাভলভের সাপেক্ষ প্রতিবর্ত, অভ্যস্ততা, ইমপ্রিন্টিং, শিখন আচরণ, মৌমাছির সামাজিক জীবন ও পরার্থতার বাংলা নোট, ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=9"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ১২</div>
+  <h1 class="title">🐝 প্রাণীর আচরণ</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> আচরণ ও এর প্রকৃতি; সহজাত আচরণ (ট্যাক্সিস, কাইনেসিস, প্রতিবর্ত, ইনস্টিংক্ট); বিভিন্ন প্রাণীর সহজাত আচরণ; অভিপ্রয়াণ; প্রতিবর্তী ক্রিয়া ও প্যাভলভের পরীক্ষা; সহজাত আবেগ বা প্রেষণা; শিখন আচরণ (অভ্যস্ততা, ছাপ, অনুবর্তন, প্রচেষ্টা ও ভুল, অন্তর্দৃষ্টি); সামাজিক আচরণ ও মৌমাছির পরার্থতা।</div>
+    <p>বিভিন্ন পরিবেশ ও পরিস্থিতিতে উদ্দীপনার প্রতি একটি প্রাণীর সাড়া বা প্রতিক্রিয়াকে <b>আচরণ</b> বলে: পুরো দেহ বা অংশের নড়াচড়া, দেহভঙ্গি, মুখভঙ্গি, শব্দ, রং বদল, গন্ধ ছড়ানো সবই আচরণ। প্রাণীর আচরণ নিয়ে বিজ্ঞান <b>আচরণবিদ্যা বা ইথোলজি</b> (গ্রিক <i>ethos</i> = আচরণ, <i>logos</i> = জ্ঞান)। ইথোলজির প্রধান তিন স্থপতি <b>কার্ল ফন ফ্রিশ</b>, <b>কনরাড লরেঞ্জ</b> ও <b>নিকোলাস টিনবার্জেন</b> প্রাকৃতিক পরিবেশে আচরণ গবেষণার জন্য ১৯৭৩ সালে নোবেল পুরস্কার পান।</p>
+
+    <h3>১২.১ আচরণের প্রকৃতি ⭐⭐</h3>
+    <ul>
+      <li>একই উদ্দীপনায় একই প্রাণী সবসময় একই সাড়া দেয় না: বাইরের পরিবেশ (আলো, তাপ, ঋতু) ও ভেতরের অবস্থা (ক্ষুধা, হরমোন, বয়স, অভিজ্ঞতা) সাড়া বদলায়; ক্ষুধার্ত প্রাণী খাবারে যেভাবে সাড়া দেয়, ভরপেট প্রাণী সেভাবে দেয় না।</li>
+      <li>আচরণ জিন ও পরিবেশ দুইয়ের যৌথ ফল; এর উদ্দেশ্য টিকে থাকা ও বংশবৃদ্ধি (খাদ্য সংগ্রহ, শত্রু থেকে রক্ষা, সঙ্গী খোঁজা, সন্তান পালন)। দুই প্রধান ভাগ: <b>সহজাত (জন্মগত)</b> ও <b>শিখন (অর্জিত)</b>।</li>
+    </ul>
+
+    <h3>১২.২ সহজাত আচরণ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সংজ্ঞা ও বৈশিষ্ট্য:</b> যে আচরণ জন্মগতভাবে জিনে নির্ধারিত, শেখা বা অনুশীলন ছাড়াই প্রথমবারেই সঠিকভাবে করা যায়; প্রজাতির সব সদস্যের মধ্যে একই রকম (স্টেরিওটাইপড), সাধারণত পরিবর্তন হয় না, নির্দিষ্ট উদ্দীপনায় (সাইন স্টিমুলাস) শুরু হয়।</li>
+      <li><b>ট্যাক্সিস:</b> উদ্দীপনার উৎসের দিকে বা বিপরীত দিকে নির্দিষ্ট দিক ধরে পুরো দেহের চলন। <b>ফটোট্যাক্সিস</b> (আলো; ইউগ্লিনা আলোর দিকে ধনাত্মক, কেঁচো ও আরশোলা ঋণাত্মক), <b>কেমোট্যাক্সিস</b> (রাসায়নিক; শুক্রাণু ডিম্বাণুর দিকে, মশা মানুষের CO₂-এর দিকে), <b>থার্মোট্যাক্সিস</b> (তাপ), <b>জিওট্যাক্সিস</b> (অভিকর্ষ), <b>রিওট্যাক্সিস</b> (পানির স্রোত; মাছ স্রোতের বিপরীতে), <b>হাইড্রোট্যাক্সিস</b> (আর্দ্রতা)।</li>
+      <li><b>কাইনেসিস:</b> উদ্দীপনার তীব্রতা অনুযায়ী এলোমেলো চলনের গতি বা দিক বদলের হার পরিবর্তন, নির্দিষ্ট দিক নেই। শুকনো জায়গায় উডলাইস (কাঠ-উকুন) দ্রুত ও বেশি নড়ে, ভেজা জায়গায় ধীর হয়ে থেমে যায় (অর্থোকাইনেসিস); ফলে শেষে বেশিরভাগ ভেজা জায়গায় জমা হয়।</li>
+      <li><b>প্রতিবর্ত ক্রিয়া:</b> নির্দিষ্ট উদ্দীপনায় দেহের একটি অংশের দ্রুত, স্বয়ংক্রিয়, সরল সাড়া (হাঁটু-ঝাঁকুনি, চোখের পলক, গরমে হাত সরানো, শিশুর চোষা)।</li>
+      <li><b>ইনস্টিংক্ট (প্রবৃত্তি):</b> ধারাবাহিক কয়েকটি প্রতিবর্তের জটিল শৃঙ্খল, যা একবার শুরু হলে নির্দিষ্ট ক্রমে শেষ হয় (নির্দিষ্ট ক্রিয়া বিন্যাস)। উদাহরণ: মাকড়সার জাল বোনা, বাবুই পাখির বাসা, মৌমাছির মৌচাক, গ্রেল্যাগ রাজহাঁসের ডিম গড়িয়ে বাসায় ফেরানো (মাঝপথে ডিম সরিয়ে নিলেও পুরো ভঙ্গি শেষ করে), স্টিকলব্যাক মাছের লাল পেট দেখে আক্রমণ (টিনবার্জেন), সামুদ্রিক কচ্ছপের বাচ্চা ডিম ফুটে সাগরের দিকে ছোটা।</li>
+    </ul>
+
+    <h3>১২.৩ অভিপ্রয়াণ (মাইগ্রেশন) ⭐⭐⭐</h3>
+    <ul>
+      <li>খাদ্য, অনুকূল আবহাওয়া বা প্রজননের জন্য নির্দিষ্ট সময়ে দলবদ্ধভাবে এক অঞ্চল থেকে দূরের অঞ্চলে যাওয়া ও আবার ফেরা; সহজাত আচরণ, দিন-রাতের দৈর্ঘ্য ও হরমোনে শুরু হয়।</li>
+      <li><b>পাখি:</b> শীতে সাইবেরিয়া, হিমালয় ও মধ্য এশিয়া থেকে হাঁস, বালিহাঁস, সারস ইত্যাদি অতিথি পাখি বাংলাদেশের হাওর-বিলে আসে; আর্কটিক টার্ন উত্তর মেরু থেকে দক্ষিণ মেরু পর্যন্ত বছরে প্রায় ৭০,০০০ কিলোমিটার পাড়ি দেয় (দীর্ঘতম)। দিক খোঁজে সূর্য ও তারার অবস্থান, পৃথিবীর চৌম্বকক্ষেত্র ও ভূচিহ্ন দেখে।</li>
+      <li><b>মাছ:</b> <b>ইলিশ ও স্যামন</b> সাগর থেকে নদীতে উজিয়ে ডিম পাড়ে (<b>অ্যানাড্রোমাস</b>); <b>ইল</b> নদী থেকে সাগরে গিয়ে ডিম পাড়ে (<b>ক্যাটাড্রোমাস</b>)। ইলিশ রক্ষায় প্রজনন মৌসুমে মাছ ধরা নিষিদ্ধ থাকে।</li>
+      <li><b>অন্যান্য:</b> মোনার্ক প্রজাপতি, আফ্রিকার উইল্ডেবিস্ট, তিমি ও সামুদ্রিক কচ্ছপ।</li>
+    </ul>
+
+    <h3>১২.৪ প্রতিবর্তী ক্রিয়া ও প্যাভলভের পরীক্ষা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সরল (অনপেক্ষ) প্রতিবর্ত:</b> জন্মগত; মুখে খাবার দিলে কুকুরের লালা ঝরা। <b>অর্জিত (সাপেক্ষ) প্রতিবর্ত:</b> শেখার মাধ্যমে নতুন উদ্দীপনার সাথে যুক্ত।</li>
+      <li><b>ইভান প্যাভলভের</b> (রুশ শারীরবিদ, ১৯০৪ সালে নোবেল) পরীক্ষা: কুকুরের লালাগ্রন্থিতে নল লাগিয়ে লালা মাপা হয়। খাবার (<b>অনপেক্ষ উদ্দীপক</b>) দিলে লালা ঝরে (<b>অনপেক্ষ সাড়া</b>)। খাবার দেওয়ার ঠিক আগে প্রতিবার ঘণ্টা বাজানো হলো (<b>নিরপেক্ষ উদ্দীপক</b>); বারবার এমন করার পর শুধু ঘণ্টা বাজালেই লালা ঝরতে লাগল। এখন ঘণ্টা <b>সাপেক্ষ উদ্দীপক</b> এবং লালা ঝরা <b>সাপেক্ষ সাড়া</b>: এটিই <b>ক্লাসিক্যাল কন্ডিশনিং বা সাপেক্ষ প্রতিবর্ত</b>। খাবার ছাড়া বারবার শুধু ঘণ্টা বাজালে সাড়া ধীরে কমে যায় (<b>বিলুপ্তি</b>), কিছুদিন পর আবার ফিরে আসতে পারে (স্বতঃস্ফূর্ত পুনরুদ্ধার)।</li>
+    </ul>
+
+    <h3>১২.৫ সহজাত আবেগ বা প্রেষণা ⭐⭐</h3>
+    <ul>
+      <li>দেহের ভেতরের চাহিদা থেকে তৈরি তাড়না (ক্ষুধা, তৃষ্ণা, ভয়, রাগ, যৌন তাড়না, মাতৃত্ব), যা প্রাণীকে নির্দিষ্ট আচরণে উদ্বুদ্ধ করে; হাইপোথ্যালামাস ও হরমোন এর পেছনে কাজ করে। চাহিদা পূরণ হলে তাড়না কমে (ভরপেট প্রাণী খাবারে আগ্রহী হয় না)।</li>
+      <li>ভয় পেলে অ্যাড্রেনালিনে "লড়াই বা পালাও" সাড়া; প্রজনন মৌসুমে হরমোনে পাখির গান, নাচ ও বাসা বাঁধা; মায়ের প্রোল্যাকটিন ও অক্সিটোসিনে সন্তান পালনের তাড়না (অপত্য যত্ন)।</li>
+    </ul>
+
+    <h3>১২.৬ শিখন আচরণ ⭐⭐⭐</h3>
+    <ul>
+      <li>অভিজ্ঞতা বা অনুশীলনের ফলে আচরণের মোটামুটি স্থায়ী পরিবর্তন; জিনে লেখা নয়, প্রত্যেকে নিজে অর্জন করে; স্নায়ুতন্ত্র যত উন্নত, শেখার ক্ষমতা তত বেশি।</li>
+      <li><b>অভ্যস্ততা (হ্যাবিচুয়েশন):</b> ক্ষতিকর নয় এমন উদ্দীপনা বারবার এলে সাড়া ধীরে কমে বন্ধ হয়ে যাওয়া; সবচেয়ে সরল শিখন। শামুকের গায়ে বারবার আলতো টোকা দিলে প্রথমে খোলসে ঢোকে, পরে আর ঢোকে না; ক্ষেতের কাকতাড়ুয়ায় পাখির ভয় কেটে যাওয়া; রেললাইনের পাশে থাকা মানুষের ট্রেনের শব্দে ঘুম না ভাঙা।</li>
+      <li><b>ছাপ পড়া (ইমপ্রিন্টিং):</b> জন্মের পর অল্প নির্দিষ্ট সময়ে (<b>সংকটকাল</b>, রাজহাঁসের ক্ষেত্রে ডিম ফোটার পর প্রথম ১–২ দিন) যা প্রথম চলমান বস্তু দেখে তাকেই মা ভেবে অনুসরণ করা। কনরাড লরেঞ্জের গ্রেল্যাগ রাজহাঁসের ছানা তাঁকেই মা ভেবে পিছু নিত। সংকটকাল পেরোলে আর হয় না, এবং প্রায় স্থায়ী।</li>
+      <li><b>সাপেক্ষ প্রতিবর্ত (ক্লাসিক্যাল কন্ডিশনিং):</b> প্যাভলভের পরীক্ষা; দুটি উদ্দীপনার যোগসূত্র শেখা।</li>
+      <li><b>করণগত শিখন (অপারেন্ট কন্ডিশনিং):</b> নিজের কোনো কাজের ফল (পুরস্কার বা শাস্তি) থেকে শেখা। <b>স্কিনারের বাক্সে</b> ইঁদুর হঠাৎ লিভার চাপলে খাবার পায়; ধীরে ঘনঘন লিভার চাপতে শেখে। থর্নডাইকের ধাঁধার বাক্সে বিড়াল (ফলের সূত্র)। পোষা প্রাণী ও সার্কাসের প্রশিক্ষণ এভাবে হয়।</li>
+      <li><b>প্রচেষ্টা ও ভুল (ট্রায়াল অ্যান্ড এরর):</b> বারবার চেষ্টা করে ভুলগুলো বাদ দিয়ে সঠিক পথ শেখা; গোলকধাঁধায় ইঁদুরের প্রতিবার কম ভুল করে খাবারের কাছে পৌঁছানো (শিখন রেখা)।</li>
+      <li><b>অন্তর্দৃষ্টিমূলক শিখন (ইনসাইট):</b> আগের অভিজ্ঞতা কাজে লাগিয়ে চিন্তা করে হঠাৎ নতুন সমস্যার সমাধান; সবচেয়ে উন্নত শিখন। উল্ফগ্যাং কোহলারের শিম্পাঞ্জি সুলতান ঘরের ছাদে ঝোলানো কলা পেতে কয়েকটি বাক্স একটির ওপর আরেকটি সাজিয়ে বা দুটি লাঠি জুড়ে কলা পেড়েছিল।</li>
+      <li><b>সুপ্ত শিখন:</b> পুরস্কার ছাড়াই পরিবেশ ঘুরে দেখে শেখা, যা পরে কাজে লাগে (টলম্যানের ইঁদুর)। অনুকরণ: বড়দের দেখে শেখা (শিশু, পাখির গান)।</li>
+    </ul>
+
+    <h3>১২.৭ সামাজিক আচরণ ও মৌমাছির পরার্থতা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সামাজিক আচরণ:</b> একই প্রজাতির সদস্যরা দলবদ্ধভাবে বাস করে পরস্পরের সাথে যে আচরণ করে: শ্রমবিভাজন, যোগাযোগ, সহযোগিতা, প্রতিরক্ষা, এলাকা রক্ষা, প্রভাব-ক্রম (মুরগির ঠোকরানোর ক্রম)। মৌমাছি, পিঁপড়া, উইপোকা, হাতি, বানর, নেকড়ে ও মানুষ সামাজিক প্রাণী।</li>
+      <li><b>মৌমাছির কলোনি:</b> একটি <b>রানি</b> (একমাত্র উর্বর নারী; দিনে ~১৫০০ ডিম পাড়ে, ৩–৫ বছর বাঁচে; ফেরোমোন "রানি পদার্থ" দিয়ে কলোনি নিয়ন্ত্রণ করে; লার্ভা অবস্থায় শুধু রাজকীয় জেলি খেয়ে রানি হয়), কয়েকশ <b>পুরুষ (ড্রোন)</b> (অনিষিক্ত ডিম থেকে, হ্যাপ্লয়েড; একমাত্র কাজ রানির সাথে মিলন), হাজার হাজার <b>কর্মী</b> (বন্ধ্যা নারী; ~৬ সপ্তাহ বাঁচে; বয়স অনুযায়ী কাজ বদলায়: কোষ পরিষ্কার → লার্ভাকে খাওয়ানো → মোম ও চাক তৈরি → পাহারা → মধু-পরাগ সংগ্রহ)।</li>
+      <li><b>যোগাযোগ (কার্ল ফন ফ্রিশ):</b> খাবার কাছে (~৫০–১০০ মিটারের মধ্যে) হলে <b>বৃত্ত নাচ</b>; দূরে হলে <b>লেজ নাড়ানো নাচ (ওয়্যাগল ড্যান্স)</b>: খাড়া চাকের ওপরের দিকের সাথে সোজা দৌড়ের কোণ = সূর্যের সাথে খাবারের দিকের কোণ, আর লেজ নাড়ানোর সময়কাল দূরত্ব বোঝায়; ফুলের গন্ধও শেখায়।</li>
+      <li><b>পরার্থতা (অল্ট্রুইজম):</b> নিজের ক্ষতি করেও অন্যের উপকার করা। কর্মী মৌমাছি নিজে বংশবৃদ্ধি করে না, সারাজীবন রানি ও বোনদের জন্য খাটে; শত্রুকে হুল ফোটালে হুল ছিঁড়ে নিজে মারা যায়, কিন্তু কলোনি রক্ষা পায়। <b>ব্যাখ্যা (আত্মীয় নির্বাচন):</b> পুরুষ মৌমাছি হ্যাপ্লয়েড হওয়ায় (হ্যাপ্লো-ডিপ্লয়েডি) কর্মী বোনেরা পরস্পরের সাথে ~৭৫% জিন ভাগ করে, যা নিজের সন্তানের সাথে (৫০%) ভাগ করার চেয়ে বেশি; তাই বোনদের (রানির নতুন সন্তান) বাঁচিয়ে তারা নিজের জিনই বেশি টিকিয়ে রাখে (হ্যামিল্টনের সূত্র: rB > C)।</li>
+      <li><b>অন্যান্য উদাহরণ:</b> পিঁপড়া ফেরোমোনের পথ ধরে খাবারে যায় ও বিপদ সংকেত দেয়; উইপোকার রাজা-রানি, কর্মী ও সৈনিক; হাতির দলে বয়স্ক মাদি নেত্রী; শিকারি কুকুর ও সিংহের দলবদ্ধ শিকার। অপত্য যত্ন: পাখির বাসা ও খাওয়ানো, তেলাপিয়া মাছ মুখে ডিম ও বাচ্চা রাখে, পুরুষ সিহর্স পেটের থলিতে ডিম বহন করে।</li>
+    </ul>
+    <div class="key">🧮 <b>সংখ্যাগত তথ্য:</b> ইথোলজির তিন স্থপতি: ফন ফ্রিশ (১৮৮৬–১৯৮২), লরেঞ্জ (১৯০৩–১৯৮৯), টিনবার্জেন (১৯০৭–১৯৮৮), নোবেল ১৯৭৩; প্যাভলভ নোবেল ১৯০৪; আর্কটিক টার্ন বছরে ~৭০,০০০ কিমি; মৌমাছির রানি দিনে ~১৫০০ ডিম, ৩–৫ বছর; কর্মী ~৬ সপ্তাহ; কর্মী বোনদের জিন মিল ~৭৫%; বৃত্ত নাচ ~৫০–১০০ মিটারের কম দূরত্বে।</div>
+    <div class="warn">ℹ️ নোটগুলো পাঠ্যবইয়ের বিষয়বস্তু অনুসরণ করে নিজের ভাষায় সাজানো; বোর্ড পরীক্ষার আগে শিক্ষকের নির্দেশনা ও পাঠ্যবই মিলিয়ে নাও। জীবন্ত প্রাণী নিয়ে পরীক্ষায় তাদের কষ্ট দিয়ো না; পর্যবেক্ষণ শেষে নিরাপদে ছেড়ে দাও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🧭 ল্যাব ১: সহজাত নাকি শিখন আচরণ?</h2>
+    <p>উদাহরণগুলোকে সহজাত ও শিখন আচরণে সাজাও। উপরে দেখো দুই ধরনের মূল পার্থক্য।</p>
+    <canvas class="cv" id="c1" width="540" height="160"></canvas>
+    <div class="pcard" id="o1"></div>
+    <div id="s1"></div><div class="pr"><button class="btn alt" id="r1">🔄 নতুন সেট</button></div><div class="score" id="sc1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>💡 ল্যাব ২: ট্যাক্সিস: উদ্দীপনার দিকে বা বিপরীতে</h2>
+    <p>প্রাণী বেছে নাও, তারপর আলো বা রাসায়নিকের উৎস সরাও: তারা কোন দিকে যায় দেখো।</p>
+    <div class="pr sm" id="m2"></div>
+    <div class="ctl2"><label>উৎসের অবস্থান: <span id="sx2v"></span><br><input type="range" id="sx2" min="0" max="100" value="80"></label></div>
+    <canvas class="cv" id="c2" width="540" height="240"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🐛 ল্যাব ৩: কাইনেসিস: উডলাইসের আর্দ্রতা পছন্দ</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#choice-chamber" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>বাক্সের বাম অর্ধেক শুকনো, ডান অর্ধেক ভেজা। দেখো দিক না বুঝেও কেবল গতি বদলে উডলাইস কীভাবে ভেজা দিকে জমা হয়।</p>
+    <div class="pr"><button class="btn alt" id="r3">🔄 আবার ছাড়ো</button></div>
+    <canvas class="cv" id="c3" width="540" height="240"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🕸️ ল্যাব ৪: ইনস্টিংক্ট: মাকড়সার জাল বোনা</h2>
+    <p>কেউ শেখায়নি, তবু প্রথমবারেই নিখুঁত জাল। ধাপগুলো দেখো।</p>
+    <div class="pr"><button class="btn alt" id="p4">⏮️ আগের ধাপ</button><button class="btn" id="a4">▶️ চালাও</button><button class="btn alt" id="n4">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c4" width="540" height="270"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🥚 ল্যাব ৫: নির্দিষ্ট ক্রিয়া বিন্যাস: রাজহাঁসের ডিম গড়ানো</h2>
+    <p>বাসার বাইরে গড়িয়ে পড়া ডিম রাজহাঁস ঠোঁট দিয়ে টেনে ফেরায়। মাঝপথে ডিম সরিয়ে নাও আর দেখো কী হয়।</p>
+    <div class="pr"><button class="btn" id="go5">🥚 ডিম বাসার বাইরে</button> <label><input type="checkbox" id="rm5"> মাঝপথে ডিম সরিয়ে নাও</label></div>
+    <canvas class="cv" id="c5" width="540" height="230"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🗺️ ল্যাব ৬: অভিপ্রয়াণ</h2>
+    <p>প্রাণী বেছে নাও আর মাসের স্লাইডার সরাও: কখন, কোথা থেকে কোথায় এবং কেন যায় দেখো।</p>
+    <div class="pr sm" id="m6"></div>
+    <div class="ctl2"><label>মাস: <span id="mo6v"></span><br><input type="range" id="mo6" min="0" max="11" value="10"></label></div>
+    <canvas class="cv" id="c6" width="540" height="260"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>💃 ল্যাব ৭: মৌমাছির নাচের ভাষা</h2>
+    <p>ফুলের দিক (সূর্যের সাপেক্ষে কোণ) আর দূরত্ব বদলাও: চাকে কর্মী মৌমাছি কেমন নাচে দেখো।</p>
+    <div class="ctl2"><label>সূর্য থেকে ফুলের কোণ: <span id="an7v"></span>°<br><input type="range" id="an7" min="-180" max="180" value="40"></label><label>দূরত্ব: <span id="ds7v"></span> মিটার<br><input type="range" id="ds7" min="10" max="3000" value="800"></label></div>
+    <canvas class="cv" id="c7" width="540" height="260"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🐟 ল্যাব ৮: সাইন স্টিমুলাস: স্টিকলব্যাক মাছের আক্রমণ</h2>
+    <p>টিনবার্জেনের মতো বিভিন্ন মডেল পুরুষ স্টিকলব্যাকের এলাকায় রাখো: কোনটিকে আক্রমণ করে দেখো।</p>
+    <div class="pr sm" id="m8"></div>
+    <canvas class="cv" id="c8" width="540" height="230"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🐣 ল্যাব ৯: ছাপ পড়া (ইমপ্রিন্টিং)</h2>
+    <p>ডিম ফোটার কত ঘণ্টা পর ছানা কোন চলমান বস্তু প্রথম দেখবে তা বেছে নাও।</p>
+    <div class="pr sm" id="m9"></div>
+    <div class="ctl2"><label>ডিম ফোটার পর: <span id="hr9v"></span> ঘণ্টা<br><input type="range" id="hr9" min="1" max="96" value="12"></label></div>
+    <canvas class="cv" id="c9" width="540" height="220"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🐌 ল্যাব ১০: অভ্যস্ততা (হ্যাবিচুয়েশন)</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#snail-habituation" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>শামুকের গায়ে বারবার আলতো টোকা দাও: খোলসে ঢুকে থাকার সময় কীভাবে কমে দেখো। নতুন ধরনের উদ্দীপনা দিলে কী হয়?</p>
+    <div class="pr"><button class="btn" id="tp10">👆 আলতো টোকা</button><button class="btn alt" id="nw10">⚡ নতুন উদ্দীপনা (জোরে শব্দ)</button><button class="btn alt" id="r10">🔄 নতুন শামুক</button></div>
+    <canvas class="cv" id="c10" width="540" height="240"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🔔 ল্যাব ১১: প্যাভলভের কুকুর: সাপেক্ষ প্রতিবর্ত</h2>
+    <p>"ঘণ্টা + খাবার" জুটি কয়েকবার দাও, তারপর "শুধু ঘণ্টা" বাজাও। লালার পরিমাণ মাপো। বারবার শুধু ঘণ্টা দিলে কী হয়?</p>
+    <div class="pr"><button class="btn" id="bf11">🔔 + 🍖 জুটি</button><button class="btn alt" id="b11">🔔 শুধু ঘণ্টা</button><button class="btn alt" id="f11">🍖 শুধু খাবার</button><button class="btn alt" id="r11">🔄 নতুন কুকুর</button></div>
+    <canvas class="cv" id="c11" width="540" height="260"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🐀 ল্যাব ১২: স্কিনারের বাক্স: করণগত শিখন</h2>
+    <p>ইঁদুরটি লিভার চাপলে কী ফল পাবে তা ঠিক করো (পুরস্কার, কিছুই না, বা শাস্তি)। সময়ের সাথে লিভার চাপার হার কীভাবে বদলায় দেখো।</p>
+    <div class="pr sm" id="m12"></div>
+    <canvas class="cv" id="c12" width="540" height="250"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🌀 ল্যাব ১৩: প্রচেষ্টা ও ভুল: গোলকধাঁধায় ইঁদুর</h2>
+    <p>"আরেকবার চেষ্টা" চেপে ইঁদুরকে বারবার গোলকধাঁধায় ছাড়ো: প্রতিবার ভুলের সংখ্যা ও সময় কীভাবে কমে দেখো।</p>
+    <div class="pr"><button class="btn" id="go13">🐀 আরেকবার চেষ্টা</button><button class="btn alt" id="r13">🔄 নতুন ইঁদুর</button></div>
+    <canvas class="cv" id="c13" width="540" height="260"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🍌 ল্যাব ১৪: অন্তর্দৃষ্টিমূলক শিখন: কোহলারের শিম্পাঞ্জি</h2>
+    <p>ছাদ থেকে ঝোলানো কলা, ঘরে কয়েকটি বাক্স। শিম্পাঞ্জি কীভাবে সমস্যার সমাধান করে দেখো।</p>
+    <div class="pr"><button class="btn alt" id="p14">⏮️ আগের ধাপ</button><button class="btn" id="a14">▶️ চালাও</button><button class="btn alt" id="n14">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c14" width="540" height="270"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🍽️ ল্যাব ১৫: সহজাত আবেগ: ক্ষুধার তাড়না</h2>
+    <p>বিড়ালটির শেষ খাওয়ার পর সময় বাড়াও: একই খাবারে তার আগ্রহ কেমন বদলায় দেখো। ভয়ের উদ্দীপনাও দিয়ে দেখো।</p>
+    <div class="ctl2"><label>শেষ খাওয়ার পর: <span id="hn15v"></span> ঘণ্টা<br><input type="range" id="hn15" min="0" max="24" value="2"></label></div>
+    <div class="pr"><label><input type="checkbox" id="dg15"> 🐕 কাছে কুকুর</label></div>
+    <canvas class="cv" id="c15" width="540" height="230"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>👑 ল্যাব ১৬: মৌমাছির কলোনি: রানি, ড্রোন ও কর্মী</h2>
+    <p>চাকের যেকোনো মৌমাছিতে ক্লিক করো: তার উৎপত্তি, কাজ ও আয়ু দেখো।</p>
+    <canvas class="cv" id="c16" width="540" height="260" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>🐝 ল্যাব ১৭: কর্মী মৌমাছির জীবনের পর্যায়</h2>
+    <p>কর্মী মৌমাছির বয়স বাড়াও: বয়সের সাথে তার কাজ কীভাবে বদলায় দেখো।</p>
+    <div class="ctl2"><label>বয়স: <span id="ag17v"></span> দিন<br><input type="range" id="ag17" min="1" max="42" value="2"></label></div>
+    <canvas class="cv" id="c17" width="540" height="220"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>💗 ল্যাব ১৮: পরার্থতা ও আত্মীয় নির্বাচন</h2>
+    <p>কর্মী মৌমাছি হুল ফুটিয়ে নিজে মরে কলোনি বাঁচায়। আত্মীয়তার মাত্রা (r), উপকার (B) ও ক্ষতি (C) বদলে হ্যামিল্টনের সূত্র যাচাই করো।</p>
+    <div class="ctl2"><label>আত্মীয়তা r: <span id="r18v"></span><br><input type="range" id="rr18" min="0" max="100" value="75"></label><label>কলোনির উপকার B (বাঁচা বোনের সংখ্যা): <span id="b18v"></span><br><input type="range" id="bb18" min="0" max="10" value="4"></label></div>
+    <canvas class="cv" id="c18" width="540" height="230"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>📡 ল্যাব ১৯: প্রাণীর যোগাযোগ</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#ant-trail" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>যোগাযোগের মাধ্যম বেছে নাও: উদাহরণ ও উদ্দেশ্য দেখো। তারপর উদাহরণগুলো সাজাও।</p>
+    <div class="pr sm" id="m19"></div>
+    <canvas class="cv" id="c19" width="540" height="220"></canvas>
+    <div class="pcard" id="o19"></div>
+    <div id="s19"></div><div class="pr"><button class="btn alt" id="r19">🔄 নতুন সেট</button></div><div class="score" id="sc19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>🌙 ল্যাব ২০: দেহঘড়ি: দিবাচর ও নিশাচর</h2>
+    <p>প্রাণী বেছে নাও: ২৪ ঘণ্টায় কখন সবচেয়ে সক্রিয় দেখো। চিরঅন্ধকারে রাখলেও ছন্দ থাকে কি?</p>
+    <div class="pr sm" id="m20"></div>
+    <div class="pr"><label><input type="checkbox" id="dk20"> 🌑 চিরঅন্ধকার ঘরে রাখো</label></div>
+    <canvas class="cv" id="c20" width="540" height="230"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>🐟 ল্যাব ২১: অপত্য যত্ন</h2>
+    <p>প্রাণী বেছে নাও: মা-বাবা কীভাবে সন্তানকে রক্ষা ও লালন করে দেখো।</p>
+    <div class="pr sm" id="m21"></div>
+    <canvas class="cv" id="c21" width="540" height="230"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; প্রাণীর আচরণ (জীববিজ্ঞান ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ১২)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+/* ---------- অধ্যায় ৫ সহায়ক ---------- */
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+/* ফ্ল্যাজেলা: (X,Y) থেকে ang দিকে দোলায়মান রেখা */
+function flag(x,X,Y,ang,len,t,col){x.strokeStyle=col||'#cbd5e1';x.lineWidth=1.3;x.beginPath();for(var k=0;k<=14;k++){var d=k/14*len,w=Math.sin(k*0.9-t*12)*3*k/14;x.lineTo(X+Math.cos(ang)*d-Math.sin(ang)*w,Y+Math.sin(ang)*d+Math.cos(ang)*w);}x.stroke();}
+/* চলনশীল কোষ (জুস্পোর/গ্যামেট): nf = ফ্ল্যাজেলার সংখ্যা */
+function swimmer(x,X,Y,r,ang,nf,t,col){ell(x,X,Y,r,r*0.8,rgba(col||[52,211,153],0.55),rgba(col||[52,211,153],1),1.2);var b=ang+Math.PI;for(var i=0;i<nf;i++){var a=b+(i-(nf-1)/2)*0.45;flag(x,X+Math.cos(b)*r*0.9,Y+Math.sin(b)*r*0.9,a,r*2.4,t+i,'#cbd5e1');}}
+function drChlamy(x,X,Y,s,t){x.save();x.translate(X,Y);x.scale(s,s);
+  ell(x,0,0,30,40,'rgba(52,211,153,.12)',GR,2);x.strokeStyle='rgba(52,211,153,.85)';x.lineWidth=12;x.beginPath();x.ellipse(0,4,23,31,0,0.1*Math.PI,0.9*Math.PI);x.stroke();
+  ell(x,0,28,6,5,'#fde68a');ell(x,0,-4,7,7,'rgba(147,197,253,.7)','#93c5fd',1);ell(x,20,-14,3,4,'#ef4444');
+  flag(x,-3,-40,-Math.PI/2-0.55,48,t);flag(x,3,-40,-Math.PI/2+0.55,48,t+1);x.restore();}
+/* সূত্রাকার শৈবাল: style = girdle | spiral | net | none; hold = গোড়ায় আসঞ্জক কোষ */
+function drFil(x,X0,Y0,n,cw,ch,t,amp,style,hold,caps){
+  for(var i=0;i<n;i++){var cx=X0+i*cw,cy=Y0+Math.sin(i*0.35+t)*amp;
+    if(hold&&i===0){x.fillStyle='rgba(226,232,240,.10)';x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();x.moveTo(cx+cw,cy-ch/2);x.lineTo(cx+8,cy-ch/2+3);x.quadraticCurveTo(cx-8,cy,cx+4,cy+ch/2+10);x.lineTo(cx+cw,cy+ch/2);x.closePath();x.fill();x.stroke();continue;}
+    x.fillStyle='rgba(52,211,153,.07)';x.fillRect(cx,cy-ch/2,cw,ch);x.strokeStyle=GR;x.lineWidth=1.5;x.strokeRect(cx,cy-ch/2,cw,ch);
+    if(style==='girdle'){x.fillStyle='rgba(52,211,153,.55)';x.fillRect(cx+3,cy-ch*0.34,cw-6,ch*0.68);ell(x,cx+cw*0.3,cy,3,3,'#fde68a');ell(x,cx+cw*0.7,cy,3,3,'#fde68a');ell(x,cx+cw/2,cy,4,4,'rgba(147,197,253,.9)');}
+    else if(style==='spiral'){x.strokeStyle='rgba(52,211,153,.9)';x.lineWidth=3.5;x.beginPath();for(var k=0;k<=24;k++){var xx=cx+k/24*cw;x.lineTo(xx,cy+Math.sin(k/24*Math.PI*3+t*1.5+i)*ch*0.36);}x.stroke();for(var p=0;p<3;p++){var px=cx+(p+0.5)/3*cw;ell(x,px,cy+Math.sin((p+0.5)/3*Math.PI*3+t*1.5+i)*ch*0.36,2.5,2.5,'#fde68a');}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');}
+    else if(style==='net'){x.strokeStyle='rgba(52,211,153,.8)';x.lineWidth=2;for(var q=0;q<4;q++){x.beginPath();x.moveTo(cx+2,cy-ch/2+4+q*ch/4);x.lineTo(cx+cw-2,cy-ch/2+ch/4*(q+0.5)+2);x.stroke();x.beginPath();x.moveTo(cx+3+q*cw/4,cy-ch/2+2);x.lineTo(cx+cw/4*(q+0.6),cy+ch/2-2);x.stroke();}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');
+      if(caps&&i%4===2){x.strokeStyle='#e2e8f0';x.lineWidth=1;for(var c=0;c<3;c++){x.beginPath();x.moveTo(cx+cw-2-c*3,cy-ch/2);x.lineTo(cx+cw-2-c*3,cy-ch/2+5);x.stroke();}}}
+  }}
+function drVolvox(x,X,Y,R,t){ell(x,X,Y,R,R,'rgba(52,211,153,.06)',GR,1.5);var N=150;
+  for(var i=0;i<N;i++){var zz=1-2*(i+0.5)/N,r=Math.sqrt(1-zz*zz),a=i*2.39996+t*0.5,px=Math.cos(a)*r,pz=Math.sin(a)*r;ell(x,X+px*R*0.95,Y+zz*R*0.95,2.4,2.4,rgba([52,211,153],pz>0?0.95:0.25));}
+  [[-0.35,-0.2,0.28],[0.3,0.25,0.24],[0.05,0.4,0.18]].forEach(function(d,k){ell(x,X+d[0]*R+Math.sin(t+k)*3,Y+d[1]*R,d[2]*R,d[2]*R,'rgba(52,211,153,.35)','#6ee7b7',1);});}
+
+/* ---------- অধ্যায় ৬ সহায়ক ---------- */
+/* Riccia থ্যালাস: (X,Y) থেকে ang দিকে, d বার দ্বিবিভাজন */
+function thal(x,X,Y,ang,L,W,d,lab,t){var ex=X+Math.cos(ang)*L,ey=Y+Math.sin(ang)*L;x.lineCap='round';x.strokeStyle='#15803d';x.lineWidth=W+3;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.strokeStyle='#4ade80';x.lineWidth=W;x.stroke();
+  x.strokeStyle='rgba(20,83,45,.9)';x.lineWidth=Math.max(1,W*0.18);x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.lineCap='butt';
+  if(d>0){var sp=0.42+Math.sin(t||0)*0.02;thal(x,ex,ey,ang-sp,L*0.78,W*0.86,d-1,lab,t);thal(x,ex,ey,ang+sp,L*0.78,W*0.86,d-1,lab,t);}
+  else{var nx=ex+Math.cos(ang)*W*0.3,ny=ey+Math.sin(ang)*W*0.3;x.fillStyle='#0b1424';x.beginPath();x.moveTo(nx,ny);x.lineTo(ex+Math.cos(ang+2.4)*W*0.55,ey+Math.sin(ang+2.4)*W*0.55);x.lineTo(ex+Math.cos(ang-2.4)*W*0.55,ey+Math.sin(ang-2.4)*W*0.55);x.closePath();x.fill();if(lab)lab.push([ex,ey]);}}
+/* ফার্নের পাতা (ফ্রন্ড) */
+function frond(x,X,Y,ang,L,np,pl,t,sori){var a=ang+Math.sin(t*0.8+X)*0.03,ex=X+Math.cos(a)*L,ey=Y+Math.sin(a)*L;x.strokeStyle='#65a30d';x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();
+  for(var i=0;i<np;i++){var k=0.3+0.68*i/np,px=X+Math.cos(a)*L*k,py=Y+Math.sin(a)*L*k,len=pl*(1-0.45*i/np);[-1,1].forEach(function(sd){x.save();x.translate(px,py);x.rotate(a+sd*1.05);ell(x,len/2,0,len/2,Math.max(2,len*0.11),'rgba(74,222,128,.85)','#16a34a',1);if(sori){x.strokeStyle='#92400e';x.lineWidth=1.6;x.beginPath();x.moveTo(len*0.15,len*0.09);x.lineTo(len*0.85,len*0.04);x.moveTo(len*0.15,-len*0.09);x.lineTo(len*0.85,-len*0.04);x.stroke();}x.restore();});}
+  x.save();x.translate(ex,ey);x.rotate(a);ell(x,pl*0.3,0,pl*0.3,pl*0.08,'rgba(74,222,128,.85)','#16a34a',1);x.restore();}
+/* জীবনচক্রের বৃত্ত */
+function cycleRing(x,RX,RY,R,S,s){x.strokeStyle='#334155';x.lineWidth=2;x.beginPath();x.arc(RX,RY,R,0,7);x.stroke();var N=S.length;
+  for(var j=0;j<N;j++){var aa=-Math.PI/2+j/N*Math.PI*2,px=RX+Math.cos(aa)*R,py=RY+Math.sin(aa)*R;dot(x,px,py,j===s?AMB:(S[j][2]?'#a78bfa':'#334155'),j===s?12:9);T(x,bn(j+1),px,py+4,j===s?'#0b1424':INK,11,'center','800');}
+  T(x,'বেগুনি = 2n',RX,RY-4,'#c4b5fd',11,'center','700');T(x,'ধূসর = n',RX,RY+14,DIM,11,'center');}
+function heart(x,X,Y,s,fill,stroke){x.beginPath();x.moveTo(X,Y-28*s);x.bezierCurveTo(X+12*s,Y-58*s,X+72*s,Y-50*s,X+62*s,Y+2*s);x.bezierCurveTo(X+52*s,Y+42*s,X+16*s,Y+52*s,X,Y+64*s);x.bezierCurveTo(X-16*s,Y+52*s,X-52*s,Y+42*s,X-62*s,Y+2*s);x.bezierCurveTo(X-72*s,Y-50*s,X-12*s,Y-58*s,X,Y-28*s);x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke();}}
+function sperm(x,X,Y,ang,t,nf,col){x.strokeStyle=col||'#93c5fd';x.lineWidth=2;x.beginPath();for(var k=0;k<=12;k++){var a=k*0.7,r=1+k*0.35;x.lineTo(X+Math.cos(ang)*(-k*0.6)+Math.cos(a+t*8)*r*0.6,Y+Math.sin(ang)*(-k*0.6)+Math.sin(a+t*8)*r*0.6);}x.stroke();for(var f=0;f<(nf||2);f++)flag(x,X,Y,ang+Math.PI+(f-(nf-1)/2)*0.4,9,t+f,'#cbd5e1');}
+
+
+/* ---------- অধ্যায় ৮ সহায়ক ---------- */
+function ring(x,CX,CY,r0,r1,fill){x.beginPath();x.arc(CX,CY,r1,0,7);x.arc(CX,CY,r0,0,7,true);x.fillStyle=fill;x.fill();}
+function cellsRing(x,CX,CY,r0,r1,size,col){for(var r=r0+size/2;r<r1;r+=size){var n=Math.floor(2*Math.PI*r/size);for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(r*0.37%1);ell(x,CX+Math.cos(a)*r,CY+Math.sin(a)*r,size*0.46,size*0.46,null,col,0.8);}}}
+function hl8(on,t){return on?rgba([255,209,102],0.35+0.35*(0.5+0.5*Math.sin(t*4))):null;}
+/* মূলের প্রস্থচ্ছেদ; mono = একবীজপত্রী; sel = নির্বাচিত অংশ */
+function rootTS(x,CX,CY,R,mono,sel,t){var n=mono?10:4,re=R*0.44,rp=mono?R*0.2:0;
+  for(var h=0;h<22;h++){var a=h/22*Math.PI*2+0.1;x.strokeStyle=sel==='hair'?AMB:'#cbd5e1';x.lineWidth=1.6;x.beginPath();x.moveTo(CX+Math.cos(a)*R,CY+Math.sin(a)*R);x.quadraticCurveTo(CX+Math.cos(a+0.06)*(R+10),CY+Math.sin(a+0.06)*(R+10),CX+Math.cos(a+0.12)*(R+16),CY+Math.sin(a+0.12)*(R+16));x.stroke();}
+  ring(x,CX,CY,R-6,R,hl8(sel==='epi',t)||'#e2e8f0');ring(x,CX,CY,re+3,R-6,hl8(sel==='cortex',t)||'rgba(226,232,240,.12)');cellsRing(x,CX,CY,re+3,R-6,9,'rgba(203,213,225,.35)');
+  ring(x,CX,CY,re-2,re+3,hl8(sel==='endo',t)||'#a16207');ring(x,CX,CY,re-7,re-2,hl8(sel==='peri',t)||'#fde68a');
+  ell(x,CX,CY,re-7,re-7,hl8(sel==='stele',t)||'rgba(226,232,240,.08)');
+  if(mono){ell(x,CX,CY,rp,rp,hl8(sel==='pith',t)||'rgba(241,245,249,.18)','#94a3b8',1);cellsRing(x,CX,CY,0,rp,8,'rgba(203,213,225,.35)');}
+  for(var i=0;i<n;i++){var a2=i/n*Math.PI*2-Math.PI/2,ap=a2+Math.PI/n,rx=re-12;
+    if(mono){ell(x,CX+Math.cos(a2)*(rx-2),CY+Math.sin(a2)*(rx-2),3,3,hl8(sel==='xyl',t)||'#ef4444');ell(x,CX+Math.cos(a2)*(rp+8),CY+Math.sin(a2)*(rp+8),6,6,hl8(sel==='xyl',t)||'#dc2626','#7f1d1d',1);}
+    else{x.strokeStyle=hl8(sel==='xyl',t)||'#dc2626';x.lineWidth=10;x.beginPath();x.moveTo(CX,CY);x.lineTo(CX+Math.cos(a2)*rx,CY+Math.sin(a2)*rx);x.stroke();for(var k=0;k<4;k++)ell(x,CX+Math.cos(a2)*(rx-k*10),CY+Math.sin(a2)*(rx-k*10),2+k*1.3,2+k*1.3,'#fecaca');}
+    ell(x,CX+Math.cos(ap)*(re-16),CY+Math.sin(ap)*(re-16),mono?6:10,mono?5:8,hl8(sel==='phl',t)||'#3b82f6');}}
+function rootRegion(dx,dy,R,mono){var r=Math.sqrt(dx*dx+dy*dy),re=R*0.44,n=mono?10:4,rp=mono?R*0.2:0;if(r>R)return r<R+18?'hair':null;if(r>R-6)return'epi';if(r>re+3)return'cortex';if(r>re-2)return'endo';if(r>re-7)return'peri';
+  if(mono&&r<rp)return'pith';var a=Math.atan2(dy,dx)+Math.PI/2;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);var f=(a/(2*Math.PI/n))%1;return (f<0.25||f>0.75)?'xyl':'phl';}
+/* একবীজপত্রী কাণ্ডের বান্ডল */
+var MSB=(function(){var L=[],s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280;}for(var i=0;i<60;i++){var r=Math.sqrt(rnd())*0.86,a=rnd()*Math.PI*2;if(L.every(function(b){return Math.hypot(b[0]-Math.cos(a)*r,b[1]-Math.sin(a)*r)>0.13;}))L.push([Math.cos(a)*r,Math.sin(a)*r,0.5+0.5*(1-r)]);}return L;})();
+function bsz(b){return 0.7+0.35*(Math.hypot(b[0],b[1])<0.5?1.3:0.9);}
+function msBundle(x,X,Y,s,ang,sel,t){x.save();x.translate(X,Y);x.rotate(ang);ell(x,0,0,11*s,14*s,hl8(sel==='sheath',t)||'#a8a29e','#57534e',1);ell(x,0,-5*s,6*s,5*s,hl8(sel==='bphl',t)||'#60a5fa');
+  ell(x,-6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,0,6*s,2*s,2*s,hl8(sel==='bxyl',t)||'#f87171');ell(x,0,10*s,2.6*s,2.2*s,hl8(sel==='cav',t)||'#0b1424');x.restore();}
+function monoStemTS(x,CX,CY,R,sel,t){ell(x,CX,CY,R,R,hl8(sel==='epi',t)||'#e2e8f0');ell(x,CX,CY,R-4,R-4,hl8(sel==='hypo',t)||'#78716c');ell(x,CX,CY,R-13,R-13,hl8(sel==='ground',t)||'rgba(241,245,249,.15)');cellsRing(x,CX,CY,0,R-13,10,'rgba(203,213,225,.25)');
+  MSB.forEach(function(b){msBundle(x,CX+b[0]*(R-16),CY+b[1]*(R-16),bsz(b),Math.atan2(b[1],b[0])+Math.PI/2,sel,t);});}
+function monoStemRegion(dx,dy,R){var r=Math.hypot(dx,dy);if(r>R)return null;if(r>R-4)return'epi';if(r>R-13)return'hypo';
+  for(var i=0;i<MSB.length;i++){var b=MSB[i],bx=b[0]*(R-16),by=b[1]*(R-16),s=bsz(b),a=Math.atan2(b[1],b[0])+Math.PI/2,lx=(dx-bx)*Math.cos(-a)-(dy-by)*Math.sin(-a),ly=(dx-bx)*Math.sin(-a)+(dy-by)*Math.cos(-a);
+    if((lx*lx)/(121*s*s)+(ly*ly)/(196*s*s)<=1){if(ly<-1*s)return Math.hypot(lx,ly+5*s)<6*s?'bphl':'sheath';if(ly>8*s)return'cav';return Math.abs(lx)<9*s?'bxyl':'sheath';}}return'ground';}
+function dicotStemTS(x,CX,CY,R,t){for(var h=0;h<16;h++){var a=h/16*Math.PI*2;x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();for(var k=0;k<4;k++)x.lineTo(CX+Math.cos(a)*(R+k*4),CY+Math.sin(a)*(R+k*4)+(k%2)*2);x.stroke();}
+  ell(x,CX,CY,R,R,'#e2e8f0');ell(x,CX,CY,R-4,R-4,'#86efac');ell(x,CX,CY,R-14,R-14,'rgba(241,245,249,.15)');cellsRing(x,CX,CY,R*0.62,R-14,8,'rgba(203,213,225,.3)');ring(x,CX,CY,R*0.6,R*0.62,'#a16207');
+  for(var i=0;i<12;i++){var b=i/12*Math.PI*2;x.save();x.translate(CX+Math.cos(b)*R*0.46,CY+Math.sin(b)*R*0.46);x.rotate(b+Math.PI/2);ell(x,0,-9,8,6,'#78716c');ell(x,0,-3,8,5,'#60a5fa');x.fillStyle='#fde047';x.fillRect(-8,1,16,2);ell(x,0,8,7,7,'#dc2626');x.restore();}
+  ell(x,CX,CY,R*0.32,R*0.32,'rgba(241,245,249,.2)');cellsRing(x,CX,CY,0,R*0.32,8,'rgba(203,213,225,.3)');}
+
+
+/* ---------- সহায়ক: চক্রের নোড ---------- */
+function node9(x,X,Y,s,col,on){x.fillStyle=on?'rgba(255,209,102,.25)':'rgba(30,41,59,.9)';x.strokeStyle=on?AMB:col;x.lineWidth=on?2.5:1.5;x.beginPath();x.ellipse(X,Y,Math.max(34,s.length*3.4),15,0,0,7);x.fill();x.stroke();T(x,s,X,Y+4,on?AMB:col,10,'center','700');}
+function ledger(x,X,Y,rows){x.fillStyle='rgba(30,41,59,.85)';x.fillRect(X,Y,150,rows.length*20+12);x.strokeStyle='#475569';x.strokeRect(X,Y,150,rows.length*20+12);rows.forEach(function(r,i){T(x,r[0],X+8,Y+20+i*20,r[2]||INK,11);T(x,String(r[1]),X+142,Y+20+i*20,r[2]||INK,11,'right','800');});}
+
+
+/* ---------- ২য় পত্র অধ্যায় ১ সহায়ক: প্রাণী আঁকা ---------- */
+function ANI(x,k,X,Y,s,t){s=s||1;t=t||0;x.save();x.translate(X,Y);x.scale(s,s);var sw=Math.sin(t*2);
+  if(k==='sponge'){x.fillStyle='#fde68a';x.beginPath();x.moveTo(-22,50);x.quadraticCurveTo(-34,0,-14,-50);x.lineTo(14,-50);x.quadraticCurveTo(34,0,22,50);x.closePath();x.fill();x.strokeStyle='#a16207';x.lineWidth=2;x.stroke();for(var i=0;i<26;i++)dot(x,-16+((i*37)%32),-40+((i*53)%86),'#a16207',2);ell(x,0,-50,14,4,'#0b1424');}
+  else if(k==='hydra'){x.strokeStyle='#86efac';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(0,60);x.quadraticCurveTo(sw*4,10,0,-30);x.stroke();x.lineCap='butt';ell(x,0,62,10,4,'#4ade80');ell(x,0,-34,7,6,'#4ade80');for(var j=0;j<6;j++){var a=-Math.PI/2+(j-2.5)*0.35;x.strokeStyle='#bbf7d0';x.lineWidth=2;x.beginPath();x.moveTo(0,-36);x.quadraticCurveTo(Math.cos(a)*30,-40+Math.sin(a)*30,Math.cos(a)*44+sw*4,-36+Math.sin(a)*58);x.stroke();}x.strokeStyle='#86efac';x.lineWidth=5;x.beginPath();x.moveTo(4,20);x.lineTo(22,8);x.stroke();for(var b=0;b<3;b++){x.lineWidth=1.5;x.beginPath();x.moveTo(22,8);x.lineTo(30+b*3,-4);x.stroke();}}
+  else if(k==='jelly'){x.fillStyle='rgba(196,181,253,.6)';x.beginPath();x.arc(0,0,40,Math.PI,0);x.quadraticCurveTo(0,14,-40,0);x.fill();for(var c=0;c<8;c++){x.strokeStyle='rgba(196,181,253,.8)';x.lineWidth=2;x.beginPath();x.moveTo(-34+c*10,4);x.quadraticCurveTo(-34+c*10+sw*6,40,-34+c*10,70);x.stroke();}}
+  else if(k==='tape'){x.strokeStyle='#f5f5f4';x.lineWidth=1;for(var p=0;p<40;p++){var px=-100+p*5,py=Math.sin(p*0.3+t)*10;x.fillStyle='#e7e5e4';x.fillRect(px,py-3-p*0.08,5,6+p*0.16);x.strokeRect(px,py-3-p*0.08,5,6+p*0.16);}ell(x,-104,Math.sin(t)*10,5,4,'#fef3c7','#a8a29e',1);}
+  else if(k==='ascaris'){x.strokeStyle='#fecaca';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(-90,0);for(var q=0;q<=36;q++)x.lineTo(-90+q*5,Math.sin(q*0.25+t)*12);x.stroke();x.lineCap='butt';}
+  else if(k==='earthworm'){for(var e=0;e<34;e++){var ex=-90+e*5.5,ey=Math.sin(e*0.25+t*2)*8;ell(x,ex,ey,3.5,6,e>=12&&e<=15?'#be185d':'#f472b6');}}
+  else if(k==='cockroach'){ell(x,0,0,26,46,'#92400e','#451a03',2);ell(x,0,-48,12,10,'#78350f');x.strokeStyle='#a16207';x.lineWidth=1.5;[-1,1].forEach(function(d){x.beginPath();x.moveTo(d*4,-56);x.quadraticCurveTo(d*30,-90,d*44+sw*3,-110);x.stroke();for(var l=0;l<3;l++){x.beginPath();x.moveTo(d*18,-14+l*16);x.lineTo(d*40,-20+l*22);x.lineTo(d*52,-6+l*26);x.stroke();}});x.strokeStyle='#451a03';x.beginPath();x.moveTo(0,-36);x.lineTo(0,44);x.stroke();}
+  else if(k==='snail'){ell(x,10,20,46,10,'#d6d3d1');for(var r=0;r<40;r++){var a2=r*0.35,rr=34-r*0.8;dot(x,Math.cos(a2)*rr,Math.sin(a2)*rr-6,'#a16207',4);}ell(x,0,-6,36,32,null,'#78350f',3);x.strokeStyle='#d6d3d1';x.lineWidth=2;x.beginPath();x.moveTo(50,16);x.lineTo(60,0);x.moveTo(48,16);x.lineTo(52,-2);x.stroke();}
+  else if(k==='starfish'){x.fillStyle='#f97316';x.beginPath();for(var v=0;v<10;v++){var a3=-Math.PI/2+v*Math.PI/5,rr2=v%2?18:52;x.lineTo(Math.cos(a3)*rr2,Math.sin(a3)*rr2);}x.closePath();x.fill();x.strokeStyle='#9a3412';x.lineWidth=2;x.stroke();for(var d2=0;d2<18;d2++)dot(x,Math.cos(d2*2.4)*Math.sqrt(d2)*7,Math.sin(d2*2.4)*Math.sqrt(d2)*7,'#fde68a',1.6);}
+  else if(k==='shark'||k==='rohu'||k==='lungfish'||k==='hagfish'){var col={shark:'#64748b',rohu:'#cbd5e1',lungfish:'#a16207',hagfish:'#f9a8d4'}[k];ell(x,0,0,70,k==='hagfish'?10:22,col,'#1e293b',1.5);dot(x,48,-5,'#0b1424',3);
+    if(k==='shark'){x.fillStyle=col;x.beginPath();x.moveTo(-60,0);x.lineTo(-100,-40);x.lineTo(-84,0);x.lineTo(-96,18);x.closePath();x.fill();x.beginPath();x.moveTo(-6,-20);x.lineTo(8,-46);x.lineTo(20,-20);x.fill();for(var g=0;g<5;g++){x.strokeStyle='#1e293b';x.beginPath();x.moveTo(30-g*5,-8);x.lineTo(28-g*5,8);x.stroke();}}
+    else if(k==='rohu'){x.fillStyle=col;x.beginPath();x.moveTo(-64,0);x.lineTo(-96,-24);x.lineTo(-86,0);x.lineTo(-96,24);x.closePath();x.fill();for(var sc=0;sc<20;sc++){x.strokeStyle='rgba(30,41,59,.4)';x.beginPath();x.arc(-40+(sc%7)*12,-10+Math.floor(sc/7)*10,5,-1,1);x.stroke();}x.strokeStyle='#1e293b';x.beginPath();x.arc(36,0,14,-1.2,1.2);x.stroke();x.strokeStyle='#f87171';x.beginPath();x.moveTo(-60,0);x.lineTo(40,0);x.stroke();}
+    else if(k==='lungfish'){x.fillStyle=col;x.beginPath();x.moveTo(-60,-14);x.quadraticCurveTo(-110,0,-60,14);x.fill();}
+    else{for(var hg=0;hg<4;hg++){x.strokeStyle='#be185d';x.beginPath();x.moveTo(70,-3+hg*2);x.lineTo(82,-6+hg*4);x.stroke();}}}
+  else if(k==='frog'){ell(x,0,0,34,24,'#65a30d','#365314',2);ell(x,26,-10,14,12,'#65a30d');dot(x,32,-18,'#facc15',4);dot(x,32,-18,'#0b1424',2);x.strokeStyle='#4d7c0f';x.lineWidth=6;x.beginPath();x.moveTo(-20,10);x.lineTo(-50,24);x.lineTo(-30,36);x.lineTo(-60,40);x.moveTo(20,14);x.lineTo(30,34);x.stroke();}
+  else if(k==='lizard'){ell(x,0,0,40,12,'#a3a35a','#4d4d1a',1.5);ell(x,44,-2,14,9,'#a3a35a');x.strokeStyle='#a3a35a';x.lineWidth=5;x.beginPath();x.moveTo(-38,0);x.quadraticCurveTo(-80,8+sw*6,-110,-4);x.stroke();x.lineWidth=3;[[-20,1],[20,1],[-20,-1],[20,-1]].forEach(function(o){x.beginPath();x.moveTo(o[0],o[1]*8);x.lineTo(o[0]+8,o[1]*24);x.stroke();});dot(x,50,-6,'#0b1424',2);}
+  else if(k==='bird'){ell(x,0,0,30,18,'#0b1424','#e2e8f0',1);ell(x,26,-14,11,10,'#0b1424');x.fillStyle='#fde047';x.beginPath();x.moveTo(36,-14);x.lineTo(50,-12);x.lineTo(36,-10);x.fill();x.fillStyle='#f8fafc';x.beginPath();x.moveTo(-6,-6);x.quadraticCurveTo(-16,-30-sw*10,-34,-24);x.quadraticCurveTo(-20,-10,-6,-6);x.fill();x.fillStyle='#0b1424';x.beginPath();x.moveTo(-26,4);x.lineTo(-60,-6);x.lineTo(-58,10);x.closePath();x.fill();x.strokeStyle='#a8a29e';x.lineWidth=2;x.beginPath();x.moveTo(0,16);x.lineTo(-2,32);x.moveTo(8,16);x.lineTo(8,32);x.stroke();dot(x,30,-16,'#f8fafc',1.5);}
+  else if(k==='rat'){ell(x,0,0,38,20,'#a8a29e','#57534e',1.5);ell(x,38,-6,16,12,'#a8a29e');ell(x,30,-18,6,8,'#f9a8d4','#57534e',1);dot(x,46,-8,'#0b1424',2);x.strokeStyle='#f9a8d4';x.lineWidth=2;x.beginPath();x.moveTo(-36,4);x.quadraticCurveTo(-70,20,-100,0);x.stroke();x.strokeStyle='#e7e5e4';x.lineWidth=1;for(var w=0;w<3;w++){x.beginPath();x.moveTo(52,-4);x.lineTo(66,-8+w*5);x.stroke();}}
+  else if(k==='octopus'){ell(x,0,-20,30,28,'#e879f9','#86198f',2);for(var o2=0;o2<8;o2++){x.strokeStyle='#e879f9';x.lineWidth=5;x.beginPath();x.moveTo(-24+o2*7,0);x.quadraticCurveTo(-40+o2*11+sw*6,30,-50+o2*14,50);x.stroke();}dot(x,-10,-22,'#0b1424',3);dot(x,10,-22,'#0b1424',3);}
+  x.restore();}
+
+
+/* ---------- ২য় পত্র অধ্যায় ১২ সহায়ক ---------- */
+function lnB(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function bee(x,X,Y,s,col,t,ang){x.save();x.translate(X,Y);x.rotate(ang||0);x.scale(s,s);ell(x,0,0,12,7,col||'#facc15');x.fillStyle='#1c1917';x.fillRect(-4,-7,3,14);x.fillRect(3,-7,3,14);ell(x,11,0,5,5,'#1c1917');var f=Math.sin((t||0)*30)*0.4;x.fillStyle='rgba(226,232,240,.7)';x.save();x.rotate(-0.6+f);x.beginPath();x.ellipse(-2,-10,5,9,0,0,7);x.fill();x.restore();x.save();x.rotate(0.6-f);x.beginPath();x.ellipse(-2,10,5,9,0,0,7);x.fill();x.restore();x.restore();}
+function rbarB(x,L,X,Y,W){var tot=L.reduce(function(a,b){return a+b[1];},0)||1,cx=X;L.forEach(function(l){var w=W*l[1]/tot;x.fillStyle=l[2];x.fillRect(cx,Y,w,24);if(w>40)T(x,l[0]+' '+bn(l[1]),cx+w/2,Y+16,'#0b1424',10,'center','800');cx+=w;});}
+
+/* ---------- ল্যাব ১: সহজাত বনাম শিখন ---------- */
+(function(){
+  var cv=$('c1'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);x.fillStyle='rgba(96,165,250,.15)';x.fillRect(10,10,255,140);x.fillStyle='rgba(250,204,21,.15)';x.fillRect(275,10,255,140);T(x,'🧬 সহজাত',137,34,'#93c5fd',15,'center','800');T(x,'📚 শিখন',402,34,'#fde68a',15,'center','800');
+    ['জন্মগত, জিনে নির্ধারিত','শেখা বা অনুশীলন লাগে না','প্রজাতির সবার একই রকম','সাধারণত বদলায় না'].forEach(function(s,i){T(x,'• '+s,25,60+i*22,INK,11);});['অভিজ্ঞতায় অর্জিত','অনুশীলনে উন্নত হয়','প্রত্যেকের আলাদা','পরিবেশ অনুযায়ী বদলায়'].forEach(function(s,i){T(x,'• '+s,290,60+i*22,INK,11);});});
+  $('o1').innerHTML='💡 বেশিরভাগ বাস্তব আচরণে দুটির মিশ্রণ থাকে: পাখির গান গাওয়ার ক্ষমতা সহজাত, কিন্তু নির্দিষ্ট সুর বড়দের শুনে শিখতে হয়।';
+  var go=function(){sortGame('s1','sc1',[['মাকড়সার জাল বোনা','i'],['নবজাতকের মায়ের দুধ চোষা','i'],['বাবুই পাখির বাসা বোনা','i'],['মৌমাছির চাক তৈরি','i'],['ইলিশের নদীতে উজিয়ে আসা','i'],['সাইকেল চালানো','l'],['কুকুরের ঘণ্টা শুনে লালা ঝরা','l','প্যাভলভের সাপেক্ষ প্রতিবর্ত।'],['রাজহাঁসের ছানার লরেঞ্জকে অনুসরণ','l','ছাপ পড়া: সহজাত প্রবণতা কিন্তু কাকে অনুসরণ করবে তা শিখে নেয়।'],['টিয়াপাখির কথা বলা','l'],['কাকতাড়ুয়াকে আর ভয় না পাওয়া','l','অভ্যস্ততা।']],{i:'🧬 সহজাত',l:'📚 শিখন'},7);};go();$('r1').onclick=go;
+})();
+
+/* ---------- ল্যাব ২: ট্যাক্সিস ---------- */
+(function(){
+  var M=[['ইউগ্লিনা','আলো',1,'ধনাত্মক ফটোট্যাক্সিস: চোখবিন্দু (আইস্পট) দিয়ে আলোর দিক বুঝে আলোর দিকে সাঁতরায়, যাতে সালোকসংশ্লেষণ করতে পারে।','#22c55e'],['আরশোলা','আলো',-1,'ঋণাত্মক ফটোট্যাক্সিস: আলো থেকে দূরে অন্ধকার ফাটলে লুকায়; শিকারি থেকে বাঁচে।','#a16207'],['মশা','CO₂ ও ঘামের গন্ধ',1,'ধনাত্মক কেমোট্যাক্সিস: মানুষের নিঃশ্বাসের CO₂ ও ঘামের রাসায়নিকের ঘনত্ব বেয়ে উৎসের দিকে যায়।','#94a3b8'],['শুক্রাণু','ডিম্বাণুর রাসায়নিক',1,'ধনাত্মক কেমোট্যাক্সিস: ডিম্বাণু ও তার চারপাশের কোষের রাসায়নিক সংকেতের দিকে সাঁতরায়।','#93c5fd'],['কেঁচো','আলো',-1,'ঋণাত্মক ফটোট্যাক্সিস: আলো ও শুকনো পরিবেশ থেকে দূরে মাটির গভীরে যায়; দেহ শুকিয়ে যাওয়া রোধ করে।','#f472b6']],k=0,cv=$('c2'),x=cv.getContext('2d'),A=[];for(var i=0;i<16;i++)A.push([270+(i%4-1.5)*40,120+(Math.floor(i/4)-1.5)*30,Math.random()*6]);
+  btnGroup('m2',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t,dt){var sx=40+num('sx2',80)*4.6,m=M[k];$('sx2v').textContent=sx>270?'ডানে':'বাঁয়ে';bg(x,cv);var g=x.createRadialGradient(sx,120,5,sx,120,220);g.addColorStop(0,m[1]==='আলো'?'rgba(250,204,21,.55)':'rgba(56,189,248,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,540,240);T(x,m[1]==='আলো'?'💡':'🧪',sx,128,'#fff',26,'center');
+    A.forEach(function(a){var dx=sx-a[0],dy=120-a[1],d=Math.hypot(dx,dy)||1,v=40*m[2];a[0]+=(dx/d*v+Math.cos(a[2]+t*3)*15)*dt;a[1]+=(dy/d*v+Math.sin(a[2]+t*3)*15)*dt;a[0]=Math.max(15,Math.min(525,a[0]));a[1]=Math.max(15,Math.min(225,a[1]));if(m[2]>0&&d<25){a[0]=sx-dx/d*25;a[1]=120-dy/d*25;}ell(x,a[0],a[1],7,4,m[4]);});
+    T(x,m[0]+': '+(m[2]>0?'উৎসের দিকে (+)':'উৎস থেকে দূরে (−)'),20,24,AMB,13,'left','800');$('o2').innerHTML='<b>'+m[0]+'</b>: '+m[3]+'<br>💡 <b>ট্যাক্সিস</b> হলো উদ্দীপনার উৎসের দিকে বা বিপরীতে নির্দিষ্ট অভিমুখী চলন; উৎসের দিকে হলে ধনাত্মক, দূরে হলে ঋণাত্মক।';});
+})();
+
+/* ---------- ল্যাব ৩: কাইনেসিস ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),W=[];function rst(){W=[];for(var i=0;i<30;i++)W.push({x:250+Math.random()*40,y:30+Math.random()*180,a:Math.random()*6.3});}rst();$('r3').onclick=rst;var T0=0;
+  loop(cv,function(t,dt){T0+=dt;bg(x,cv);x.fillStyle='#a16207';x.fillRect(10,10,260,210);x.fillStyle='#1e40af';x.globalAlpha=0.5;x.fillRect(270,10,260,210);x.globalAlpha=1;T(x,'☀️ শুকনো',140,30,'#fde68a',13,'center','800');T(x,'💧 ভেজা',400,30,'#bfdbfe',13,'center','800');
+    var dry=0;W.forEach(function(w){var isDry=w.x<270,sp=isDry?70:12;if(isDry)dry++;w.a+=(Math.random()-0.5)*(isDry?2:0.6);w.x+=Math.cos(w.a)*sp*dt;w.y+=Math.sin(w.a)*sp*dt;if(w.x<15||w.x>525)w.a=Math.PI-w.a;if(w.y<15||w.y>215)w.a=-w.a;w.x=Math.max(15,Math.min(525,w.x));w.y=Math.max(15,Math.min(215,w.y));x.save();x.translate(w.x,w.y);x.rotate(w.a);ell(x,0,0,9,5,'#57534e');x.fillStyle='#78716c';for(var s=-2;s<=2;s++)x.fillRect(s*3-1,-5,1,10);x.restore();});
+    T(x,'শুকনো দিকে '+bn(dry)+' · ভেজা দিকে '+bn(30-dry),270,235,AMB,12,'center','800');
+    $('o3').innerHTML='<b>অর্থোকাইনেসিস</b>: উডলাইস আর্দ্রতার দিক বোঝে না (ট্যাক্সিস নয়), শুধু শুকনো জায়গায় দ্রুত ও এলোমেলো চলে, ভেজা জায়গায় ধীর হয়ে থেমে যায়। ফলে কিছুক্ষণ পর বেশিরভাগ ভেজা দিকে জমা হয়, যেখানে তাদের দেহ শুকিয়ে যায় না। দিক বদলের হার বদলালে তাকে ক্লাইনোকাইনেসিস বলে।';});
+})();
+
+/* ---------- ল্যাব ৪: মাকড়সার জাল ---------- */
+(function(){
+  var ST=[['সেতু সুতা','বাতাসে একটি আঠাহীন সুতা ছেড়ে দেয়; অন্য প্রান্ত কোথাও আটকালে টেনে শক্ত করে সেতু বানায়।'],['Y-কাঠামো','সেতুর মাঝ থেকে নিচে নেমে একটি সুতা টেনে Y আকৃতি তৈরি করে: জালের কেন্দ্র তৈরি।'],['অরীয় সুতা','কেন্দ্র থেকে চারদিকে সমান কোণে আঠাহীন অরীয় সুতা টানে (চাকার স্পোকের মতো)।'],['অস্থায়ী সর্পিল','কেন্দ্র থেকে বাইরের দিকে চওড়া ফাঁকে আঠাহীন অস্থায়ী সর্পিল দেয়, যা কাঠামো ধরে রাখে।'],['আঠালো ফাঁদ সর্পিল','বাইরে থেকে ভেতরের দিকে ঘন আঠালো সর্পিল সুতা বসায় আর অস্থায়ী সর্পিল খেয়ে ফেলে। জাল প্রস্তুত, মাকড়সা কেন্দ্রে অপেক্ষা করে।']];
+  var S=stepper('4',ST.length,3),cv=$('c4'),x=cv.getContext('2d'),C=[270,135];
+  loop(cv,function(t,dt){S.tick(dt);var s=S.s,u=sm(0,1,S.u);$('o4').innerHTML='<b>ধাপ '+bn(s+1)+'/'+bn(ST.length)+': '+ST[s][0]+'</b><br>'+ST[s][1]+'<br>💡 কোনো মাকড়সা অন্যকে দেখে শেখে না; ডিম থেকে বেরিয়ে প্রথমবারেই একই প্রজাতির নিখুঁত জাল বোনে: এটি <b>ইনস্টিংক্ট</b>, ধারাবাহিক জিননির্ধারিত আচরণের শৃঙ্খল।';bg(x,cv);
+    x.fillStyle='#57534e';x.fillRect(30,10,14,250);x.fillRect(496,10,14,250);var w='rgba(226,232,240,.8)';lnB(x,[[44,40],[44+(s===0?u:1)*452,40]],w,1.5);
+    if(s>=1)lnB(x,[[270,40],[C[0],40+(s===1?u:1)*(C[1]-40)],[C[0],250]],w,1.5);
+    var R=110;if(s>=2){var nr=s===2?Math.floor(u*16):16;for(var i=0;i<nr;i++){var a=i/16*Math.PI*2;lnB(x,[C,[C[0]+Math.cos(a)*R*1.6,C[1]+Math.sin(a)*R]],w,1);}}
+    if(s>=3&&s<4||(s===4&&u<0.5)){x.strokeStyle='rgba(148,163,184,.7)';x.lineWidth=1;x.beginPath();for(var q=0;q<=(s===3?u:1)*200;q++){var th=q*0.25,r=8+q*0.5;x.lineTo(C[0]+Math.cos(th)*r*1.6,C[1]+Math.sin(th)*r);}x.stroke();}
+    if(s===4){x.strokeStyle='rgba(250,204,21,.9)';x.lineWidth=1.3;x.beginPath();for(var p=0;p<=u*400;p++){var th2=-p*0.16,r2=R-p*0.25;if(r2<10)break;x.lineTo(C[0]+Math.cos(th2)*r2*1.6,C[1]+Math.sin(th2)*r2);}x.stroke();}
+    var sp=s===0?[44+u*452,40]:s===1?[C[0],40+u*(C[1]-40)]:C;ell(x,sp[0],sp[1],7,6,'#1c1917');for(var l=0;l<4;l++){lnB(x,[[sp[0],sp[1]],[sp[0]-10,sp[1]-6+l*4]],'#1c1917',1.5);lnB(x,[[sp[0],sp[1]],[sp[0]+10,sp[1]-6+l*4]],'#1c1917',1.5);}});
+})();
+
+/* ---------- ল্যাব ৫: ডিম গড়ানো ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),t0=-9;$('go5').onclick=function(){t0=performance.now()/1000;};
+  loop(cv,function(t){var u=performance.now()/1000-t0,rm=$('rm5').checked,run=u>0&&u<6,p=run?Math.min(1,u/5):0;bg(x,cv);x.fillStyle='#65a30d';x.fillRect(0,170,540,60);ell(x,120,170,70,18,'#a16207');T(x,'বাসা',120,200,'#fde68a',11,'center','700');
+    var ex=360-p*230,gone=rm&&u>1.8;if(!gone&&run)ell(x,ex+10,162,10,13,'#f8fafc');if(!run)ell(x,360,162,10,13,'#f8fafc');
+    var hx=run?ex+50:420;x.fillStyle='#d6d3d1';x.beginPath();x.ellipse(hx+40,120,50,30,0,0,7);x.fill();lnB(x,[[hx+10,110],[hx+run*0+(run?-15+Math.sin(u*6)*3:-5),run?150:90]],'#d6d3d1',12);ell(x,run?hx-18:hx-8,run?155:85,10,8,'#d6d3d1');x.fillStyle='#f97316';x.beginPath();x.moveTo(run?hx-26:hx-16,run?156:86);x.lineTo(run?hx-40:hx-30,run?160:90);x.lineTo(run?hx-26:hx-16,run?162:92);x.fill();
+    if(gone&&run)T(x,'(ডিম নেই, তবু ঠোঁট নাড়ছে!)',270,40,'#fca5a5',13,'center','800');
+    $('o5').innerHTML=u<0?'"ডিম বাসার বাইরে" চাপো।':'<b>নির্দিষ্ট ক্রিয়া বিন্যাস (Fixed Action Pattern)</b>: বাসার কাছে ডিম দেখা (<b>সাইন স্টিমুলাস</b>) রাজহাঁসের ভেতরে একটি সহজাত কর্মসূচি চালু করে; ঠোঁটের নিচে ডিম রেখে মাথা নেড়ে নেড়ে বাসায় টেনে আনে।'+(rm?' লরেঞ্জ ও টিনবার্জেন দেখেছিলেন মাঝপথে ডিম সরিয়ে নিলেও রাজহাঁস পুরো ভঙ্গি শেষ না করে থামে না: একবার শুরু হলে ক্রমটি শেষ পর্যন্ত চলে। এমনকি ডিমের মতো যেকোনো গোল বস্তু (বল, ক্যান) দেখলেও একই আচরণ করে।':' এখন "মাঝপথে ডিম সরিয়ে নাও" চালু করে আবার চেষ্টা করো।');});
+})();
+
+/* ---------- ল্যাব ৬: অভিপ্রয়াণ ---------- */
+(function(){
+  var MN=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'],M=[['🦆 অতিথি পাখি',[[430,40],[300,190]],[10,11,0,1,2],'উত্তর গোলার্ধের সাইবেরিয়া, মধ্য এশিয়া ও হিমালয়ে তীব্র শীত ও খাদ্যাভাব; নভেম্বর থেকে মার্চ বাংলাদেশের হাওর, বিল ও উপকূলে থাকে, বসন্তে প্রজননের জন্য ফিরে যায়। সূর্য, তারা ও চৌম্বকক্ষেত্র দেখে পথ চেনে।'],['🐟 ইলিশ',[[300,240],[280,150]],[8,9,10],'সাগরে বড় হয়, প্রজননের জন্য ঝাঁকে ঝাঁকে পদ্মা-মেঘনায় উজিয়ে আসে (অ্যানাড্রোমাস); প্রধান প্রজনন মৌসুম আশ্বিনের পূর্ণিমা ঘিরে (সেপ্টেম্বর-অক্টোবর), তখন ২২ দিন ইলিশ ধরা নিষিদ্ধ। জাটকা (বাচ্চা) আবার সাগরে নামে।'],['🐦 আর্কটিক টার্ন',[[300,10],[300,250]],[8,9,10,11,0,1,2],'উত্তর মেরুতে গ্রীষ্মে প্রজনন, তারপর দক্ষিণ মেরু অঞ্চলে যায় ও ফিরে আসে: বছরে প্রায় ৭০,০০০ কিলোমিটার, প্রাণীজগতে দীর্ঘতম অভিপ্রয়াণ; বছরে দুটি গ্রীষ্ম পায়।'],['🐍 ইল মাছ',[[200,150],[80,220]],[9,10,11],'নদী ও পুকুরে বড় হয়ে প্রজননের জন্য হাজার কিলোমিটার দূরের সাগরে যায় (ক্যাটাড্রোমাস), সেখানে ডিম পেড়ে মারা যায়; বাচ্চারা নদীতে ফেরে।']],k=0,cv=$('c6'),x=cv.getContext('2d');
+  btnGroup('m6',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var mo=num('mo6',10),m=M[k],on=m[2].indexOf(mo)>=0;$('mo6v').textContent=MN[mo];bg(x,cv);x.fillStyle='#1e3a8a';x.fillRect(0,0,540,260);x.fillStyle='#365314';x.beginPath();x.moveTo(120,0);x.lineTo(540,0);x.lineTo(540,120);x.lineTo(360,150);x.lineTo(330,200);x.lineTo(250,190);x.lineTo(150,120);x.closePath();x.fill();x.fillStyle='#4d7c0f';x.beginPath();x.ellipse(290,170,40,30,0,0,7);x.fill();T(x,'বাংলাদেশ',290,175,'#ecfccb',10,'center','700');T(x,'বঙ্গোপসাগর',300,235,'#93c5fd',10,'center');
+    var P=m[1],f=(t*0.25)%1,dir=on?1:-1,a=dir>0?f:1-f;x.setLineDash([6,5]);x.strokeStyle='rgba(250,204,21,.6)';x.lineWidth=2;x.beginPath();x.moveTo(P[0][0],P[0][1]);x.lineTo(P[1][0],P[1][1]);x.stroke();x.setLineDash([]);for(var b=0;b<5;b++){var aa=(a+b*0.04)%1;T(x,m[0].split(' ')[0],lerp(P[0][0],P[1][0],aa)+b*6,lerp(P[0][1],P[1][1],aa)+5,'#fff',14,'center');}
+    T(x,on?'→ গন্তব্যের দিকে যাচ্ছে':'← ফেরার পথে / মূল আবাসে',20,24,on?'#86efac':'#fde68a',13,'left','800');$('o6').innerHTML='<b>'+m[0]+'</b> ('+MN[mo]+'): '+m[3]+'<br>💡 অভিপ্রয়াণ সহজাত আচরণ: দিনের দৈর্ঘ্য বদলালে হরমোনের পরিবর্তনে শুরু হয়; প্রথমবার যাওয়া পাখিও পথ চেনে।';});
+})();
+
+/* ---------- ল্যাব ৭: মৌমাছির নাচ ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d');
+  loop(cv,function(t){var an=num('an7',40),ds=num('ds7',800),round=ds<80;$('an7v').textContent=bn(an);$('ds7v').textContent=bn(ds);bg(x,cv);
+    x.fillStyle='#365314';x.fillRect(0,0,250,260);T(x,'☀️',125,30,'#fff',22,'center');ell(x,125,200,16,10,'#a16207');T(x,'মৌচাক',125,225,'#fde68a',10,'center');var rad=an*Math.PI/180,L=Math.min(150,ds/20+30),fx2=125+Math.sin(rad)*L,fy=200-Math.cos(rad)*L;lnB(x,[[125,200],[125,50]],'rgba(250,204,21,.4)',1);lnB(x,[[125,200],[fx2,fy]],'#f472b6',2);T(x,'🌸',fx2,fy+6,'#fff',18,'center');T(x,bn(an)+'°',125+Math.sin(rad/2)*40,200-Math.cos(rad/2)*40,'#fde68a',11,'center','800');
+    x.fillStyle='#a16207';x.fillRect(270,10,260,240);for(var h=0;h<40;h++){var hx=285+(h%8)*32+(Math.floor(h/8)%2)*16,hy=25+Math.floor(h/8)*45;x.strokeStyle='#78350f';x.beginPath();for(var s2=0;s2<7;s2++){var a2=s2/6*Math.PI*2;x.lineTo(hx+Math.cos(a2)*14,hy+Math.sin(a2)*14);}x.stroke();}T(x,'⬆ চাকের উপর (সূর্যের দিক)',400,250,'#fde68a',10,'center');
+    var cx=400,cy=130,ph=(t*0.5)%1,bx,by,ang;if(round){ang=ph*Math.PI*2;bx=cx+Math.cos(ang)*30;by=cy+Math.sin(ang)*30;ang+=Math.PI/2;}else{var wl=50,dirx=Math.sin(rad),diry=-Math.cos(rad);if(ph<0.4){var q=ph/0.4;bx=cx+dirx*(q-0.5)*wl*2+Math.sin(t*40)*4*diry;by=cy+diry*(q-0.5)*wl*2-Math.sin(t*40)*4*dirx;ang=Math.atan2(diry,dirx);}else{var q2=(ph-0.4)/0.6,side=Math.floor(t*0.5)%2?1:-1,aa=Math.PI*q2;bx=cx+dirx*Math.cos(aa)*wl+side*Math.sin(aa)*30*(-diry);by=cy+diry*Math.cos(aa)*wl+side*Math.sin(aa)*30*dirx;ang=aa;}lnB(x,[[cx-dirx*wl,cy-diry*wl],[cx+dirx*wl,cy+diry*wl]],'rgba(244,114,182,.6)',2);}
+    bee(x,bx,by,1.1,'#facc15',t,ang);
+    $('o7').innerHTML=round?'<b>বৃত্ত নাচ</b>: খাবার খুব কাছে (~৫০–১০০ মিটারের কম); দিক নয়, শুধু "কাছেই খাবার আছে" বোঝায়, সাথে ফুলের গন্ধ।':'<b>লেজ নাড়ানো নাচ (ওয়্যাগল ড্যান্স)</b>: অন্ধকার চাকের খাড়া তলে কর্মী মৌমাছি লেজ নাড়াতে নাড়াতে সোজা দৌড়ায়, তারপর ডানে-বাঁয়ে ঘুরে ফেরে (আটের মতো)। খাড়া ওপরের দিকের সাথে সোজা দৌড়ের কোণ ('+bn(an)+'°) = সূর্যের দিকের সাথে ফুলের দিকের কোণ; লেজ নাড়ানোর সময় যত বেশি, খাবার তত দূরে (এখানে '+bn(ds)+' মি)। কার্ল ফন ফ্রিশ এটি আবিষ্কার করেন।';});
+})();
+
+/* ---------- ল্যাব ৮: স্টিকলব্যাক ---------- */
+(function(){
+  var M=[['🐟 আসল পুরুষ (লাল পেট)',1,1,'লাল পেট দেখে জোরালো আক্রমণ।'],['🔴 এবড়োখেবড়ো মডেল, নিচে লাল',0,1,'মাছের মতো দেখতেই নয়, শুধু নিচের দিক লাল: তবু জোরালো আক্রমণ!'],['🐟 নিখুঁত মডেল, পেট লাল নয়',1,0,'হুবহু মাছের মতো, কিন্তু পেট রুপালি: প্রায় উপেক্ষা করে।'],['🚐 লাল ডাক ভ্যান (জানালার বাইরে)',0,1,'টিনবার্জেন দেখেছিলেন জানালার পাশ দিয়ে লাল ডাক ভ্যান গেলেও অ্যাকুরিয়ামের পুরুষ মাছ তেড়ে যায়।']],k=0,cv=$('c8'),x=cv.getContext('2d');
+  btnGroup('m8',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var m=M[k],att=m[2],sh=att?Math.sin(t*10)*6:0;bg(x,cv);x.fillStyle='rgba(56,189,248,.18)';x.fillRect(10,10,520,210);for(var w=0;w<5;w++)lnB(x,[[60+w*100,210],[70+w*100+Math.sin(t+w)*10,150]],'#16a34a',3);
+    var rx=340;if(k===3){x.fillStyle='#dc2626';x.fillRect(rx-40,60,90,46);ell(x,rx-20,110,10,10,'#1c1917');ell(x,rx+30,110,10,10,'#1c1917');}else{x.fillStyle=m[1]?'#a8a29e':'#78716c';x.beginPath();if(m[1])x.ellipse(rx,100,50,20,0,0,7);else x.ellipse(rx,100,30,30,0,0,7);x.fill();if(m[2]){x.fillStyle='#ef4444';x.beginPath();if(m[1])x.ellipse(rx,110,36,9,0,0,Math.PI);else x.ellipse(rx,110,26,14,0,0,Math.PI);x.fill();}if(m[1])ell(x,rx+38,95,4,4,'#0b1424');}
+    var fx3=160+(att?60+sh:0);x.fillStyle='#a8a29e';x.beginPath();x.ellipse(fx3,110,45,18,0,0,7);x.fill();x.fillStyle='#ef4444';x.beginPath();x.ellipse(fx3,118,32,8,0,0,Math.PI);x.fill();ell(x,fx3+34,105,4,4,'#0b1424');x.fillStyle='#a8a29e';x.beginPath();x.moveTo(fx3-44,110);x.lineTo(fx3-64,95);x.lineTo(fx3-64,125);x.fill();
+    T(x,att?'⚔️ আক্রমণ!':'😐 উপেক্ষা',270,40,att?'#fca5a5':'#94a3b8',16,'center','800');$('o8').innerHTML='<b>'+m[0]+'</b>: '+m[3]+'<br>💡 প্রজনন মৌসুমে পুরুষ তিন-কাঁটা স্টিকলব্যাকের পেট লাল হয় এবং সে নিজের এলাকা রক্ষা করে। আক্রমণের জন্য পুরো মাছের চেহারা নয়, শুধু "লাল নিচের দিক" নামের একটি সরল <b>সাইন স্টিমুলাস</b> (রিলিজার) যথেষ্ট, যা সহজাত আচরণ চালু করে (নিকোলাস টিনবার্জেন)।';});
+})();
+
+/* ---------- ল্যাব ৯: ইমপ্রিন্টিং ---------- */
+(function(){
+  var O=[['🪿 মা রাজহাঁস','মা'],['🧑 কনরাড লরেঞ্জ','মানুষ'],['⚽ চলমান বল','বল']],k=1,cv=$('c9'),x=cv.getContext('2d');btnGroup('m9',O.map(function(o){return o[0];}),function(i){k=i;},1);
+  loop(cv,function(t){var hr=num('hr9',12),ok=hr<=36,str=hr<=16?1:hr<=36?1-(hr-16)/20:0;$('hr9v').textContent=bn(hr);bg(x,cv);x.fillStyle='#65a30d';x.fillRect(0,170,540,50);var lead=120+((t*50)%300);T(x,O[k][0].split(' ')[0],lead,165,'#fff',34,'center');
+    for(var c=0;c<5;c++){var follow=ok&&Math.sin(c*7.1+hr)*0.5+0.5<str+0.2;var cx=follow?lead-50-c*30:60+c*20+Math.sin(t*2+c)*10,cy=follow?170:180+Math.cos(t+c)*5;ell(x,cx,cy-6,9,7,'#fde047');ell(x,cx+7,cy-12,5,5,'#fde047');}
+    var o=x.createLinearGradient(40,0,500,0);T(x,'সংকটকাল',150,30,AMB,11,'center','800');x.fillStyle='#334155';x.fillRect(40,40,460,10);x.fillStyle='#22c55e';x.fillRect(40,40,460*16/96,10);x.fillStyle='#facc15';x.fillRect(40+460*16/96,40,460*20/96,10);dot(x,40+hr/96*460,45,'#fff',6);
+    $('o9').innerHTML=ok?'ডিম ফোটার '+bn(hr)+' ঘণ্টা পর প্রথম যে চলমান বস্তু দেখল ('+O[k][1]+'), ছানারা তাকেই মা ভেবে পিছু নিচ্ছে: <b>ছাপ পড়া</b>। '+(hr>16?'সংকটকাল শেষের দিকে, তাই ছাপ দুর্বল; কয়েকটি ছানা অনুসরণ করছে না।':'সংকটকালের সেরা সময়, ছাপ জোরালো।'):'⚠️ সংকটকাল পেরিয়ে গেছে (~১–২ দিন): এখন আর কোনো বস্তুর ছাপ পড়ে না, ছানারা কাউকেই মা হিসেবে অনুসরণ করছে না।';$('o9').innerHTML+='<br>💡 কনরাড লরেঞ্জ গ্রেল্যাগ রাজহাঁসের ডিম ইনকিউবেটরে ফুটিয়ে নিজেকে প্রথম দেখালে ছানারা তাঁকেই মা ভেবে সবখানে অনুসরণ করত। ছাপ পড়া শিখন আচরণ কিন্তু জিনে নির্ধারিত নির্দিষ্ট সময়েই ঘটে, এবং প্রায় স্থায়ী।';});
+})();
+
+/* ---------- ল্যাব ১০: অভ্যস্ততা ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d'),H=[],resp=0,lastR=4,tap=-9;function rst(){H=[];lastR=4;resp=0;}$('r10').onclick=rst;
+  $('tp10').onclick=function(){lastR=Math.max(0.2,lastR*0.72);H.push(lastR);resp=lastR;tap=performance.now()/1000;};$('nw10').onclick=function(){lastR=4;H.push(4.5);resp=4.5;tap=performance.now()/1000;};
+  loop(cv,function(t){var u=performance.now()/1000-tap,hide=u>0&&u<resp?1:Math.max(0,1-(u-resp)*2);if(u<0)hide=0;bg(x,cv);x.fillStyle='#65a30d';x.fillRect(0,150,280,60);
+    var ext=1-hide;x.fillStyle='#d6d3d1';x.beginPath();x.ellipse(110+ext*30,140,40+ext*30,12,0,0,7);x.fill();if(ext>0.3){lnB(x,[[150+ext*30,132],[160+ext*35,108]],'#d6d3d1',3);lnB(x,[[140+ext*30,134],[146+ext*30,112]],'#d6d3d1',3);ell(x,160+ext*35,106,3,3,'#1c1917');}x.fillStyle='#a16207';x.beginPath();x.arc(110,118,32,0,7);x.fill();x.strokeStyle='#78350f';x.lineWidth=3;x.beginPath();for(var s=0;s<30;s++){var th=s*0.4,r=4+s*0.9;x.lineTo(110+Math.cos(th)*r,118+Math.sin(th)*r);}x.stroke();
+    var o={L:310,R:525,T:20,B:190,x0:0,x1:Math.max(10,H.length),y0:0,y1:5,xt:[],yt:[0,2,4],xl:'টোকার ক্রম',yl:'লুকানোর সময় (সে)'};G(x,o);H.forEach(function(h,i){var X=o.X(i+0.5),Y=o.Y(h);x.fillStyle=h>4.2?'#f472b6':'#38bdf8';x.fillRect(X-5,Y,10,o.B-Y);});
+    $('o10').innerHTML=!H.length?'"আলতো টোকা" চাপো।':'টোকা '+bn(H.length)+': শামুক খোলসে ছিল ~'+fx(resp,1)+' সেকেন্ড।<br>💡 প্রথমে বিপদ ভেবে দীর্ঘক্ষণ খোলসে লুকায়; কিন্তু বারবার একই নিরীহ টোকায় কোনো ক্ষতি না হওয়ায় সাড়া কমতে কমতে প্রায় বন্ধ হয়ে যায়: <b>অভ্যস্ততা (হ্যাবিচুয়েশন)</b>, সবচেয়ে সরল শিখন। এটি ক্লান্তি নয়: নতুন ধরনের উদ্দীপনা (জোরে শব্দ, গোলাপি দাগ) দিলে আবার পুরো সাড়া ফিরে আসে। এতে প্রাণী অপ্রয়োজনীয় সাড়ায় শক্তি নষ্ট করে না।';});
+})();
+
+/* ---------- ল্যাব ১১: প্যাভলভ ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),V=0,H=[],t0=-9,ev='',drop=0;function rst(){V=0;H=[];ev='';}$('r11').onclick=rst;
+  function trial(bell,food){var s=food?10:V*10;if(bell&&food)V=V+0.25*(1-V);else if(bell&&!food)V=V*0.75;H.push([s,bell,food]);if(H.length>18)H.shift();ev=(bell?'🔔':'')+(food?'🍖':'');drop=s;t0=performance.now()/1000;}
+  $('bf11').onclick=function(){trial(1,1);};$('b11').onclick=function(){trial(1,0);};$('f11').onclick=function(){trial(0,1);};
+  loop(cv,function(t){var u=performance.now()/1000-t0;bg(x,cv);x.fillStyle='#b45309';x.beginPath();x.ellipse(110,150,70,40,0,0,7);x.fill();ell(x,170,110,30,26,'#b45309');x.fillStyle='#78350f';x.beginPath();x.ellipse(160,90,10,18,-0.5,0,7);x.fill();ell(x,182,106,4,4,'#0b1424');ell(x,198,120,5,4,'#0b1424');lnB(x,[[180,128],[230,170],[230,200]],'#e2e8f0',2);x.strokeStyle='#e2e8f0';x.strokeRect(218,200,24,30);var lv=u<4?drop:0;x.fillStyle='#bfdbfe';x.fillRect(220,230-lv*2.6,20,lv*2.6);for(var d=0;d<Math.min(6,lv);d++)if(u<3)dot(x,230,((t*80+d*12)%40)+175,'#bfdbfe',2.5);
+    if(u<1.5&&ev.indexOf('🔔')>=0)T(x,'🔔',60,60+Math.sin(t*30)*3,'#fff',26,'center');if(u<1.5&&ev.indexOf('🍖')>=0)T(x,'🍖',230,110,'#fff',22,'center');T(x,'লালা',230,250,DIM,10,'center');
+    var o={L:290,R:525,T:20,B:200,x0:0,x1:18,y0:0,y1:10,xt:[],yt:[0,5,10],xl:'প্রচেষ্টা',yl:'লালার ফোঁটা'};G(x,o);H.forEach(function(h,i){var X=o.X(i+0.5),Y=o.Y(h[0]);x.fillStyle=h[2]?'#86efac':'#facc15';x.fillRect(X-4,Y,8,o.B-Y);});T(x,'সবুজ = খাবারসহ, হলুদ = শুধু ঘণ্টা',o.L,o.B+30,DIM,9);
+    var last=H[H.length-1];$('o11').innerHTML=!last?'"ঘণ্টা + খাবার জুটি" কয়েকবার দাও, তারপর "শুধু ঘণ্টা"।':(!last[1]?'শুধু খাবার: জন্মগত <b>অনপেক্ষ প্রতিবর্ত</b>; খাবার (অনপেক্ষ উদ্দীপক) পেলেই লালা (অনপেক্ষ সাড়া)।':last[2]?'জুটি: ঘণ্টার ঠিক পরে খাবার; প্রতিবার ঘণ্টা ও খাবারের যোগসূত্র মস্তিষ্কে আরও শক্ত হচ্ছে (শক্তি '+bn(Math.round(V*100))+'%)।':V>0.5?'✅ শুধু ঘণ্টাতেই '+fx(last[0],1)+' ফোঁটা লালা! নিরপেক্ষ ঘণ্টা এখন <b>সাপেক্ষ উদ্দীপক</b>, লালা ঝরা <b>সাপেক্ষ সাড়া</b>: ক্লাসিক্যাল কন্ডিশনিং।':V>0.05?'শুধু ঘণ্টা: সাড়া দুর্বল। আরও জুটি দাও, অথবা বারবার শুধু ঘণ্টা দিয়ে দেখো সাড়া কমে কি না (<b>বিলুপ্তি</b>)।':'শুধু ঘণ্টা: কোনো লালা নেই; ঘণ্টা এখনো নিরপেক্ষ উদ্দীপক (বা বিলুপ্তি ঘটেছে)।')+'<br>💡 ইভান প্যাভলভ (১৯০৪ সালে নোবেল) পরিপাক নিয়ে গবেষণার সময় এটি আবিষ্কার করেন।';});
+})();
+
+/* ---------- ল্যাব ১২: স্কিনারের বাক্স ---------- */
+(function(){
+  var M=['🍬 লিভার চাপলে খাবার (পুরস্কার)','⭕ কিছুই না (বিলুপ্তি)','⚡ মৃদু শক (শাস্তি)'],k=0,cv=$('c12'),x=cv.getContext('2d'),rate=0.1,H=[],acc=0,press=-9;btnGroup('m12',M,function(i){k=i;},0);
+  loop(cv,function(t,dt){acc+=dt;if(acc>0.5){acc=0;if(Math.random()<rate){press=t;rate=k===0?Math.min(0.95,rate+0.06):Math.max(0.03,rate*(k===1?0.93:0.7));}H.push(rate);if(H.length>120)H.shift();}bg(x,cv);
+    x.strokeStyle='#94a3b8';x.lineWidth=3;x.strokeRect(20,40,240,170);var pr=t-press<0.3;x.fillStyle='#64748b';x.fillRect(200,pr?120:110,40,8);ell(x,230,180,14,6,'#475569');if(pr&&k===0)dot(x,230,176,'#fde047',5);if(pr&&k===2)T(x,'⚡',140,205,'#facc15',18,'center');
+    var rx=pr?185:110+Math.sin(t)*40;ell(x,rx,170,26,14,'#d6d3d1');ell(x,rx+22,160,10,9,'#d6d3d1');dot(x,rx+28,157,'#0b1424',2);lnB(x,[[rx-26,172],[rx-50,180]],'#fda4af',2);
+    var o={L:300,R:525,T:30,B:200,x0:0,x1:120,y0:0,y1:1,xt:[],yt:[0,0.5,1],xl:'সময়',yl:'লিভার চাপার হার'};G(x,o);x.strokeStyle=k===0?'#22c55e':k===1?'#94a3b8':'#ef4444';x.lineWidth=2.5;x.beginPath();H.forEach(function(h,i){var X=o.X(i),Y=o.Y(h);i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();
+    $('o12').innerHTML=(k===0?'ইঁদুর প্রথমে ঘুরতে ঘুরতে হঠাৎ লিভারে চাপ দিয়ে খাবার পায়। পুরস্কার (<b>ধনাত্মক প্রণোদনা</b>) পেয়ে সেই কাজ বারবার করার প্রবণতা বাড়ে: লিভার চাপার হার দ্রুত বাড়ছে।':k===1?'পুরস্কার বন্ধ হলে শেখা আচরণ ধীরে কমে যায়: <b>বিলুপ্তি</b>।':'চাপলে অপ্রীতিকর ফল (শাস্তি) পেলে সেই কাজ দ্রুত কমে যায়।')+'<br>💡 <b>করণগত শিখন (অপারেন্ট কন্ডিশনিং)</b>: প্রাণী নিজের আচরণের ফল থেকে শেখে (বি. এফ. স্কিনার; আগে থর্নডাইকের "ফলের সূত্র")। পোষা কুকুরকে বসতে শেখানো, শিশুকে প্রশংসা দিয়ে ভালো অভ্যাস গড়া এর উদাহরণ।';});
+})();
+
+/* ---------- ল্যাব ১৩: গোলকধাঁধা ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),N=0,H=[],path=null,t0=0,Wall=[[60,60,60,200],[60,60,240,60],[110,60,110,150],[160,110,160,200],[210,60,210,150],[60,200,240,200],[240,60,240,170]];
+  var good=[[80,80],[80,180],[135,180],[135,80],[185,80],[185,180],[225,180],[225,200]],bad=[[[135,180],[135,130],[135,180]],[[185,80],[185,130],[185,80]],[[80,180],[80,130],[80,180]]];
+  function run(){N++;var err=Math.max(0,Math.round(8*Math.exp(-(N-1)/2.5)+(Math.random()-0.5)*1.5));H.push(err);var P=[good[0]];for(var i=1;i<good.length;i++){if(err>0&&i<=3){for(var e=0;e<Math.ceil(err/3);e++)P=P.concat(bad[i-1]);}P.push(good[i]);}path=P;t0=performance.now()/1000;}
+  $('go13').onclick=run;$('r13').onclick=function(){N=0;H=[];path=null;};
+  loop(cv,function(t){bg(x,cv);Wall.forEach(function(w){lnB(x,[[w[0],w[1]],[w[2],w[3]]],'#94a3b8',4);});T(x,'🧀',225,215,'#fff',16,'center');T(x,'শুরু',80,50,DIM,10,'center');
+    if(path){var u=Math.min(1,(performance.now()/1000-t0)/3),L=0,i;for(i=1;i<path.length;i++)L+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);var d=L*u,p=path[0];for(i=1;i<path.length;i++){var s=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);if(d<=s){var q=s?d/s:0;p=[lerp(path[i-1][0],path[i][0],q),lerp(path[i-1][1],path[i][1],q)];break;}d-=s;p=path[i];}ell(x,p[0],p[1],8,5,'#d6d3d1');}
+    var o={L:290,R:525,T:20,B:200,x0:0,x1:Math.max(10,N),y0:0,y1:10,xt:[],yt:[0,5,10],xl:'চেষ্টার ক্রম',yl:'ভুল (কানাগলি)'};G(x,o);x.strokeStyle='#f472b6';x.lineWidth=2.5;x.beginPath();H.forEach(function(h,i){var X=o.X(i+1),Y=o.Y(h);i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();H.forEach(function(h,i){dot(x,o.X(i+1),o.Y(h),'#f472b6',3);});
+    $('o13').innerHTML=!N?'"আরেকবার চেষ্টা" চাপো।':'চেষ্টা '+bn(N)+': ভুল '+bn(H[N-1])+'টি।<br>💡 <b>প্রচেষ্টা ও ভুল</b>: প্রথমবার ইঁদুর অনেক কানাগলিতে ঢুকে ফেরে; প্রতিবার সফল হয়ে খাবার পাওয়ায় ভুলগুলো ধীরে বাদ পড়ে আর সঠিক পথ মনে থাকে। ভুলের সংখ্যা কমতে থাকা রেখাকে <b>শিখন রেখা</b> বলে। শিশুর হাঁটা বা খেলা শেখাও এভাবে হয়।';});
+})();
+
+/* ---------- ল্যাব ১৪: অন্তর্দৃষ্টি ---------- */
+(function(){
+  var ST=[['সমস্যা','ছাদ থেকে ঝোলানো কলা লাফিয়েও নাগালের বাইরে; ঘরে কয়েকটি কাঠের বাক্স ছড়ানো।'],['ব্যর্থ চেষ্টা','শিম্পাঞ্জি কয়েকবার লাফিয়ে ব্যর্থ হয়, তারপর থেমে বসে চারপাশ দেখে (চিন্তা করার বিরতি)।'],['হঠাৎ বুঝে ফেলা ("আহা!")','বাক্সগুলোর দিকে তাকিয়ে হঠাৎ সমাধান বুঝে ফেলে: বাক্স টেনে কলার নিচে আনে।'],['বাক্স সাজানো','একটির ওপর আরেকটি বাক্স সাজিয়ে উঁচু করে।'],['সমাধান','বাক্সে উঠে কলা পেড়ে ফেলে। পরেরবার একই ধরনের সমস্যায় সাথে সাথে সমাধান করে: শেখাটা স্থায়ী ও নতুন পরিস্থিতিতে প্রয়োগযোগ্য।']];
+  var S=stepper('14',ST.length,3),cv=$('c14'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){S.tick(dt);var s=S.s,u=sm(0,1,S.u);$('o14').innerHTML='<b>ধাপ '+bn(s+1)+'/'+bn(ST.length)+': '+ST[s][0]+'</b><br>'+ST[s][1]+'<br>💡 <b>অন্তর্দৃষ্টিমূলক শিখন</b>: আগের অভিজ্ঞতা ও বিভিন্ন তথ্য মনে মনে জুড়ে হঠাৎ নতুন সমস্যার সমাধান; প্রচেষ্টা-ভুলের মতো ধীরে ধীরে নয়। উল্ফগ্যাং কোহলার শিম্পাঞ্জি "সুলতান"-এর ওপর এ পরীক্ষা করেন; সবচেয়ে উন্নত শিখন, মানুষ ও উচ্চতর প্রাইমেটে বেশি।';bg(x,cv);x.fillStyle='#57534e';x.fillRect(0,240,540,30);lnB(x,[[300,0],[300,60]],'#e2e8f0',2);T(x,'🍌',300,80,'#fff',28,'center');
+    var bx=[[80,220],[150,220]],tg=[[300,220],[300,180]];var B=bx.map(function(b,i){var g=s>=3?1:s===2?(i===0?u:0):0;if(s===3&&i===1)g=u;var X=lerp(b[0],tg[i][0],s>=3||(s===2&&i===0)?g:0),Y=lerp(b[1],tg[i][1],s>=3?g:0);if(s>=4)X=tg[i][0],Y=tg[i][1];return [X,Y];});B.forEach(function(b){x.fillStyle='#a16207';x.fillRect(b[0]-28,b[1]-20,56,40);x.strokeStyle='#78350f';x.strokeRect(b[0]-28,b[1]-20,56,40);});
+    var cx=s===0?420:s===1?300+Math.abs(Math.sin(t*3))*0:s===2?lerp(420,300,u):300,cy=s===1?200-Math.abs(Math.sin(t*4))*40:s>=4?120:200;T(x,'🦍',cx,cy,'#fff',40,'center');if(s===2&&u<0.4)T(x,'💡',cx+20,cy-40,'#fff',22,'center');if(s===1)T(x,'🤔',cx+30,cy-40,'#fff',16,'center');if(s===4&&u>0.5)T(x,'😋',cx+30,cy-30,'#fff',18,'center');});
+})();
+
+/* ---------- ল্যাব ১৫: ক্ষুধার তাড়না ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d');
+  loop(cv,function(t){var h=num('hn15',2),dg=$('dg15').checked,hun=Math.min(1,h/12),mot=dg?0.05:hun;$('hn15v').textContent=bn(h);bg(x,cv);T(x,'🐟',420,150,'#fff',30,'center');var cx=dg?60:lerp(140,370,mot*(0.5+0.5*Math.abs(Math.sin(t*0.7)))),sz=dg?0.8:1;T(x,dg?'🙀':mot>0.6?'😺':'😴',cx,155,'#fff',40*sz,'center');if(dg)T(x,'🐕',230,150,'#fff',36,'center');
+    x.fillStyle='#334155';x.fillRect(30,30,200,14);x.fillStyle='#f97316';x.fillRect(30,30,200*hun,14);T(x,'ক্ষুধা (রক্তে গ্লুকোজ কম)',30,24,INK,11);x.fillStyle='#334155';x.fillRect(300,30,200,14);x.fillStyle=dg?'#ef4444':'#22c55e';x.fillRect(300,30,200*(dg?1:mot),14);T(x,dg?'ভয় (অ্যাড্রেনালিন)':'খাবারের দিকে যাওয়ার তাড়না',300,24,INK,11);
+    $('o15').innerHTML=(dg?'⚠️ কুকুর দেখে <b>ভয়ের</b> তাড়না ক্ষুধাকে ছাপিয়ে গেছে: অ্যাড্রেনালিনে লোম খাড়া, পিঠ বাঁকা, পালানোর প্রস্তুতি ("লড়াই বা পালাও")। জীবন বাঁচানো আগে, খাওয়া পরে।':h<3?'ভরপেট বিড়াল একই মাছ দেখেও প্রায় সাড়া দেয় না।':h<8?'ক্ষুধা বাড়ছে; খাবারে আগ্রহ বাড়ছে।':'তীব্র ক্ষুধা: মাছের দিকে ছুটে যাচ্ছে।')+'<br>💡 <b>সহজাত আবেগ/প্রেষণা</b>: দেহের ভেতরের অবস্থা (ক্ষুধা, তৃষ্ণা, ভয়, প্রজনন হরমোন) হাইপোথ্যালামাসের মাধ্যমে আচরণের তাড়না তৈরি করে; তাই একই বাইরের উদ্দীপনায় সাড়া সবসময় এক হয় না।';});
+})();
+
+/* ---------- ল্যাব ১৬: মৌমাছির কলোনি ---------- */
+(function(){
+  var I={q:['👑 রানি মৌমাছি','নিষিক্ত ডিম থেকে; লার্ভা অবস্থায় শুধু রাজকীয় জেলি খেয়ে বড় হয়','কলোনির একমাত্র উর্বর নারী; দিনে ~১৫০০ ডিম পাড়ে; "রানি পদার্থ" ফেরোমোনে কর্মীদের বন্ধ্যা রাখে ও কলোনি একসাথে রাখে','৩–৫ বছর'],d:['🐝 পুরুষ (ড্রোন)','অনিষিক্ত ডিম থেকে (তাই হ্যাপ্লয়েড)','বড় চোখ, হুল নেই, খাবার সংগ্রহ করে না; একমাত্র কাজ বিয়ের উড়ানে রানির সাথে মিলন, মিলনের পর মারা যায়; শীতের আগে কর্মীরা বের করে দেয়','কয়েক সপ্তাহ'],w:['🐝 কর্মী মৌমাছি','নিষিক্ত ডিম থেকে; লার্ভা ৩ দিন পর থেকে মধু-পরাগ খায়','বন্ধ্যা নারী; চাক তৈরি, পরিষ্কার, লার্ভা লালন, পাহারা, মধু-পরাগ-পানি সংগ্রহ, তাপমাত্রা নিয়ন্ত্রণ; হুল আছে; কলোনির প্রায় সব কাজ','গ্রীষ্মে ~৬ সপ্তাহ'],l:['🐛 লার্ভা ও কোষ','ষড়ভুজ মোমের কোষে ডিম, লার্ভা ও পিউপা','কর্মীরা খাওয়ায় ও কোষ বন্ধ করে; ষড়ভুজ আকৃতিতে কম মোমে সবচেয়ে বেশি জায়গা','—']};
+  var cv=$('c16'),x=cv.getContext('2d'),sel='q',B=[];for(var i=0;i<14;i++)B.push([80+(i*67)%400,60+((i*41)%4)*45,Math.random()*6]);
+  cv.onclick=function(e){var p=cxy(cv,e);if(Math.hypot(p[0]-270,p[1]-130)<24)sel='q';else if(Math.hypot(p[0]-450,p[1]-200)<24||Math.hypot(p[0]-100,p[1]-210)<24)sel='d';else if(p[1]>215&&p[0]>180&&p[0]<360)sel='l';else sel='w';info();};
+  function info(){var d=I[sel];$('o16').innerHTML='<b>'+d[0]+'</b><br>🧬 উৎপত্তি: '+d[1]+'<br>🛠️ কাজ: '+d[2]+'<br>⏳ আয়ু: '+d[3];}info();
+  loop(cv,function(t){bg(x,cv);x.fillStyle='#a16207';x.fillRect(10,10,520,240);for(var h=0;h<60;h++){var hx=25+(h%12)*44+(Math.floor(h/12)%2)*22,hy=25+Math.floor(h/12)*48;x.strokeStyle='#78350f';x.lineWidth=2;x.beginPath();for(var s2=0;s2<7;s2++){var a2=s2/6*Math.PI*2+Math.PI/6;x.lineTo(hx+Math.cos(a2)*22,hy+Math.sin(a2)*22);}x.stroke();if(hy>210&&hx>180&&hx<360)ell(x,hx,hy,8,5,'#fef3c7');}
+    B.forEach(function(b,i){b[2]+=0.02;bee(x,b[0]+Math.cos(b[2]+t)*10,b[1]+Math.sin(b[2]*1.3+t)*8,0.9,'#facc15',t+i,b[2]);});bee(x,270,130,1.7,sel==='q'?(hl8(true,t)||'#f59e0b'):'#f59e0b',t,0);T(x,'রানি',270,165,'#fff',10,'center','800');bee(x,450,200,1.4,'#a16207',t,2);bee(x,100,210,1.4,'#a16207',t,1);T(x,'ড্রোন',450,232,'#fde68a',9,'center');});
+})();
+
+/* ---------- ল্যাব ১৭: কর্মীর জীবনপর্যায় ---------- */
+(function(){
+  var J=[[1,3,'🧹 কোষ পরিষ্কারকারী','নতুন বের হয়ে প্রথমে কোষ পরিষ্কার করে ও ডিম পাড়ার জন্য প্রস্তুত করে।'],[3,11,'🍼 নার্স','মাথার গ্রন্থি থেকে রাজকীয় জেলি তৈরি করে লার্ভা ও রানিকে খাওয়ায়।'],[11,18,'🕯️ নির্মাতা','পেটের মোমগ্রন্থি থেকে মোম তৈরি করে চাক বানায়, মধু ঘন করে, খাবার গুছিয়ে রাখে।'],[18,21,'💂 পাহারাদার','চাকের মুখে পাহারা দেয়, গন্ধ শুঁকে অচেনা মৌমাছি ও শত্রু ঢুকতে দেয় না; হুল ফুটিয়ে রক্ষা করে।'],[21,42,'🌸 সংগ্রাহক','বাইরে গিয়ে মধু, পরাগ, পানি ও রজন সংগ্রহ; নাচ দিয়ে খাবারের খবর দেয়; ডানা ক্ষয়ে মারা যায়।']],cv=$('c17'),x=cv.getContext('2d');
+  loop(cv,function(t){var a=num('ag17',2),j=J.filter(function(q){return a>=q[0]&&a<=q[1];})[0]||J[4];$('ag17v').textContent=bn(a);bg(x,cv);J.forEach(function(q,i){var X=30+(q[0]-1)/41*480,W=(q[1]-q[0])/41*480,on=q===j;x.fillStyle=on?(hl8(true,t)||AMB):['#38bdf8','#f472b6','#facc15','#ef4444','#22c55e'][i];x.globalAlpha=on?1:0.45;x.fillRect(X,40,W,30);x.globalAlpha=1;});dot(x,30+(a-1)/41*480,55,'#fff',6);T(x,'১ দিন',30,90,DIM,10);T(x,'৪২ দিন',510,90,DIM,10,'right');
+    T(x,j[2],270,140,AMB,18,'center','800');bee(x,270+Math.sin(t)*60,190,1.6,'#facc15',t,Math.cos(t)*0.3);$('o17').innerHTML='দিন '+bn(a)+': <b>'+j[2]+'</b>: '+j[3]+'<br>💡 কর্মী মৌমাছির কাজ বয়স অনুযায়ী বদলায় (বয়সভিত্তিক শ্রমবিভাজন), যা গ্রন্থির বিকাশ ও হরমোনের ওপর নির্ভর করে; কলোনির প্রয়োজনে আগে-পরেও হতে পারে। এটি সামাজিক আচরণের এক চমৎকার উদাহরণ।';});
+})();
+
+/* ---------- ল্যাব ১৮: পরার্থতা ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d');
+  loop(cv,function(t){var r=num('rr18',75)/100,B=num('bb18',4),C=1,rb=r*B,ok=rb>C;$('r18v').textContent=fx(r,2);$('b18v').textContent=bn(B);bg(x,cv);
+    bee(x,90,110,2,'#facc15',t,0);T(x,'হুল ফুটিয়ে মারা যায় (C = ১)',90,160,'#fca5a5',11,'center','800');for(var i=0;i<B;i++)bee(x,250+(i%5)*55,80+Math.floor(i/5)*60,1,'#facc15',t+i,0);T(x,'বাঁচল '+bn(B)+'টি বোন',380,190,'#86efac',11,'center','800');
+    T(x,'r × B = '+fx(r,2)+' × '+bn(B)+' = '+fx(rb,2)+(ok?' > ':' ≤ ')+'C (১)',270,220,ok?'#86efac':'#fca5a5',15,'center','800');
+    $('o18').innerHTML=(ok?'✅ <b>rB > C</b>: আত্মত্যাগে কর্মী নিজের জিনের বেশি কপি টিকিয়ে রাখে (বোনদের মাধ্যমে), তাই প্রাকৃতিক নির্বাচনে এমন পরার্থ আচরণ টিকে থাকে।':'❌ rB ≤ C: এত কম আত্মীয়তা বা উপকারে আত্মত্যাগ জিনের দিক থেকে লাভজনক নয়।')+'<br>💡 <b>হ্যামিল্টনের সূত্র (আত্মীয় নির্বাচন)</b>: পরার্থ আচরণ বিবর্তিত হয় যখন r (আত্মীয়তার মাত্রা) × B (উপকারভোগীর লাভ) > C (নিজের ক্ষতি)। মৌমাছিতে পুরুষ হ্যাপ্লয়েড বলে বাবার পুরো জিন সব মেয়ে পায়; তাই কর্মী বোনদের r ≈ ০.৭৫, যা নিজের সন্তানের (০.৫) চেয়েও বেশি। এজন্য বন্ধ্যা থেকে রানির সন্তান (বোন) লালন এবং কলোনির জন্য হুল ফুটিয়ে মরা যুক্তিসঙ্গত।';});
+})();
+
+/* ---------- ল্যাব ১৯: যোগাযোগ ---------- */
+(function(){
+  var M=[['👃 রাসায়নিক (ফেরোমোন)','পিঁপড়ার খাদ্যপথের গন্ধরেখা ও বিপদ সংকেত, মৌমাছির রানি পদার্থ, রেশম মথের স্ত্রী ফেরোমোন (কয়েক কিমি দূর থেকে পুরুষ টের পায়), কুকুরের মূত্র দিয়ে এলাকা চিহ্নিত করা।'],['🔊 শব্দ','পাখির গান (এলাকা ঘোষণা ও সঙ্গী আকর্ষণ), ব্যাঙের ডাক, তিমির গান, বানরের বিপদ সংকেত, ঝিঁঝিঁপোকার ডাক।'],['👀 দৃষ্টি','ময়ূরের পেখম মেলা, জোনাকির আলো জ্বলা-নেভা, স্টিকলব্যাকের লাল পেট, মৌমাছির নাচ, কুকুরের লেজ নাড়া।'],['🤝 স্পর্শ','মৌমাছির অন্ধকার চাকে নাচ অনুসরণ, বানরের একে অপরের লোম পরিষ্কার (গ্রুমিং), হাতির শুঁড় দিয়ে ছোঁয়া।']],k=0,cv=$('c19'),x=cv.getContext('2d');
+  btnGroup('m19',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){bg(x,cv);if(k===0){for(var a=0;a<12;a++){var f=((t*0.2+a/12)%1);T(x,'🐜',lerp(60,480,f),110+Math.sin(f*8)*20,'#fff',16,'center');}x.strokeStyle='rgba(250,204,21,.4)';x.lineWidth=6;x.beginPath();for(var p=0;p<=40;p++){var u=p/40;x.lineTo(lerp(60,480,u),110+Math.sin(u*8)*20);}x.stroke();T(x,'🍯',490,115,'#fff',22,'center');}
+    if(k===1){T(x,'🐦',150,120,'#fff',40,'center');for(var w=0;w<4;w++){x.strokeStyle='rgba(56,189,248,'+(1-((t*0.6+w/4)%1))+')';x.lineWidth=2;x.beginPath();x.arc(170,110,20+((t*0.6+w/4)%1)*200,-0.6,0.6);x.stroke();}}
+    if(k===2){for(var fl=0;fl<12;fl++){var on=Math.sin(t*3+fl*1.7)>0.6;ell(x,60+(fl*41)%420,50+(fl*37)%130,on?6:3,on?6:3,on?'#fde047':'#334155');}}
+    if(k===3){T(x,'🐒',220,130,'#fff',44,'center');T(x,'🐒',300,130,'#fff',44,'center');T(x,'🤲',262,100+Math.sin(t*3)*5,'#fff',20,'center');}
+    T(x,M[k][0],20,24,AMB,14,'left','800');$('o19').innerHTML='<b>'+M[k][0]+'</b>: '+M[k][1]+'<br>💡 যোগাযোগ সামাজিক আচরণের ভিত্তি: খাদ্যের খবর, বিপদ সংকেত, এলাকা ও সঙ্গী আকর্ষণ।';});
+  var go=function(){sortGame('s19','sc19',[['পিঁপড়ার খাদ্যপথ','c'],['রানি মৌমাছির রানি পদার্থ','c'],['কোকিলের ডাক','s'],['ব্যাঙের ডাক','s'],['জোনাকির আলো','v'],['ময়ূরের পেখম','v'],['বানরের গ্রুমিং','t'],['অন্ধকার চাকে নাচ অনুসরণ','t']],{c:'👃 রাসায়নিক',s:'🔊 শব্দ',v:'👀 দৃষ্টি',t:'🤝 স্পর্শ'},6);};go();$('r19').onclick=go;
+})();
+
+/* ---------- ল্যাব ২০: দেহঘড়ি ---------- */
+(function(){
+  var M=[['🐦 শালিক (দিবাচর)',12,'দিনে খাবার খোঁজে, রাতে বাসায় ঘুমায়।'],['🦉 পেঁচা (নিশাচর)',0,'রাতে শিকার করে; বড় চোখ ও তীক্ষ্ণ শ্রবণ; দিনে বিশ্রাম।'],['🦇 বাদুড় (নিশাচর)',22,'সন্ধ্যা ও রাতে উড়ে পোকা-ফল খায়; প্রতিধ্বনি দিয়ে পথ চেনে।'],['🐓 মোরগ (দিবাচর)',6,'ভোরে ডাকে; সূর্য ওঠার আগেই দেহঘড়ি জাগিয়ে তোলে।']],k=0,cv=$('c20'),x=cv.getContext('2d');btnGroup('m20',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var dk=$('dk20').checked,m=M[k],pk=m[1];bg(x,cv);var o={L:50,R:520,T:20,B:180,x0:0,x1:72,y0:0,y1:1.1,xt:[0,12,24,36,48,60,72],yt:[],xl:'ঘণ্টা (৩ দিন)',yl:'সক্রিয়তা'};
+    G(x,o);for(var d=0;d<3;d++){if(!dk){x.fillStyle='rgba(250,204,21,.12)';x.fillRect(o.X(d*24+6),o.T,o.X(d*24+18)-o.X(d*24+6),o.B-o.T);}}
+    curve(x,o,function(h){var per=dk?24.6:24,ph=((h-pk)%per+per)%per,dd=Math.min(ph,per-ph);return Math.max(0.05,Math.exp(-dd*dd/12));},0,72,'#38bdf8',2.5);T(x,dk?'🌑 চিরঅন্ধকার':'☀️ হলুদ = দিন',o.R,o.T+10,DIM,10,'right');
+    $('o20').innerHTML='<b>'+m[0]+'</b>: '+m[2]+(dk?'<br>🌑 আলো-অন্ধকারের সংকেত ছাড়াও সক্রিয়তার ছন্দ চলতে থাকে, তবে চক্র ঠিক ২৪ ঘণ্টা নয় (~২৪.৬), তাই ধীরে সরে যায়: ছন্দটি দেহের ভেতর থেকেই চালিত, আলো শুধু সময় মিলিয়ে দেয়।':'')+'<br>💡 প্রায় ২৪ ঘণ্টার এই ছন্দকে <b>সার্কাডিয়ান রিদম</b> বা দেহঘড়ি বলে; মানুষে হাইপোথ্যালামাসের একটি কেন্দ্র ও পিনিয়ালের মেলাটোনিন এটি নিয়ন্ত্রণ করে। ভ্রমণে সময়-অঞ্চল বদলালে জেট ল্যাগ হয়।';});
+})();
+
+/* ---------- ল্যাব ২১: অপত্য যত্ন ---------- */
+(function(){
+  var M=[['🐟 তেলাপিয়া','মা তেলাপিয়া নিষিক্ত ডিম ও বাচ্চা মুখের ভেতরে রেখে লালন করে (মুখে ডিম ফোটানো); বিপদ দেখলে বাচ্চারা মায়ের মুখে ঢুকে পড়ে। এ সময় মা প্রায় কিছুই খায় না।'],['🐦 ধনেশ পাখি','মা ধনেশ গাছের কোটরে ঢোকে, বাবা কাদা দিয়ে মুখ বন্ধ করে শুধু একটি ছোট ফাঁক রাখে; কয়েক সপ্তাহ বাবা খাবার এনে খাওয়ায়, ডিম ও ছানা শিকারি থেকে নিরাপদ থাকে।'],['🐴 সিহর্স','স্ত্রী ডিম পুরুষের পেটের থলিতে রাখে; পুরুষ সিহর্স ডিম বহন করে ও সময় হলে বাচ্চা প্রসব করে।'],['🐘 হাতি','মা হাতি প্রায় ২২ মাস গর্ভধারণের পর বছরের পর বছর বাচ্চা লালন করে; দলের অন্য মাদি হাতিরাও (খালা) যত্ন নেয়।']],k=0,cv=$('c21'),x=cv.getContext('2d');btnGroup('m21',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){bg(x,cv);var u=(t%5)/5;if(k===0){x.fillStyle='rgba(56,189,248,.2)';x.fillRect(0,0,540,230);x.fillStyle='#64748b';x.beginPath();x.ellipse(270,120,90,40,0,0,7);x.fill();ell(x,350,110,6,6,'#0b1424');for(var b=0;b<10;b++){var into=u>0.5,bx=into?lerp(150+b*20,355,(u-0.5)*2):150+b*20+Math.sin(t*3+b)*8,by=into?lerp(190,120,(u-0.5)*2):190+Math.cos(t+b)*6;ell(x,bx,by,4,3,'#fde047');}if(u>0.4&&u<0.6)T(x,'🦈 বিপদ!',470,60,'#fca5a5',14,'center','800');}
+    if(k===1){x.fillStyle='#78350f';x.fillRect(220,20,100,210);ell(x,270,110,28,40,'#0b1424');x.fillStyle='#a16207';x.fillRect(244,70,52,80);ell(x,270,110,5,10,'#0b1424');var bx2=lerp(480,300,Math.min(1,u*2));T(x,'🐦',bx2,110,'#fff',30,'center');if(u>0.5)T(x,'🍒',290,112,'#fff',14,'center');}
+    if(k===2){x.fillStyle='rgba(56,189,248,.2)';x.fillRect(0,0,540,230);T(x,'🐴',270,130,'#fff',70,'center');if(u>0.6)for(var s=0;s<12;s++)T(x,'🐴',270+(s%6)*20-50+(u-0.6)*120,170+Math.floor(s/6)*14,'#fff',10,'center');}
+    if(k===3){T(x,'🐘',220,140,'#fff',80,'center');T(x,'🐘',320,165,'#fff',40,'center');T(x,'🐘',420,140,'#fff',70,'center');}
+    T(x,M[k][0],20,24,AMB,14,'left','800');$('o21').innerHTML='<b>'+M[k][0]+'</b>: '+M[k][1]+'<br>💡 <b>অপত্য যত্ন</b> সহজাত আচরণ (প্রোল্যাকটিন, অক্সিটোসিনের মতো হরমোনে চালিত); যে প্রাণী যত কম সন্তান জন্ম দেয়, সাধারণত তত বেশি যত্ন নেয়, ফলে সন্তানের টিকে থাকার সম্ভাবনা বাড়ে।';});
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['প্রাণীর আচরণ নিয়ে বিজ্ঞানকে কী বলে?','ইথোলজি',['ইকোলজি','এমব্রায়োলজি','এন্টোমোলজি'],'ethos = আচরণ।'],
+ ['ইথোলজির জন্য ১৯৭৩ সালে নোবেল পান কারা?','ফন ফ্রিশ, লরেঞ্জ ও টিনবার্জেন',['প্যাভলভ ও স্কিনার','ডারউইন ও ওয়ালেস','ওয়াটসন ও ক্রিক'],'তিন স্থপতি।'],
+ ['সহজাত আচরণের বৈশিষ্ট্য কোনটি?','জন্মগত ও শেখার দরকার নেই',['অভিজ্ঞতায় অর্জিত','প্রত্যেকের আলাদা','সবসময় বদলায়'],'জিনে নির্ধারিত।'],
+ ['উদ্দীপনার দিকে বা বিপরীতে দিক ধরে চলনকে কী বলে?','ট্যাক্সিস',['কাইনেসিস','প্রতিবর্ত','অভ্যস্ততা'],'অভিমুখী।'],
+ ['ইউগ্লিনার আলোর দিকে যাওয়া কোন ধরনের?','ধনাত্মক ফটোট্যাক্সিস',['ঋণাত্মক ফটোট্যাক্সিস','কেমোট্যাক্সিস','থার্মোট্যাক্সিস'],'চোখবিন্দু।'],
+ ['আরশোলার আলো থেকে লুকানো কোন ধরনের?','ঋণাত্মক ফটোট্যাক্সিস',['ধনাত্মক ফটোট্যাক্সিস','জিওট্যাক্সিস','রিওট্যাক্সিস'],'অন্ধকারে।'],
+ ['মশার মানুষের দিকে আসা কোন ধরনের ট্যাক্সিস?','কেমোট্যাক্সিস',['ফটোট্যাক্সিস','জিওট্যাক্সিস','হাইড্রোট্যাক্সিস'],'CO₂।'],
+ ['উডলাইসের শুকনো জায়গায় দ্রুত চলা কোন আচরণ?','কাইনেসিস',['ট্যাক্সিস','ইমপ্রিন্টিং','অন্তর্দৃষ্টি'],'অর্থোকাইনেসিস।'],
+ ['মাকড়সার জাল বোনা কোন আচরণ?','ইনস্টিংক্ট',['অভ্যস্ততা','অনুবর্তন','অন্তর্দৃষ্টি'],'সহজাত শৃঙ্খল।'],
+ ['রাজহাঁসের ডিম গড়ানো কিসের উদাহরণ?','নির্দিষ্ট ক্রিয়া বিন্যাস',['ট্রায়াল অ্যান্ড এরর','অভ্যস্ততা','অপারেন্ট কন্ডিশনিং'],'একবার শুরু হলে শেষ পর্যন্ত।'],
+ ['স্টিকলব্যাকের আক্রমণ চালু করে কোনটি?','লাল পেটের সাইন স্টিমুলাস',['পাখনার আকার','লেজের রং','পানির তাপ'],'টিনবার্জেন।'],
+ ['প্রাণীজগতে দীর্ঘতম অভিপ্রয়াণ কার?','আর্কটিক টার্ন',['ইলিশ','ইল','মোনার্ক প্রজাপতি'],'~৭০,০০০ কিমি।'],
+ ['ইলিশ কোন ধরনের অভিপ্রয়াণী মাছ?','অ্যানাড্রোমাস',['ক্যাটাড্রোমাস','স্থির','নিশাচর'],'সাগর থেকে নদীতে।'],
+ ['ইল মাছ কোন ধরনের অভিপ্রয়াণী?','ক্যাটাড্রোমাস',['অ্যানাড্রোমাস','স্থির','দিবাচর'],'নদী থেকে সাগরে।'],
+ ['অতিথি পাখি বাংলাদেশে আসে কখন?','শীতে',['বর্ষায়','গ্রীষ্মে','বসন্তের শেষে'],'নভেম্বর-মার্চ।'],
+ ['পাখি অভিপ্রয়াণে পথ চেনে কীভাবে?','সূর্য, তারা ও চৌম্বকক্ষেত্র দেখে',['শুধু গন্ধে','শুধু শব্দে','মানচিত্রে'],'সহজাত।'],
+ ['প্যাভলভ কোন প্রাণী নিয়ে পরীক্ষা করেন?','কুকুর',['ইঁদুর','বিড়াল','শিম্পাঞ্জি'],'লালা।'],
+ ['প্যাভলভের পরীক্ষায় খাবার কী?','অনপেক্ষ উদ্দীপক',['সাপেক্ষ উদ্দীপক','নিরপেক্ষ উদ্দীপক','সাপেক্ষ সাড়া'],'জন্মগত সাড়া জাগায়।'],
+ ['শেখার পর ঘণ্টা কী হয়?','সাপেক্ষ উদ্দীপক',['অনপেক্ষ উদ্দীপক','অনপেক্ষ সাড়া','প্রতিবর্ত চাপ'],'লালা ঝরায়।'],
+ ['খাবার ছাড়া বারবার শুধু ঘণ্টা দিলে সাড়া কমাকে কী বলে?','বিলুপ্তি',['অভ্যস্ততা','ইমপ্রিন্টিং','স্বতঃস্ফূর্ত পুনরুদ্ধার'],'Extinction।'],
+ ['প্যাভলভ কোন বিষয়ে নোবেল পান?','পরিপাকের শারীরবিদ্যা',['আচরণবিদ্যা','জিনতত্ত্ব','বিবর্তন'],'১৯০৪।'],
+ ['সবচেয়ে সরল শিখন কোনটি?','অভ্যস্ততা',['অন্তর্দৃষ্টি','অনুবর্তন','অনুকরণ'],'হ্যাবিচুয়েশন।'],
+ ['কাকতাড়ুয়ায় পাখির ভয় কেটে যাওয়া কোন শিখন?','অভ্যস্ততা',['ইমপ্রিন্টিং','অন্তর্দৃষ্টি','সাপেক্ষ প্রতিবর্ত'],'নিরীহ উদ্দীপনা।'],
+ ['ইমপ্রিন্টিং আবিষ্কার করেন কে?','কনরাড লরেঞ্জ',['প্যাভলভ','কোহলার','স্কিনার'],'রাজহাঁস।'],
+ ['ইমপ্রিন্টিং কখন ঘটে?','জন্মের পর নির্দিষ্ট সংকটকালে',['যেকোনো বয়সে','বৃদ্ধ বয়সে','শুধু ঘুমের সময়'],'১–২ দিন।'],
+ ['স্কিনারের বাক্সে কোন শিখন দেখা যায়?','করণগত শিখন',['ক্লাসিক্যাল কন্ডিশনিং','ইমপ্রিন্টিং','অভ্যস্ততা'],'পুরস্কার।'],
+ ['থর্নডাইকের ধাঁধার বাক্সে কোন প্রাণী?','বিড়াল',['কুকুর','ইঁদুর','মৌমাছি'],'ফলের সূত্র।'],
+ ['গোলকধাঁধায় ইঁদুরের পথ শেখা কোন শিখন?','প্রচেষ্টা ও ভুল',['অন্তর্দৃষ্টি','ইমপ্রিন্টিং','অভ্যস্ততা'],'শিখন রেখা।'],
+ ['বাক্স সাজিয়ে কলা পাড়া শিম্পাঞ্জির পরীক্ষা কার?','উল্ফগ্যাং কোহলার',['লরেঞ্জ','প্যাভলভ','টিনবার্জেন'],'অন্তর্দৃষ্টি।'],
+ ['সবচেয়ে উন্নত শিখন কোনটি?','অন্তর্দৃষ্টিমূলক শিখন',['অভ্যস্ততা','প্রচেষ্টা ও ভুল','ইমপ্রিন্টিং'],'চিন্তা করে সমাধান।'],
+ ['ক্ষুধা, তৃষ্ণা, ভয় কোন ধরনের?','সহজাত আবেগ বা প্রেষণা',['শিখন আচরণ','ট্যাক্সিস','অভ্যস্ততা'],'হাইপোথ্যালামাস।'],
+ ['মৌমাছির কলোনিতে উর্বর নারী কয়টি?','একটি (রানি)',['সব কর্মী','দুটি','কোনোটিই না'],'রানি।'],
+ ['মৌমাছির ড্রোন কোন ডিম থেকে জন্মায়?','অনিষিক্ত ডিম',['নিষিক্ত ডিম','রানির জেলি থেকে','পিউপা ভেঙে'],'হ্যাপ্লয়েড।'],
+ ['রানি মৌমাছি লার্ভা অবস্থায় কী খায়?','রাজকীয় জেলি',['শুধু মধু','পরাগ','মোম'],'রয়্যাল জেলি।'],
+ ['কর্মী মৌমাছি কী?','বন্ধ্যা নারী',['উর্বর নারী','পুরুষ','হ্যাপ্লয়েড পুরুষ'],'সব কাজ করে।'],
+ ['কর্মী মৌমাছির আয়ু প্রায় কত?','৬ সপ্তাহ',['৫ বছর','১ দিন','২০ বছর'],'গ্রীষ্মে।'],
+ ['রানি মৌমাছি দিনে প্রায় কয়টি ডিম পাড়ে?','১৫০০',['১০','১০০','১,০০,০০০'],'৩–৫ বছর বাঁচে।'],
+ ['মৌমাছির নাচের ভাষা আবিষ্কার করেন কে?','কার্ল ফন ফ্রিশ',['লরেঞ্জ','টিনবার্জেন','ডারউইন'],'নোবেল ১৯৭৩।'],
+ ['খাবার খুব কাছে হলে মৌমাছি কোন নাচ নাচে?','বৃত্ত নাচ',['লেজ নাড়ানো নাচ','আট নাচ','কোনো নাচ নয়'],'দিক জানায় না।'],
+ ['লেজ নাড়ানো নাচে কোণ কী বোঝায়?','সূর্যের সাপেক্ষে খাবারের দিক',['খাবারের পরিমাণ','মৌচাকের আকার','তাপমাত্রা'],'খাড়া ওপর = সূর্যের দিক।'],
+ ['লেজ নাড়ানোর সময়কাল কী বোঝায়?','খাবারের দূরত্ব',['খাবারের রং','মৌমাছির বয়স','রানির অবস্থান'],'বেশি সময় = দূরে।'],
+ ['নিজের ক্ষতি করে অন্যের উপকারকে কী বলে?','পরার্থতা (অল্ট্রুইজম)',['প্রতিযোগিতা','পরজীবিতা','অভ্যস্ততা'],'মৌমাছির হুল।'],
+ ['কর্মী মৌমাছি বোনদের সাথে প্রায় কত জিন ভাগ করে?','৭৫%',['৫০%','২৫%','১০০%'],'হ্যাপ্লো-ডিপ্লয়েডি।'],
+ ['হ্যামিল্টনের সূত্র কোনটি?','rB > C',['E = mc²','PV = nRT','F = ma'],'আত্মীয় নির্বাচন।'],
+ ['পিঁপড়া খাবারের পথ চেনে কী দিয়ে?','ফেরোমোন',['আলো','শব্দ','চৌম্বকক্ষেত্র'],'গন্ধরেখা।'],
+ ['জোনাকির আলো কোন ধরনের যোগাযোগ?','দৃষ্টিগত',['রাসায়নিক','শব্দ','স্পর্শ'],'সঙ্গী আকর্ষণ।'],
+ ['প্রায় ২৪ ঘণ্টার দেহের ছন্দকে কী বলে?','সার্কাডিয়ান রিদম',['লুনার রিদম','বার্ষিক রিদম','হ্যাবিচুয়েশন'],'দেহঘড়ি।'],
+ ['পেঁচা কোন ধরনের প্রাণী?','নিশাচর',['দিবাচর','গোধূলিচর মাত্র','শীতনিদ্রাকারী'],'রাতে শিকার।'],
+ ['মুখের ভেতরে ডিম ও বাচ্চা লালন করে কোন মাছ?','তেলাপিয়া',['রুই','ইলিশ','হাঙর'],'অপত্য যত্ন।'],
+ ['কোন প্রাণীতে পুরুষ ডিম বহন করে?','সিহর্স',['তেলাপিয়া','ধনেশ','হাতি'],'পেটের থলি।'],
+ ['মুরগির ঠোকরানোর ক্রম কিসের উদাহরণ?','সামাজিক প্রভাব-ক্রম',['অভিপ্রয়াণ','ট্যাক্সিস','ইমপ্রিন্টিং'],'পেকিং অর্ডার।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['আচরণ কী? আচরণের প্রকৃতি ব্যাখ্যা করো।','বিভিন্ন পরিবেশ ও পরিস্থিতিতে উদ্দীপনার প্রতি প্রাণীর সাড়া বা প্রতিক্রিয়াকে আচরণ বলে: দেহ বা অংশের নড়াচড়া, দেহভঙ্গি, মুখভঙ্গি, শব্দ, রং বদল, গন্ধ ছড়ানো ইত্যাদি। একই উদ্দীপনায় সাড়া সবসময় এক হয় না, কারণ বাইরের পরিবেশ এবং ভেতরের অবস্থা (ক্ষুধা, হরমোন, বয়স, অভিজ্ঞতা) সাড়া বদলায়; যেমন ক্ষুধার্ত প্রাণী খাবারে যেভাবে সাড়া দেয় ভরপেট প্রাণী সেভাবে দেয় না। আচরণ জিন ও পরিবেশের যৌথ ফল এবং এর উদ্দেশ্য টিকে থাকা ও বংশবৃদ্ধি।'],
+ ['সহজাত ও শিখন আচরণের পার্থক্য লেখো।','সহজাত আচরণ জন্মগত, জিনে নির্ধারিত, শেখা বা অনুশীলন ছাড়াই প্রথমবারেই নিখুঁত, প্রজাতির সবার একই রকম ও সাধারণত অপরিবর্তনীয় (মাকড়সার জাল, অভিপ্রয়াণ)। শিখন আচরণ অভিজ্ঞতা বা অনুশীলনে অর্জিত, প্রত্যেকের আলাদা, পরিবেশ অনুযায়ী বদলায় এবং উন্নত স্নায়ুতন্ত্রের প্রাণীতে বেশি (সাইকেল চালানো, প্যাভলভের কুকুরের ঘণ্টায় লালা ঝরা)।'],
+ ['ট্যাক্সিস ও কাইনেসিসের পার্থক্য লেখো।','ট্যাক্সিসে প্রাণী উদ্দীপনার উৎসের দিক বুঝে সেদিকে বা বিপরীতে নির্দিষ্ট অভিমুখে চলে (ইউগ্লিনার আলোর দিকে যাওয়া, মশার CO₂-এর দিকে যাওয়া)। কাইনেসিসে প্রাণী উদ্দীপনার দিক বোঝে না, শুধু উদ্দীপনার তীব্রতা অনুযায়ী এলোমেলো চলনের গতি বা দিক বদলের হার পরিবর্তন করে (উডলাইস শুকনো জায়গায় দ্রুত, ভেজায় ধীর চলে বলে শেষে ভেজা জায়গায় জমা হয়)।'],
+ ['প্রতিবর্ত ক্রিয়া ও ইনস্টিংক্টের পার্থক্য লেখো।','প্রতিবর্ত ক্রিয়া একটি নির্দিষ্ট উদ্দীপনায় দেহের একটি অংশের দ্রুত, সরল ও স্বয়ংক্রিয় সাড়া, যা সুষুম্নাকাণ্ড নিয়ন্ত্রণ করে (চোখের পলক, হাঁটু-ঝাঁকুনি)। ইনস্টিংক্ট অনেকগুলো প্রতিবর্তের ধারাবাহিক জটিল শৃঙ্খল, যাতে পুরো প্রাণী জড়িত, মস্তিষ্কের নিয়ন্ত্রণ থাকে এবং একবার শুরু হলে নির্দিষ্ট ক্রমে শেষ হয় (মাকড়সার জাল বোনা, পাখির বাসা বাঁধা, অভিপ্রয়াণ)।'],
+ ['অভিপ্রয়াণ কী? উদাহরণসহ লেখো।','খাদ্য, অনুকূল আবহাওয়া বা প্রজননের জন্য নির্দিষ্ট মৌসুমে দলবদ্ধভাবে এক অঞ্চল থেকে দূরের অঞ্চলে যাওয়া ও আবার ফিরে আসাকে অভিপ্রয়াণ বলে। শীতে সাইবেরিয়া ও মধ্য এশিয়া থেকে অতিথি পাখি বাংলাদেশের হাওর-বিলে আসে; আর্কটিক টার্ন উত্তর থেকে দক্ষিণ মেরু পর্যন্ত বছরে ~৭০,০০০ কিমি পাড়ি দেয়; ইলিশ ও স্যামন সাগর থেকে নদীতে ডিম পাড়তে আসে (অ্যানাড্রোমাস), ইল নদী থেকে সাগরে যায় (ক্যাটাড্রোমাস)। পাখি সূর্য, তারা ও চৌম্বকক্ষেত্র দেখে পথ চেনে।'],
+ ['কুকুরের লালার প্রতিবর্তী ক্রিয়ার ওপর প্যাভলভের কাজ বর্ণনা করো।','ইভান প্যাভলভ কুকুরের লালাগ্রন্থিতে নল লাগিয়ে লালার পরিমাণ মাপেন। মুখে খাবার (অনপেক্ষ উদ্দীপক) দিলে জন্মগতভাবে লালা ঝরে (অনপেক্ষ সাড়া)। তিনি প্রতিবার খাবার দেওয়ার ঠিক আগে ঘণ্টা (নিরপেক্ষ উদ্দীপক) বাজাতেন। কয়েকবার এমন করার পর শুধু ঘণ্টা বাজালেই কুকুরের লালা ঝরতে লাগল; ঘণ্টা তখন সাপেক্ষ উদ্দীপক এবং লালা ঝরা সাপেক্ষ সাড়া। একে সাপেক্ষ প্রতিবর্ত বা ক্লাসিক্যাল কন্ডিশনিং বলে। খাবার ছাড়া বারবার শুধু ঘণ্টা দিলে সাড়া কমে যায় (বিলুপ্তি)।'],
+ ['অভ্যস্ততা ও ইমপ্রিন্টিং ব্যাখ্যা করো।','অভ্যস্ততা: ক্ষতিকর নয় এমন একই উদ্দীপনা বারবার এলে প্রাণীর সাড়া ধীরে কমে বন্ধ হয়ে যায়; এটি সবচেয়ে সরল শিখন (শামুক বারবার টোকায় আর খোলসে ঢোকে না, পাখি কাকতাড়ুয়ায় ভয় পায় না)। ইমপ্রিন্টিং: জন্মের পর নির্দিষ্ট সংকটকালে যে চলমান বস্তু প্রথম দেখে, ছানা তাকেই মা ভেবে অনুসরণ করে এবং এই শিখন প্রায় স্থায়ী; কনরাড লরেঞ্জের গ্রেল্যাগ রাজহাঁসের ছানা তাঁকেই অনুসরণ করত।'],
+ ['প্রচেষ্টা ও ভুল এবং অন্তর্দৃষ্টিমূলক শিখনের পার্থক্য লেখো।','প্রচেষ্টা ও ভুলে প্রাণী বারবার চেষ্টা করে ভুলগুলো ধীরে বাদ দিয়ে সঠিক পথ শেখে; শিখন ধীরে, ধাপে ধাপে হয় (গোলকধাঁধায় ইঁদুর, ধাঁধার বাক্সে বিড়াল)। অন্তর্দৃষ্টিমূলক শিখনে প্রাণী আগের অভিজ্ঞতা ও পরিস্থিতির তথ্য মনে মনে জুড়ে হঠাৎ সমস্যার সমাধান বুঝে ফেলে; বারবার ভুলের দরকার হয় না এবং নতুন পরিস্থিতিতেও প্রয়োগ করা যায় (কোহলারের শিম্পাঞ্জির বাক্স সাজিয়ে কলা পাড়া)।'],
+ ['ক্লাসিক্যাল ও অপারেন্ট কন্ডিশনিংয়ের পার্থক্য লেখো।','ক্লাসিক্যাল কন্ডিশনিংয়ে দুটি উদ্দীপনার (ঘণ্টা ও খাবার) মধ্যে যোগসূত্র শেখা হয়; প্রাণী নিষ্ক্রিয় থাকে এবং জন্মগত সাড়াই নতুন উদ্দীপনায় জুড়ে যায় (প্যাভলভের কুকুর)। অপারেন্ট কন্ডিশনিংয়ে প্রাণী নিজের কোনো কাজ ও তার ফলের (পুরস্কার বা শাস্তি) মধ্যে যোগসূত্র শেখে; প্রাণী সক্রিয়ভাবে আচরণ করে এবং পুরস্কৃত আচরণ বাড়ে (স্কিনারের বাক্সে ইঁদুরের লিভার চাপা)।'],
+ ['সামাজিক আচরণ কী? মৌমাছির সামাজিক সংগঠন বর্ণনা করো।','একই প্রজাতির সদস্যরা দলবদ্ধভাবে বাস করে শ্রমবিভাজন, যোগাযোগ ও সহযোগিতার মাধ্যমে যে আচরণ করে তাই সামাজিক আচরণ। মৌমাছির কলোনিতে একটি রানি (একমাত্র উর্বর নারী, রাজকীয় জেলি খেয়ে বড় হয়, দিনে ~১৫০০ ডিম পাড়ে, ফেরোমোনে কলোনি নিয়ন্ত্রণ করে), কয়েকশ পুরুষ বা ড্রোন (অনিষিক্ত ডিম থেকে, শুধু রানির সাথে মিলন) এবং হাজার হাজার কর্মী (বন্ধ্যা নারী; বয়স অনুযায়ী কোষ পরিষ্কার, লার্ভা লালন, মোম তৈরি, পাহারা ও খাদ্য সংগ্রহ) থাকে। নাচের মাধ্যমে খাবারের দিক ও দূরত্ব জানায়।'],
+ ['মৌমাছির নাচের মাধ্যমে যোগাযোগ ব্যাখ্যা করো।','কার্ল ফন ফ্রিশ দেখান যে খাবারের সন্ধান পেয়ে কর্মী মৌমাছি চাকে ফিরে নাচে। খাবার খুব কাছে হলে বৃত্ত নাচ নাচে, যা শুধু কাছের খাবারের খবর ও গন্ধ জানায়। দূরে হলে লেজ নাড়ানো নাচ নাচে: খাড়া চাকের ওপরের দিকের সাথে সোজা দৌড়ের কোণ সূর্যের দিকের সাথে খাবারের দিকের কোণ নির্দেশ করে, আর লেজ নাড়ানোর সময়কাল খাবারের দূরত্ব বোঝায়। অন্য কর্মীরা নাচ অনুসরণ করে ঠিক জায়গায় পৌঁছায়।'],
+ ['মৌমাছির সামাজিক সংগঠনের আলোকে পরার্থতা ব্যাখ্যা করো।','কর্মী মৌমাছি নিজে বংশবৃদ্ধি না করে সারাজীবন রানি ও কলোনির জন্য খাটে, আর শত্রুকে হুল ফোটালে হুল ছিঁড়ে নিজে মারা যায়: এটি পরার্থতা। আত্মীয় নির্বাচন তত্ত্বে এর ব্যাখ্যা: পুরুষ মৌমাছি হ্যাপ্লয়েড হওয়ায় কর্মী বোনেরা পরস্পরের সাথে প্রায় ৭৫% জিন ভাগ করে, যা নিজের সন্তানের সাথে (৫০%) ভাগের চেয়ে বেশি। তাই বোনদের বাঁচিয়ে তারা নিজের জিনই বেশি করে পরের প্রজন্মে পাঠায়; হ্যামিল্টনের সূত্রে rB > C হলে এমন আচরণ প্রাকৃতিক নির্বাচনে টিকে থাকে।'],
+ ['সাইন স্টিমুলাস কী? উদাহরণ দাও।','যে সরল, নির্দিষ্ট উদ্দীপনা একটি সহজাত আচরণ (নির্দিষ্ট ক্রিয়া বিন্যাস) চালু করে, তাকে সাইন স্টিমুলাস বা রিলিজার বলে। টিনবার্জেন দেখান প্রজনন মৌসুমে পুরুষ স্টিকলব্যাক মাছ যেকোনো বস্তুর নিচের দিক লাল দেখলেই আক্রমণ করে, হুবহু মাছের মডেলকেও লাল পেট না থাকলে উপেক্ষা করে। গ্রেল্যাগ রাজহাঁস বাসার কাছে যেকোনো গোল বস্তু দেখে ডিমের মতো গড়িয়ে আনে; পাখির ছানা মা-পাখির ঠোঁটের লাল দাগ দেখে হাঁ করে।'],
+ ['সহজাত আবেগ বা প্রেষণা আচরণকে কীভাবে প্রভাবিত করে?','ক্ষুধা, তৃষ্ণা, ভয়, রাগ, যৌন তাড়না ও মাতৃত্বের মতো দেহের ভেতরের চাহিদা থেকে তৈরি তাড়না প্রাণীকে নির্দিষ্ট আচরণে উদ্বুদ্ধ করে; হাইপোথ্যালামাস ও হরমোন এগুলো নিয়ন্ত্রণ করে। ক্ষুধার্ত প্রাণী খাবার খোঁজে, ভরপেট হলে আগ্রহ হারায়; ভয় পেলে অ্যাড্রেনালিনে লড়াই বা পালানোর প্রস্তুতি নেয় এবং তখন ক্ষুধাও চাপা পড়ে; প্রজনন হরমোনে পাখি গান গায়, বাসা বাঁধে; প্রোল্যাকটিন ও অক্সিটোসিন অপত্য যত্নে উদ্বুদ্ধ করে।'],
+ ['দেহঘড়ি বা সার্কাডিয়ান রিদম কী?','প্রায় ২৪ ঘণ্টার চক্রে প্রাণীর ঘুম-জাগরণ, সক্রিয়তা, দেহতাপ ও হরমোন ক্ষরণের নিয়মিত ওঠানামাকে সার্কাডিয়ান রিদম বা দেহঘড়ি বলে। এটি দেহের ভেতর থেকেই চালিত, তাই চিরঅন্ধকারেও চলতে থাকে, কিন্তু আলো-অন্ধকার প্রতিদিন একে সূর্যের সাথে মিলিয়ে দেয়। শালিক ও মোরগ দিবাচর, পেঁচা ও বাদুড় নিশাচর। মানুষে হাইপোথ্যালামাসের একটি কেন্দ্র ও পিনিয়াল গ্রন্থির মেলাটোনিন এটি নিয়ন্ত্রণ করে; সময়-অঞ্চল বদলালে জেট ল্যাগ হয়।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
