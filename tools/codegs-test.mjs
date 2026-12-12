@@ -290,5 +290,27 @@ r = rawCall({ a: 'sync', email: 'trial@t.test', tok: tk8, dev: dv8 });
 check('একই অ্যাকাউন্টে, একই লগইনে প্ল্যান চালু হয়ে যায়', r.ok && r.acc.paidUntil > now && r.acc.email === 'trial@t.test' && JSON.stringify(r.acc.bands) === '["c910"]', r);
 check('নতুন অ্যাকাউন্ট বানানো লাগেনি', sheets.acc.rows.filter(x => x[0] === 'trial@t.test').length === 1);
 
+console.log('\n১২. ডেমো অ্যাকাউন্ট (৯০ ডিভাইস)');
+const demo = G.createDemoAccount();
+check('createDemoAccount ইমেইল ও পাসওয়ার্ড দেয়', demo.email === 'demo@shikbolab.app' && /^Demo-[A-Za-z0-9]{10}$/.test(demo.password), demo);
+check('পাসওয়ার্ড log এ দেখায়', logs.some(l => l.includes(demo.password)));
+let dOk = 0, dTok = '';
+for (let i = 0; i < 90; i++) { const rr = rawCall({ a: 'login', email: demo.email, hash: ch(demo.password), dev: { id: 'demoDev' + String(i).padStart(4, '0'), n: 'ডেমো ' + i } }); if (rr.ok) { dOk++; if (i === 0) dTok = rr.tok; } }
+check('৯০টি ডিভাইসে একসাথে লগইন হয়', dOk === 90, dOk);
+r = rawCall({ a: 'login', email: demo.email, hash: ch(demo.password), dev: { id: 'demoDev9999', n: 'বাড়তি' } });
+check('৯১তম ডিভাইস ঢুকতে পারে না', r.ok === false && r.devfull === true);
+r = rawCall({ a: 'sync', email: demo.email, tok: dTok, dev: { id: 'demoDev0000' } });
+check('প্রথম ডিভাইসের লগইন ৯০টির পরেও চলে', r.ok === true && r.acc.kind === 'demo' && r.acc.compUntil > now && r.acc.bands.length === 5, r);
+r = rawCall({ a: 'pay', email: demo.email, tok: dTok, dev: { id: 'demoDev0000' }, plan: 'student', period: 'month', price: 99, trx: 'DEMO12345', method: 'bkash', from: '01712345678', bands: ['c910'] });
+check('ডেমো থেকে কেনা যায় না', r.ok === false);
+r = rawCall({ a: 'setrem', email: demo.email, tok: dTok, rem: 'x@y.test' });
+check('ডেমো রিসেট-ইমেইল বদলাতে পারে না', r.ok === false);
+const nm = mails.length; rawCall({ a: 'rst_req', email: demo.email });
+check('ডেমোর পাসওয়ার্ড রিসেট ইমেইল যায় না', mails.length === nm);
+const demo2 = G.createDemoAccount();
+r = rawCall({ a: 'sync', email: demo.email, tok: dTok, dev: { id: 'demoDev0000' } });
+check('আবার চালালে পাসওয়ার্ড বদলায় ও পুরোনো লগইন বন্ধ', demo2.password !== demo.password && r.ok === false);
+check('ডেমো অ্যাকাউন্ট একটাই থাকে', sheets.acc.rows.filter(x => x[0] === demo.email).length === 1);
+
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);

@@ -209,7 +209,7 @@
   +'<div class="sl-note">ℹ️ এই চেক শুধু ডেটার গঠন ও লোড হওয়া দেখে। সিমুলেশনের বিজ্ঞান ঠিক কিনা বা পেজ দেখতে সুন্দর কিনা, সেটা এটা বলতে পারে না।</div>';
   tabsBind();
   body.querySelector('[data-a="lk"]').onclick=function(){
-   var A=(window.CHAPTERS_BASE||window.CHAPTERS||[]),bad=[],done=0,box=document.getElementById('lkr'),i=0;
+   var A=(window.CHAPTERS_BASE||window.CHAPTERS||[]).filter(function(c){return c.status!=='soon';}),bad=[],done=0,box=document.getElementById('lkr'),i=0;
    if(location.protocol==='file:'){box.textContent='❌ file:// এ চলে না। GitHub Pages বা লোকাল সার্ভারে খোলো।';return;}
    box.textContent='চেক চলছে… ০/'+A.length;
    function next(){if(i>=A.length)return;var c=A[i++],u=String(c.file||'').split('?')[0];

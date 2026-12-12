@@ -20,9 +20,11 @@
 
 var ADMIN_TOKEN = 'CHANGE_ME_TOKEN';   // আসল টোকেন Script properties-এ থাকে (setupSecurity বসিয়ে দেয়)
 var TRIAL_DAYS  = 7;
+var DEMO_DEVICES = 90;   /* ডেমো অ্যাকাউন্টে একসাথে কয়টা ডিভাইসে লগইন থাকতে পারবে (গ্রাহকদের দেখানোর জন্য) */
+var DEMO_EMAIL = 'demo@shikbolab.app';
 var DAY = 864e5;
 /* s = শিক্ষার্থী, t = শিক্ষক, d = সর্বোচ্চ কয়টা ডিভাইসে একসাথে লগইন থাকতে পারবে (এই অ্যাকাউন্টে) */
-var LIM = { student:{s:1,t:0,d:2}, family:{s:4,t:0,d:4}, custom:{s:30,t:0,d:2}, school:{s:100,t:5,d:5}, school300:{s:300,t:15,d:10}, school500:{s:500,t:25,d:15}, school1000:{s:1000,t:50,d:25} };
+var LIM = { student:{s:1,t:0,d:2}, family:{s:4,t:0,d:4}, custom:{s:30,t:0,d:2}, school:{s:100,t:5,d:5}, school300:{s:300,t:15,d:10}, school500:{s:500,t:25,d:15}, school1000:{s:1000,t:50,d:25}, demo:{s:1,t:0,d:DEMO_DEVICES} };
 var BANDS = ['c6','c7','c8','c910','c1112'];   /* ৬ষ্ঠ, ৭ম, ৮ম, ৯–১০, ১১–১২ (এই ক্রমে পরপর) */
 var FAMILY_MAX_BANDS = 4;
 var DEV_IDLE_DAYS = 30;                          /* ৩০ দিন ব্যবহার না হলে ডিভাইস নিজে থেকে বাদ */
@@ -112,7 +114,7 @@ function newSes(o, devId) {
   var tok = rnd(), now = Date.now();
   var list = (o.ses || []).filter(function (x) { return x.d !== devId && now - (x.t || 0) < SES_DAYS * DAY; });
   list.push({ h:sha(tok), d:String(devId || ''), t:now });
-  o.ses = list.slice(-40);
+  o.ses = list.slice(o.kind === 'demo' ? -(DEMO_DEVICES + 10) : -40);
   return tok;
 }
 function sesOk(o, tok) {
@@ -616,6 +618,7 @@ function payReq(b) {
   var email = String(b.email || '').trim().toLowerCase();
   var r = auth({ email:email, hash:b.hash, tok:b.tok });
   if (r.err) return { ok:false, err:r.err, sesout:!!r.sesout, locked:!!r.locked, badcred:!!r.badcred };
+  if (r.a.o.kind === 'demo') return { ok:false, err:'এটা ডেমো অ্যাকাউন্ট, এখান থেকে প্ল্যান কেনা যায় না।' };
   var o = r.a.o, trx = String(b.trx || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 30);
   var de = devEnter(o, b.dev, false);
   if (!de.ok) return devFail(de);
@@ -726,7 +729,7 @@ function rstReq(b) {
   if (isLocked(k, 3)) return { ok:false, err:'অনেকবার কোড চাওয়া হয়েছে। ১ ঘণ্টা পরে আবার চেষ্টা করো।' };
   addFail(k, 3600);
   var a = getAcc(email);
-  if (!a) return generic;
+  if (!a || a.o.kind === 'demo') return generic;
   var to = mailOf(a.o);
   if (!to) return { ok:true, noMail:true, msg:'এই অ্যাকাউন্টে কোনো ইমেইল দেওয়া নেই। অ্যাডমিনকে WhatsApp-এ জানাও, তিনি নতুন পাসওয়ার্ড দেবেন।' };
   if (isLocked('rg', RESET_MAIL_PER_DAY)) return { ok:false, err:'আজকের জন্য রিসেট ইমেইল পাঠানোর সীমা শেষ। অ্যাডমিনকে WhatsApp-এ জানাও।' };
@@ -876,6 +879,7 @@ function setCls(b) {                       // পুরোনো স্টুড
 function setRem(b) {                       // লগইন থাকা অবস্থায় রিসেটের ইমেইল যোগ/বদল
   var r = auth({ email:b.email, tok:b.tok, hash:b.hash });
   if (r.err) return { ok:false, err:r.err, sesout:!!r.sesout };
+  if (r.a.o.kind === 'demo') return { ok:false, err:'ডেমো অ্যাকাউন্টে এটা বদলানো যায় না।' };
   var rem = String(b.rem || '').trim().toLowerCase();
   if (!okEmail(rem) || isPhoneKey(rem)) return { ok:false, err:'সঠিক ইমেইল লেখো' };
   r.a.o.rem = rem;
@@ -883,6 +887,28 @@ function setRem(b) {                       // লগইন থাকা অব�
   return { ok:true, acc:view(r.a.o) };
 }
 
+
+/* ================= ডেমো অ্যাকাউন্ট =================
+   গ্রাহক, স্কুল বা কলেজকে দেখানোর জন্য একটা অ্যাকাউন্ট: সব ক্লাস, সব বিষয়, সব অ্যাডভান্সড ল্যাব খোলা,
+   একসাথে DEMO_DEVICES (৯০) টা ডিভাইসে লগইন করা যায়। কেনা, রিসেট-ইমেইল বদল, পাসওয়ার্ড রিসেট বন্ধ।
+   ব্যবহার: Apps Script-এ ফাংশন তালিকা থেকে createDemoAccount বেছে ▶ Run। Execution log-এ ইমেইল ও নতুন পাসওয়ার্ড দেখাবে।
+   আবার Run করলে নতুন পাসওয়ার্ড হয় আর আগের সব ডেমো লগইন বন্ধ হয় (পাসওয়ার্ড ফাঁস হলে এটাই করবে)। */
+function createDemoAccount() {
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', raw = rnd(), pw = 'Demo-';
+  for (var i = 0; i < 10; i++) pw += chars.charAt(parseInt(raw.substr(i * 2, 2), 16) % chars.length);
+  /* ব্রাউজার যেভাবে hash পাঠায় (SHA-256 of 'sl|' + পাসওয়ার্ড), ঠিক সেভাবেই */
+  var h = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'sl|' + pw, Utilities.Charset.UTF_8));
+  var cur = getAcc(DEMO_EMAIL), now = Date.now();
+  var o = cur ? cur.o : { email:DEMO_EMAIL, created:now, members:[], mv:0, pays:[], reqs:[] };
+  o.name = 'ShikboLab ডেমো'; o.kind = 'demo'; o.school = ''; o.bands = BANDS.slice();
+  o.trialEnd = 0; o.paidUntil = 0; o.compUntil = now + 3650 * DAY; o.suspended = false; o.verified = 'admin';
+  o.devs = []; o.ses = [];
+  pwSet(o, h);
+  putAcc(o, cur ? cur.row : 0, cur ? cur.s : sh('acc'));
+  audit('demo_set', DEMO_EMAIL, '');
+  Logger.log('ডেমো অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল: ' + DEMO_EMAIL + '   পাসওয়ার্ড: ' + pw);
+  return { email:DEMO_EMAIL, password:pw };
+}
 
 /* ================= পেইড অধ্যায়ের আসল লক =================
    পেইড অধ্যায়ের পেজ GitHub-এ এনক্রিপ্ট করা থাকে। যার প্ল্যানে অধ্যায়টা আছে শুধু তাকেই এখান থেকে খোলার চাবি দেওয়া হয়।

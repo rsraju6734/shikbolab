@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Kx0zyzqXSfldsCVI1mCARZ/eNfOmhQk8SMU74r6IID0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wGWzlaluZjLBdqp8Ze7X0LmJRsFZfB80kwsFlTTNkms='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShikboLab - নিজে করে বিজ্ঞান শেখো</title>
@@ -365,7 +365,7 @@ body{background-color:var(--sky);background-image:radial-gradient(ellipse at 50%
 </style>
 <link rel="stylesheet" href="css/home2.css">
 <script src="js/prices.js"></script>
-<script src="js/demo-saas.js?v=9"></script>
+<script src="js/demo-saas.js?v=10"></script>
 </head>
 <body>
 <a class="skip-link" href="#app">মূল অংশে যাও</a>
@@ -374,10 +374,10 @@ body{background-color:var(--sky);background-image:radial-gradient(ellipse at 50%
  <nav aria-label="প্রধান মেনু"><button type="button" data-go="myclass">শ্রেণি</button><button type="button" data-go="subjects">বিষয়</button><button type="button" data-go="play">চেষ্টা করো</button><button type="button" data-go="bonus">বোনাস ল্যাব</button><button type="button" data-go="steps">কীভাবে শিখবে</button><a class="advl" href="advanced/index.html">অ্যাডভান্সড ল্যাব</a><a class="plb ui-btn ui-btn--accent ui-btn--sm" href="plans.html">প্ল্যান</a></nav>
 </header>
 <main id="app" tabindex="-1"></main>
-<footer class="site-foot"><nav aria-label="পাদটীকা লিংক"><a href="#subjects" data-go="subjects">বিষয়সমূহ</a><a href="advanced/index.html">অ্যাডভান্সড ইন্টারেক্টিভ ল্যাব</a><a href="plans.html">প্ল্যান ও দাম</a><a href="account.html">অ্যাকাউন্ট</a><a href="#faq" data-go="faq">সাধারণ প্রশ্ন</a></nav><p>&copy; <b>ShikboLab</b> — বাংলায় ইন্টারঅ্যাকটিভ বিজ্ঞান ল্যাব। কিছু অধ্যায় সবার জন্য ফ্রি, বাকিগুলো প্ল্যানে।</p></footer>
+<footer class="site-foot"><nav aria-label="পাদটীকা লিংক"><a href="#subjects" data-go="subjects">বিষয়সমূহ</a><a href="advanced/index.html">অ্যাডভান্সড ইন্টারেক্টিভ ল্যাব</a><a href="plans.html">প্ল্যান ও দাম</a><a href="account.html">অ্যাকাউন্ট</a><a href="#faq" data-go="faq">সাধারণ প্রশ্ন</a><a href="terms.html">শর্তাবলি</a><a href="privacy.html">গোপনীয়তা ও নিরাপত্তা</a><a href="contact.html">যোগাযোগ</a></nav><p>&copy; <b>ShikboLab</b> — বাংলায় ইন্টারঅ্যাকটিভ বিজ্ঞান ল্যাব। কিছু অধ্যায় সবার জন্য ফ্রি, বাকিগুলো প্ল্যানে।</p></footer>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/chapters.js?v=25"></script>
+<script src="js/chapters.js?v=26"></script>
 <script src="js/home2.js"></script>
 <script>
 (function(){
@@ -523,7 +523,7 @@ function home(){
  var BANDS=[['c6','৬ষ্ঠ'],['c7','৭ম'],['c8','৮ম'],['c910','৯ম–১০ম'],['c1112','১১শ–১২শ']],have={};reg.forEach(function(c){var m=/(?:^|\/)(c6|c7|c8|c910|c1112)-/.exec(c.file||'');have[c.cls||(m?m[1]:'c910')]=1;});
  var bandTxt=BANDS.filter(function(b){return have[b[0]];}).map(function(b){return b[1];}).join(', ');
  var nSub=0;for(var sk in SUBJ)if(reg.some(function(c){return c.subject===sk;}))nSub++;
- var SLx=window.SL,free=SLx&&SLx.isFree?reg.filter(function(c){return SLx.isFree(String(c.file).split('/').pop().replace(/\.html$/,''));}).length:0,trial=SLx&&SLx.cfg?SLx.cfg.TRIAL_DAYS:0;
+ var SLx=window.SL,free=SLx&&SLx.isFree?reg.filter(function(c){return SLx.isFree(String(c.file).split('/').pop().replace(/\.html$/,''));}).length:0,trial=SLx&&SLx.cfg&&SLx.cfg.TRIAL_CH.length?SLx.cfg.TRIAL_DAYS:0;
  h+='<section class="hero" aria-labelledby="hero-title"><canvas id="net" aria-hidden="true"></canvas><div class="hero-main">'
   +'<p class="eyebrow">'+bandTxt+' শ্রেণি · NCTB সিলেবাস ধরে · সম্পূর্ণ বাংলায়</p>'
   +'<h1 id="hero-title">বই পড়ে নয়, <em>নিজে করে</em> বিজ্ঞান শেখো</h1>'
@@ -569,6 +569,9 @@ function subject(k){
  var GL={c6:'ষষ্ঠ শ্রেণি',c7:'সপ্তম শ্রেণি',c8:'অষ্টম শ্রেণি',c910:'৯–১০ শ্রেণি',c1112:'১১–১২ শ্রেণি'},GO=['c6','c7','c8','c910','c1112'];
  function band(c){if(c.cls)return c.cls;var m=/(?:^|\/)(c6|c7|c8|c910|c1112)-/.exec(c.file||'');return m?m[1]:'c910';}
  function gkey(c){var b=band(c);return b+(c.paper?'-p'+c.paper:'');}
+ /* শিক্ষার্থী/ফ্যামিলি অ্যাকাউন্ট: শুধু নিজের ক্লাসের অধ্যায় (স্কুল, ডেমো, অ্যাডমিন ও লগইন ছাড়া সবাই সব ক্লাস দেখে) */
+ var SLc=window.SL,ac=SLc&&SLc.acc?SLc.acc():null,mine=null;
+ if(ac&&!SLc.isAdmin()&&['student','family','custom'].indexOf(ac.kind)>-1&&ac.bands&&ac.bands.length&&SLc.myBands){mine=SLc.myBands(ac);reg=reg.filter(function(c){return mine.indexOf(band(c))>-1;});ext=ext.filter(function(c){return mine.indexOf(band(c))>-1;});}
  var groups=[];reg.forEach(function(c){var g=gkey(c);if(groups.indexOf(g)<0)groups.push(g);});
  groups.sort(function(a,b){var x=a.split('-'),y=b.split('-');return (GO.indexOf(x[0])-GO.indexOf(y[0]))||((x[1]||'')<(y[1]||'')?-1:(x[1]||'')>(y[1]||'')?1:0);});
  function glabel(g){var x=g.split('-');return GL[x[0]]+(x[1]==='p1'?' · ১ম পত্র':x[1]==='p2'?' · ২য় পত্র':'');}
@@ -577,8 +580,9 @@ function subject(k){
  var cur=null;try{cur=localStorage.getItem('sl_grp_'+k);}catch(e){}
  if(groups.indexOf(cur)<0)cur=groups.filter(function(g){return mb&&g.split('-')[0]===mb;})[0]||(groups.indexOf('c910')>-1?'c910':groups[0]);
  var h='<section class="sec"><a class="back" href="#">← সব বিষয়</a>'
-  +'<div class="banner rv" style="--c:'+s.c+';--c2:'+s.c2+'">'+art(k)+'<div class="bx"><h2>'+s.name+'</h2><p>'+s.tag+'</p><div class="ch2"><span>'+SLI('book')+' '+bn(reg.length)+'টি অধ্যায়</span>'+(ext.length?'<span>'+SLI('gift')+' '+bn(ext.length)+'টি বোনাস ল্যাব</span>':'')+'</div></div></div>'
+  +'<div class="banner rv" style="--c:'+s.c+';--c2:'+s.c2+'">'+art(k)+'<div class="bx"><h2>'+s.name+'</h2><p>'+s.tag+'</p><div class="ch2"><span>'+SLI('book')+' '+bn(reg.filter(function(c){return c.status==='live';}).length)+'টি অধ্যায়</span>'+(reg.some(function(c){return c.status!=='live';})?'<span>⏳ '+bn(reg.filter(function(c){return c.status!=='live';}).length)+'টি শীঘ্রই আসছে</span>':'')+(ext.length?'<span>'+SLI('gift')+' '+bn(ext.length)+'টি বোনাস ল্যাব</span>':'')+'</div></div></div>'
   +'<div class="tools"><h3>'+SLI('book')+' অধ্যায়সমূহ</h3><label class="search"><span class="sr-only">অধ্যায় খুঁজুন</span><input id="q" type="search" placeholder="অধ্যায় খুঁজুন..." autocomplete="off"></label></div>'
+  +(mine?'<p class="rv" style="margin:6px 0 10px;padding:10px 14px;border-radius:12px;background:#e1f5ee;color:#0b5d4f;font-weight:600">🎓 তোমার শ্রেণির ('+esc(SLc.bandsLabel(mine))+') অধ্যায় দেখাচ্ছে। অন্য শ্রেণির অধ্যায় তোমার অ্যাকাউন্টে খোলা নেই।</p>':'')
   +(groups.length>1?'<div class="ui-tabs gtabs" id="gp" role="tablist" aria-label="শ্রেণি ও পত্র">'+groups.map(function(g){var n=reg.filter(function(c){return gkey(c)===g;}).length,on=g===cur;return '<button type="button" role="tab" id="tab-'+g+'" aria-controls="cg" aria-selected="'+on+'" tabindex="'+(on?0:-1)+'" data-g="'+g+'">'+glabel(g)+' ('+bn(n)+')</button>';}).join('')+'</div>':'')
   +'<div class="cgrid" id="cg"'+(groups.length>1?' role="tabpanel" aria-labelledby="tab-'+cur+'"':'')+'></div>';
  if(ext.length)h+='<div class="xhead"><h3>'+SLI('gift')+' বোনাস ল্যাব</h3><p>বইয়ের বাইরের মজার ল্যাব</p></div><div class="bgrid" id="xg">'+ext.map(bonusTile).join('')+'</div>';

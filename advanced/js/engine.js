@@ -7,13 +7,24 @@
  var KEY='sl_adv_v1',d=document;
  var SUBJ={chem:{n:'রসায়ন',en:'Chemistry',c:'#2dd4bf',ic:'flask',page:'chemistry.html'},bio:{n:'জীববিজ্ঞান',en:'Biology',c:'#4ade80',ic:'dna',page:'biology.html'},phys:{n:'পদার্থবিজ্ঞান',en:'Physics',c:'#60a5fa',ic:'atom',page:'physics.html'},math:{n:'গণিত',en:'Mathematics',c:'#fbbf24',ic:'pi',page:'math.html'},draw:{n:'বৈজ্ঞানিক আঁকা স্টুডিও',en:'Scientific Drawing Studio',c:'#f472b6',ic:'pen',page:'drawing.html'}};
  var REG=[];
+ /* ---------- তালা: প্ল্যান ছাড়া শুধু FREE_IDS খোলা (ব্রাউজারের তালা; প্ল্যান সার্ভারে যাচাই হয় লগইনের সময়) ---------- */
+ var FREE_IDS=['onion-cell'];
+ function planOn(){try{if(+localStorage.getItem('sl_admin_until')>Date.now())return true;var x=JSON.parse(localStorage.getItem('sl_demo_v1')||'null'),a=x&&x.ses&&x.acc&&x.acc[x.ses];if(!a||a.suspended)return false;var n=Date.now();return (a.paidUntil||0)>n||(a.compUntil||0)>n;}catch(e){return false;}}
+ function locked(id){return FREE_IDS.indexOf(id)<0&&!planOn();}
+ function lockView(host,e){var loggedIn=false;try{var x=JSON.parse(localStorage.getItem('sl_demo_v1')||'null');loggedIn=!!(x&&x.ses);}catch(_){}
+  host.innerHTML='<div class="adv-card" style="text-align:center;padding:28px 18px"><div style="font-size:46px">🔒</div><h2 style="margin:6px 0">'+e.title.replace(/<[^>]+>/g,'')+'</h2>'+(e.en?'<p class="fm" style="margin:0 0 10px">'+esc(e.en)+'</p>':'')
+  +'<p>এই হাতে-কলমে ল্যাবটি প্ল্যানের অন্তর্ভুক্ত। প্ল্যান নিলে সব অ্যাডভান্সড ল্যাব খুলে যাবে।</p>'
+  +((e.obj||[]).length?'<div style="text-align:left;max-width:520px;margin:12px auto"><b>এই ল্যাবে যা শিখবে:</b><ul>'+e.obj.map(function(o){return '<li>'+o+'</li>';}).join('')+'</ul></div>':'')
+  +'<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px"><a class="adv-btn" href="../plans.html" style="background:#ffd166;color:#1f2937;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">প্ল্যান দেখো</a>'
+  +(loggedIn?'<a class="adv-btn" href="../account.html#pay" style="background:#2a9d8f;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">প্ল্যান নাও</a>':'<a class="adv-btn" href="../account.html#login" style="background:#2a9d8f;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">লগইন করো</a>')+'</p>'
+  +'<p class="adv-empty" style="margin-top:12px">ফ্রিতে চেষ্টা করো: <a href="biology.html#onion-cell" style="color:#ffd166">পেঁয়াজের ত্বককোষ পর্যবেক্ষণ</a></p></div>';}
  function bn(n){return String(n).replace(/\d/g,function(x){return '০১২৩৪৫৬৭৮৯'[x];});}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return {recent:s.recent||[],done:s.done||{},notes:s.notes||{},steps:s.steps||{},score:s.score||{}};}catch(e){}return {recent:[],done:{},notes:{},steps:{},score:{}};}
  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
  function ico(n){return window.SLI?SLI(n):'';}
- var AL={SUBJ:SUBJ,REG:REG,bn:bn,esc:esc,load:load,save:save,shuffle:shuffle,
+ var AL={SUBJ:SUBJ,REG:REG,locked:locked,planOn:planOn,FREE_IDS:FREE_IDS,bn:bn,esc:esc,load:load,save:save,shuffle:shuffle,
   reg:function(e){REG.push(e);},
   bySubj:function(s){return REG.filter(function(e){return e.subj===s;});},
   fx:function(v,dg){return bn((+v).toFixed(dg)).replace('-','−');}};
@@ -70,9 +81,9 @@
  /* ---------- বিষয়ের পেজ (বাম তালিকা + ডানে পরীক্ষা) ---------- */
  AL.subjectPage=function(subj){
   var list=d.getElementById('advList'),main=d.getElementById('advMain'),ex=AL.bySubj(subj);
-  function upd(){var st=load(),cur=decodeURIComponent(location.hash.slice(1));var grs=[],gm={};ex.forEach(function(e){var g=e.grp||'';if(!gm[g]){gm[g]=[];grs.push(g);}gm[g].push(e);});grs.sort(function(p,q){return (p?1:0)-(q?1:0);});list.innerHTML='<h4 style="margin:4px 8px 8px;color:#ffd166">'+SUBJ[subj].n+' · '+bn(ex.length)+'টি</h4>'+grs.map(function(g){return (grs.length>1?'<div class="adv-grp">'+(g?esc(g):'সাধারণ ইন্টারেক্টিভ ল্যাব')+'</div>':'')+gm[g].map(function(e){var dn=st.done[e.id],sp=(st.steps[e.id]||[]).length;return '<a href="#'+e.id+'"'+(e.id===cur?' aria-current="true"':'')+'>'+e.title.replace(/<[^>]+>/g,'')+'<span class="st">'+(dn?'✅':sp?'⏳':'')+'</span></a>';}).join('');}).join('');}
-  function go(){var id=decodeURIComponent(location.hash.slice(1)),e=ex.filter(function(q){return q.id===id;})[0]||ex[0];if(!e){main.innerHTML='<p>এখনো কোনো পরীক্ষা নেই।</p>';return;}
-   if(location.hash.slice(1)!==e.id)history.replaceState(null,'','#'+e.id);renderExp(main,e,upd);upd();if(id)main.scrollIntoView({block:'start'});}
+  function upd(){var st=load(),cur=decodeURIComponent(location.hash.slice(1));var grs=[],gm={};ex.forEach(function(e){var g=e.grp||'';if(!gm[g]){gm[g]=[];grs.push(g);}gm[g].push(e);});grs.sort(function(p,q){return (p?1:0)-(q?1:0);});list.innerHTML='<h4 style="margin:4px 8px 8px;color:#ffd166">'+SUBJ[subj].n+' · '+bn(ex.length)+'টি</h4>'+grs.map(function(g){return (grs.length>1?'<div class="adv-grp">'+(g?esc(g):'সাধারণ ইন্টারেক্টিভ ল্যাব')+'</div>':'')+gm[g].map(function(e){var dn=st.done[e.id],sp=(st.steps[e.id]||[]).length;return '<a href="#'+e.id+'"'+(e.id===cur?' aria-current="true"':'')+'>'+e.title.replace(/<[^>]+>/g,'')+'<span class="st">'+(locked(e.id)?'🔒':dn?'✅':sp?'⏳':'')+'</span></a>';}).join('');}).join('');}
+  function go(){var id=decodeURIComponent(location.hash.slice(1)),e=ex.filter(function(q){return q.id===id;})[0]||ex.filter(function(q){return !locked(q.id);})[0]||ex[0];if(!e){main.innerHTML='<p>এখনো কোনো পরীক্ষা নেই।</p>';return;}
+   if(location.hash.slice(1)!==e.id)history.replaceState(null,'','#'+e.id);if(locked(e.id)){lockView(main,e);upd();if(id)main.scrollIntoView({block:'start'});return;}renderExp(main,e,upd);upd();if(id)main.scrollIntoView({block:'start'});}
   window.addEventListener('hashchange',go);go();
  };
 
@@ -81,7 +92,7 @@
   var st=load(),all=REG,byId={};all.forEach(function(e){byId[e.id]=e;});
   var doneN=all.filter(function(e){return st.done[e.id];}).length;
   function link(e){return SUBJ[e.subj].page+'#'+e.id;}
-  var h='<div class="adv-card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>মোট অগ্রগতি</b><span>'+bn(doneN)+' / '+bn(all.length)+' পরীক্ষা সম্পন্ন</span></div><div class="adv-bar"><i style="width:'+(all.length?doneN/all.length*100:0)+'%"></i></div></div>';
+  var h=(planOn()?'':'<div class="adv-card" style="margin-bottom:14px;border:2px solid #ffd166"><b>🔒 অ্যাডভান্সড ল্যাব প্ল্যানের অন্তর্ভুক্ত।</b> ফ্রিতে খোলা: <a href="biology.html#onion-cell" style="color:#ffd166">পেঁয়াজের ত্বককোষ পর্যবেক্ষণ</a>। সব ল্যাব খুলতে <a href="../plans.html" style="color:#ffd166">প্ল্যান নাও</a>।</div>')+'<div class="adv-card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>মোট অগ্রগতি</b><span>'+bn(doneN)+' / '+bn(all.length)+' পরীক্ষা সম্পন্ন</span></div><div class="adv-bar"><i style="width:'+(all.length?doneN/all.length*100:0)+'%"></i></div></div>';
   h+='<div class="adv-grid">'+Object.keys(SUBJ).map(function(k){var s=SUBJ[k],ex=AL.bySubj(k),dn=ex.filter(function(e){return st.done[e.id];}).length;
    return '<a class="adv-card adv-subj" style="--c:'+s.c+'" href="'+s.page+'"><div class="ic">'+ico(s.ic)+'</div><h3>'+s.n+'</h3><p class="fm">'+s.en+'</p><p>'+bn(ex.length)+'টি পরীক্ষা · '+bn(dn)+'টি সম্পন্ন</p><div class="adv-bar"><i style="width:'+(ex.length?dn/ex.length*100:0)+'%"></i></div></a>';}).join('')+'</div>';
   var rec=st.recent.filter(function(id){return byId[id];});

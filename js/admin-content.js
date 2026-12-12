@@ -103,10 +103,15 @@
  function eff(){ /* বর্তমান ড্রাফট অনুযায়ী ক্রমে সাজানো */
   var d=load();return base().map(function(c,i){var o=d.chapters[cf(c)]||{};return {c:c,f:cf(c),o:o,ord:typeof o.order==='number'?o.order:(i+1)*10,i:i};}).sort(function(a,b){return a.ord-b.ord||a.i-b.i;});
  }
+ /* অধ্যায়ের শ্রেণি (ফাইলের নাম থেকে) ও পত্র: অ্যাডমিন তালিকা শ্রেণি ধরে আলাদা দেখায় */
+ var BL={c6:'৬ষ্ঠ শ্রেণি',c7:'৭ম শ্রেণি',c8:'৮ম শ্রেণি',c910:'৯–১০ শ্রেণি',c1112:'১১–১২ শ্রেণি'};
+ function bandK(c){var m=/(?:^|\/)(c6|c7|c8|c910|c1112)-/.exec(c.file||'');return (c.cls||(m?m[1]:'c910'))+(c.paper?'-p'+c.paper:'');}
+ function bandL(k){var x=k.split('-');return (BL[x[0]]||x[0])+(x[1]==='p1'?' · ১ম পত্র':x[1]==='p2'?' · ২য় পত্র':'');}
  function vChp(sub){
   var d=load(),body=X.body,all=eff().filter(function(r){return !sub||r.c.subject===sub;}),q=(ed.q||'').toLowerCase(),
-  R=all.filter(function(r){return !q||(r.c.title+' '+r.f).toLowerCase().indexOf(q)>-1;});
-  var h=bar()+'<div class="sl-box"><div class="ad-fil"><input id="cq" placeholder="🔍 অধ্যায় খোঁজো" value="'+E(ed.q||'')+'" style="flex:1;min-width:180px"></div>'
+  bks=[];all.forEach(function(r){var k=bandK(r.c);if(bks.indexOf(k)<0)bks.push(k);});var ORD=['c6','c7','c8','c910','c1112'];bks.sort(function(a,b){return ORD.indexOf(a.split('-')[0])-ORD.indexOf(b.split('-')[0])||(a<b?-1:a>b?1:0);});if(ed.band&&bks.indexOf(ed.band)<0)ed.band='';var R;
+  R=all.filter(function(r){return (!q||(r.c.title+' '+r.f).toLowerCase().indexOf(q)>-1)&&(!ed.band||bandK(r.c)===ed.band);});
+  var h=bar()+'<div class="sl-box"><div class="ad-fil"><select id="cbnd" aria-label="শ্রেণি"><option value="">🎓 সব শ্রেণি ('+all.length+')</option>'+bks.map(function(k){return '<option value="'+k+'"'+(ed.band===k?' selected':'')+'>'+E(bandL(k))+' ('+all.filter(function(r){return bandK(r.c)===k;}).length+')</option>';}).join('')+'</select><input id="cq" placeholder="🔍 অধ্যায় খোঁজো" value="'+E(ed.q||'')+'" style="flex:1;min-width:180px"></div>'
   +(R.length?R.map(function(r,i){
    var o=r.o,pos=all.indexOf(r),title=o.title||r.c.title,st=o.hidden?'<span class="bdg x">🚫 সরানো</span>':o.state==='draft'?'<span class="bdg t">📝 ড্রাফট</span>':'<span class="bdg">✅ প্রকাশিত</span>';
    var f='';
@@ -119,11 +124,12 @@
    +'<div><label style="font-weight:700">ছবি/ডায়াগ্রাম (প্রতি লাইনে: ঠিকানা | ক্যাপশন)</label><textarea id="eg" rows="2" style="width:100%" placeholder="https://... | ক্যাপশন">'+E((o.images||[]).join('\n'))+'</textarea></div>'
    +'<div><label style="font-weight:700">কোন ক্লাসে</label><div>'+classBoxes(o.classes,'ccb')+'</div></div>'
    +'<div class="ad-inl"><button class="slb o ad-sm" data-a="sv" data-i="'+r.f+'">✅ সেভ</button><button class="slb s ad-sm" data-a="rd" data-i="'+r.f+'">↩️ ডিফল্টে ফেরো</button><button class="slb s ad-sm" data-a="cx">বাতিল</button></div></div>';}
-   return '<div class="ad-row"><div class="nm">'+E(title)+'<small>'+E(sName(r.c.subject))+' · '+E(r.f)+((o.classes||[]).length?' · '+o.classes.map(cName).filter(Boolean).map(E).join(', '):'')+'</small></div>'+st
+   return '<div class="ad-row"><div class="nm">'+E(title)+'<small>'+E(bandL(bandK(r.c)))+' · '+E(sName(r.c.subject))+' · '+E(r.f)+(r.c.status==='soon'?' · ⏳ শীঘ্রই আসছে':'')+((o.classes||[]).length?' · '+o.classes.map(cName).filter(Boolean).map(E).join(', '):'')+'</small></div>'+st
    +'<div class="ad-inl"><button class="slb s ad-sm" data-a="up" data-i="'+r.f+'"'+(pos?'':' disabled')+'>▲</button><button class="slb s ad-sm" data-a="dn" data-i="'+r.f+'"'+(pos<all.length-1?'':' disabled')+'>▼</button><button class="slb s ad-sm" data-a="ed" data-i="'+r.f+'">✏️</button><button class="slb '+(o.hidden?'o':'r')+' ad-sm" data-a="hd" data-i="'+r.f+'">'+(o.hidden?'♻️ ফেরাও':'🗑️ সরাও')+'</button></div></div>'+f;
   }).join(''):'<p style="color:var(--mut)">কিছু পাওয়া যায়নি।</p>')+'</div>'
   +'<div class="sl-note">ℹ️ <b>সরাও</b> মানে সাইটের তালিকা থেকে লুকানো (ফাইল মোছে না, যেকোনো সময় ফেরানো যায়)। ড্রাফট দিলে "শীঘ্রই আসছে" দেখায়, তবে সরাসরি লিংকে পেজ খোলা যায়, কারণ এটা ফ্রন্টএন্ড। নতুন অধ্যায় বানাতে নতুন HTML ফাইল লাগে, তাই নতুন কনটেন্ট এখন <b>📝 লেসন</b> দিয়ে যোগ করো।</div>';
   body.innerHTML=h;bindG(body);
+  var cb=document.getElementById('cbnd');if(cb)cb.onchange=function(){ed.band=this.value;vChp(sub);};
   var qe=document.getElementById('cq');if(qe)qe.oninput=function(){ed.q=this.value;var p=this.selectionStart;vChp(sub);var n=document.getElementById('cq');n.focus();n.setSelectionRange(p,p);};
   onClick(body,function(a,f){
    if(a==='up'||a==='dn'){var j=all.map(function(r){return r.f;}).indexOf(f),k=j+(a==='up'?-1:1);if(k<0||k>=all.length)return;var A=all[j],B=all[k],t=A.ord;d.chapters[A.f]=d.chapters[A.f]||{};d.chapters[B.f]=d.chapters[B.f]||{};d.chapters[A.f].order=B.ord;d.chapters[B.f].order=t;if(B.ord===t){d.chapters[A.f].order=t+(a==='up'?-1:1);}chg();}

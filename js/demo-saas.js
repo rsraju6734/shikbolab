@@ -4,6 +4,8 @@
  if(window.SL)return;
  var d=document,inCh=/\/chapters\/[^\/]*$/.test(location.pathname),B=inCh?'../':'';
  if(!window.SL_CONTENT&&d.readyState==='loading')d.write('<script src="'+B+'js/content.js"><\/script><script src="'+B+'js/live-content.js"><\/script>');
+ /* অধ্যায়ের পেজে অধ্যায়-তালিকা লাগে (কোনটা ফ্রি, কোন ক্লাসের): না থাকলে এখানেই লোড করি */
+ if(inCh&&!window.CHAPTERS&&d.readyState==='loading')d.write('<script src="../js/chapters.js?v=26"><\/script>');
  /* ====== এখানে দাম, লিমিট, ফ্রি অধ্যায় বদলাতে পারবে ====== */
  var CFG={
   TRIAL_DAYS:7,
@@ -24,6 +26,7 @@
   FREE:['chem-concepts-of-chemistry','phy-physical-quantities','math-functions-graphs','bio-heredity-mendel','chem-x-lab-safety','c6-ict-ict-intro'],
   GOOGLE_CLIENT_ID:'', /* Google দিয়ে লগইন: Google Cloud Console-এর OAuth Client ID (….apps.googleusercontent.com) বসাও। একই মান Apps Script-এর Script properties-এ GOOGLE_CLIENT_ID নামে বসাতে হবে। খালি থাকলে Google বোতাম দেখাবে না */
   PAY:{bkash:'01719531952',nagad:'01719531952',wa:'8801719531952'},
+  AUTO_FREE_FIRST:true, /* প্রতিটি ক্লাস + বিষয় + পত্রের প্রথম অধ্যায় সবার জন্য ফ্রি (কিনার আগে চেখে দেখার জন্য) */
   INSTANT:false, /* সবসময় false: পেমেন্ট শুধু অনুরোধ, অ্যাডমিন যাচাই করে চালু করেন */
   CLOUD_URL:'https://script.google.com/macros/s/AKfycbzDjzjHrSpkBWDABQbt9FDQ7fpUEqc858vnzn2SozXpMiTe0daRqaB7k1KBR3R2Djj8/exec', /* ক্লাউড চালু করতে এখানে Google Apps Script-এর Web App URL বসাও। খালি থাকলে আগের মতো শুধু ব্রাউজারে সেভ হবে */
   PLANS:{
@@ -33,6 +36,7 @@
    school:{key:'school',name:'স্কুল প্ল্যান',emoji:'🏫',desc:'স্কুল ও কোচিং সেন্টারের জন্য',students:100,teachers:5,devices:5,price:{month:1999,week:699},color:'#e76f51',isSchool:true},
    school300:{key:'school300',name:'স্কুল প্ল্যান ৩০০',emoji:'🏫',desc:'মাঝারি স্কুল ও কোচিং সেন্টার',students:300,teachers:15,devices:10,price:{month:3499,week:1225},color:'#d6603f',isSchool:true,big:true},
    school500:{key:'school500',name:'স্কুল প্ল্যান ৫০০',emoji:'🏛️',desc:'বড় স্কুল ও কলেজ',students:500,teachers:25,devices:15,price:{month:4999,week:1749},color:'#b24a8c',isSchool:true,big:true},
+   demo:{key:'demo',name:'ডেমো অ্যাকাউন্ট',emoji:'🎬',desc:'গ্রাহক ও প্রতিষ্ঠানকে দেখানোর জন্য, সব খোলা',students:1,teachers:0,devices:90,price:{month:0,week:0},color:'#0f766e',off:true,demo:true},
    school1000:{key:'school1000',name:'স্কুল প্ল্যান ১০০০',emoji:'🏙️',desc:'অনেক বড় প্রতিষ্ঠান',students:1000,teachers:50,devices:25,price:{month:7999,week:2799},color:'#7a3fb0',isSchool:true,big:true}
   }
  };
@@ -115,7 +119,13 @@
  function isAdmin(){try{return +localStorage.getItem('sl_admin_until')>Date.now();}catch(e){return false;}}
  function hasAccess(){if(isAdmin())return true;var s=status(acc()).state;return s==='trial'||s==='active';}
  function chFile(){return decodeURIComponent(location.pathname.split('/').pop()||'').replace(/\.html$/,'');}
- function isFree(f){var L=(window.SL_CONTENT&&window.SL_CONTENT.labs)||[];for(var i=0;i<L.length;i++){var l=L[i];if(l&&l.chapter===f&&l.active!==false&&(l.access==='free'||l.access==='premium'))return l.access==='free';}return CFG.FREE.indexOf(f)>-1;}
+ function isFree(f){var L=(window.SL_CONTENT&&window.SL_CONTENT.labs)||[];for(var i=0;i<L.length;i++){var l=L[i];if(l&&l.chapter===f&&l.active!==false&&(l.access==='free'||l.access==='premium'))return l.access==='free';}return CFG.FREE.indexOf(f)>-1||(CFG.AUTO_FREE_FIRST&&!!autoFree()[f]);}
+ /* ক্লাস+বিষয়+পত্রের প্রথম লাইভ অধ্যায় (বোনাস ল্যাব বাদ) */
+ var AF=null,AFn=-1;
+ function chKey(c){var fl=String(c.file||'').split('/').pop().replace(/\.html.*$/,''),m=/^(c6|c7|c8|c910|c1112)-/.exec(fl);return {f:fl,g:(c.cls||(m?m[1]:'c910'))+'|'+c.subject+'|'+(c.paper||0)};}
+ function autoFree(){var L=window.CHAPTERS||[];if(AF&&AFn===L.length)return AF;AF={};AFn=L.length;var seen={};L.forEach(function(c){if(!c||c.extra||c.status!=='live'||!c.file)return;var k=chKey(c);if(seen[k.g])return;seen[k.g]=1;AF[k.f]=1;});return AF;}
+ /* একই ক্লাস+বিষয়+পত্রের ফ্রি অধ্যায় (তালার পর্দায় দেখানোর জন্য) */
+ function freeSibling(f){var L=window.CHAPTERS||[],g='';L.forEach(function(c){var k=chKey(c);if(k.f===f)g=k.g;});if(!g)return null;for(var i=0;i<L.length;i++){var c=L[i];if(!c||c.extra||c.status!=='live')continue;var k=chKey(c);if(k.g===g&&k.f!==f&&isFree(k.f))return c;}return null;}
  function subOf(f){var p=String(f).replace(/^(c6|c7|c8|c910|c1112)-/,'').split('-')[0];return p==='chem'?'chemistry':p==='phy'?'physics':p==='math'?'math':p==='bio'?'biology':p==='sci'?'science':p==='ict'?'ict':'';}
  function canOpen(f){if(isAdmin()||isFree(f))return true;var a=acc(),s=status(a).state;if(s==='trial')return CFG.TRIAL_CH.indexOf(f)>-1;if(s!=='active')return false;var st=status(a);if(!st.comp&&myBands(a).indexOf(bandOf(f))<0)return false;if(a.comp||st.comp||a.kind!=='custom')return true;return (a.subs||[]).indexOf(subOf(f))>-1;}
  function hash(s){
@@ -189,7 +199,7 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   if(!a)a=x.acc[o.e]={email:o.e,hash:o.h,name:o.n,kind:o.k,school:o.s||'',logo:'',created:o.c||Date.now(),trialEnd:o.te,paidUntil:o.pu,compUntil:o.cu||0,suspended:false,members:[],active:'owner',pays:[]};
   a.hash=o.h;a.name=o.n;a.kind=CFG.PLANS[o.k]?o.k:a.kind;a.school=o.s||'';a.trialEnd=o.te;a.paidUntil=o.pu;a.compUntil=o.cu||0;a.suspended=!!o.su;if(o.b&&o.b.length)a.bands=o.b;if(useMem&&o.m)a.members=o.m;
   put(x);return {ok:true,isNew:nw,acc:a};}
- var SL={okLogo:okLogo,days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
+ var SL={freeSibling:freeSibling,autoFree:autoFree,okLogo:okLogo,days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
   signupCheck:function(o,noPass){
    var em=normId(o.email);
    if(!noPass&&!em)return 'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।';
@@ -312,6 +322,7 @@ SL.api=function(b){return api(b);};
   else if(s.state==='trial'){msg=CFG.TRIAL_CH.length?'এই অধ্যায়টি ফ্রি ট্রায়ালে খোলা নেই (ট্রায়ালে শুধু বাছাই করা '+bn(CFG.TRIAL_CH.length)+'টি অধ্যায় পাওয়া যায়)। সব অধ্যায়ের জন্য প্ল্যান নাও।':'এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত। ফ্রি অ্যাকাউন্টে শুধু ফ্রি অধ্যায়গুলো খোলা থাকে। প্ল্যান নিলে সব অধ্যায় খুলবে।';btns='<a class="slb o" href="'+B+'account.html#pay">প্ল্যান নাও</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
   else if(s.state==='suspended'){msg='তোমার অ্যাকাউন্ট সাময়িক বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করো।';btns='<a class="slb s" href="'+B+'account.html">অ্যাকাউন্ট দেখো</a>';}
   else{msg='তোমার ট্রায়াল/প্ল্যানের মেয়াদ শেষ। প্ল্যান নিলে আবার সব অধ্যায় খুলবে।';btns='<a class="slb o" href="'+B+'account.html#pay">প্ল্যান নাও</a><a class="slb s" href="'+B+'plans.html">প্ল্যান দেখো</a>';}
+  var fsb=freeSibling(f);if(fsb&&!(s.state==='active'&&!s.comp&&a&&myBands(a).indexOf(bandOf(f))<0)&&s.state!=='suspended')msg+='<br><br>🆓 এই বিষয়ের ফ্রি অধ্যায় আগে চেখে দেখো: <a href="'+B+esc(fsb.file)+'" style="color:#0f766e;font-weight:700">'+esc(fsb.title)+' →</a>';
   g.innerHTML='<div class="card"><span class="lk"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.15em"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h2>এই অধ্যায়টি প্ল্যানের অন্তর্ভুক্ত</h2><p>'+msg+'</p><div class="row">'+btns+'</div><p style="margin:16px 0 0"><a href="'+B+'index.html" style="color:#1f3a5f;font-weight:600">← সব অধ্যায়</a></p></div>';
   d.body.appendChild(g);d.documentElement.style.overflow='hidden';d.body.style.overflow='hidden';
  }
