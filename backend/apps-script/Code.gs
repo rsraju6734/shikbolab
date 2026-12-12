@@ -548,12 +548,14 @@ function route(b) {
   if (a === 'setcls')  return setCls(b);
   if (a === 'vcode')   return vcodeReq(b);
   if (a === 'gsign')   return gsign(b);
+  if (a === 'join_req') return joinReq(b);
   if (a === 'adm_login')  return admLogin(b);
   if (a === 'adm_logout') return admLogout(b);
+  if (a === 'adm_req_set') { var dn = adminCheck(b, a); if (dn) return dn; return joinReqSet(b); }
   if (a === 'adm_list' || a === 'adm_put' || a === 'adm_del' || a === 'adm_cfg' || a === 'adm_content' || a === 'adm_content_undo') {
     var deny = adminCheck(b, a);
     if (deny) return deny;
-    if (a === 'adm_list') { var L0 = admList(); L0.wa = waList().map(function (x) { return { n:x.id.replace('@phone.sl', ''), code:x.code, t:x.t, k:x.k || 'new' }; }); return L0; }
+    if (a === 'adm_list') { var L0 = admList(); L0.jr = joinReqList(); L0.wa = waList().map(function (x) { return { n:x.id.replace('@phone.sl', ''), code:x.code, t:x.t, k:x.k || 'new' }; }); return L0; }
     if (a === 'adm_content') return admContent(b);
     if (a === 'adm_content_undo') return admContentUndo();
     if (a === 'adm_put')  { audit('adm_put', b.rec && b.rec.email, ''); return admPut(b); }
@@ -967,6 +969,57 @@ function createDemoAccount() {
   audit('demo_set', DEMO_EMAIL, '');
   Logger.log('ডেমো অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল: ' + DEMO_EMAIL + '   পাসওয়ার্ড: ' + pw);
   return { email:DEMO_EMAIL, password:pw };
+}
+
+/* ================= অ্যাকাউন্টের অনুরোধ (নিজে খুলতে না পারলে) =================
+   শিক্ষার্থী নাম, মোবাইল, ইমেইল, ক্লাস দিয়ে অনুরোধ পাঠায় → Sheet-এর "অনুরোধ" ট্যাবে জমা হয় →
+   অ্যাডমিন ফোন/WhatsApp করে যাচাই করেন, অ্যাডমিন প্যানেল থেকে পাসওয়ার্ড দিয়ে অ্যাকাউন্ট বানিয়ে দেন। */
+var JR_SHEET = 'অনুরোধ';
+var JR_PER_DAY = 300;
+function jrSheet() {
+  var s = sh(JR_SHEET);
+  if (s.getLastRow() === 0) s.appendRow(['সময়', 'নাম', 'মোবাইল', 'ইমেইল', 'শ্রেণি', 'ধরন', 'প্রতিষ্ঠান', 'বার্তা', 'অবস্থা', 'আইডি']);
+  return s;
+}
+function cellSafe(v, n) {             /* Sheet-এ ফর্মুলা ঢোকানো ঠেকাই (=, +, -, @ দিয়ে শুরু হলে আগে ' বসে) */
+  v = String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n || 100);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+function joinReq(b) {
+  var name = String(b.name || '').trim(), phone = cleanNum(b.phone), em = String(b.email || '').trim().toLowerCase();
+  var d = phone.replace(/\D/g, ''); if (/^8801/.test(d)) d = d.slice(2);
+  if (name.length < 2) return { ok:false, err:'তোমার নাম লেখো' };
+  if (!/^01[3-9]\d{8}$/.test(d)) return { ok:false, err:'সঠিক মোবাইল নম্বর লেখো (যেমন 01712345678)' };
+  if (em && !okEmail(em)) return { ok:false, err:'ইমেইল ঠিক নেই (না থাকলে ফাঁকা রাখো)' };
+  if (!okDev(b.dev)) return { ok:false, err:'পেজ রিলোড করে আবার চেষ্টা করো।' };
+  var band = BANDS.indexOf(b.band) > -1 ? b.band : '';
+  if (!band) return { ok:false, err:'তোমার ক্লাস বেছে নাও' };
+  var kind = LIM[b.kind] && b.kind !== 'demo' && b.kind !== 'owner' ? b.kind : 'student';
+  var k1 = 'jr|' + d, k2 = 'jrd|' + b.dev.id;
+  if (isLocked(k1, 3) || isLocked(k2, 5)) return { ok:false, err:'তোমার অনুরোধ আগেই পৌঁছেছে। অ্যাডমিন শিগগির ফোন করবেন।' };
+  if (isLocked('jrall', JR_PER_DAY)) return { ok:false, err:'আজ অনেক অনুরোধ এসেছে। কাল আবার চেষ্টা করো, বা WhatsApp-এ জানাও।' };
+  addFail(k1, 86400); addFail(k2, 86400); cachePut('jrall', cacheGet('jrall') + 1, 86400);
+  var id = 'j' + Date.now() + Math.floor(Math.random() * 1000);
+  jrSheet().appendRow([new Date(), cellSafe(name, 60), "'" + d, cellSafe(em, 120), band, kind, cellSafe(b.school, 100), cellSafe(b.note, 300), 'নতুন', id]);
+  audit('join_req', d, band);
+  return { ok:true, msg:'অনুরোধ পৌঁছেছে ✅ অ্যাডমিন তোমার নম্বরে ফোন বা WhatsApp করে পাসওয়ার্ড দেবেন। সাধারণত কয়েক ঘণ্টার মধ্যে।' };
+}
+function joinReqList() {
+  var s = jrSheet(), n = s.getLastRow(); if (n < 2) return [];
+  var from = Math.max(2, n - 149), v = s.getRange(from, 1, n - from + 1, 10).getValues(), out = [];
+  for (var i = v.length - 1; i >= 0; i--) {
+    var r = v[i]; out.push({ row:from + i, t:(r[0] && r[0].getTime) ? r[0].getTime() : Number(r[0]) || 0, name:String(r[1]), phone:String(r[2]).replace(/^'/, ''), email:String(r[3]), band:String(r[4]), kind:String(r[5]), school:String(r[6]), note:String(r[7]), st:String(r[8]), id:String(r[9]) });
+  }
+  return out;
+}
+function joinReqSet(b) {
+  var st = { done:'অ্যাকাউন্ট দেওয়া হয়েছে', called:'ফোন করা হয়েছে', no:'বাতিল' }[b.st];
+  if (!st) return { ok:false, err:'অবস্থা ঠিক নেই' };
+  var s = jrSheet(), n = s.getLastRow(), row = parseInt(b.row, 10);
+  if (!(row >= 2 && row <= n) || String(s.getRange(row, 10).getValue()) !== String(b.id || '')) return { ok:false, err:'অনুরোধ পাওয়া যায়নি' };
+  s.getRange(row, 9).setValue(st);
+  audit('join_req_set', String(b.id), st);
+  return { ok:true };
 }
 
 /* ================= মালিকের ফুল অ্যাকাউন্ট =================

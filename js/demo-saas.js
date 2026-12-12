@@ -224,6 +224,8 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
    if(!CLOUD)return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই। একটু পরে আবার চেষ্টা করো।'});
    return safe(cloudSignup(o,em));
   },
+  /* নিজে অ্যাকাউন্ট খুলতে না পারলে অ্যাডমিনের কাছে অনুরোধ (Sheet-এ জমা হয়) */
+  joinReq:function(o){if(!CLOUD)return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই।'});return safe(api({a:'join_req',name:String(o.name||''),phone:en(String(o.phone||'')),email:String(o.email||''),band:o.band||'',kind:o.kind||'student',school:String(o.school||''),note:String(o.note||''),dev:dev()}));},
   login:function(em,pw){
    em=normId(em);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো।'});if(!CLOUD)return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই। একটু পরে আবার চেষ্টা করো।'});return safe(cloudLogin(em,pw));
   },

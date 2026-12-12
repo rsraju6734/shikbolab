@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xMrc8NWUU3vEwj6b65OTB8NZhhm3303ApJzYkz/J9KE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yCRtH/1uWRyln2TLMKerTyQ1q2eSTOlPRsscMRM33Q4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,7 @@
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
 <script src="js/chapters.js?v=27"></script>
-<script src="js/demo-saas.js?v=12"></script>
+<script src="js/demo-saas.js?v=13"></script>
 <script src="js/lesson-view.js"></script>
 <script src="js/quiz-view.js"></script>
 <script src="js/admin-content.js?v=7"></script>
@@ -114,13 +114,17 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  function admDrop(){AS='';TOK='';try{localStorage.removeItem('sl_admin_ses');localStorage.removeItem('sl_admin_token');localStorage.removeItem('sl_admin_until');}catch(e){}}
  function link(a,mem){var b=new URL('account.html',location.href).href;return CLOUD?b:b+'#a='+SL.pack(a,!!mem);}
  function accMap(){return CLOUD?CACHE.acc:SL.get().acc;}
- var WAQ=[];
+ var WAQ=[],JRQ=[];
+ function jrBox(){var L=JRQ.filter(function(x){return x.st==='নতুন'||x.st==='ফোন করা হয়েছে';});return '<div class="sl-box" id="jrq"><h2>🙋 অ্যাকাউন্টের অনুরোধ ('+bn(L.length)+' অপেক্ষায়)</h2><p style="color:var(--mut);margin-top:0">সব অনুরোধ Google Sheet-এর <b>অনুরোধ</b> ট্যাবেও জমা থাকে। ফোন/WhatsApp করে যাচাই করো, তারপর "অ্যাকাউন্ট বানাও" চেপে পাসওয়ার্ড দাও।</p>'+(L.length?L.map(function(x,i){var cl=(SL.CLASSES.filter(function(c){return c.id===x.band;})[0]);return '<div class="ad-row"><div class="nm">'+esc(x.name)+' · 📱 '+esc(x.phone)+(x.email?' · ✉️ '+esc(x.email):'')+'<small>'+(cl?esc(SL.bandsLabel([x.band])):'')+' · '+esc((C.PLANS[x.kind]||{name:x.kind}).name)+(x.school?' · '+esc(x.school):'')+(x.note?' · "'+esc(x.note)+'"':'')+' · '+esc(new Date(x.t).toLocaleString('bn-BD'))+' · <b>'+esc(x.st)+'</b></small></div><div class="ad-inl"><a class="slb s ad-sm" href="tel:+88'+esc(x.phone)+'">📞 ফোন</a><a class="slb s ad-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/88'+esc(x.phone)+'">💬 WhatsApp</a><button class="slb s ad-sm" data-jr="called" data-i="'+i+'">☑️ ফোন করেছি</button><button class="slb o ad-sm" data-jr="make" data-i="'+i+'">✅ অ্যাকাউন্ট বানাও</button><button class="slb r ad-sm" data-jr="no" data-i="'+i+'">✕</button></div></div>';}).join(''):'<p style="color:var(--mut);margin:0">এখন কোনো নতুন অনুরোধ নেই।</p>')+'</div>';}
+ function jrBind(){var box=q('jrq');if(!box)return;var L=JRQ.filter(function(x){return x.st==='নতুন'||x.st==='ফোন করা হয়েছে';});box.onclick=function(e){var b=e.target.closest('[data-jr]');if(!b)return;var x=L[+b.getAttribute('data-i')],act=b.getAttribute('data-jr');if(!x)return;
+  if(act==='make'){window.__nwPre=x;tab='nw';render();return;}
+  if(act==='no'&&!confirm('এই অনুরোধ বাতিল করবে?'))return;b.disabled=true;SL.api(ac({a:'adm_req_set',row:x.row,id:x.id,st:act})).then(function(r){if(!r.ok)return toast('❌ '+(r.err||'হয়নি'));x.st=act==='called'?'ফোন করা হয়েছে':'বাতিল';render();});};}
  function waBox(){return '<div class="sl-box" id="waq"><h2>💬 WhatsApp যাচাই কোড ('+bn(WAQ.length)+')</h2>'+(WAQ.length?'<p style="color:var(--mut);margin-top:0">শুধু তখনই কোড পাঠাও যখন <b>ঠিক এই নম্বরের</b> WhatsApp থেকে মেসেজ এসেছে। অন্য নম্বর থেকে চাইলে দেবে না। কোড ১০ মিনিট চলে।</p>'+WAQ.map(function(x){return '<div class="ad-row"><div class="nm">'+(x.k==='reset'?'🔑 পাসওয়ার্ড রিসেট · ':'🆕 নতুন অ্যাকাউন্ট · ')+'📱 '+esc(x.n)+'<small>'+esc(new Date(x.t).toLocaleTimeString('bn-BD'))+'</small></div><b style="font-size:22px;letter-spacing:3px">'+esc(x.code)+'</b><a class="slb s ad-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/88'+esc(x.n)+'?text='+encodeURIComponent('ShikboLab যাচাই কোড: '+x.code+' (১০ মিনিট চলবে, কাউকে দিও না)')+'">📤 WhatsApp-এ পাঠাও</a></div>';}).join(''):'<p style="color:var(--mut);margin:0">এখন কোনো অনুরোধ নেই।</p>')+'<button class="slb s ad-sm" id="warf" style="margin-top:8px">🔄 নতুন অনুরোধ দেখো</button></div>';}
  function dbLoad(){
   if(!CLOUD)return Promise.resolve(true);
   return SL.api(ac({a:'adm_list'})).then(function(r){
    if(!r.ok){if(r.admout)admDrop();toast('❌ '+(r.err||'ক্লাউড থেকে লোড হয়নি'));return false;}
-   WAQ=Array.isArray(r.wa)?r.wa:[];CACHE={acc:{},prog:r.prog||{}};(r.acc||[]).forEach(function(a){a.members=a.members||[];a.pays=a.pays||[];a.reqs=a.reqs||[];CACHE.acc[a.email]=a;});loaded=true;return true;
+   WAQ=Array.isArray(r.wa)?r.wa:[];JRQ=Array.isArray(r.jr)?r.jr:[];CACHE={acc:{},prog:r.prog||{}};(r.acc||[]).forEach(function(a){a.members=a.members||[];a.pays=a.pays||[];a.reqs=a.reqs||[];CACHE.acc[a.email]=a;});loaded=true;return true;
   });
  }
  function dbSave(email){
@@ -309,7 +313,7 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   var gs=q('gs');gs.oninput=function(){gsearch(gs.value);};gs.onkeydown=function(e){if(e.key==='Escape'){gs.value='';gsearch('');}};
   document.addEventListener('click',function h(e){var b=q('gres');if(!b){document.removeEventListener('click',h);return;}if(!e.target.closest||!e.target.closest('.ad-gs'))b.style.display='none';});
   if(CLOUD&&(tab==='ov'||tab==='ac'||tab==='pm')&&!window.__fresh){window.__fresh=1;dbLoad().then(function(){window.__fresh=0;});}
-  var V={ov:function(){vOv();q('body').insertAdjacentHTML('afterbegin',vPlat());if(CLOUD){q('body').insertAdjacentHTML('afterbegin',waBox());q('warf').onclick=function(){dbLoad().then(render);};}bindNav();},ac:vAc,nw:vNw,pm:vPm,pr:vPr,st:vSt,sbj:function(){ADC('sbj');},chp:function(){ADC('chp');},cls:function(){ADC('cls');},qb:function(){ADC('qb');},qz:function(){ADC('qz');},lab:function(){ADC('lab');},les:function(){ADC('les');},sec:vSec,
+  var V={ov:function(){vOv();q('body').insertAdjacentHTML('afterbegin',vPlat());if(CLOUD){q('body').insertAdjacentHTML('afterbegin',waBox());q('body').insertAdjacentHTML('afterbegin',jrBox());jrBind();q('warf').onclick=function(){dbLoad().then(render);};}bindNav();},ac:vAc,nw:vNw,pm:vPm,pr:vPr,st:vSt,sbj:function(){ADC('sbj');},chp:function(){ADC('chp');},cls:function(){ADC('cls');},qb:function(){ADC('qb');},qz:function(){ADC('qz');},lab:function(){ADC('lab');},les:function(){ADC('les');},sec:vSec,
    s_biology:function(){ADC('bio');},s_physics:function(){ADC('sub','physics');},s_chemistry:function(){ADC('sub','chemistry');},s_math:function(){ADC('sub','math');}};
   function ADC(n,sub){if(!window.ADC)return q('body').innerHTML='<div class="sl-box">js/admin-content.js পাওয়া যাচ্ছে না। ফাইলটা js ফোল্ডারে আপলোড করো।</div>';window.ADC.view(n,{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,cfg:C,list:list,legacy:vPr,cloud:CLOUD,pub:function(c){return SL.api(ac({a:'adm_content',c:c}));},undo:function(){return SL.api(ac({a:'adm_content_undo'}));}},sub);}
   V.pr=function(){ADC('plans');};V.pm=function(){if(!window.ADB)return q('body').innerHTML='<div class="sl-box">js/admin-billing.js পাওয়া যাচ্ছে না।</div>';window.ADB.view('pm',{body:q('body'),esc:esc,bn:bn,toast:toast,rerender:render,list:list,mut:mut,fd:fd,money:money,cfg:C,approve:approveReq,reject:rejectReq});};
@@ -397,22 +401,26 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  function vNw(){
   q('body').innerHTML='<div class="sl-box"><h2>➕ নতুন অ্যাকাউন্ট বানাও (ম্যানুয়াল)</h2><p style="color:#5b6b78;margin-top:0">তুমি অ্যাকাউন্ট বানিয়ে লিংক পাঠাবে। গ্রাহক লিংকে ক্লিক করে তোমার দেওয়া পাসওয়ার্ড দিয়ে লগইন করবে।</p>'
   +'<form id="nf" class="ad-f"><div><label>ধরন</label><select id="k">'+Object.keys(C.PLANS).map(function(k){return '<option value="'+k+'">'+C.PLANS[k].emoji+' '+C.PLANS[k].name+'</option>';}).join('')+'</select></div>'
-  +'<div id="sw"><label>স্কুল/প্রতিষ্ঠানের নাম</label><input id="sc"></div><div id="cw" style="display:none;grid-column:1/-1"><label>🧩 কাস্টম: কত জন ও কোন বিষয়</label><div class="ad-inl"><input type="number" id="cn" min="1" max="30" value="1" style="width:80px"> জন '+Object.keys(SL.SUBJ).map(function(k){return '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="ncs" value="'+k+'" checked>'+SL.SUBJ[k]+'</label>';}).join(' ')+'</div></div><div><label>গ্রাহকের নাম *</label><input id="n"></div><div><label>ইমেইল *</label><input id="e" type="email"></div>'
+  +'<div id="sw"><label>স্কুল/প্রতিষ্ঠানের নাম</label><input id="sc"></div><div id="cw" style="display:none;grid-column:1/-1"><label>🧩 কাস্টম: কত জন ও কোন বিষয়</label><div class="ad-inl"><input type="number" id="cn" min="1" max="30" value="1" style="width:80px"> জন '+Object.keys(SL.SUBJ).map(function(k){return '<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="ncs" value="'+k+'" checked>'+SL.SUBJ[k]+'</label>';}).join(' ')+'</div></div><div><label>গ্রাহকের নাম *</label><input id="n"></div><div><label>ইমেইল বা মোবাইল নম্বর *</label><input id="e"></div>'
   +'<div><label>পাসওয়ার্ড *</label><div class="ad-inl" style="flex-wrap:nowrap"><input id="p" style="flex:1"><button type="button" class="slb s ad-sm" id="rp">🎲</button></div></div>'
   +'<div><label>শুরুতে কত দিন?</label><input id="dd" type="number" value="30"></div><div><label>ধরন</label><select id="ty"><option value="paid">✅ পেইড/গিফট (সব ফিচার)</option><option value="trial">🎁 ফ্রি ট্রায়াল</option></select></div>'
   +'<div><label>টাকা পেয়েছি (ঐচ্ছিক)</label><input id="am" type="number" placeholder="০"></div><div><label>TrxID (ঐচ্ছিক)</label><input id="tx"></div>'
   +'<div style="grid-column:1/-1"><div id="ne" class="sl-err"></div><button class="slb o" type="submit">✅ অ্যাকাউন্ট বানাও</button></div></form>'
   +'<div class="ad-out" id="nout"><b>🎉 তৈরি! এই বার্তা গ্রাহককে পাঠাও:</b><textarea id="nt" rows="9" readonly></textarea><button class="slb o ad-sm" id="nc">📋 কপি করো</button></div></div>';
   function sync(){var pk=C.PLANS[q('k').value]||{};q('sw').style.display=pk.isSchool?'block':'none';q('cw').style.display=pk.custom?'block':'none';}q('k').onchange=sync;sync();
+  /* অনুরোধ থেকে এলে তথ্য আগে থেকে ভরা থাকে */
+  if(window.__nwPre){var P0=window.__nwPre;q('n').value=P0.name||'';q('e').value=P0.email||P0.phone||'';if(P0.kind&&C.PLANS[P0.kind])q('k').value=P0.kind;if(P0.school)q('sc').value=P0.school;q('ty').value='trial';q('dd').value='0';sync();toast('🙋 অনুরোধের তথ্য ভরা হয়েছে; পাসওয়ার্ড দিয়ে বানাও');}
   q('rp').onclick=function(){var c='abcdefghjkmnpqrstuvwxyz23456789',r='';for(var i=0;i<8;i++)r+=c[Math.floor(Math.random()*c.length)];q('p').value=r;};
   q('nf').onsubmit=function(e){e.preventDefault();var ne=q('ne');function er(t){ne.textContent=t;ne.style.display='block';}ne.style.display='none';
-   var em=q('e').value.trim().toLowerCase(),pw=q('p').value,nm=q('n').value.trim(),k=q('k').value,sc=q('sc').value.trim(),dd=Math.max(0,+q('dd').value||0);
-   if(!nm)return er('নাম লেখো।');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er('সঠিক ইমেইল লেখো।');if(pw.length<6)return er('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর।');if((C.PLANS[k]||{}).isSchool&&!sc)return er('স্কুলের নাম লেখো।');var nsb=[].map.call(document.querySelectorAll('.ncs:checked'),function(e){return e.value;});if(k==='custom'&&!nsb.length)return er('কমপক্ষে একটা বিষয় বেছে নাও।');
+   var em=(SL.normId(q('e').value)||q('e').value.trim().toLowerCase()),pw=q('p').value,nm=q('n').value.trim(),k=q('k').value,sc=q('sc').value.trim(),dd=Math.max(0,+q('dd').value||0);
+   if(!nm)return er('নাম লেখো।');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er('সঠিক ইমেইল বা মোবাইল নম্বর (01XXXXXXXXX) লেখো।');if(pw.length<6)return er('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর।');if((C.PLANS[k]||{}).isSchool&&!sc)return er('স্কুলের নাম লেখো।');var nsb=[].map.call(document.querySelectorAll('.ncs:checked'),function(e){return e.value;});if(k==='custom'&&!nsb.length)return er('কমপক্ষে একটা বিষয় বেছে নাও।');
    if(accMap()[em])return er('এই ইমেইলে অ্যাকাউন্ট আগেই আছে।');
    SL.hash(pw).then(function(h){var n=Date.now(),paid=q('ty').value==='paid';
     var a={email:em,hash:h,name:nm,kind:k,school:sc,logo:'',created:n,trialEnd:paid?n:n+dd*DAY,paidUntil:paid?n+dd*DAY:0,suspended:false,members:[],mv:0,active:'owner',pays:[],reqs:[]};
     if(k==='custom'){a.seats=Math.min(30,Math.max(1,+q('cn').value||1));a.subs=nsb;}
+    var PRE=window.__nwPre;if(PRE&&PRE.band)a.bands=[PRE.band];
     addPay(a,+q('am').value||0,q('tx').value.trim(),dd);dbCreate(a);
+    if(PRE&&PRE.row){SL.api(ac({a:'adm_req_set',row:PRE.row,id:PRE.id,st:'done'}));window.__nwPre=null;}
     q('nt').value=msgFor(a,link(a,false),pw);q('nout').style.display='block';q('nout').scrollIntoView({behavior:'smooth'});toast('✅ অ্যাকাউন্ট তৈরি হয়েছে');});};
   q('nc').onclick=function(){copy('nt');};
  }

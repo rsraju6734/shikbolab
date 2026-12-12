@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k65IaikMCy34ZBLR/HMcACz/gfihNEQW47dMHxQS5/g=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aY48nfH2NU6vXGTlLPFM35HO0FXACB2r907zxNE0MJs=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@
 <script src="js/prices.js"></script>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/demo-saas.js?v=12"></script>
+<script src="js/demo-saas.js?v=13"></script>
 <link rel="stylesheet" href="css/space-page.css?v=2">
 <script src="js/bg-science.js" defer></script>
 <link rel="stylesheet" href="css/sl-themes.css?v=3">
@@ -50,7 +50,7 @@
   +'<div id="lw" style="display:none"><label>স্কুলের লোগো (ঐচ্ছিক)</label><input id="logo" type="file" accept="image/*"></div>'
   +'<div id="crd"><div><label>তোমার নাম *</label><input id="nm" autocomplete="name"></div><div><label>ইমেইল অথবা মোবাইল নম্বর *</label><input id="em" autocomplete="username" inputmode="email" placeholder="you@gmail.com অথবা 01712345678"><small style="color:#5b6b78">এখানে একটা যাচাই কোড যাবে (ইমেইলে অথবা মোবাইলে SMS)।</small></div><div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input id="pw" type="password" autocomplete="new-password"></div></div>'
   +'<div id="cdw" style="display:none"><label>যাচাই কোড * <small id="cdi" style="font-weight:600;color:#2f7d4f"></small></label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="৬ অঙ্কের কোড"><button type="button" class="slb s" id="rsd" style="margin-top:8px;padding:6px 14px;font-size:14.5px">🔁 আবার কোড পাঠাও</button></div>'
-  +'<div id="e1" class="sl-err"></div><button class="slb o" type="submit" id="sb">📩 যাচাই কোড পাঠাও</button><button type="button" class="slb s" id="wab" style="margin-top:8px;width:100%">💬 মোবাইলে SMS না এলে: WhatsApp-এ কোড নাও</button></form>'
+  +'<div id="e1" class="sl-err"></div><button class="slb o" type="submit" id="sb">📩 যাচাই কোড পাঠাও</button><button type="button" class="slb s" id="wab" style="margin-top:8px;width:100%">💬 মোবাইলে SMS না এলে: WhatsApp-এ কোড নাও</button><button type="button" class="slb s" id="jro" style="margin-top:8px;width:100%">🙋 অ্যাকাউন্ট খুলতে পারছ না? আমাদের কাছে অনুরোধ পাঠাও</button></form>'
   +'<form id="fl" class="sl-f" style="'+(tab==='login'?'':'display:none')+'"><div><label>ইমেইল অথবা মোবাইল নম্বর</label><input id="lem" autocomplete="username" inputmode="email"></div><div><label>পাসওয়ার্ড</label><input id="lpw" type="password" autocomplete="current-password"></div><div id="e2" class="sl-err"></div><div id="dvl"></div><button class="slb p" type="submit">লগইন</button><button type="button" class="slb s" id="fpo" style="margin-top:6px">🔑 পাসওয়ার্ড ভুলে গেছ?</button></form>'
   +'<div id="fpw" class="sl-f" style="display:none;margin-top:12px"><h3 style="margin:0">🔑 নতুন পাসওয়ার্ড বসাও</h3><p style="margin:0">অ্যাকাউন্টের ইমেইল বা মোবাইল নম্বর দাও। ইমেইলে কোড যাবে; ইমেইল না থাকলে মোবাইলের WhatsApp থেকে কোড নিতে হবে।</p><div><label>ইমেইল অথবা মোবাইল নম্বর</label><input id="fem" autocomplete="username"></div><button type="button" class="slb o" id="fsd">📩 রিসেট কোড চাও</button><div id="fs2" style="display:none"><div><label>৬ অঙ্কের কোড</label><input id="fcd" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><div><label>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মিলিয়ে)</label><input id="fnp" type="password" autocomplete="new-password"></div><button type="button" class="slb p" id="fgo">✅ পাসওয়ার্ড বদলাও</button></div><div id="e5" class="sl-err"></div><div id="o5" class="sl-ok"></div></div></div>';
   var tabs=app.querySelectorAll('.sl-tabs button');
@@ -72,6 +72,12 @@
     sb.textContent='✅ কোড দিয়ে অ্যাকাউন্ট খোলো';q('cd').focus();});}
   q('em').oninput=function(){if(codeFor&&SL.normId(this.value)!==codeFor){codeFor='';q('cd').value='';q('cdw').style.display='none';sb.textContent='📩 যাচাই কোড পাঠাও';}};
   q('rsd').onclick=function(){sendCode('');};
+  /* অনুরোধ ফর্ম: অ্যাডমিন ফোন করে পাসওয়ার্ড দেবেন */
+  q('jro').onclick=function(){var w=q('jrw');if(!w){w=document.createElement('div');w.id='jrw';w.className='sl-f';w.style.cssText='margin-top:14px;padding:14px;border:2px dashed rgba(127,140,170,.5);border-radius:14px';
+   w.innerHTML='<h3 style="margin:0">🙋 অ্যাকাউন্টের অনুরোধ</h3><p style="margin:0">তথ্য দাও। অ্যাডমিন তোমার নম্বরে ফোন বা WhatsApp করে যাচাই করবেন, তারপর পাসওয়ার্ড দেবেন। সেই পাসওয়ার্ড আর তোমার ইমেইল/মোবাইল দিয়ে লগইন করবে।</p><div><label>নাম *</label><input id="jn" maxlength="60"></div><div><label>মোবাইল নম্বর * (যেটায় ফোন করা যাবে)</label><input id="jp" inputmode="tel" placeholder="01XXXXXXXXX"></div><div><label>ইমেইল (থাকলে)</label><input id="je" inputmode="email"></div><div><label>ক্লাস *</label><select id="jb"><option value="">— ক্লাস বেছে নাও —</option>'+SL.CLASSES.map(function(c){return '<option value="'+c.id+'">'+SL.bandsLabel([c.id])+'</option>';}).join('')+'</select></div><div><label>স্কুল/প্রতিষ্ঠান (ঐচ্ছিক)</label><input id="js" maxlength="100"></div><div><label>কিছু বলার থাকলে (ঐচ্ছিক)</label><input id="jt" maxlength="300" placeholder="যেমন: কোড আসছে না"></div><button type="button" class="slb o" id="jgo">📨 অনুরোধ পাঠাও</button><div id="e6" class="sl-err"></div><div id="o6" class="sl-ok"></div>';
+   q('jro').insertAdjacentElement('afterend',w);if(q('nm').value)q('jn').value=q('nm').value;var ev=q('em').value.trim();if(/@/.test(ev))q('je').value=ev;else if(ev)q('jp').value=ev;if(q('scl')&&q('scl').value)q('jb').value=q('scl').value;
+   q('jgo').onclick=function(){var b=this;msg('e6','');msg('o6','');b.disabled=true;SL.joinReq({name:q('jn').value,phone:q('jp').value,email:q('je').value,band:q('jb').value,kind:kind(),school:q('js').value,note:q('jt').value}).then(function(r){b.disabled=false;if(!r.ok)return msg('e6',r.err||'পাঠানো যায়নি');msg('o6',r.msg||'অনুরোধ পৌঁছেছে ✅');b.disabled=true;});};}
+   w.style.display='grid';q('jn').focus();};
   if(q('wab'))q('wab').onclick=function(){sendCode('wa');};
   q('fs').onsubmit=function(e){e.preventDefault();if(busy)return;msg('e1','');
    if(gCred){var g=info(),ge=SL.signupCheck(g,true);if(ge)return msg('e1',ge);busy=true;sb.disabled=true;return SL.gsign(gCred,g).then(done);}

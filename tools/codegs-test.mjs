@@ -24,7 +24,9 @@ function makeSheet() {
     getLastRow: () => rows.length,
     getRange: (r, c, n, m) => ({
       getValues: () => rows.slice(r - 1, r - 1 + n).map(x => x.slice(0, m).concat(Array(Math.max(0, m - x.length)).fill(''))),
-      setValues: v => { v.forEach((row, i) => { rows[r - 1 + i] = row.slice(); }); }
+      setValues: v => { v.forEach((row, i) => { rows[r - 1 + i] = row.slice(); }); },
+      getValue: () => (rows[r - 1] || [])[c - 1] ?? '',
+      setValue: v => { rows[r - 1] = rows[r - 1] || []; rows[r - 1][c - 1] = v; }
     }),
     appendRow: row => rows.push(row.slice()),
     deleteRow: r => rows.splice(r - 1, 1),
@@ -389,6 +391,26 @@ r = rawCall({ a: 'rst_do', email: '01811111111@phone.sl', code: rq ? rq.code : '
 check('সঠিক কোডে নতুন পাসওয়ার্ড বসে', r.ok === true, r);
 check('নতুন পাসওয়ার্ডে লগইন হয়', rawCall({ a: 'login', email: '01811111111@phone.sl', hash: ch('NewPass987'), dev: dvw }).ok === true);
 check('পুরোনো পাসওয়ার্ডে আর লগইন হয় না', rawCall({ a: 'login', email: '01811111111@phone.sl', hash: ch('Secret123'), dev: dvw }).ok === false);
+
+console.log('\n১৭. অ্যাকাউন্টের অনুরোধ (Sheet-এ জমা, অ্যাডমিন বানান)');
+const dvj = { id: 'joinDev0001', n: 't' };
+check('মোবাইল ছাড়া অনুরোধ হয় না', rawCall({ a: 'join_req', name: 'রহিম', phone: '123', band: 'c910', dev: dvj }).ok === false);
+check('ক্লাস ছাড়া অনুরোধ হয় না', rawCall({ a: 'join_req', name: 'রহিম', phone: '01911111111', dev: dvj }).ok === false);
+r = rawCall({ a: 'join_req', name: '=HYPERLINK("x")', phone: '+8801911111111', email: 'rahim@t.test', band: 'c910', kind: 'student', note: 'কোড আসছে না', dev: dvj });
+check('অনুরোধ জমা হয়', r.ok === true, r);
+const jr = sheets['অনুরোধ'];
+check('Sheet-এ "অনুরোধ" ট্যাব ও শিরোনাম তৈরি', !!jr && jr.rows[0][0] === 'সময়' && jr.rows.length === 2);
+check('নম্বর ঠিকভাবে জমা (01…)', jr.rows[1][2] === "'01911111111");
+check('ফর্মুলা ঢোকানো ঠেকানো হয়', String(jr.rows[1][1]).startsWith("'="));
+rawCall({ a: 'join_req', name: 'রহিম', phone: '01911111111', band: 'c910', dev: dvj }); rawCall({ a: 'join_req', name: 'রহিম', phone: '01911111111', band: 'c910', dev: dvj });
+check('একই নম্বর থেকে বারবার পাঠালে আটকায়', rawCall({ a: 'join_req', name: 'রহিম', phone: '01911111111', band: 'c910', dev: dvj }).ok === false);
+lst = rawCall({ a: 'adm_list', as: asW.as || '' });
+const j0 = (lst.jr || []).find(x => x.email === 'rahim@t.test');
+check('অ্যাডমিন তালিকায় অনুরোধ দেখায়', !!j0 && j0.email === 'rahim@t.test' && j0.st === 'নতুন', lst.jr);
+check('বাইরে থেকে অবস্থা বদলানো যায় না', rawCall({ a: 'adm_req_set', row: j0 && j0.row, id: j0 && j0.id, st: 'done' }).ok === false);
+check('ভুল আইডিতে বদলায় না', rawCall({ a: 'adm_req_set', as: asW.as, row: j0 && j0.row, id: 'x', st: 'done' }).ok === false);
+r = rawCall({ a: 'adm_req_set', as: asW.as, row: j0 && j0.row, id: j0 && j0.id, st: 'done' });
+check('অ্যাডমিন অবস্থা "অ্যাকাউন্ট দেওয়া হয়েছে" করতে পারে', r.ok === true && jr.rows[1][8] === 'অ্যাকাউন্ট দেওয়া হয়েছে', r);
 
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);
