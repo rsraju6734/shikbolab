@@ -36,6 +36,7 @@
    school:{key:'school',name:'স্কুল প্ল্যান',emoji:'🏫',desc:'স্কুল ও কোচিং সেন্টারের জন্য',students:100,teachers:5,devices:5,price:{month:1999,week:699},color:'#e76f51',isSchool:true},
    school300:{key:'school300',name:'স্কুল প্ল্যান ৩০০',emoji:'🏫',desc:'মাঝারি স্কুল ও কোচিং সেন্টার',students:300,teachers:15,devices:10,price:{month:3499,week:1225},color:'#d6603f',isSchool:true,big:true},
    school500:{key:'school500',name:'স্কুল প্ল্যান ৫০০',emoji:'🏛️',desc:'বড় স্কুল ও কলেজ',students:500,teachers:25,devices:15,price:{month:4999,week:1749},color:'#b24a8c',isSchool:true,big:true},
+   owner:{key:'owner',name:'ফুল অ্যাকাউন্ট',emoji:'👑',desc:'মালিকের অ্যাকাউন্ট, সব খোলা',students:1,teachers:0,devices:1000,price:{month:0,week:0},color:'#7a3fb0',off:true,demo:true},
    demo:{key:'demo',name:'ডেমো অ্যাকাউন্ট',emoji:'🎬',desc:'গ্রাহক ও প্রতিষ্ঠানকে দেখানোর জন্য, সব খোলা',students:1,teachers:0,devices:90,price:{month:0,week:0},color:'#0f766e',off:true,demo:true},
    school1000:{key:'school1000',name:'স্কুল প্ল্যান ১০০০',emoji:'🏙️',desc:'অনেক বড় প্রতিষ্ঠান',students:1000,teachers:50,devices:25,price:{month:7999,week:2799},color:'#7a3fb0',isSchool:true,big:true}
   }

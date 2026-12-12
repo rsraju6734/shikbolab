@@ -22,9 +22,10 @@ var ADMIN_TOKEN = 'CHANGE_ME_TOKEN';   // আসল টোকেন Script prope
 var TRIAL_DAYS  = 7;
 var DEMO_DEVICES = 90;   /* ডেমো অ্যাকাউন্টে একসাথে কয়টা ডিভাইসে লগইন থাকতে পারবে (গ্রাহকদের দেখানোর জন্য) */
 var DEMO_EMAIL = 'demo@shikbolab.app';
+var OWNER_DEVICES = 1000;   /* মালিকের ফুল অ্যাকাউন্ট: কার্যত সীমাহীন ডিভাইস */
 var DAY = 864e5;
 /* s = শিক্ষার্থী, t = শিক্ষক, d = সর্বোচ্চ কয়টা ডিভাইসে একসাথে লগইন থাকতে পারবে (এই অ্যাকাউন্টে) */
-var LIM = { student:{s:1,t:0,d:2}, family:{s:4,t:0,d:4}, custom:{s:30,t:0,d:2}, school:{s:100,t:5,d:5}, school300:{s:300,t:15,d:10}, school500:{s:500,t:25,d:15}, school1000:{s:1000,t:50,d:25}, demo:{s:1,t:0,d:DEMO_DEVICES} };
+var LIM = { student:{s:1,t:0,d:2}, family:{s:4,t:0,d:4}, custom:{s:30,t:0,d:2}, school:{s:100,t:5,d:5}, school300:{s:300,t:15,d:10}, school500:{s:500,t:25,d:15}, school1000:{s:1000,t:50,d:25}, demo:{s:1,t:0,d:DEMO_DEVICES}, owner:{s:1,t:0,d:OWNER_DEVICES} };
 var BANDS = ['c6','c7','c8','c910','c1112'];   /* ৬ষ্ঠ, ৭ম, ৮ম, ৯–১০, ১১–১২ (এই ক্রমে পরপর) */
 var FAMILY_MAX_BANDS = 4;
 var DEV_IDLE_DAYS = 30;                          /* ৩০ দিন ব্যবহার না হলে ডিভাইস নিজে থেকে বাদ */
@@ -114,7 +115,7 @@ function newSes(o, devId) {
   var tok = rnd(), now = Date.now();
   var list = (o.ses || []).filter(function (x) { return x.d !== devId && now - (x.t || 0) < SES_DAYS * DAY; });
   list.push({ h:sha(tok), d:String(devId || ''), t:now });
-  o.ses = list.slice(o.kind === 'demo' ? -(DEMO_DEVICES + 10) : -40);
+  o.ses = list.slice(-Math.max(40, devLimit(o) + 10));
   return tok;
 }
 function sesOk(o, tok) {
@@ -618,7 +619,7 @@ function payReq(b) {
   var email = String(b.email || '').trim().toLowerCase();
   var r = auth({ email:email, hash:b.hash, tok:b.tok });
   if (r.err) return { ok:false, err:r.err, sesout:!!r.sesout, locked:!!r.locked, badcred:!!r.badcred };
-  if (r.a.o.kind === 'demo') return { ok:false, err:'এটা ডেমো অ্যাকাউন্ট, এখান থেকে প্ল্যান কেনা যায় না।' };
+  if (r.a.o.kind === 'demo' || r.a.o.kind === 'owner') return { ok:false, err:'এই অ্যাকাউন্টে সব আগে থেকেই খোলা, প্ল্যান কেনার দরকার নেই।' };
   var o = r.a.o, trx = String(b.trx || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 30);
   var de = devEnter(o, b.dev, false);
   if (!de.ok) return devFail(de);
@@ -908,6 +909,30 @@ function createDemoAccount() {
   audit('demo_set', DEMO_EMAIL, '');
   Logger.log('ডেমো অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল: ' + DEMO_EMAIL + '   পাসওয়ার্ড: ' + pw);
   return { email:DEMO_EMAIL, password:pw };
+}
+
+/* ================= মালিকের ফুল অ্যাকাউন্ট =================
+   সব ক্লাস, সব বিষয়, সব অ্যাডভান্সড ল্যাব খোলা; একসাথে OWNER_DEVICES (১০০০) ডিভাইসে লগইন; মেয়াদ ১০ বছর।
+   পাসওয়ার্ড কোডে বা GitHub-এ লেখা হয় না:
+     ১. Project Settings → Script properties-এ বসাও: FULL_EMAIL = তোমার ইমেইল, FULL_PASSWORD = পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)
+     ২. ফাংশন তালিকা থেকে createFullAccount বেছে ▶ Run
+     ৩. কাজ শেষে FULL_PASSWORD নিজে থেকে মুছে যায়। পাসওয়ার্ড বদলাতে আবার ১–২ করো (আগের সব লগইন বন্ধ হবে)। */
+function createFullAccount() {
+  var em = prop('FULL_EMAIL').trim().toLowerCase(), pw = prop('FULL_PASSWORD');
+  if (!okEmail(em)) throw new Error('Script properties-এ FULL_EMAIL ঠিকভাবে বসাও');
+  if (pw.length < 8) throw new Error('Script properties-এ FULL_PASSWORD বসাও (কমপক্ষে ৮ অক্ষর)');
+  var h = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'sl|' + pw, Utilities.Charset.UTF_8));
+  var cur = getAcc(em), now = Date.now();
+  var o = cur ? cur.o : { email:em, name:'ShikboLab', created:now, members:[], mv:0, pays:[], reqs:[] };
+  o.kind = 'owner'; o.bands = BANDS.slice(); o.trialEnd = 0; o.paidUntil = 0; o.compUntil = now + 3650 * DAY;
+  o.suspended = false; o.verified = 'admin'; o.devs = []; o.ses = [];
+  if (!o.name) o.name = 'ShikboLab';
+  pwSet(o, h);
+  putAcc(o, cur ? cur.row : 0, cur ? cur.s : sh('acc'));
+  PropertiesService.getScriptProperties().deleteProperty('FULL_PASSWORD');
+  audit('full_set', em, '');
+  Logger.log('ফুল অ্যাকাউন্ট তৈরি হয়েছে: ' + em + ' (সব খোলা, ' + OWNER_DEVICES + 'টি ডিভাইস)। FULL_PASSWORD মুছে ফেলা হয়েছে।');
+  return { email:em };
 }
 
 /* ================= পেইড অধ্যায়ের আসল লক =================

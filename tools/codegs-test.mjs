@@ -49,7 +49,7 @@ function fresh() {
       remove: k => cache.delete(k),
       getAll: ks => { const o = {}; ks.forEach(k => { const e = cache.get(k); if (e && e.exp > now) o[k] = e.v; }); return o; },
       putAll: (o, sec) => Object.keys(o).forEach(k => cache.set(k, { v: String(o[k]), exp: now + Math.min(sec || 600, 21600) * 1000 })) }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = String(v); } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; } }) },
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = makeSheet()) }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
@@ -311,6 +311,23 @@ const demo2 = G.createDemoAccount();
 r = rawCall({ a: 'sync', email: demo.email, tok: dTok, dev: { id: 'demoDev0000' } });
 check('আবার চালালে পাসওয়ার্ড বদলায় ও পুরোনো লগইন বন্ধ', demo2.password !== demo.password && r.ok === false);
 check('ডেমো অ্যাকাউন্ট একটাই থাকে', sheets.acc.rows.filter(x => x[0] === demo.email).length === 1);
+
+console.log('\n১৩. মালিকের ফুল অ্যাকাউন্ট');
+let thr = ''; try { G.createFullAccount(); } catch (e) { thr = e.message; }
+check('FULL_EMAIL না থাকলে চলে না', /FULL_EMAIL/.test(thr));
+props.FULL_EMAIL = 'Owner@T.test'; props.FULL_PASSWORD = 'OwnerPass99';
+const ow = G.createFullAccount();
+check('ফুল অ্যাকাউন্ট তৈরি হয়', ow.email === 'owner@t.test' && accRow('owner@t.test').kind === 'owner');
+check('FULL_PASSWORD মুছে যায়', !('FULL_PASSWORD' in props));
+check('log-এ পাসওয়ার্ড নেই', !logs.some(l => l.includes('OwnerPass99')));
+let oOk = 0, oTok = '';
+for (let i = 0; i < 150; i++) { const rr = rawCall({ a: 'login', email: 'owner@t.test', hash: ch('OwnerPass99'), dev: { id: 'ownDev' + String(i).padStart(5, '0'), n: 'ফোন ' + i } }); if (rr.ok) { oOk++; if (i === 0) oTok = rr.tok; } }
+check('১৫০টি ডিভাইসে একসাথে লগইন হয়', oOk === 150, oOk);
+r = rawCall({ a: 'sync', email: 'owner@t.test', tok: oTok, dev: { id: 'ownDev00000' } });
+check('প্রথম ডিভাইসের লগইন তখনও চলে, সব ক্লাস খোলা', r.ok && r.acc.compUntil > now && r.acc.bands.length === 5, r);
+r = rawCall({ a: 'pay', email: 'owner@t.test', tok: oTok, dev: { id: 'ownDev00000' }, plan: 'student', period: 'month', price: 99, trx: 'OWN123456', method: 'bkash', from: '01712345678', bands: ['c910'] });
+check('ফুল অ্যাকাউন্ট থেকে কেনার দরকার নেই', r.ok === false);
+check('ভুল পাসওয়ার্ডে ঢোকা যায় না', rawCall({ a: 'login', email: 'owner@t.test', hash: ch('wrong-pass1'), dev: { id: 'ownDevX0001' } }).ok === false);
 
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);

@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MC+gNI9xVw72LDgHfB/ice5x0M42dC1/xMu6nCYB5y4=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DwZArp2a0qNNpz7j7qihv25IvSC5OHWflnoAq4WgM9Y=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@
 <script src="js/prices.js"></script>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/demo-saas.js?v=10"></script>
+<script src="js/demo-saas.js?v=11"></script>
 </head>
 <body class="sl-page">
 <header class="sl-top"><a class="brand" href="index.html">Shikbo<span>Lab</span></a><nav><a href="index.html">হোম</a><a href="plans.html">প্ল্যান</a><a class="on" href="account.html">অ্যাকাউন্ট</a></nav></header>
@@ -90,7 +90,7 @@
  function meter(u,t,lab){return '<div><small style="color:#5b6b78;font-weight:600">'+lab+'</small><div class="sl-meter"><i style="width:'+Math.min(100,t?u*100/t:0)+'%"></i></div><b>'+bn(u)+' / '+bn(t)+'</b></div>';}
  function chTitle(f){var L=window.CHAPTERS||[];for(var i=0;i<L.length;i++)if(L[i].file.split('/').pop()===f+'.html')return L[i].title;return f;}
  function dash(){
-  var a=SL.acc(),s=SL.status(a),P=C.PLANS[a.kind]||C.PLANS.student,isDemo=a.kind==='demo',c=SL.counts(a),pl=SL.profiles(a),pg=SL.progress(a.email);
+  var a=SL.acc(),s=SL.status(a),P=C.PLANS[a.kind]||C.PLANS.student,isDemo=a.kind==='demo'||a.kind==='owner',c=SL.counts(a),pl=SL.profiles(a),pg=SL.progress(a.email);
   var st=s.state==='active'?(s.comp?'🎁 ফ্রি অ্যাক্সেস (অ্যাডমিন দিয়েছে)':'✅ চালু'):s.state==='trial'?'🆓 ফ্রি অ্যাকাউন্ট (শুধু ফ্রি অধ্যায়)':s.state==='suspended'?'🚫 বন্ধ':'⛔ মেয়াদ শেষ';
   var h='<div class="sl-hero" style="margin-bottom:8px"><span class="sl-chip">'+esc(P.emoji+' '+P.name)+'</span><h1>'+(P.isSchool&&a.school?esc(a.school):'হ্যালো, '+esc(a.name)+' 👋')+'</h1></div>'+DEMO;
   h+='<div class="sl-box"><h2>📌 প্ল্যানের অবস্থা</h2><div class="sl-stat"><div><small>অবস্থা</small><b>'+st+'</b></div><div><small>বাকি দিন</small><b>'+bn(s.left)+' দিন</b></div><div><small>মেয়াদ শেষ</small><b style="font-size:19px">'+(s.until?fd(s.until):'—')+'</b></div><div><small>ক্লাস</small><b style="font-size:19px">'+(s.state==='active'?(s.comp?'সব ক্লাস':SL.bandsLabel(SL.myBands(a))):'—')+'</b></div><div><small>ডিভাইস লিমিট</small><b>'+bn(P.devices)+'টি</b></div></div>'+(a.kind==='custom'?'<p style="margin:12px 0 0;font-size:17px">🧩 <b>'+bn(a.seats||1)+' জন</b> · বিষয়: <b>'+((a.subs||[]).map(function(k){return SL.SUBJ[k];}).join(', ')||'—')+'</b></p>':'')+'</div>';
@@ -100,12 +100,12 @@
    return '<div class="sl-mem"><div class="av">'+esc(p.name.charAt(0))+'</div><div class="nm">'+esc(p.name)+'<small>'+SL.ROLE[p.role]+(p.id==='owner'?' (তুমি)':'')+'</small></div>'
    +(on?'<span class="on">এখন পড়ছে</span>':'<button class="slb s" style="padding:5px 14px;font-size:14px" data-act="'+p.id+'">এই প্রোফাইলে পড়ো</button>')
    +(p.id!=='owner'?'<button class="slb r" data-rm="'+p.id+'">মুছো</button>':'')+'</div>';}).join('');
-  if(isDemo)h+='<p style="color:#0b5d4f;font-weight:600">🎬 এটা ডেমো অ্যাকাউন্ট: সব ক্লাস, সব বিষয় আর সব অ্যাডভান্সড ল্যাব খোলা। গ্রাহক বা প্রতিষ্ঠানকে দেখানোর জন্য।</p>';
+  if(isDemo)h+='<p style="color:#0b5d4f;font-weight:600">'+(a.kind==='owner'?'👑 এটা ফুল অ্যাকাউন্ট: সব ক্লাস, সব বিষয় আর সব অ্যাডভান্সড ল্যাব খোলা, ডিভাইসের সীমা কার্যত নেই।':'🎬 এটা ডেমো অ্যাকাউন্ট: সব ক্লাস, সব বিষয় আর সব অ্যাডভান্সড ল্যাব খোলা। গ্রাহক বা প্রতিষ্ঠানকে দেখানোর জন্য।')+'</p>';
   else if(a.kind==='student')h+='<p style="color:#5b6b78">স্টুডেন্ট প্ল্যানে শুধু তুমি। আরও সদস্য যোগ করতে ফ্যামিলি/স্কুল প্ল্যান নাও।</p>';
   else h+='<form id="fm" class="sl-f" style="grid-template-columns:2fr 1fr auto;align-items:end;margin-top:14px"><div><label>নতুন সদস্যের নাম</label><input id="mn"></div><div><label>ভূমিকা</label><select id="mr"><option value="student">শিক্ষার্থী</option>'+(P.isSchool?'<option value="teacher">শিক্ষক</option>':'')+'</select></div><button class="slb p" type="submit">➕ যোগ করো</button></form><div id="e3" class="sl-err" style="margin-top:10px"></div>';
   h+='</div>';
   /* ডিভাইস */
-  if(SL.cloud&&isDemo)h+='<div class="sl-box" id="devs"><h2>📱 লগইন করা ডিভাইস: '+bn((a.devs||[]).length)+' / '+bn(P.devices)+'</h2><p style="color:#5b6b78;margin:0">ডেমো অ্যাকাউন্টে একসাথে '+bn(P.devices)+'টি ডিভাইসে লগইন করা যায়। ৩০ দিন ব্যবহার না হলে ডিভাইস নিজে থেকে সরে যায়।</p></div>';
+  if(SL.cloud&&isDemo)h+='<div class="sl-box" id="devs"><h2>📱 লগইন করা ডিভাইস: '+bn((a.devs||[]).length)+' / '+bn(P.devices)+'</h2><p style="color:#5b6b78;margin:0">এই অ্যাকাউন্টে একসাথে '+bn(P.devices)+'টি ডিভাইসে লগইন করা যায়। ৩০ দিন ব্যবহার না হলে ডিভাইস নিজে থেকে সরে যায়।</p></div>';
   if(SL.cloud&&!isDemo){var dl=a.devs||[],me=SL.devId();h+='<div class="sl-box" id="devs"><h2>📱 লগইন করা ডিভাইস ('+bn(dl.length)+' / '+bn(P.devices)+')</h2>'+(dl.length?dl.map(function(x){var cur=x.id===me;return '<div class="sl-mem"><div class="av">'+(/Android|iOS/.test(x.n)?'📱':'💻')+'</div><div class="nm">'+esc(x.n)+(cur?' <b style="color:#2a9d8f">(এই ডিভাইস)</b>':'')+'<small>শেষ ব্যবহার: '+fd(x.t)+'</small></div>'+(cur?'':'<button class="slb r" data-dv="'+esc(x.id)+'">সরাও</button>')+'</div>';}).join(''):'<p style="color:#5b6b78;margin:0">কোনো ডিভাইস নিবন্ধিত নেই।</p>')+'<p style="color:#5b6b78;font-size:14.5px;margin:8px 0 0">একসাথে সর্বোচ্চ '+bn(P.devices)+'টি ডিভাইসে লগইন থাকা যায়। লিমিট পূর্ণ হলে নতুন ডিভাইসে ঢুকতে আগে একটা সরাতে হয়। লগআউট করলেও জায়গা খালি হয়।</p></div>';}
   /* অগ্রগতি */
   h+='<div class="sl-box"><h2>📈 অগ্রগতি রিপোর্ট</h2>';
