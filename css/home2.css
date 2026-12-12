@@ -34,25 +34,25 @@
 .cgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .cgo a{text-decoration:none}
 /* v5: গাঢ় কাচের কার্ডে হালকা লেখা (index.html-এর পরে লোড হয় বলে এখানে) */
-.h2box{--brand:#eef2ff}
-.h2box h2{color:#eef2ff}.h2box h2 .sli{color:#5eead4}.h2box .sub{color:#c3cde6}
-.clsrow button{background:rgba(255,255,255,.06);color:#eef2ff;border-color:rgba(255,255,255,.22)}
-.clsrow button.on{background:#2dd4bf;border-color:#2dd4bf;color:#062a26}
-.lvl div{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#c3cde6}.lvl div b{color:#eef2ff}
-.lvl div.on{background:rgba(45,212,191,.14);border-color:#2dd4bf}
-.cmsg{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde9b8}
-.cmsg.ok{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.4);color:#d5fbf4}
-.dg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}.dg small{color:#c3cde6}.dg b{color:#eef2ff}
-.rec a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#eef2ff}
-.why div,.faq details,.abt>div{background:rgba(17,25,58,.74);border-color:rgba(255,255,255,.13);color:#eef2ff}
-.why h4,.faq summary,.abt h4{color:#eef2ff}.why p,.faq p{color:#c3cde6}
-.sli{width:1.05em;height:1.05em;vertical-align:-.16em}
+html:not(.slt-light) .h2box{--brand:#eef2ff}
+html:not(.slt-light) .h2box h2{color:#eef2ff}html:not(.slt-light) .h2box h2 .sli{color:var(--t-link,#5eead4)}html:not(.slt-light) .h2box .sub{color:#c3cde6}
+html:not(.slt-light) .clsrow button{background:rgba(255,255,255,.06);color:#eef2ff;border-color:rgba(255,255,255,.22)}
+html:not(.slt-light) .clsrow button.on{background:var(--t-acc,#2dd4bf);border-color:var(--t-acc,#2dd4bf);color:#062a26}
+html:not(.slt-light) .lvl div{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#c3cde6}html:not(.slt-light) .lvl div b{color:#eef2ff}
+html:not(.slt-light) .lvl div.on{background:rgba(45,212,191,.14);border-color:var(--t-acc,#2dd4bf)}
+html:not(.slt-light) .cmsg{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde9b8}
+html:not(.slt-light) .cmsg.ok{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.4);color:#d5fbf4}
+html:not(.slt-light) .dg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}html:not(.slt-light) .dg small{color:#c3cde6}html:not(.slt-light) .dg b{color:#eef2ff}
+html:not(.slt-light) .rec a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#eef2ff}
+html:not(.slt-light) .why div,html:not(.slt-light) .faq details,html:not(.slt-light) .abt>div{background:var(--t-card,rgba(17,25,58,.74));border-color:rgba(255,255,255,.13);color:#eef2ff}
+html:not(.slt-light) .why h4,html:not(.slt-light) .faq summary,html:not(.slt-light) .abt h4{color:#eef2ff}html:not(.slt-light) .why p,html:not(.slt-light) .faq p{color:#c3cde6}
+html:not(.slt-light) .sli{width:1.05em;height:1.05em;vertical-align:-.16em}
 
 /* মসৃণতা: চলমান মহাকাশ-ক্যানভাসের ওপর blur প্রতি ফ্রেমে নতুন করে হিসাব হয়, তাই বাদ; বদলে প্রায়-অস্বচ্ছ গাঢ় কাচ */
-.nav,.step,.h2box,.dg,.play,.why>div,.faq details,.abt>div,.empty,.ch,.card,.scard,.sl-top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.h2box,.dg,.play,.step,.why>div,.faq details,.abt>div,.empty{background:rgba(14,21,50,.9)!important}
-body *:not(.sl-gate){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(.slt-light) .nav,html:not(.slt-light) .step,html:not(.slt-light) .h2box,html:not(.slt-light) .dg,html:not(.slt-light) .play,html:not(.slt-light) .why>div,html:not(.slt-light) .faq details,html:not(.slt-light) .abt>div,html:not(.slt-light) .empty,html:not(.slt-light) .ch,html:not(.slt-light) .card,html:not(.slt-light) .scard,html:not(.slt-light) .sl-top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(.slt-light) .h2box,html:not(.slt-light) .dg,html:not(.slt-light) .play,html:not(.slt-light) .step,html:not(.slt-light) .why>div,html:not(.slt-light) .faq details,html:not(.slt-light) .abt>div,html:not(.slt-light) .empty{background:rgba(14,21,50,.9)!important}
+html:not(.slt-light) body *:not(.sl-gate){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 
 /* অ্যাডভান্সড ল্যাবের লিংক (মূল মেনুতে; পুরনো বোতামগুলো অপরিবর্তিত) */
-.nav nav a.advl{display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:#5eead4;border:1.5px solid rgba(45,212,191,.55);background:rgba(45,212,191,.1);white-space:nowrap}
-.nav nav a.advl:hover{background:rgba(45,212,191,.22);color:#fff}
+html:not(.slt-light) .nav nav a.advl{display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:var(--t-link,#5eead4);border:1.5px solid rgba(45,212,191,.55);background:rgba(45,212,191,.1);white-space:nowrap}
+html:not(.slt-light) .nav nav a.advl:hover{background:rgba(45,212,191,.22);color:#fff}

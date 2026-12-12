@@ -5,7 +5,7 @@
  var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var file=decodeURIComponent(location.pathname.split('/').pop()||'');
  var sf=file.replace(/^c\d+-/,''),sub=/^phy/.test(sf)?'physics':/^math/.test(sf)?'math':/^bio/.test(sf)?'biology':'chemistry';
- h.setAttribute('data-sub',sub);h.classList.add('th-on');
+ h.setAttribute('data-sub',sub);if(!h.classList.contains('slt-light'))h.classList.add('th-on');
  var ICON={physics:'',chemistry:'',math:'',biology:''};
  var BD='০১২৩৪৫৬৭৮৯';
  function en(s){return s.replace(/[০-৯]/g,function(c){return BD.indexOf(c);});}

@@ -5,7 +5,7 @@
  var d=document,inCh=/\/chapters\/[^\/]*$/.test(location.pathname),B=inCh?'../':'';
  if(!window.SL_CONTENT&&d.readyState==='loading')d.write('<script src="'+B+'js/content.js"><\/script><script src="'+B+'js/live-content.js"><\/script>');
  /* অধ্যায়ের পেজে অধ্যায়-তালিকা লাগে (কোনটা ফ্রি, কোন ক্লাসের): না থাকলে এখানেই লোড করি */
- if(inCh&&!window.CHAPTERS&&d.readyState==='loading')d.write('<script src="../js/chapters.js?v=26"><\/script>');
+ if(inCh&&!window.CHAPTERS&&d.readyState==='loading')d.write('<script src="../js/chapters.js?v=27"><\/script>');
  /* ====== এখানে দাম, লিমিট, ফ্রি অধ্যায় বদলাতে পারবে ====== */
  var CFG={
   TRIAL_DAYS:7,

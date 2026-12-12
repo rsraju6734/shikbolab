@@ -139,14 +139,16 @@ window.CHAPTERS = [
  var C=window.SL_CONTENT;if(!C||!C.chapters)return;
  var hid={};(C.subjects||[]).forEach(function(s){if(s&&s.visible===false)hid[s.k]=1;});
  var off={};(C.labs||[]).forEach(function(l){if(l&&l.chapter&&l.active===false)off[l.chapter]=1;});
- var out=[];
+ var out=[],now=Date.now(),adm=false;try{adm=+localStorage.getItem('sl_admin_until')>now;}catch(e){}
  base.forEach(function(c,i){
   var f=String(c.file||'').split('/').pop().replace(/\.html.*$/,''),o=C.chapters[f]||{};
   if(o.hidden||hid[c.subject]||off[f])return;
   var n={};for(var k in c)n[k]=c[k];
   if(typeof o.title==='string'&&o.title.trim())n.title=o.title.trim();
   if(typeof o.desc==='string'&&o.desc.trim())n.desc=o.desc.trim();
-  if(o.state==='draft')n.status='soon';
+  /* ড্রাফট বা নির্দিষ্ট সময়ের আগে: সবার কাছে "শীঘ্রই আসছে"; লগইন করা অ্যাডমিন 👁️ প্রিভিউ হিসেবে খুলতে পারে */
+  var wait=o.state==='draft'||(typeof o.publishAt==='number'&&o.publishAt>now);
+  if(wait&&n.status==='live'){if(adm){n.preview=true;n.title='👁️ '+n.title;}else n.status='soon';}
   n._o=typeof o.order==='number'?o.order:(i+1)*10;n._i=i;out.push(n);
  });
  out.sort(function(a,b){return a._o-b._o||a._i-b._i;});

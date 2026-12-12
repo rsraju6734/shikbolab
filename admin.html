@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i8aMJOf4oQ6jMsC0plXsnjfUMsAWDlbBmRQHCT1rrWA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EunpF2/IHE1On9qK3zVnX3/kp7HVwq6EQV1AnAiGU9Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,11 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/chapters.js?v=26"></script>
+<script src="js/chapters.js?v=27"></script>
 <script src="js/demo-saas.js?v=11"></script>
 <script src="js/lesson-view.js"></script>
 <script src="js/quiz-view.js"></script>
-<script src="js/admin-content.js?v=5"></script>
+<script src="js/admin-content.js?v=6"></script>
 <script src="js/admin-people.js?v=2"></script>
 <script src="js/pay-provider.js"></script>
 <script src="js/admin-billing.js?v=2"></script>
@@ -88,6 +88,8 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
 .ad-shell.dk .sl-note{background:#2b2616;color:#f0dca8}.ad-shell.dk .ad-demo{background:#3a2f12;color:#ffd98a}
 .ad-shell.dk .sl-tbl td{color:#d7e2ec;border-color:var(--line)}.ad-shell.dk .ad-row{border-color:var(--line)}
 </style>
+<link rel="stylesheet" href="css/sl-themes.css?v=2">
+<script src="js/sl-themes.js?v=1"></script>
 </head>
 <body class="sl-page" data-nobar>
 <header class="sl-top"><a class="brand" href="index.html">Shikbo<span>Lab</span></a><nav><a href="index.html">হোম</a><a href="plans.html">প্ল্যান</a><a class="on" href="admin.html">👑 অ্যাডমিন</a></nav></header>
@@ -164,8 +166,9 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   /* ক্লাউডে আসল যাচাই সার্ভারে: অ্যাডমিন টোকেন + Google Authenticator কোড। ব্রাউজারের আলাদা পাসওয়ার্ড লাগে না */
   if(CLOUD){
    app.innerHTML='<div class="sl-box ad-lock"><div style="text-align:center;font-size:52px">👑</div><h2 style="text-align:center">সুপার অ্যাডমিন লগইন</h2>'
-   +'<form id="gf" class="sl-f"><div><label>☁️ অ্যাডমিন টোকেন</label><input type="password" id="tk" autocomplete="off"></div><div><label>🔐 Google Authenticator কোড (৬ অঙ্ক)</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><div id="ge" class="sl-err"></div><button class="slb p" type="submit">🔓 ঢোকো</button></form>'
-   +'<p style="color:#5b6b78;font-size:14px;margin:10px 0 0">টোকেন ভুলে গেলে: Apps Script → rotateAdminToken ▶ Run → Execution log-এ নতুন টোকেন।</p></div>';
+   +'<form id="gf" class="sl-f"><div class="byem"><label>📧 অ্যাডমিন ইমেইল</label><input type="email" id="aem" autocomplete="username"></div><div class="byem"><label>🔑 পাসওয়ার্ড</label><input type="password" id="apw" autocomplete="current-password"></div><div class="bytk" hidden><label>☁️ অ্যাডমিন টোকেন</label><input type="password" id="tk" autocomplete="off"></div><div><label>🔐 Google Authenticator কোড (৬ অঙ্ক)</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><div id="ge" class="sl-err"></div><button class="slb p" type="submit">🔓 ঢোকো</button></form>'
+   +'<p style="color:#5b6b78;font-size:14px;margin:10px 0 0">🛡️ পাসওয়ার্ড ঠিক হলেও Authenticator কোড ছাড়া ঢোকা যায় না; ১০ বার ভুল হলে ১৫ মিনিট বন্ধ; প্রতিটি লগইনের খবর ইমেইলে যায়। <button type="button" class="slb s ad-sm" id="tkmode">জরুরি: টোকেন দিয়ে ঢোকো</button></p></div>';
+   q('tkmode').onclick=function(){[].forEach.call(app.querySelectorAll('.byem'),function(x){x.hidden=true;});[].forEach.call(app.querySelectorAll('.bytk'),function(x){x.hidden=false;});q('aem').value='';this.hidden=true;};
    q('gf').onsubmit=function(e){e.preventDefault();var ge=q('ge');enter(function(t){ge.textContent=t;ge.style.display='block';});};
    return;
   }
@@ -179,11 +182,13 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
  function enter(er){
   var go=function(until){if(window.ADO)ADO.log('অ্যাডমিন লগইন','','auth');localStorage.setItem('sl_admin_until',String(until||Date.now()+8*3600*1000));render();};
   if(!CLOUD)return go();
-  var t=q('tk')?q('tk').value.trim():TOK,otp=q('otp')?q('otp').value.replace(/\D/g,''):'';if(!t)return er&&er('অ্যাডমিন টোকেন লেখো।');
-  SL.api({a:'adm_login',k:t,otp:otp}).then(function(r){
+  var em=q('aem')?q('aem').value.trim().toLowerCase():'',t=q('tk')?q('tk').value.trim():TOK,otp=q('otp')?q('otp').value.replace(/\D/g,''):'';
+  if(em){if(!q('apw').value)return er&&er('পাসওয়ার্ড লেখো।');if(otp.length!==6)return er&&er('Authenticator-এর ৬ অঙ্কের কোড লেখো।');}
+  else if(!t)return er&&er(q('aem')?'অ্যাডমিন ইমেইল লেখো।':'অ্যাডমিন টোকেন লেখো।');
+  (em?SL.hash(q('apw').value).then(function(h){q('apw').value='';return SL.api({a:'adm_login',em:em,h:h,otp:otp});}):SL.api({a:'adm_login',k:t,otp:otp})).then(function(r){
    if(r.ok){AS=r.as;TOK='';try{localStorage.setItem('sl_admin_ses',JSON.stringify({as:r.as,exp:r.exp}));localStorage.removeItem('sl_admin_token');}catch(e){}
     return dbLoad().then(function(ok){if(ok)go(r.exp);else if(er)er('ক্লাউড থেকে লোড হয়নি।');});}
-   if(r.err==='অজানা অনুরোধ'){ /* পুরনো Code.gs: ২-ধাপ যাচাই নেই, আগের মতো টোকেন */
+   if(r.err==='অজানা অনুরোধ'&&!em){ /* পুরনো Code.gs: ২-ধাপ যাচাই নেই, আগের মতো টোকেন */
     AS='';TOK=t;return dbLoad().then(function(ok){if(ok){localStorage.setItem('sl_admin_token',TOK);go();}else if(er)er('টোকেন ভুল, বা ইন্টারনেট/ক্লাউড URL-এ সমস্যা।');});}
    if(er)er(r.err||'ইন্টারনেট/ক্লাউড URL-এ সমস্যা।');
   });
@@ -296,7 +301,7 @@ body.sl-page>.sl-top,body.sl-page>.sl-foot{display:none}
   bindNav();
   q('lo').onclick=exit;if(q('rf'))q('rf').onclick=function(){dbLoad().then(function(ok){if(ok)toast('✅ ক্লাউড থেকে নতুন তথ্য এসেছে');render();});};
   if(q('vas'))q('vas').onchange=function(){ADP.setViewAs(this.value);render();};
-  q('thm').onclick=function(){dark=!dark;try{localStorage.setItem('sl_admin_theme',dark?'dark':'light');}catch(e){}render();};
+  q('thm').onclick=function(){dark=!dark;try{localStorage.setItem('sl_admin_theme',dark?'dark':'light');var ct=localStorage.getItem('sl_theme');if(!dark)localStorage.setItem('sl_theme','light');else if(!ct||ct==='light')localStorage.setItem('sl_theme','dark');}catch(e){}render();};
   q('tgs').onclick=function(){if(window.innerWidth<=900){side=!side;}else{col=!col;try{localStorage.setItem('sl_admin_col',col?'1':'0');}catch(e){}}render();};
   q('adov').onclick=function(){side=false;render();};
   var gs=q('gs');gs.oninput=function(){gsearch(gs.value);};gs.onkeydown=function(e){if(e.key==='Escape'){gs.value='';gsearch('');}};

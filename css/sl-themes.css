@@ -1,0 +1,69 @@
+/* ShikboLab থিম (css/sl-themes.css): js/sl-themes.js <html data-slt="..."> বসায়।
+   গাঢ় থিমগুলো (মহাকাশ, ডার্ক, সমুদ্র, বন, সূর্যাস্ত, বেগুনি) একই নকশা, শুধু রং আলাদা: অন্য CSS ফাইলগুলো var(--t-*) পড়ে।
+   লাইট থিমে গাঢ় স্তর বন্ধ থাকে (html.slt-light), পেজগুলোর নিজস্ব হালকা নকশা দেখায়। */
+:root{--t-bg:#070b1d;--t-g1:#1a2350;--t-g2:#0b1030;--t-card:rgba(17,25,58,.78);--t-card2:rgba(15,22,52,.93);--t-top:rgba(9,13,36,.82);--t-acc:#2dd4bf;--t-link:#7ff0dd;--t-th:#2a3a78;--t-ink:#eef2ff;--t-mut:#c3cde6}
+html[data-slt=dark]{--t-bg:#0d1117;--t-g1:#1c2333;--t-g2:#111722;--t-card:rgba(26,32,44,.9);--t-card2:rgba(26,32,44,.97);--t-top:rgba(13,17,23,.92);--t-acc:#58a6ff;--t-link:#9cc8ff;--t-th:#263452}
+html[data-slt=ocean]{--t-bg:#031a2b;--t-g1:#0a4466;--t-g2:#06263d;--t-card:rgba(7,52,80,.82);--t-card2:rgba(6,44,68,.95);--t-top:rgba(3,26,43,.88);--t-acc:#22d3ee;--t-link:#7ee8fa;--t-th:#0e5378}
+html[data-slt=forest]{--t-bg:#03140d;--t-g1:#124a32;--t-g2:#08281b;--t-card:rgba(12,56,38,.82);--t-card2:rgba(10,46,31,.95);--t-top:rgba(3,20,13,.88);--t-acc:#4ade80;--t-link:#9ff3bd;--t-th:#166534}
+html[data-slt=sunset]{--t-bg:#1a0912;--t-g1:#58203f;--t-g2:#2e0f22;--t-card:rgba(66,22,46,.82);--t-card2:rgba(56,18,40,.95);--t-top:rgba(26,9,18,.88);--t-acc:#fb923c;--t-link:#fdc08a;--t-th:#7a2550}
+html[data-slt=grape]{--t-bg:#10071d;--t-g1:#341c66;--t-g2:#1c0f3a;--t-card:rgba(44,26,88,.82);--t-card2:rgba(38,22,76,.95);--t-top:rgba(16,7,29,.88);--t-acc:#c084fc;--t-link:#ddbcff;--t-th:#4c1d95}
+/* মহাকাশ ছাড়া অন্য থিমে তারা-গ্রহের পটভূমি লুকাও */
+html[data-slt]:not([data-slt=space]) canvas.sl-bg,html[data-slt]:not([data-slt=space]) .adv-sky{display:none}
+html[data-slt]:not([data-slt=space]):not(.slt-light) body{background-image:radial-gradient(ellipse at 50% -10%,var(--t-g1) 0%,var(--t-g2) 45%,var(--t-bg) 100%)!important;background-color:var(--t-bg)!important;background-attachment:fixed!important}
+
+/* ---------- থিম বাছাইয়ের বোতাম ---------- */
+.slt-w{position:fixed;right:18px;bottom:76px;z-index:9000;font:600 14px/1.4 "Hind Siliguri",system-ui,sans-serif}
+.slt-btn{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--t-card2);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s}
+.slt-btn:hover{transform:scale(1.08) rotate(-8deg)}
+.slt-menu{position:absolute;right:0;bottom:56px;min-width:190px;padding:10px;border-radius:16px;background:var(--t-card2);color:var(--t-ink);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.45);display:grid;gap:4px}
+.slt-menu[hidden]{display:none}
+.slt-menu b{padding:2px 6px 6px;font-size:14px}
+.slt-menu small{padding:4px 6px 0;opacity:.8;font-weight:500;max-width:190px}
+.slt-o{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 10px;border-radius:10px;border:2px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.slt-o:hover{background:rgba(255,255,255,.08)}
+.slt-o[aria-pressed=true]{border-color:var(--t-acc);background:rgba(255,255,255,.1)}
+.slt-o i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:none}
+html.slt-light .slt-btn{background:#fff;color:#1c2a39;border-color:#e2ddd1;box-shadow:0 8px 22px rgba(31,58,95,.18)}
+html.slt-light .slt-menu{background:#fff;color:#1c2a39;border-color:#e2ddd1;box-shadow:0 18px 40px rgba(31,58,95,.18)}
+html.slt-light .slt-o:hover{background:#f1eee6}
+html.slt-light .slt-o[aria-pressed=true]{border-color:#0f766e;background:#eaf7f5}
+html.slt-light .slt-o i{border-color:#cfc8b8}
+@media print{.slt-w{display:none}}
+
+/* ---------- অ্যাকাউন্ট ও অন্যান্য পেজ (body.sl-page.sl-space): ফর্ম, পরিসংখ্যান, সদস্য ---------- */
+body.sl-space .sl-f label{color:var(--t-mut)}
+body.sl-space .sl-f input,body.sl-space .sl-f select,body.sl-space .sl-f textarea,body.sl-space textarea{background:rgba(255,255,255,.06);color:var(--t-ink);border-color:rgba(255,255,255,.22)}
+body.sl-space .sl-f input::placeholder{color:#8f9bbb}
+body.sl-space .sl-f select option,body.sl-space select option{background:#11182e;color:#eef2ff}
+body.sl-space .sl-kinds span{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);color:var(--t-ink)}
+body.sl-space .sl-kinds input:checked+span{background:rgba(255,255,255,.12);border-color:var(--t-acc)}
+body.sl-space .sl-tabs button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+body.sl-space .sl-tabs button{color:var(--t-mut)}
+body.sl-space .sl-tabs button.on{background:var(--t-acc);border-color:var(--t-acc);color:#06201c}
+body.sl-space .sl-stat div{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+body.sl-space .sl-stat small{color:var(--t-mut)}
+body.sl-space .sl-stat b{color:var(--t-ink)}
+body.sl-space .sl-mem{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+body.sl-space .sl-mem .nm{color:var(--t-ink)}
+body.sl-space .sl-mem .nm small{color:var(--t-mut)}
+body.sl-space .sl-meter{background:rgba(255,255,255,.12)}
+body.sl-space .sl-pg{color:var(--t-ink)}
+body.sl-space .sl-err{background:rgba(239,68,68,.16);color:#fecaca}
+body.sl-space .sl-ok{background:rgba(34,197,94,.16);color:#bbf7d0}
+body.sl-space .clg label{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.2)!important;color:var(--t-ink)}
+body.sl-space .clg select{background:rgba(255,255,255,.06);color:var(--t-ink)}
+body.sl-space .sl-box li,body.sl-space .sl-box td,body.sl-space .sl-box summary{color:var(--t-ink)}
+body.sl-space .sl-box small{color:var(--t-mut)}
+/* জাভাস্ক্রিপ্টে বসানো হালকা-থিমের লেখার রং গাঢ় পটভূমিতে পড়া যায় না: থিমের রঙে বদলাই */
+body.sl-space [style*="color:#5b6b78"]{color:var(--t-mut)!important}
+body.sl-space [style*="color:#1f3a5f"]{color:var(--t-ink)!important}
+body.sl-space [style*="color:#0b5d4f"]{color:var(--t-link)!important}
+body.sl-space [style*="background:#e1f5ee"]{background:rgba(45,212,191,.12)!important}
+body.sl-space .sl-gate .card{background:var(--t-card2);color:var(--t-ink)}
+
+/* ---------- ল্যাব গাইড / লেসন / কুইজ পেজ (নিজস্ব হালকা স্টাইল) ---------- */
+html[data-slt]:not(.slt-light) body.slt-gen{background:radial-gradient(ellipse at 50% -10%,var(--t-g1) 0%,var(--t-g2) 45%,var(--t-bg) 100%) fixed!important;color:var(--t-ink)!important}
+html[data-slt]:not(.slt-light) body.slt-gen header{background:var(--t-top)!important;color:var(--t-ink)!important}
+html[data-slt]:not(.slt-light) body.slt-gen a{color:var(--t-link)}
+html[data-slt]:not(.slt-light) body.slt-gen .card,html[data-slt]:not(.slt-light) body.slt-gen section,html[data-slt]:not(.slt-light) body.slt-gen .box{background:var(--t-card)!important;color:var(--t-ink)!important;border-color:rgba(255,255,255,.14)!important}
+html[data-slt]:not(.slt-light) body.slt-gen h1,html[data-slt]:not(.slt-light) body.slt-gen h2,html[data-slt]:not(.slt-light) body.slt-gen h3{color:#fff!important}

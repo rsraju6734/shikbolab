@@ -172,7 +172,40 @@ function adminCheck(b, what) {
   cacheDel('af');
   return null;
 }
+/* --- অ্যাডমিন: ইমেইল + পাসওয়ার্ড + Authenticator কোড দিয়ে লগইন ---
+   পাসওয়ার্ড কোডে বা GitHub-এ থাকে না। Script properties-এ ADMIN_EMAIL আর ADMIN_PASSWORD বসিয়ে setupAdminLogin ▶ Run;
+   সার্ভার পাসওয়ার্ডের pepper-যুক্ত hash রাখে (ADMIN_PW) আর ADMIN_PASSWORD মুছে দেয়। */
+function admEmail() { return prop('ADMIN_EMAIL').trim().toLowerCase(); }
+function admPwObj() { try { return JSON.parse(prop('ADMIN_PW') || 'null'); } catch (e) { return null; } }
+function setupAdminLogin() {
+  var em = admEmail(), pw = prop('ADMIN_PASSWORD');
+  if (!pepper()) throw new Error('আগে setupSecurity একবার Run করো');
+  if (!totpSecret()) throw new Error('আগে setupSecurity Run করে Google Authenticator সেট করো');
+  if (!okEmail(em)) throw new Error('Script properties-এ ADMIN_EMAIL ঠিকভাবে বসাও');
+  if (pw.length < 10 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) throw new Error('ADMIN_PASSWORD কমপক্ষে ১০ অক্ষরের, অক্ষর ও সংখ্যা মিলিয়ে দাও');
+  var h = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'sl|' + pw, Utilities.Charset.UTF_8)), o = {};
+  pwSet(o, h);
+  var P = PropertiesService.getScriptProperties();
+  P.setProperty('ADMIN_PW', JSON.stringify(o.pw));
+  P.deleteProperty('ADMIN_PASSWORD');
+  audit('admin_pw_set', em, '');
+  Logger.log('অ্যাডমিন লগইন চালু: ' + em + ' + পাসওয়ার্ড + Google Authenticator কোড। ADMIN_PASSWORD মুছে ফেলা হয়েছে।');
+  return { email:em };
+}
+function admLoginEmail(b) {
+  var em = String(b.em || '').trim().toLowerCase(), pw = admPwObj(), sec = totpSecret(), ae = admEmail();
+  if (!pw || !ae || !sec) return { ok:false, err:'ইমেইল দিয়ে অ্যাডমিন লগইন এখনো চালু হয়নি (setupAdminLogin চালাও)।' };
+  if (isLocked('af', ADMIN_MAX_FAIL)) return { ok:false, err:'অনেকবার ভুল চেষ্টা হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করো।' };
+  var ok = okEmail(em) && safeEq(em, ae) && okHash(b.h) && pwEq({ pw:pw }, b.h);
+  if (ok) ok = totpOk(sec, b.otp);      /* পাসওয়ার্ড ঠিক হলেও কোড ছাড়া ঢোকা যায় না */
+  if (!ok) { addFail('af'); audit('admin_login_fail', em.slice(0, 60), 'email'); return { ok:false, err:'ইমেইল, পাসওয়ার্ড বা Authenticator কোড ভুল', mfa:true }; }
+  cacheDel('af');
+  audit('admin_login', ae, 'email+mfa');
+  try { MailApp.sendEmail(ae, 'ShikboLab: অ্যাডমিন প্যানেলে লগইন হয়েছে', 'এইমাত্র (' + new Date().toISOString() + ') তোমার অ্যাডমিন প্যানেলে লগইন হয়েছে। এটা তুমি না হলে সাথে সাথে Apps Script-এ rotateAdminToken ও setupAdminLogin নতুন পাসওয়ার্ডে Run করো।'); } catch (e) {}
+  return { ok:true, as:admSesNew(), exp:Date.now() + ADMIN_SES_SEC * 1000, mfa:true };
+}
 function admLogin(b) {
+  if (typeof b.em === 'string' && b.em) return admLoginEmail(b);
   var AT = adminToken();
   if (AT === 'CHANGE_ME_TOKEN') return { ok:false, err:'ADMIN_TOKEN এখনও বসানো হয়নি (setupSecurity চালাও)' };
   if (AT.length < MIN_TOKEN_LEN) return { ok:false, err:'ADMIN_TOKEN কমপক্ষে ' + MIN_TOKEN_LEN + ' অক্ষরের হতে হবে' };

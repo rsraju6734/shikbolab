@@ -292,80 +292,82 @@ a{color:inherit}
 @media (max-width:380px){.hero h1{font-size:1.85rem}.sec{padding-left:12px;padding-right:12px}.hero{padding-left:12px;padding-right:12px}}
 
 /* ===================== v4: মহাকাশ থিম (হোম ও বিষয়ের পেজ) ===================== */
-:root{--sky:#070b1d;--on-dark:#eef2ff;--on-dark-muted:#c3cde6;--on-dark-accent:#5eead4}
-body{background-color:var(--sky);background-image:radial-gradient(ellipse at 50% -10%,#1a2350 0%,#0b1030 45%,#070b1d 100%);background-size:auto;background-attachment:fixed;color:var(--foreground)}
+html:not(.slt-light){--sky:var(--t-bg,#070b1d);--on-dark:#eef2ff;--on-dark-muted:#c3cde6;--on-dark-accent:var(--t-link,#5eead4)}
+html:not(.slt-light) body{background-color:var(--sky);background-image:radial-gradient(ellipse at 50% -10%,var(--t-g1,#1a2350) 0%,var(--t-g2,#0b1030) 45%,var(--t-bg,#070b1d) 100%);background-size:auto;background-attachment:fixed;color:var(--foreground)}
 /* ন্যাভ ও ফুটার: অন্ধকার কাচ */
-.nav{background:rgba(7,11,29,.78);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav .brand{color:var(--on-dark)}
-.nav nav button{color:var(--on-dark-muted)}.nav nav button:hover{background:rgba(255,255,255,.08);color:var(--on-dark)}
-.site-foot{background:rgba(7,11,29,.6);border-top-color:rgba(255,255,255,.08);color:var(--on-dark-muted)}
-.site-foot a{color:var(--on-dark-accent)}.site-foot b{color:var(--on-dark)}
+html:not(.slt-light) .nav{background:rgba(7,11,29,.78);border-bottom:1px solid rgba(255,255,255,.08)}
+html:not(.slt-light) .nav .brand{color:var(--on-dark)}
+html:not(.slt-light) .nav nav button{color:var(--on-dark-muted)}html:not(.slt-light) .nav nav button:hover{background:rgba(255,255,255,.08);color:var(--on-dark)}
+html:not(.slt-light) .site-foot{background:rgba(7,11,29,.6);border-top-color:rgba(255,255,255,.08);color:var(--on-dark-muted)}
+html:not(.slt-light) .site-foot a{color:var(--on-dark-accent)}html:not(.slt-light) .site-foot b{color:var(--on-dark)}
 /* কার্ডের বাইরের লেখা: হালকা রং (WCAG AA ≥ ৪.৫:১) */
-.hero h1{color:var(--on-dark)}
-.hero h1 em{color:var(--on-dark-accent);box-shadow:inset 0 -.18em 0 rgba(245,158,11,.45)}
-.hero p.lead,.access,.stats dt{color:var(--on-dark-muted)}
-.access a{color:var(--on-dark-accent)}.access b{color:var(--on-dark)}
-.tw{color:var(--on-dark)}.tw b{color:#fbbf24}.tw i{background:#fbbf24}
-.stats{border-top-color:rgba(255,255,255,.18)}.stats b{color:var(--on-dark)}
-.eyebrow{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.35)}
-.sec h2,.tools h3,.xhead h3{color:var(--on-dark)}
-.sec .sub,.xhead p{color:var(--on-dark-muted)}
-.empty{background:rgba(255,255,255,.9);color:var(--muted-foreground)}
-.mq{scrollbar-color:rgba(255,255,255,.3) transparent}
-.ui-btn--secondary{border-color:rgba(255,255,255,.55)}
-.hero-side .h2box,.dgrid,.h2box{color:var(--foreground)}
-:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#fbbf24}
+html:not(.slt-light) .hero h1{color:var(--on-dark)}
+html:not(.slt-light) .hero h1 em{color:var(--on-dark-accent);box-shadow:inset 0 -.18em 0 rgba(245,158,11,.45)}
+html:not(.slt-light) .hero p.lead,html:not(.slt-light) .access,html:not(.slt-light) .stats dt{color:var(--on-dark-muted)}
+html:not(.slt-light) .access a{color:var(--on-dark-accent)}html:not(.slt-light) .access b{color:var(--on-dark)}
+html:not(.slt-light) .tw{color:var(--on-dark)}html:not(.slt-light) .tw b{color:#fbbf24}html:not(.slt-light) .tw i{background:#fbbf24}
+html:not(.slt-light) .stats{border-top-color:rgba(255,255,255,.18)}html:not(.slt-light) .stats b{color:var(--on-dark)}
+html:not(.slt-light) .eyebrow{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+html:not(.slt-light) .sec h2,html:not(.slt-light) .tools h3,html:not(.slt-light) .xhead h3{color:var(--on-dark)}
+html:not(.slt-light) .sec .sub,html:not(.slt-light) .xhead p{color:var(--on-dark-muted)}
+html:not(.slt-light) .empty{background:rgba(255,255,255,.9);color:var(--muted-foreground)}
+html:not(.slt-light) .mq{scrollbar-color:rgba(255,255,255,.3) transparent}
+html:not(.slt-light) .ui-btn--secondary{border-color:rgba(255,255,255,.55)}
+html:not(.slt-light) .hero-side .h2box,html:not(.slt-light) .dgrid,html:not(.slt-light) .h2box{color:var(--foreground)}
+html:not(.slt-light) :where(a,html:not(.slt-light) button,html:not(.slt-light) input,html:not(.slt-light) select,html:not(.slt-light) textarea,html:not(.slt-light) summary,html:not(.slt-light) [tabindex]):focus-visible{outline-color:#fbbf24}
 
 /* ===================== v5: কাচের মতো গাঢ় কার্ড + আইকন ===================== */
-.sli{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}
-.glass,.scard,.ch,.bt,.h2box,.dg,.play,.step,.why>div,.faq details,.abt>div,.mqc,.empty,.back,.search input,.pills button,.ptabs button,.ui-tabs,.rec a,.clsrow button,.lvl div,.pinfo{
+html:not(.slt-light) .sli{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}
+html:not(.slt-light) .glass,html:not(.slt-light) .scard,html:not(.slt-light) .ch,html:not(.slt-light) .bt,html:not(.slt-light) .h2box,html:not(.slt-light) .dg,html:not(.slt-light) .play,html:not(.slt-light) .step,html:not(.slt-light) .why>div,html:not(.slt-light) .faq details,html:not(.slt-light) .abt>div,html:not(.slt-light) .mqc,html:not(.slt-light) .empty,html:not(.slt-light) .back,html:not(.slt-light) .search input,html:not(.slt-light) .pills button,html:not(.slt-light) .ptabs button,html:not(.slt-light) .ui-tabs,html:not(.slt-light) .rec a,html:not(.slt-light) .clsrow button,html:not(.slt-light) .lvl div,html:not(.slt-light) .pinfo{
  --navy:#eef2ff;--ink:#eef2ff;--foreground:#eef2ff;--card-foreground:#eef2ff;--muted:#c3cde6;--muted-foreground:#c3cde6;--line:rgba(255,255,255,.14);--border:rgba(255,255,255,.14);--input:rgba(255,255,255,.28)}
-.scard,.ch,.bt,.h2box,.dg,.play,.step,.why>div,.faq details,.abt>div,.empty{background:rgba(17,25,58,.74)!important;border-color:rgba(255,255,255,.13)!important;color:#eef2ff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
-.scard:hover,.ch:hover,.bt:hover{border-color:color-mix(in srgb,var(--c) 70%,white)!important;box-shadow:0 16px 36px -12px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
-.scard::before{opacity:.35}
-.scard .art{background:rgba(255,255,255,.92);border-radius:18px;padding:8px;width:92px;height:92px}
-.scard .tg,.ch p,.bt p{color:#c3cde6}
-.scard .cnt span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:color-mix(in srgb,var(--c) 45%,white)}
-.chip,.bt .tag{color:color-mix(in srgb,var(--c) 40%,white);background:rgba(255,255,255,.08)}
-.ch .num.em b,.bt .em{color:#fff}
-.bt .em{background:color-mix(in srgb,var(--c) 35%,transparent);font-size:26px}
-.mqc{background:rgba(17,25,58,.74);color:#eef2ff;border-color:rgba(255,255,255,.16)}
-.back,.search input,.pills button,.ptabs button{background:rgba(17,25,58,.8);color:#eef2ff;border-color:rgba(255,255,255,.2)}
-.search input::placeholder{color:#9fadcc}
-.search::before{content:"";width:16px;height:16px;background:currentColor;color:#c3cde6;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>') center/contain no-repeat}
-.pills button.on,.ptabs button.on{background:#2dd4bf;border-color:#2dd4bf;color:#062a26}
-.ui-tabs{background:rgba(17,25,58,.8)}
-.ui-tabs [role=tab]{color:#c3cde6}.ui-tabs [role=tab]:hover{color:#fff}
-.ui-tabs [role=tab][aria-selected=true]{background:#2dd4bf;color:#062a26}
-.ui-btn--secondary{background:rgba(255,255,255,.06);color:#eef2ff;border-color:rgba(255,255,255,.35)}
-.ui-btn--secondary:hover{border-color:#fff;background:rgba(255,255,255,.12)}
-.ui-btn--primary{background:#14b8a6;color:#04221f}.ui-btn--primary:hover{background:#2dd4bf}
+html:not(.slt-light) .scard,html:not(.slt-light) .ch,html:not(.slt-light) .bt,html:not(.slt-light) .h2box,html:not(.slt-light) .dg,html:not(.slt-light) .play,html:not(.slt-light) .step,html:not(.slt-light) .why>div,html:not(.slt-light) .faq details,html:not(.slt-light) .abt>div,html:not(.slt-light) .empty{background:var(--t-card,rgba(17,25,58,.74))!important;border-color:rgba(255,255,255,.13)!important;color:#eef2ff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+html:not(.slt-light) .scard:hover,html:not(.slt-light) .ch:hover,html:not(.slt-light) .bt:hover{border-color:color-mix(in srgb,var(--c) 70%,white)!important;box-shadow:0 16px 36px -12px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+html:not(.slt-light) .scard::before{opacity:.35}
+html:not(.slt-light) .scard .art{background:rgba(255,255,255,.92);border-radius:18px;padding:8px;width:92px;height:92px}
+html:not(.slt-light) .scard .tg,html:not(.slt-light) .ch p,html:not(.slt-light) .bt p{color:#c3cde6}
+html:not(.slt-light) .scard .cnt span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:color-mix(in srgb,var(--c) 45%,white)}
+html:not(.slt-light) .chip,html:not(.slt-light) .bt .tag{color:color-mix(in srgb,var(--c) 40%,white);background:rgba(255,255,255,.08)}
+html:not(.slt-light) .ch .num.em b,html:not(.slt-light) .bt .em{color:#fff}
+html:not(.slt-light) .bt .em{background:color-mix(in srgb,var(--c) 35%,transparent);font-size:26px}
+html:not(.slt-light) .mqc{background:var(--t-card,rgba(17,25,58,.74));color:#eef2ff;border-color:rgba(255,255,255,.16)}
+html:not(.slt-light) .back,html:not(.slt-light) .search input,html:not(.slt-light) .pills button,html:not(.slt-light) .ptabs button{background:var(--t-card,rgba(17,25,58,.8));color:#eef2ff;border-color:rgba(255,255,255,.2)}
+html:not(.slt-light) .search input::placeholder{color:#9fadcc}
+html:not(.slt-light) .search::before{content:"";width:16px;height:16px;background:currentColor;color:#c3cde6;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>') center/contain no-repeat}
+html:not(.slt-light) .pills button.on,html:not(.slt-light) .ptabs button.on{background:var(--t-acc,#2dd4bf);border-color:var(--t-acc,#2dd4bf);color:#062a26}
+html:not(.slt-light) .ui-tabs{background:var(--t-card,rgba(17,25,58,.8))}
+html:not(.slt-light) .ui-tabs [role=tab]{color:#c3cde6}html:not(.slt-light) .ui-tabs [role=tab]:hover{color:#fff}
+html:not(.slt-light) .ui-tabs [role=tab][aria-selected=true]{background:var(--t-acc,#2dd4bf);color:#062a26}
+html:not(.slt-light) .ui-btn--secondary{background:rgba(255,255,255,.06);color:#eef2ff;border-color:rgba(255,255,255,.35)}
+html:not(.slt-light) .ui-btn--secondary:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+html:not(.slt-light) .ui-btn--primary{background:#14b8a6;color:#04221f}html:not(.slt-light) .ui-btn--primary:hover{background:var(--t-acc,#2dd4bf)}
 /* হিরোর শ্রেণি বাছাই */
-.clsrow button{background:rgba(255,255,255,.06);color:#eef2ff}
-.clsrow button:hover{border-color:#2dd4bf}
-.clsrow button.on{background:#2dd4bf!important;border-color:#2dd4bf!important;color:#062a26!important}
-.lvl div{background:rgba(255,255,255,.05);color:#c3cde6}.lvl div b{color:#eef2ff}
-.lvl div.on{background:rgba(45,212,191,.14);border-color:#2dd4bf}
-.cmsg{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde9b8}
-.cmsg.ok{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.4);color:#d5fbf4}
-.rec a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#eef2ff}
-.dbar{background:rgba(255,255,255,.12)}
+html:not(.slt-light) .clsrow button{background:rgba(255,255,255,.06);color:#eef2ff}
+html:not(.slt-light) .clsrow button:hover{border-color:var(--t-acc,#2dd4bf)}
+html:not(.slt-light) .clsrow button.on{background:var(--t-acc,#2dd4bf)!important;border-color:var(--t-acc,#2dd4bf)!important;color:#062a26!important}
+html:not(.slt-light) .lvl div{background:rgba(255,255,255,.05);color:#c3cde6}html:not(.slt-light) .lvl div b{color:#eef2ff}
+html:not(.slt-light) .lvl div.on{background:rgba(45,212,191,.14);border-color:var(--t-acc,#2dd4bf)}
+html:not(.slt-light) .cmsg{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde9b8}
+html:not(.slt-light) .cmsg.ok{background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.4);color:#d5fbf4}
+html:not(.slt-light) .rec a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#eef2ff}
+html:not(.slt-light) .dbar{background:rgba(255,255,255,.12)}
 /* মিনি-ল্যাব */
-.pctl label{color:#eef2ff}.pctl label b{background:rgba(45,212,191,.18);color:#99f6e4}
-.pinfo{background:rgba(255,255,255,.06);color:#eef2ff;border-left-color:#2dd4bf}
-.pgo{background:#14b8a6;color:#04221f}
-.step .n{color:rgba(255,255,255,.08)}.step .ic{color:#5eead4;font-size:34px}
-.why h4,.step h4{display:flex;align-items:center;gap:8px}
-.why h4 .sli,.sec h2 .sli,.tools h3 .sli,.xhead h3 .sli,.h2box h2 .sli{color:#5eead4}
-.faq summary{color:#eef2ff}
-.sch{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#0f766e)}
-.sch .em{font-size:56px;color:#fcd34d}
-.banner .ch2 span{display:inline-flex;align-items:center;gap:6px}
-.access .sli{color:#5eead4}
+html:not(.slt-light) .pctl label{color:#eef2ff}html:not(.slt-light) .pctl label b{background:rgba(45,212,191,.18);color:#99f6e4}
+html:not(.slt-light) .pinfo{background:rgba(255,255,255,.06);color:#eef2ff;border-left-color:var(--t-acc,#2dd4bf)}
+html:not(.slt-light) .pgo{background:#14b8a6;color:#04221f}
+html:not(.slt-light) .step .n{color:rgba(255,255,255,.08)}html:not(.slt-light) .step .ic{color:var(--t-link,#5eead4);font-size:34px}
+html:not(.slt-light) .why h4,html:not(.slt-light) .step h4{display:flex;align-items:center;gap:8px}
+html:not(.slt-light) .why h4 .sli,html:not(.slt-light) .sec h2 .sli,html:not(.slt-light) .tools h3 .sli,html:not(.slt-light) .xhead h3 .sli,html:not(.slt-light) .h2box h2 .sli{color:var(--t-link,#5eead4)}
+html:not(.slt-light) .faq summary{color:#eef2ff}
+html:not(.slt-light) .sch{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#0f766e)}
+html:not(.slt-light) .sch .em{font-size:56px;color:#fcd34d}
+html:not(.slt-light) .banner .ch2 span{display:inline-flex;align-items:center;gap:6px}
+html:not(.slt-light) .access .sli{color:var(--t-link,#5eead4)}
 </style>
-<link rel="stylesheet" href="css/home2.css">
+<link rel="stylesheet" href="css/home2.css?v=2">
 <script src="js/prices.js"></script>
 <script src="js/demo-saas.js?v=11"></script>
+<link rel="stylesheet" href="css/sl-themes.css?v=2">
+<script src="js/sl-themes.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#app">মূল অংশে যাও</a>
@@ -377,7 +379,7 @@ body{background-color:var(--sky);background-image:radial-gradient(ellipse at 50%
 <footer class="site-foot"><nav aria-label="পাদটীকা লিংক"><a href="#subjects" data-go="subjects">বিষয়সমূহ</a><a href="advanced/index.html">অ্যাডভান্সড ইন্টারেক্টিভ ল্যাব</a><a href="plans.html">প্ল্যান ও দাম</a><a href="account.html">অ্যাকাউন্ট</a><a href="#faq" data-go="faq">সাধারণ প্রশ্ন</a><a href="terms.html">শর্তাবলি</a><a href="privacy.html">গোপনীয়তা ও নিরাপত্তা</a><a href="contact.html">যোগাযোগ</a></nav><p>&copy; <b>ShikboLab</b> — বাংলায় ইন্টারঅ্যাকটিভ বিজ্ঞান ল্যাব। কিছু অধ্যায় সবার জন্য ফ্রি, বাকিগুলো প্ল্যানে।</p></footer>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/chapters.js?v=26"></script>
+<script src="js/chapters.js?v=27"></script>
 <script src="js/home2.js"></script>
 <script>
 (function(){

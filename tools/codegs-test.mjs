@@ -329,5 +329,33 @@ r = rawCall({ a: 'pay', email: 'owner@t.test', tok: oTok, dev: { id: 'ownDev0000
 check('ফুল অ্যাকাউন্ট থেকে কেনার দরকার নেই', r.ok === false);
 check('ভুল পাসওয়ার্ডে ঢোকা যায় না', rawCall({ a: 'login', email: 'owner@t.test', hash: ch('wrong-pass1'), dev: { id: 'ownDevX0001' } }).ok === false);
 
+console.log('\n১৪. অ্যাডমিন: ইমেইল + পাসওয়ার্ড + Authenticator');
+r = rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('BossPass123'), otp: totp(props.ADMIN_TOTP_SECRET, now + 60000) });
+check('setupAdminLogin না চালালে ইমেইল লগইন বন্ধ', r.ok === false);
+props.ADMIN_EMAIL = 'Boss@T.test'; props.ADMIN_PASSWORD = 'short1';
+thr = ''; try { G.setupAdminLogin(); } catch (e) { thr = e.message; }
+check('দুর্বল পাসওয়ার্ড বাতিল', /১০ অক্ষর/.test(thr));
+props.ADMIN_PASSWORD = 'BossPass123';
+G.setupAdminLogin();
+check('ADMIN_PASSWORD মুছে যায়, শুধু hash থাকে', !('ADMIN_PASSWORD' in props) && !!props.ADMIN_PW && !props.ADMIN_PW.includes('BossPass123'));
+check('log-এ অ্যাডমিন পাসওয়ার্ড নেই', !logs.some(l => l.includes('BossPass123')));
+now += 120000;
+r = rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('BossPass123') });
+check('কোড ছাড়া ঢোকা যায় না', r.ok === false);
+now += 60000;
+r = rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('WrongPass123'), otp: totp(props.ADMIN_TOTP_SECRET) });
+check('ভুল পাসওয়ার্ড + সঠিক কোড চলে না', r.ok === false);
+now += 60000;
+r = rawCall({ a: 'adm_login', em: 'other@t.test', h: ch('BossPass123'), otp: totp(props.ADMIN_TOTP_SECRET) });
+check('অন্য ইমেইল চলে না', r.ok === false);
+now += 60000; const nm2 = mails.length;
+r = rawCall({ a: 'adm_login', em: 'BOSS@t.test', h: ch('BossPass123'), otp: totp(props.ADMIN_TOTP_SECRET) });
+check('সঠিক ইমেইল + পাসওয়ার্ড + কোডে সেশন পাওয়া যায়', r.ok && /^[0-9a-f]{64}$/.test(r.as), r);
+check('লগইন হলে অ্যাডমিনকে সতর্কতা ইমেইল যায়', mails.length === nm2 + 1 && mails[nm2][0] === 'boss@t.test');
+check('সেশন দিয়ে অ্যাডমিন কাজ চলে', rawCall({ a: 'adm_list', as: r.as }).ok === true);
+for (let i = 0; i < 10; i++) { now += 31000; rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('Nope' + i + 'x12345'), otp: '000000' }); }
+now += 31000;
+check('১০ বার ভুলের পর সঠিক তথ্যেও লক', rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('BossPass123'), otp: totp(props.ADMIN_TOTP_SECRET) }).ok === false);
+
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);

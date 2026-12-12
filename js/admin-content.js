@@ -107,15 +107,16 @@
  var BL={c6:'৬ষ্ঠ শ্রেণি',c7:'৭ম শ্রেণি',c8:'৮ম শ্রেণি',c910:'৯–১০ শ্রেণি',c1112:'১১–১২ শ্রেণি'};
  function bandK(c){var m=/(?:^|\/)(c6|c7|c8|c910|c1112)-/.exec(c.file||'');return (c.cls||(m?m[1]:'c910'))+(c.paper?'-p'+c.paper:'');}
  function bandL(k){var x=k.split('-');return (BL[x[0]]||x[0])+(x[1]==='p1'?' · ১ম পত্র':x[1]==='p2'?' · ২য় পত্র':'');}
+ function dtl(ms){var d=new Date(ms),p=function(n){return ('0'+n).slice(-2);};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
  function vChp(sub){
   var d=load(),body=X.body,all=eff().filter(function(r){return !sub||r.c.subject===sub;}),q=(ed.q||'').toLowerCase(),
   bks=[];all.forEach(function(r){var k=bandK(r.c);if(bks.indexOf(k)<0)bks.push(k);});var ORD=['c6','c7','c8','c910','c1112'];bks.sort(function(a,b){return ORD.indexOf(a.split('-')[0])-ORD.indexOf(b.split('-')[0])||(a<b?-1:a>b?1:0);});if(ed.band&&bks.indexOf(ed.band)<0)ed.band='';var R;
   R=all.filter(function(r){return (!q||(r.c.title+' '+r.f).toLowerCase().indexOf(q)>-1)&&(!ed.band||bandK(r.c)===ed.band);});
   var h=bar()+'<div class="sl-box"><div class="ad-fil"><select id="cbnd" aria-label="শ্রেণি"><option value="">🎓 সব শ্রেণি ('+all.length+')</option>'+bks.map(function(k){return '<option value="'+k+'"'+(ed.band===k?' selected':'')+'>'+E(bandL(k))+' ('+all.filter(function(r){return bandK(r.c)===k;}).length+')</option>';}).join('')+'</select><input id="cq" placeholder="🔍 অধ্যায় খোঁজো" value="'+E(ed.q||'')+'" style="flex:1;min-width:180px"></div>'
   +(R.length?R.map(function(r,i){
-   var o=r.o,pos=all.indexOf(r),title=o.title||r.c.title,st=o.hidden?'<span class="bdg x">🚫 সরানো</span>':o.state==='draft'?'<span class="bdg t">📝 ড্রাফট</span>':'<span class="bdg">✅ প্রকাশিত</span>';
+   var o=r.o,pos=all.indexOf(r),title=o.title||r.c.title,st=o.hidden?'<span class="bdg x">🚫 সরানো</span>':o.state==='draft'?'<span class="bdg t">📝 ড্রাফট</span>':(o.publishAt&&o.publishAt>Date.now())?'<span class="bdg t">⏰ '+E(new Date(o.publishAt).toLocaleString('bn-BD'))+' প্রকাশ হবে</span>':'<span class="bdg">✅ প্রকাশিত</span>';
    var f='';
-   if(ed.ch===r.f){f='<div class="ad-panel"><div class="ad-f"><div><label>শিরোনাম</label><input id="et" value="'+E(title)+'"></div><div><label>অবস্থা</label><select id="es"><option value="published"'+(o.state!=='draft'?' selected':'')+'>প্রকাশিত</option><option value="draft"'+(o.state==='draft'?' selected':'')+'>ড্রাফট (শীঘ্রই আসছে দেখাবে)</option></select></div></div>'
+   if(ed.ch===r.f){f='<div class="ad-panel"><div class="ad-f"><div><label>শিরোনাম</label><input id="et" value="'+E(title)+'"></div><div><label>অবস্থা</label><select id="es"><option value="published"'+(o.state!=='draft'?' selected':'')+'>প্রকাশিত</option><option value="draft"'+(o.state==='draft'?' selected':'')+'>ড্রাফট (শীঘ্রই আসছে দেখাবে)</option></select></div><div><label>⏰ নির্দিষ্ট সময়ে প্রকাশ (ঐচ্ছিক)</label><input type="datetime-local" id="epa" value="'+(o.publishAt?dtl(o.publishAt):'')+'"><small style="display:block;color:var(--mut)">এই সময়ের আগে সবাই "শীঘ্রই আসছে" দেখবে; সময় হলে নিজে থেকে চালু হবে। অ্যাডমিন আগেই 👁️ প্রিভিউ দেখতে পারে।</small></div></div>'
    +'<div><label style="font-weight:700">ছোট বিবরণ (কার্ডে দেখায়)</label><textarea id="ed" rows="2" style="width:100%">'+E(o.desc||r.c.desc||'')+'</textarea></div>'
    +'<div><label style="font-weight:700">বাংলা ভূমিকা</label><textarea id="ei" rows="3" style="width:100%">'+E(o.intro||'')+'</textarea></div>'
    +'<div><label style="font-weight:700">শেখার লক্ষ্য (প্রতি লাইনে একটা)</label><textarea id="eo" rows="3" style="width:100%">'+E((o.objectives||[]).join('\n'))+'</textarea></div>'
@@ -139,7 +140,7 @@
    else if(a==='sv'){
     var c=base().filter(function(x){return cf(x)===f;})[0],o2=d.chapters[f]||{},t=v('et').trim(),ds=v('ed').trim(),n={};
     if(o2.order!=null)n.order=o2.order;if(o2.hidden)n.hidden=true;
-    if(t&&t!==c.title)n.title=t;if(ds&&ds!==c.desc)n.desc=ds;if(v('es')==='draft')n.state='draft';
+    if(t&&t!==c.title)n.title=t;if(ds&&ds!==c.desc)n.desc=ds;if(v('es')==='draft')n.state='draft';var pa=v('epa')?new Date(v('epa')).getTime():0;if(pa&&pa>Date.now())n.publishAt=pa;
     if(v('ei').trim())n.intro=v('ei').trim();
     var ob=v('eo').split('\n').map(function(x){return x.trim();}).filter(Boolean);if(ob.length)n.objectives=ob;
     var im=v('eg').split('\n').map(function(x){return x.trim();}).filter(Boolean),bad=im.filter(function(x){return !window.SLLesson.okImg(x.split('|')[0]);});
