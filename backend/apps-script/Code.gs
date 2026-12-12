@@ -553,7 +553,7 @@ function route(b) {
   if (a === 'adm_list' || a === 'adm_put' || a === 'adm_del' || a === 'adm_cfg' || a === 'adm_content' || a === 'adm_content_undo') {
     var deny = adminCheck(b, a);
     if (deny) return deny;
-    if (a === 'adm_list') { var L0 = admList(); L0.wa = waList().map(function (x) { return { n:x.id.replace('@phone.sl', ''), code:x.code, t:x.t }; }); return L0; }
+    if (a === 'adm_list') { var L0 = admList(); L0.wa = waList().map(function (x) { return { n:x.id.replace('@phone.sl', ''), code:x.code, t:x.t, k:x.k || 'new' }; }); return L0; }
     if (a === 'adm_content') return admContent(b);
     if (a === 'adm_content_undo') return admContentUndo();
     if (a === 'adm_put')  { audit('adm_put', b.rec && b.rec.email, ''); return admPut(b); }
@@ -767,6 +767,16 @@ function rstReq(b) {
   var a = getAcc(email);
   if (!a || a.o.kind === 'demo') return generic;
   var to = mailOf(a.o);
+  if (!to && isPhoneKey(email)) {
+    /* মোবাইলের অ্যাকাউন্ট, ইমেইল নেই: কোড অ্যাডমিন প্যানেলে যায়; ওই নম্বরের WhatsApp থেকে মেসেজ দিলে অ্যাডমিন কোড পাঠান */
+    if (isLocked('wad', WA_PER_DAY)) return { ok:false, err:'আজ আর কোড দেওয়া যাচ্ছে না। কাল চেষ্টা করো।' };
+    var wc = code6();
+    a.o.rst = { h:sha(wc + ':' + email), t:Date.now(), n:0 };
+    putAcc(a.o, a.row, a.s);
+    waAdd(email, wc, 'reset'); cachePut('wad', cacheGet('wad') + 1, 86400);
+    audit('reset_req', email, 'wa');
+    return { ok:true, via:'wa', wa:waNum(), msg:'এই নম্বরের WhatsApp থেকে আমাদের মেসেজ পাঠাও; অ্যাডমিন ১৫ মিনিটের মধ্যে কোড পাঠাবেন।' };
+  }
   if (!to) return { ok:true, noMail:true, msg:'এই অ্যাকাউন্টে কোনো ইমেইল দেওয়া নেই। অ্যাডমিনকে WhatsApp-এ জানাও, তিনি নতুন পাসওয়ার্ড দেবেন।' };
   if (isLocked('rg', RESET_MAIL_PER_DAY)) return { ok:false, err:'আজকের জন্য রিসেট ইমেইল পাঠানোর সীমা শেষ। অ্যাডমিনকে WhatsApp-এ জানাও।' };
   var code = ('00000' + (parseInt(rnd().slice(0, 8), 16) % 1000000)).slice(-6);
@@ -799,6 +809,7 @@ function rstDo(b) {
   pwSet(a.o, b.hash);
   delete a.o.rst; a.o.ses = [];
   putAcc(a.o, a.row, a.s);
+  waDel(email);
   cacheDel(k); cacheDel('lf|' + email);
   audit('reset_done', email, '');
   return { ok:true };
@@ -854,9 +865,9 @@ function vcodeReq(b) {
 }
 /* WhatsApp কোডের অপেক্ষমাণ তালিকা (শুধু অ্যাডমিন দেখেন; ১০ মিনিট পর নিজে মুছে যায়) */
 function waNum() { var p = getCfg().pay || {}; return cleanNum(p.wa) || WA_DEFAULT; }
-function waList() { var L = []; try { L = JSON.parse(CacheService.getScriptCache().get('waq') || '[]'); } catch (e) {} var now = Date.now(); return L.filter(function (x) { return now - x.t < VCODE_MIN * 60000; }); }
-function waAdd(id, code) { var L = waList().filter(function (x) { return x.id !== id; }); L.unshift({ id:id, code:code, t:Date.now() }); try { CacheService.getScriptCache().put('waq', JSON.stringify(L.slice(0, 60)), VCODE_MIN * 60); } catch (e) {} }
-function waDel(id) { var L = waList().filter(function (x) { return x.id !== id; }); try { CacheService.getScriptCache().put('waq', JSON.stringify(L), VCODE_MIN * 60); } catch (e) {} }
+function waList() { var L = []; try { L = JSON.parse(CacheService.getScriptCache().get('waq') || '[]'); } catch (e) {} var now = Date.now(); return L.filter(function (x) { return now - x.t < (x.k === 'reset' ? RESET_MIN : VCODE_MIN) * 60000; }); }
+function waAdd(id, code, kind) { var L = waList().filter(function (x) { return x.id !== id; }); L.unshift({ id:id, code:code, t:Date.now(), k:kind || 'new' }); try { CacheService.getScriptCache().put('waq', JSON.stringify(L.slice(0, 60)), RESET_MIN * 60); } catch (e) {} }
+function waDel(id) { var L = waList().filter(function (x) { return x.id !== id; }); try { CacheService.getScriptCache().put('waq', JSON.stringify(L), RESET_MIN * 60); } catch (e) {} }
 function vcodeOk(id, code) {             /* একটা কোডে সর্বোচ্চ ৫ বার ভুল; মিললে কোড মুছে যায় (দ্বিতীয়বার চলে না) */
   var c = CacheService.getScriptCache(), raw = null, v;
   try { raw = c.get(vKey(id)); } catch (e) {}

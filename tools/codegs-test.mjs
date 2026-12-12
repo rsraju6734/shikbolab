@@ -378,5 +378,17 @@ lst = rawCall({ a: 'adm_list', as: asW.as || '' });
 check('ব্যবহারের পর কোড তালিকা থেকে সরে যায়', !(lst.wa || []).some(x => x.n === '01811111111'));
 check('কোড ছাড়া বাইরে থেকে তালিকা দেখা যায় না', rawCall({ a: 'adm_list' }).ok === false);
 
+console.log('\n১৬. পাসওয়ার্ড ভুলে গেলে (মোবাইলের অ্যাকাউন্ট, WhatsApp)');
+r = rawCall({ a: 'rst_req', email: '01811111111@phone.sl' });
+check('মোবাইল অ্যাকাউন্টে রিসেট অনুরোধ WhatsApp পথে যায়', r.ok && r.via === 'wa' && /^880/.test(r.wa), r);
+lst = rawCall({ a: 'adm_list', as: asW.as || '' });
+const rq = (lst.wa || []).find(x => x.n === '01811111111' && x.k === 'reset');
+check('অ্যাডমিন তালিকায় রিসেট কোড দেখায়', !!rq, lst.wa);
+check('ভুল কোডে পাসওয়ার্ড বদলায় না', rawCall({ a: 'rst_do', email: '01811111111@phone.sl', code: '000000', hash: ch('NewPass987') }).ok === false);
+r = rawCall({ a: 'rst_do', email: '01811111111@phone.sl', code: rq ? rq.code : '', hash: ch('NewPass987') });
+check('সঠিক কোডে নতুন পাসওয়ার্ড বসে', r.ok === true, r);
+check('নতুন পাসওয়ার্ডে লগইন হয়', rawCall({ a: 'login', email: '01811111111@phone.sl', hash: ch('NewPass987'), dev: dvw }).ok === true);
+check('পুরোনো পাসওয়ার্ডে আর লগইন হয় না', rawCall({ a: 'login', email: '01811111111@phone.sl', hash: ch('Secret123'), dev: dvw }).ok === false);
+
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);
