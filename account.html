@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DwZArp2a0qNNpz7j7qihv25IvSC5OHWflnoAq4WgM9Y=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-84jCVTfH43D/lFMd8c9d3JDKHXhTVsZa+FfmpcPyjbA=' https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@
 <script src="js/prices.js"></script>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/demo-saas.js?v=11"></script>
+<script src="js/demo-saas.js?v=12"></script>
 <link rel="stylesheet" href="css/space-page.css?v=2">
 <script src="js/bg-science.js" defer></script>
 <link rel="stylesheet" href="css/sl-themes.css?v=3">
@@ -50,7 +50,7 @@
   +'<div id="lw" style="display:none"><label>স্কুলের লোগো (ঐচ্ছিক)</label><input id="logo" type="file" accept="image/*"></div>'
   +'<div id="crd"><div><label>তোমার নাম *</label><input id="nm" autocomplete="name"></div><div><label>ইমেইল অথবা মোবাইল নম্বর *</label><input id="em" autocomplete="username" inputmode="email" placeholder="you@gmail.com অথবা 01712345678"><small style="color:#5b6b78">এখানে একটা যাচাই কোড যাবে (ইমেইলে অথবা মোবাইলে SMS)।</small></div><div><label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label><input id="pw" type="password" autocomplete="new-password"></div></div>'
   +'<div id="cdw" style="display:none"><label>যাচাই কোড * <small id="cdi" style="font-weight:600;color:#2f7d4f"></small></label><input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="৬ অঙ্কের কোড"><button type="button" class="slb s" id="rsd" style="margin-top:8px;padding:6px 14px;font-size:14.5px">🔁 আবার কোড পাঠাও</button></div>'
-  +'<div id="e1" class="sl-err"></div><button class="slb o" type="submit" id="sb">📩 যাচাই কোড পাঠাও</button></form>'
+  +'<div id="e1" class="sl-err"></div><button class="slb o" type="submit" id="sb">📩 যাচাই কোড পাঠাও</button><button type="button" class="slb s" id="wab" style="margin-top:8px;width:100%">💬 মোবাইলে SMS না এলে: WhatsApp-এ কোড নাও</button></form>'
   +'<form id="fl" class="sl-f" style="'+(tab==='login'?'':'display:none')+'"><div><label>ইমেইল অথবা মোবাইল নম্বর</label><input id="lem" autocomplete="username" inputmode="email"></div><div><label>পাসওয়ার্ড</label><input id="lpw" type="password" autocomplete="current-password"></div><div id="e2" class="sl-err"></div><div id="dvl"></div><button class="slb p" type="submit">লগইন</button></form></div>';
   var tabs=app.querySelectorAll('.sl-tabs button');
   [].forEach.call(tabs,function(b){b.onclick=function(){location.hash='#'+b.dataset.t;authView();};});
@@ -62,14 +62,16 @@
   var codeFor='',gCred='',sb=q('sb'),busy=false;
   function info(){return {kind:kind(),bands:kind()==='student'&&q('scl').value?[q('scl').value]:[],school:q('school').value,logo:logoData,name:q('nm').value,email:q('em').value,pass:q('pw').value,code:q('cd').value};}
   function done(r){busy=false;sb.disabled=false;if(!r.ok){msg('e1',r.err||'হয়নি, আবার চেষ্টা করো');if(r.badcode)q('cd').value='';return;}location.hash='';location.reload();}
-  function sendCode(){var o=info(),ce=SL.signupCheck(o);if(ce)return msg('e1',ce);msg('e1','');busy=true;sb.disabled=true;q('rsd').disabled=true;
-   SL.sendCode(o.email).then(function(r){busy=false;sb.disabled=false;q('rsd').disabled=false;
+  function sendCode(via){var o=info(),ce=SL.signupCheck(o);if(ce)return msg('e1',ce);msg('e1','');busy=true;sb.disabled=true;q('rsd').disabled=true;
+   var waWin=via==='wa'?window.open('about:blank','_blank'):null;
+   SL.sendCode(o.email,via).then(function(r){if(waWin){if(r.ok&&r.wa){var num=SL.normId(o.email).replace('@phone.sl','');try{waWin.opener=null;waWin.location.href='https://wa.me/'+String(r.wa).replace(/\D/g,'')+'?text='+encodeURIComponent('ShikboLab অ্যাকাউন্ট খোলার যাচাই কোড চাই। আমার নম্বর: '+num);}catch(e){}}else{try{waWin.close();}catch(e){}}}busy=false;sb.disabled=false;q('rsd').disabled=false;
     if(!r.ok){msg('e1',r.err||'কোড পাঠানো যায়নি');if(r.exists){q('lem').value=o.email;}return;}
     codeFor=SL.normId(o.email);q('cdw').style.display='block';
-    q('cdi').textContent=(r.via==='sms'?'📱 তোমার মোবাইলে SMS গেছে':'📧 তোমার ইমেইলে গেছে (না পেলে স্প্যাম ফোল্ডার দেখো)');
+    q('cdi').textContent=(r.via==='wa'?'💬 এই মোবাইল নম্বরের WhatsApp থেকে আমাদের মেসেজ পাঠাও (নতুন ট্যাবে খুলেছে); অ্যাডমিন ১০ মিনিটের মধ্যে কোডটা পাঠাবেন':r.via==='sms'?'📱 তোমার মোবাইলে SMS গেছে':'📧 তোমার ইমেইলে গেছে (না পেলে স্প্যাম ফোল্ডার দেখো)');
     sb.textContent='✅ কোড দিয়ে অ্যাকাউন্ট খোলো';q('cd').focus();});}
   q('em').oninput=function(){if(codeFor&&SL.normId(this.value)!==codeFor){codeFor='';q('cd').value='';q('cdw').style.display='none';sb.textContent='📩 যাচাই কোড পাঠাও';}};
-  q('rsd').onclick=sendCode;
+  q('rsd').onclick=function(){sendCode('');};
+  if(q('wab'))q('wab').onclick=function(){sendCode('wa');};
   q('fs').onsubmit=function(e){e.preventDefault();if(busy)return;msg('e1','');
    if(gCred){var g=info(),ge=SL.signupCheck(g,true);if(ge)return msg('e1',ge);busy=true;sb.disabled=true;return SL.gsign(gCred,g).then(done);}
    if(!codeFor)return sendCode();

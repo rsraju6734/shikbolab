@@ -19,6 +19,18 @@
    - নাম `SMS_URL`, মান যেমন: `https://bulksmsbd.net/api/smsapi?api_key=তোমার_KEY&type=text&number={to}&senderid=তোমার_ID&message={msg}`
 3. না বসালে শুধু ইমেইল দিয়ে অ্যাকাউন্ট খোলা যাবে।
 
+## ৩-ক. WhatsApp-এ যাচাই কোড (SMS কোম্পানি ছাড়াই)
+মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খোলার সময় শিক্ষার্থী "💬 WhatsApp-এ কোড নাও" চাপলে তার WhatsApp-এ তোমার নম্বরে একটা মেসেজ তৈরি হয়ে খোলে। অ্যাডমিন প্যানেলের **ওভারভিউ**-তে সবার ওপরে "💬 WhatsApp যাচাই কোড" তালিকায় নম্বর আর ৬ অঙ্কের কোড দেখাবে; "📤 WhatsApp-এ পাঠাও" চাপলে কোডসহ উত্তর তৈরি হয়ে যায়।
+- শুধু তখনই কোড পাঠাবে যখন ঠিক ওই নম্বরের WhatsApp থেকে মেসেজ এসেছে, এতেই প্রমাণ হয় নম্বরটা আসল।
+- কোড ১০ মিনিট চলে; ব্যবহার হলে তালিকা থেকে নিজে সরে যায়। অ্যাডমিন প্যানেলের WhatsApp নম্বর (পেমেন্ট সেটিংয়ে) থাকলে সেটাই ব্যবহার হয়, না থাকলে 01719531952।
+
+## ৩-খ. Google দিয়ে সরাসরি লগইন
+কোড আগে থেকেই তৈরি, শুধু Google-এর একটা Client ID লাগবে:
+1. https://console.cloud.google.com → নতুন প্রজেক্ট → **APIs & Services → OAuth consent screen** (External, অ্যাপের নাম ShikboLab, তোমার ইমেইল) → Publish।
+2. **Credentials → Create credentials → OAuth client ID → Web application**। **Authorized JavaScript origins**-এ দাও: `https://shikbolab.vercel.app`
+3. তৈরি হওয়া **Client ID** (…apps.googleusercontent.com) আমাকে দাও, আমি সাইটে বসিয়ে দেব। একই মান Apps Script-এর Script properties-এ `GOOGLE_CLIENT_ID` নামে বসাও।
+(Client ID গোপন নয়; Client Secret লাগবে না, কাউকে দিও না।)
+
 ## ৪. ডেমো অ্যাকাউন্ট (গ্রাহক/স্কুলকে দেখানোর জন্য)
 1. ফাংশন তালিকা থেকে `createDemoAccount` বেছে ▶ **Run**।
 2. নিচে **Execution log**-এ দেখাবে: ইমেইল `demo@shikbolab.app` আর একটা নতুন পাসওয়ার্ড। পাসওয়ার্ড নিরাপদ জায়গায় লিখে রাখো, কোথাও প্রকাশ্যে দিয়ো না।

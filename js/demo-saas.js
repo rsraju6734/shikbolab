@@ -163,7 +163,7 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
  function devName(){var u=navigator.userAgent||'',b=/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'ব্রাউজার',o=/Android/.test(u)?'Android':/iPhone|iPad|iPod/.test(u)?'iOS':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'';return (o?o+' · ':'')+b;}
  function dev(){return {id:devId(),n:devName()};}
  function api(body,keep){
-  return fetch(CLOUD,{method:'POST',body:JSON.stringify(body),redirect:'follow',keepalive:!!keep}).then(function(r){return r.json();}).catch(function(){return {ok:false,net:1,err:'ইন্টারনেট/সার্ভারে সমস্যা। একটু পরে আবার চেষ্টা করো।'};});
+  return fetch(CLOUD,{method:'POST',body:JSON.stringify(body),redirect:'follow',keepalive:!!keep}).then(function(r){return r.json();}).then(function(r){if(r&&r.err==='অজানা অনুরোধ'&&/^(vcode|gsign|setcls|setrem|ck)$/.test(body.a)){if(window.console)console.warn('ShikboLab: সার্ভারে পুরোনো Code.gs চলছে; নতুন সংস্করণ deploy করো (docs/LAUNCH-BN.md)।');r.err='অ্যাকাউন্ট খোলা এই মুহূর্তে সাময়িক বন্ধ আছে (সার্ভার আপডেট হচ্ছে)। একটু পরে আবার চেষ্টা করো, বা WhatsApp ০১৭১৯-৫৩১৯৫২-এ জানাও।';r.oldsrv=1;}return r;}).catch(function(){return {ok:false,net:1,err:'ইন্টারনেট/সার্ভারে সমস্যা। একটু পরে আবার চেষ্টা করো।'};});
  }
  function applyServer(rec,prog){
   var x=get(),a=x.acc[rec.email];
@@ -211,8 +211,9 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
    return '';
   },
   /* অ্যাকাউন্ট খোলার আগে ইমেইলে বা মোবাইলে (SMS) ৬ অঙ্কের যাচাই কোড পাঠায় */
-  sendCode:function(id){var em=normId(id);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।'});
-   if(CLOUD)return safe(api({a:'vcode',email:em,dev:dev()}));
+  sendCode:function(id,via){var em=normId(id);if(!em)return Promise.resolve({ok:false,err:'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।'});
+   if(via==='wa'&&!isPhoneId(em))return Promise.resolve({ok:false,err:'WhatsApp-এ কোড শুধু মোবাইল নম্বর দিয়ে অ্যাকাউন্ট খুললে পাওয়া যায়। ওপরে মোবাইল নম্বর লেখো।'});
+   if(CLOUD)return safe(api({a:'vcode',email:em,dev:dev(),via:via==='wa'?'wa':''}));
    return Promise.resolve({ok:false,err:'সার্ভার সংযুক্ত নেই। একটু পরে আবার চেষ্টা করো।'});},
   /* Google দিয়ে লগইন: সার্ভার Google-এর টোকেন যাচাই করে। নতুন হলে {need:'signup'} ফেরে, তখন ধরন/ক্লাস দিয়ে আবার ডাকতে হয় */
   gsign:function(cred,o){o=o||{};if(!CLOUD)return Promise.resolve({ok:false,err:'Google লগইন শুধু ক্লাউড মোডে চলে।'});

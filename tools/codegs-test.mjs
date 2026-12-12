@@ -357,5 +357,26 @@ for (let i = 0; i < 10; i++) { now += 31000; rawCall({ a: 'adm_login', em: 'boss
 now += 31000;
 check('১০ বার ভুলের পর সঠিক তথ্যেও লক', rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('BossPass123'), otp: totp(props.ADMIN_TOTP_SECRET) }).ok === false);
 
+console.log('\n১৫. WhatsApp-এ যাচাই কোড (অ্যাডমিন হাতে পাঠান)');
+now += 16 * 60000; /* আগের অংশের অ্যাডমিন লক শেষ হোক */
+const asW = rawCall({ a: 'adm_login', em: 'boss@t.test', h: ch('BossPass123'), otp: totp(props.ADMIN_TOTP_SECRET) });
+check('অ্যাডমিন লগইন (WhatsApp কোড দেখার জন্য)', asW.ok === true, asW);
+const dvw = { id: 'waDevice0001', n: 't' };
+r = rawCall({ a: 'vcode', email: 'wa1@t.test', dev: dvw, via: 'wa' });
+check('ইমেইলের জন্য WhatsApp কোড চলে না', r.ok === false);
+const mc2 = mails.length, fc2 = fetches.length;
+r = rawCall({ a: 'vcode', email: '01811111111@phone.sl', dev: dvw, via: 'wa' });
+check('মোবাইল নম্বরে WhatsApp কোড অনুরোধ হয়, অ্যাডমিনের নম্বর ফেরত দেয়', r.ok && r.via === 'wa' && /^880/.test(r.wa), r);
+check('ইমেইল বা SMS যায় না', mails.length === mc2 && fetches.length === fc2);
+now += 60000;
+let lst = rawCall({ a: 'adm_list', as: asW.as || '' });
+const wq = (lst.wa || []).find(x => x.n === '01811111111');
+check('অ্যাডমিন তালিকায় কোড দেখায়', !!wq && /^\d{6}$/.test(wq.code), lst.wa);
+r = rawCall({ a: 'signup', email: '01811111111@phone.sl', hash: ch('Secret123'), name: 'ও', kind: 'student', bands: ['c910'], dev: dvw, code: wq ? wq.code : '' });
+check('কোড দিয়ে মোবাইল অ্যাকাউন্ট খোলে', r.ok === true, r);
+lst = rawCall({ a: 'adm_list', as: asW.as || '' });
+check('ব্যবহারের পর কোড তালিকা থেকে সরে যায়', !(lst.wa || []).some(x => x.n === '01811111111'));
+check('কোড ছাড়া বাইরে থেকে তালিকা দেখা যায় না', rawCall({ a: 'adm_list' }).ok === false);
+
 console.log(`\nফলাফল: ${pass} পাস, ${fail} ফেল`);
 process.exit(fail ? 1 : 0);
