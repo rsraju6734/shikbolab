@@ -67,3 +67,65 @@ html[data-slt]:not(.slt-light) body.slt-gen header{background:var(--t-top)!impor
 html[data-slt]:not(.slt-light) body.slt-gen a{color:var(--t-link)}
 html[data-slt]:not(.slt-light) body.slt-gen .card,html[data-slt]:not(.slt-light) body.slt-gen section,html[data-slt]:not(.slt-light) body.slt-gen .box{background:var(--t-card)!important;color:var(--t-ink)!important;border-color:rgba(255,255,255,.14)!important}
 html[data-slt]:not(.slt-light) body.slt-gen h1,html[data-slt]:not(.slt-light) body.slt-gen h2,html[data-slt]:not(.slt-light) body.slt-gen h3{color:#fff!important}
+
+/* ---------- থিম মেনুর "আরও সেটিং" ---------- */
+.slt-more{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;color:var(--t-link,#7ff0dd);background:rgba(255,255,255,.06)}
+html.slt-light .slt-more{color:#0f766e;background:#eaf7f5}
+
+/* ---------- সেটিং: লেখার আকার, নড়াচড়া কমানো, পটভূমি বন্ধ ---------- */
+html.slt-fs{font-size:90%}html.slt-fl{font-size:115%}html.slt-fxl{font-size:130%}
+html.slt-fs .wrap,html.slt-fs .sl-wrap,html.slt-fs main,html.slt-fs .adv-wrap{font-size:.9em}
+html.slt-fl .wrap,html.slt-fl .sl-wrap,html.slt-fl main,html.slt-fl .adv-wrap{font-size:1.15em}
+html.slt-fxl .wrap,html.slt-fxl .sl-wrap,html.slt-fxl main,html.slt-fxl .adv-wrap{font-size:1.3em}
+html.slt-calm *,html.slt-calm *::before,html.slt-calm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+html.slt-nobg canvas.sl-bg,html.slt-nobg .adv-sky,html.slt-nobg .th-bg,html.slt-nobg .bg{display:none!important}
+
+/* ---------- অ্যানিমেটেড সাইডবার মেনু ---------- */
+.slt-mb{position:fixed;right:18px;bottom:134px;z-index:9001;width:46px;height:46px;border-radius:14px;border:0;cursor:pointer;display:grid;place-content:center;gap:5px;background:var(--t-card2,#111936);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.25);transition:transform .3s}
+.slt-mb span{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.slt-mb:hover{transform:translateY(-2px)}
+.slt-mb.on span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.slt-mb.on span:nth-child(2){opacity:0}.slt-mb.on span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+html.slt-light .slt-mb{background:#fff;box-shadow:0 8px 22px rgba(31,58,95,.18),inset 0 0 0 2px #e2ddd1}html.slt-light .slt-mb span{background:#1c2a39}
+.slt-shade{position:fixed;inset:0;z-index:9002;background:rgba(3,6,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+.slt-shade.on{opacity:1;pointer-events:auto}
+@property --slt-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.slt-side{position:fixed;top:12px;right:12px;bottom:12px;z-index:9003;width:min(320px,86vw);border-radius:22px;padding:2px;transform:translateX(calc(100% + 30px)) scale(.96);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .35s;
+ background:conic-gradient(from var(--slt-a),transparent 0deg,var(--t-acc,#2dd4bf) 40deg,#e9a23b 80deg,transparent 140deg,transparent 360deg);animation:sltspin 4s linear infinite;box-shadow:0 30px 70px rgba(0,0,0,.55);font:600 15.5px/1.5 "Hind Siliguri",system-ui,sans-serif}
+.slt-side.on{transform:none;opacity:1}
+.slt-side>*{position:relative}
+.slt-side::before{content:"";position:absolute;inset:2px;border-radius:20px;background:var(--t-card2,#111936)}
+@keyframes sltspin{to{--slt-a:360deg}}
+.slt-sbar{display:flex;align-items:center;gap:7px;padding:14px 14px 10px;color:#cfd8ee;border-bottom:1px solid rgba(255,255,255,.1)}
+.slt-sbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.slt-sbar i:nth-child(2){background:#febc2e}.slt-sbar i:nth-child(3){background:#28c840}
+.slt-sbar span{flex:1;margin-left:6px;font-size:14px}
+.slt-x{border:0;background:rgba(255,255,255,.1);color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px}
+.slt-links{display:grid;gap:4px;padding:10px;overflow:auto;max-height:calc(100% - 120px)}
+.slt-links a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--t-ink,#eef2ff);text-decoration:none;opacity:0;transform:translateX(26px);transition:background .2s,transform .2s}
+.slt-side.on .slt-links a{animation:sltin .45s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.08s + var(--i)*.045s)}
+@keyframes sltin{to{opacity:1;transform:none}}
+.slt-links a b{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.08);font-size:18px;transition:transform .3s}
+.slt-links a:hover,.slt-links a:focus-visible{background:rgba(255,255,255,.09)}
+.slt-links a:hover b{transform:rotate(-10deg) scale(1.12)}
+.slt-links a[aria-current=page]{background:linear-gradient(90deg,rgba(45,212,191,.22),transparent);box-shadow:inset 3px 0 0 var(--t-acc,#2dd4bf)}
+.slt-sfoot{position:absolute!important;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);color:#cfd8ee}
+.slt-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;transition:transform .2s}
+.slt-dot:hover{transform:scale(1.2)}
+html.slt-light .slt-side::before{background:#fff}
+html.slt-light .slt-sbar,html.slt-light .slt-sfoot{color:#4b5966;border-color:#ece6d9}
+html.slt-light .slt-x{background:#f1eee6;color:#1c2a39}
+html.slt-light .slt-links a{color:#1c2a39}html.slt-light .slt-links a b{background:#f1eee6}
+html.slt-light .slt-links a:hover{background:#f6f3ea}
+html.slt-light .slt-dot{border-color:#cfc8b8}
+@media (prefers-reduced-motion:reduce){.slt-side{animation:none}.slt-links a{opacity:1;transform:none}}
+@media print{.slt-mb,.slt-side,.slt-shade{display:none}}
+
+/* ---------- অ্যাডমিন সাইডবার: ডান কিনারায় চলমান আলোর রেখা, মেনুতে মসৃণ চলন ---------- */
+.ad-side{position:sticky}
+.ad-side::after{content:"";position:absolute;top:0;right:0;width:3px;height:100%;background:linear-gradient(180deg,transparent,#2dd4bf,#e9a23b,#a78bfa,transparent);background-size:100% 300%;animation:sltbeam 5s linear infinite;opacity:.85;pointer-events:none}
+@keyframes sltbeam{from{background-position:0 0}to{background-position:0 300%}}
+.ad-nav button{transition:background .2s,transform .25s cubic-bezier(.2,.9,.2,1),box-shadow .25s}
+.ad-nav button:hover{transform:translateX(5px)}
+.ad-nav button:hover .ic{transform:scale(1.18) rotate(-8deg)}
+.ad-nav .ic{transition:transform .25s}
+.ad-nav button.on{box-shadow:0 6px 18px -6px var(--acc,#2a9d8f),inset 3px 0 0 rgba(255,255,255,.6)}
+html.slt-calm .ad-side::after{animation:none}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Gzq/DJL975/FexvvYv2kUxxZaJ2XdWGds3AZJEAwysI='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="💻 ষষ্ঠ শ্রেণি আইসিটি অধ্যায় ১ (তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি) — আইসিটি কী, উপাত্ত ও তথ্য, জ্ঞান পিরামিড, শিক্ষা-স্বাস্থ্য-কৃষি-ব্যবসায় আইসিটির ব্যবহার ও গুরুত্বের বাংলা নোট, ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.chip{display:block;width:100%;text-align:left;font-family:inherit;font-size:16px;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:9px 12px;cursor:pointer}
+.chip.sel{border-color:var(--teal);background:#eaf7f5}
+.chip.ok{border-color:#2a9d8f;background:#dff5ee}
+.chip.no{border-color:#e76f51;background:#fdeceb}
+.chip:disabled{opacity:.6;cursor:default}
+.pyr{max-width:520px;margin:10px auto}
+.pyr button{display:block;margin:4px auto;border:none;border-radius:8px;color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:12px 6px;cursor:pointer}
+.pyr .l4{width:34%;background:#7b5ea7}.pyr .l3{width:56%;background:#e9a23b}.pyr .l2{width:78%;background:#e76f51}.pyr .l1{width:100%;background:#2a9d8f}
+.pyr button.on{outline:4px solid var(--navy)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid #b9c7d3;padding:6px 8px;text-align:center}
+.tbl th{background:var(--navy);color:#fff}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sc button{flex:1 1 130px}
+.sc button.on{background:var(--navy)}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.exp{display:none;background:#eef6ff;border-left:4px solid #3b82c4;border-radius:8px;padding:8px 12px;margin-top:6px}
+.score{font-weight:800;font-size:20px;color:var(--navy);margin-top:10px}
+.opt.ok{background:#dff5ee;border-color:#2a9d8f}.opt.no{background:#fdeceb;border-color:#e76f51}
+
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.txt{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:150px;max-width:100%}
+.txt{width:100%;margin:6px 0}
+.flow{max-width:520px;margin:10px auto;text-align:center}
+.flow .row{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0}
+.flow .fb{display:inline-block;background:#fff;border:3px solid #cfd9e1;border-radius:12px;padding:10px 12px;font-weight:700;transition:.2s;margin:0;min-height:0}
+.flow .fb.on{background:#fff4dc;border-color:#e9a23b;transform:scale(1.07)}
+.log{background:#f4f8fb;border-radius:10px;padding:8px 12px;min-height:40px}.log div{padding:4px 0;border-bottom:1px dashed #cfd9e1}
+.fb2{font-weight:700;margin-top:8px;min-height:24px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.good{background:#dff5ee!important;border-color:#2a9d8f!important;color:#1d5f55!important}.bad{background:#fdeceb!important;border-color:#e76f51!important}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+.stack{max-width:520px;margin:10px auto}.stack button{display:block;width:100%;border:none;border-radius:10px;color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:12px;margin:5px 0;cursor:pointer}
+.why{margin-top:6px;font-weight:600}
+.trk{display:flex;align-items:center;gap:8px;margin:12px 0}.trk .cty{font-weight:700;white-space:nowrap}.trk .road{flex:1;position:relative;height:34px;border-radius:17px;background:repeating-linear-gradient(90deg,#cfd9e1 0 14px,transparent 14px 24px),#eef3f7}.trk .road i{position:absolute;top:2px;left:0;font-style:normal;font-size:24px;transform:translateX(-50%)}
+</style>
+<link rel="stylesheet" href="../css/theme.css?v=2">
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=11"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+<link rel="stylesheet" href="../css/sl-themes.css?v=3">
+<script src="../js/sl-themes.js?v=2"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#ict">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">💻 আইসিটি &rsaquo; ষষ্ঠ শ্রেণি &rsaquo; অধ্যায় ১</div>
+  <h1 class="title">🌐 তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🔢 ল্যাব ১</a><a href="#lab2">🔺 ল্যাব ২</a><a href="#lab3">🏥 ল্যাব ৩</a><a href="#lab4">📨 ল্যাব ৪</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> তথ্য ও যোগাযোগ প্রযুক্তি (আইসিটি) কী; উপাত্ত আর তথ্যের পার্থক্য; জ্ঞান পিরামিড; শিক্ষা, স্বাস্থ্য, কৃষি, ব্যবসা, যোগাযোগ ও সরকারি সেবায় আইসিটির ব্যবহার; আর আমাদের জীবনে আইসিটির গুরুত্ব।</div>
+
+    <h3>পাঠ ১: তথ্য ও যোগাযোগ প্রযুক্তি কী ⭐⭐⭐</h3>
+    <ul>
+      <li><b>তথ্য প্রযুক্তি:</b> তথ্য সংগ্রহ, জমা রাখা, প্রক্রিয়া করা ও ব্যবহার করার প্রযুক্তি (যেমন কম্পিউটার)।</li>
+      <li><b>যোগাযোগ প্রযুক্তি:</b> তথ্য এক জায়গা থেকে আরেক জায়গায় পাঠানোর প্রযুক্তি (যেমন মোবাইল ফোন, ইন্টারনেট, রেডিও, টেলিভিশন)।</li>
+      <li>এই দুটো মিলে <b>তথ্য ও যোগাযোগ প্রযুক্তি</b> বা ইংরেজিতে <b>ICT (Information and Communication Technology)</b>।</li>
+      <li>কম্পিউটার, স্মার্টফোন, ইন্টারনেট, ইমেইল, ভিডিও কল, স্যাটেলাইট সবই আইসিটির অংশ।</li>
+    </ul>
+
+    <h3>পাঠ ২: উপাত্ত ও তথ্য ⭐⭐⭐</h3>
+    <ul>
+      <li><b>উপাত্ত (Data):</b> আলাদা আলাদা, প্রক্রিয়া না করা সংখ্যা, শব্দ বা সংকেত। একা একা এর তেমন অর্থ বোঝা যায় না। যেমন: ৩২, ৩৫, ৩১ (শুধু কয়েকটা সংখ্যা)।</li>
+      <li><b>তথ্য (Information):</b> উপাত্তকে সাজিয়ে, হিসাব করে বা প্রক্রিয়া করে যে অর্থপূর্ণ ফল পাওয়া যায়। যেমন: "এই সপ্তাহে ঢাকার গড় তাপমাত্রা ৩২.৭° সেলসিয়াস"।</li>
+      <li>উপাত্ত হলো কাঁচামাল, তথ্য হলো তৈরি জিনিস। কম্পিউটার উপাত্ত নিয়ে প্রক্রিয়া করে তথ্য দেয়।</li>
+    </ul>
+
+    <h3>পাঠ ৩: জ্ঞান পিরামিড ⭐⭐</h3>
+    <ul>
+      <li>নিচ থেকে ওপরে চার ধাপ: <b>উপাত্ত → তথ্য → জ্ঞান → প্রজ্ঞা</b>।</li>
+      <li><b>জ্ঞান:</b> তথ্য বুঝে, অভিজ্ঞতার সাথে মিলিয়ে যে বোঝাপড়া তৈরি হয় (যেমন "গরম বেশি হলে বেশি পানি খেতে হয়")।</li>
+      <li><b>প্রজ্ঞা:</b> জ্ঞানকে কাজে লাগিয়ে সঠিক সিদ্ধান্ত নেওয়ার ক্ষমতা (যেমন "আজ স্কুলে পানির বোতল আর ছাতা নিয়ে যাব")।</li>
+      <li>পিরামিডের নিচে অনেক উপাত্ত, যত ওপরে যাই তত কম কিন্তু তত মূল্যবান।</li>
+    </ul>
+
+    <h3>পাঠ ৪–৫: বিভিন্ন ক্ষেত্রে আইসিটির ব্যবহার ⭐⭐⭐</h3>
+    <ul>
+      <li><b>শিক্ষা:</b> অনলাইন ক্লাস, ডিজিটাল কনটেন্ট, ভার্চুয়াল ল্যাব, পরীক্ষার ফল অনলাইনে দেখা।</li>
+      <li><b>স্বাস্থ্য:</b> টেলিমেডিসিন (দূর থেকে ডাক্তারের পরামর্শ), ডিজিটাল এক্স-রে, হাসপাতালের অনলাইন সিরিয়াল, স্বাস্থ্য বাতায়ন হেল্পলাইন।</li>
+      <li><b>কৃষি:</b> মোবাইলে আবহাওয়ার খবর, কৃষি তথ্য সেবা, ফসলের রোগ চেনা, অনলাইনে ফসলের দাম জানা।</li>
+      <li><b>ব্যবসা ও অর্থ:</b> মোবাইল ব্যাংকিং (বিকাশ, নগদ), অনলাইনে কেনাকাটা, ব্যাংকের এটিএম।</li>
+      <li><b>যোগাযোগ ও বিনোদন:</b> মোবাইল, ইমেইল, ভিডিও কল, সংবাদ, অনলাইন বই।</li>
+      <li><b>সরকারি সেবা:</b> জন্মনিবন্ধন, ইউনিয়ন ডিজিটাল সেন্টার, অনলাইনে ফরম পূরণ, বিদ্যুৎ বিল পরিশোধ।</li>
+    </ul>
+
+    <h3>পাঠ ৬: আইসিটির গুরুত্ব ⭐⭐</h3>
+    <ul>
+      <li>সময় ও খরচ বাঁচায়: যে কাজে আগে দিন লাগত, এখন মিনিটে হয়।</li>
+      <li>ঘরে বসেই সেবা পাওয়া যায়; গ্রাম ও শহরের দূরত্ব কমে।</li>
+      <li>নতুন কাজের সুযোগ তৈরি হয় (ফ্রিল্যান্সিং, অনলাইন ব্যবসা)।</li>
+      <li>সতর্কতা: অতিরিক্ত ব্যবহার, ভুয়া খবর, অপরিচিত লোকের সাথে ব্যক্তিগত তথ্য ভাগ করা থেকে দূরে থাকতে হবে। (বিস্তারিত অধ্যায় ৩-এ)</li>
+    </ul>
+    <div class="say">📌 <b>মনে রাখো:</b> উপাত্ত → প্রক্রিয়া → তথ্য। তথ্য + অভিজ্ঞতা → জ্ঞান। জ্ঞান + সঠিক সিদ্ধান্ত → প্রজ্ঞা।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🔢 ল্যাব ১: উপাত্ত নাকি তথ্য?</h2>
+    <p>প্রতিটি কার্ড পড়ে ঠিক করো এটা শুধু উপাত্ত, নাকি অর্থপূর্ণ তথ্য।</p>
+    <div id="l1box"></div>
+    <div class="pr"><button class="btn alt" id="l1r">🔄 নতুন সেট</button></div>
+    <div class="score" id="l1s"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🔺 ল্যাব ২: জ্ঞান পিরামিড তৈরি করো</h2>
+    <p>একটা উদাহরণ বেছে নাও, তারপর পিরামিডের নিচ থেকে ওপরে একেকটা ধাপে চাপ দাও।</p>
+    <div class="sc" id="l2ex"></div>
+    <div class="pyr" id="l2p"><button class="l4" data-l="3">প্রজ্ঞা</button><button class="l3" data-l="2">জ্ঞান</button><button class="l2" data-l="1">তথ্য</button><button class="l1" data-l="0">উপাত্ত</button></div>
+    <div class="pcard" id="l2t">নিচের "উপাত্ত" ধাপ থেকে শুরু করো।</div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🏥 ল্যাব ৩: আইসিটি কোথায় কাজে লাগছে?</h2>
+    <p>প্রতিটি ঘটনা কোন ক্ষেত্রে আইসিটির ব্যবহার, সেটা বেছে নাও।</p>
+    <div id="l3box"></div>
+    <div class="pr"><button class="btn alt" id="l3r">🔄 নতুন সেট</button></div>
+    <div class="score" id="l3s"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>📨 ল্যাব ৪: খবর পাঠাতে কত সময় লাগে?</h2>
+    <p>ঢাকা থেকে রাজশাহীতে নানুকে একটা খবর পাঠাতে হবে। মাধ্যম বেছে নিয়ে "পাঠাও" চাপো: সময় আর খরচ তুলনা করো।</p>
+    <div class="sc" id="l4m"></div>
+    <div class="pr"><button class="btn" id="l4go">📤 পাঠাও</button></div>
+    <div class="trk" id="l4trk"><span class="cty">🏙️ ঢাকা</span><div class="road"><i id="l4dot">✉️</i></div><span class="cty">🏡 রাজশাহী</span></div>
+    <div class="pcard" id="l4t">একটা মাধ্যম বেছে নাও।</div>
+    <table class="tbl" id="l4tb"><tr><th>মাধ্যম</th><th>সময়</th><th>উত্তর পেতে</th></tr></table>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো আমার নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি (আইসিটি, ষষ্ঠ শ্রেণি, অধ্যায় ১)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+
+/* ---------- বাছাই খেলা (ল্যাব ১ ও ৩) ---------- */
+function sortPlay(boxId,scoreId,items,labels,take){
+  var Q=shuffle(items).slice(0,take),ok=0,dn=0;$(scoreId).textContent='';
+  $(boxId).innerHTML=Q.map(function(q,i){return '<div class="q" data-i="'+i+'"><p>'+bn(i+1)+'. '+q[0]+'</p><div class="grid2">'+Object.keys(labels).map(function(k){return '<button class="chip" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div><div class="fb"></div></div>';}).join('');
+  $(boxId).onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var r=b.closest('.q');if(r.getAttribute('data-done'))return;r.setAttribute('data-done','1');
+    var q=Q[+r.getAttribute('data-i')],good=b.getAttribute('data-a')===q[1];if(good)ok++;dn++;
+    Array.prototype.forEach.call(r.querySelectorAll('.chip'),function(x){x.disabled=true;if(x.getAttribute('data-a')===q[1])x.classList.add('ok');});if(!good)b.classList.add('no');
+    r.querySelector('.fb').innerHTML=(good?'✅ ঠিক! ':'❌ ঠিক উত্তর: '+labels[q[1]]+'। ')+q[2];
+    if(dn===Q.length)$(scoreId).textContent='🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length);};
+}
+
+/* ---------- ল্যাব ১: উপাত্ত নাকি তথ্য ---------- */
+var L1=[
+ ['৩২, ৩৫, ৩১, ৩৩','d','শুধু কয়েকটা সংখ্যা; কিসের সংখ্যা জানি না, তাই এটা উপাত্ত।'],
+ ['এই সপ্তাহে ঢাকার গড় তাপমাত্রা ৩২.৭° সেলসিয়াস','i','সংখ্যাগুলো হিসাব করে অর্থপূর্ণ কথা পাওয়া গেছে, তাই এটা তথ্য।'],
+ ['রহিম, করিম, সুমি, রিয়া','d','শুধু কয়েকটা নাম; কেন বা কিসের তালিকা বোঝা যায় না।'],
+ ['ষষ্ঠ শ্রেণিতে গণিতে সর্বোচ্চ নম্বর পেয়েছে সুমি (৯৮)','i','নাম ও নম্বর সাজিয়ে অর্থপূর্ণ ফল বের হয়েছে।'],
+ ['৮৫, ৭২, ৯০, ৬৮, ৯৮','d','নম্বরগুলো আলাদা আলাদা, প্রক্রিয়া করা হয়নি।'],
+ ['আমাদের ক্লাসের ৪০ জনের মধ্যে ৩৫ জন আজ উপস্থিত','i','হাজিরা খাতার উপাত্ত গুনে তথ্য পাওয়া গেছে।'],
+ ['লাল, সবুজ, লাল, হলুদ','d','শুধু কয়েকটা রঙের নাম।'],
+ ['ট্রাফিক বাতি লাল হলে গাড়ি থামাতে হয়','i','অর্থপূর্ণ ও কাজে লাগে এমন কথা।'],
+ ['০১৭১, ২০২৪, ১২:৩০','d','আলাদা সংখ্যা; বোঝা যায় না কোনটা কী।'],
+ ['আজ সকাল ১০টায় বিদ্যালয়ের বার্ষিক ক্রীড়া প্রতিযোগিতা শুরু হবে','i','সময় ও ঘটনা মিলিয়ে পরিষ্কার তথ্য।']
+];
+function l1(){sortPlay('l1box','l1s',L1,{d:'🔢 উপাত্ত',i:'💡 তথ্য'},6);}
+$('l1r').onclick=l1;l1();
+
+/* ---------- ল্যাব ২: জ্ঞান পিরামিড ---------- */
+var EX=[
+ ['🌡️ তাপমাত্রা',['থার্মোমিটারে সাত দিনের পাঠ: ৩৪, ৩৫, ৩৬, ৩৫, ৩৭, ৩৬, ৩৮','হিসাব করে পাওয়া গেল: এই সপ্তাহে গড় তাপমাত্রা প্রায় ৩৬°, আর প্রতিদিন বাড়ছে।','অভিজ্ঞতা থেকে জানি: বেশি গরমে শরীর থেকে পানি বের হয়ে যায়, পানিশূন্যতা হতে পারে।','সিদ্ধান্ত: আজ পানির বোতল আর ছাতা নিয়ে স্কুলে যাব, দুপুরে রোদে খেলব না।']],
+ ['📝 পরীক্ষার নম্বর',['গণিতের পাঁচটা ক্লাস টেস্টের নম্বর: ১২, ১৪, ১১, ৯, ৮ (২০-এর মধ্যে)','সাজিয়ে দেখা গেল: নম্বর ধীরে ধীরে কমছে, শেষ দুটো টেস্টে ভগ্নাংশের অংক ভুল।','বোঝা গেল: ভগ্নাংশ অধ্যায়টা ঠিকমতো বোঝা হয়নি।','সিদ্ধান্ত: প্রতিদিন ৩০ মিনিট ভগ্নাংশ অনুশীলন করব, না বুঝলে শিক্ষককে জিজ্ঞেস করব।']],
+ ['🌾 কৃষকের ধানক্ষেত',['মোবাইলে পাওয়া আবহাওয়ার উপাত্ত: আগামী ৩ দিন বৃষ্টির সম্ভাবনা ৮০%, ৯০%, ৭০%','অর্থ দাঁড়াল: আগামী তিন দিন ভারী বৃষ্টি হবে।','কৃষক জানেন: পাকা ধান ভিজলে নষ্ট হয়ে যায়।','সিদ্ধান্ত: আজকেই পাকা ধান কেটে শুকনো জায়গায় তুলে রাখবেন।']]
+];
+var ex=0,lv=-1,NM=['উপাত্ত','তথ্য','জ্ঞান','প্রজ্ঞা'];
+$('l2ex').innerHTML=EX.map(function(e,i){return '<button class="btn'+(i?' alt':'')+'" data-e="'+i+'">'+e[0]+'</button>';}).join('');
+function l2(){Array.prototype.forEach.call(document.querySelectorAll('#l2p button'),function(b){var l=+b.getAttribute('data-l');b.classList.toggle('on',l===lv);b.style.opacity=l<=lv+1?1:.45;});
+  if(lv<0){$('l2t').textContent='নিচের "উপাত্ত" ধাপ থেকে শুরু করো।';return;}
+  var h='';for(var i=0;i<=lv;i++)h+='<div style="margin:4px 0"><b>'+bn(i+1)+'. '+NM[i]+':</b> '+EX[ex][1][i]+'</div>';
+  $('l2t').innerHTML=h+(lv===3?'<div class="fb" style="color:#1d7a6f">🎉 পিরামিড সম্পূর্ণ! নিচের অনেক উপাত্ত থেকে ওপরের একটা ভালো সিদ্ধান্তে পৌঁছালে।</div>':'<div class="fb">👉 এবার ওপরের "'+NM[lv+1]+'" ধাপে চাপো।</div>');}
+$('l2ex').onclick=function(e){var b=e.target.closest('button');if(!b)return;ex=+b.getAttribute('data-e');lv=-1;Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('alt',x!==b);});l2();};
+$('l2p').onclick=function(e){var b=e.target.closest('button');if(!b)return;var l=+b.getAttribute('data-l');
+  if(l>lv+1){$('l2t').innerHTML+='<div class="fb" style="color:#c0392b">⚠️ আগে নিচের ধাপ ("'+NM[lv+1]+'") শেষ করো: পিরামিড নিচ থেকে গড়ে ওঠে।</div>';return;}lv=l;l2();};
+l2();
+
+/* ---------- ল্যাব ৩: কোন ক্ষেত্রে আইসিটি ---------- */
+var L3=[
+ ['গ্রামের রোগী ভিডিও কলে শহরের ডাক্তারের পরামর্শ নিলেন','h','এটা টেলিমেডিসিন: দূরে থেকেও চিকিৎসা।'],
+ ['কৃষক মোবাইলে ফসলের রোগের ছবি পাঠিয়ে ওষুধের নাম জানলেন','a','কৃষি তথ্য সেবায় আইসিটি।'],
+ ['ছাত্রী ঘরে বসে অনলাইন ক্লাসে বিজ্ঞানের পরীক্ষা দেখল','e','শিক্ষায় আইসিটি: অনলাইন ক্লাস ও ভার্চুয়াল ল্যাব।'],
+ ['বাবা বিকাশে গ্রামে দাদুর কাছে টাকা পাঠালেন','b','মোবাইল ব্যাংকিং: ব্যবসা ও অর্থে আইসিটি।'],
+ ['ইউনিয়ন ডিজিটাল সেন্টার থেকে জন্মনিবন্ধনের সনদ নেওয়া হলো','g','সরকারি সেবা এখন অনলাইনে।'],
+ ['হাসপাতালে অনলাইনে আগে থেকে সিরিয়াল নেওয়া হলো','h','স্বাস্থ্যসেবায় সময় বাঁচায়।'],
+ ['পরীক্ষার ফল মোবাইলে SMS-এ জানা গেল','e','শিক্ষা ক্ষেত্রে আইসিটি।'],
+ ['দোকানদার অনলাইনে অর্ডার নিয়ে হোম ডেলিভারি দিলেন','b','অনলাইন ব্যবসা (ই-কমার্স)।'],
+ ['মোবাইলে আবহাওয়ার সতর্কবার্তা দেখে জেলেরা সাগরে গেলেন না','a','আবহাওয়ার তথ্য কৃষি ও মৎস্যজীবীদের জীবন বাঁচায়।'],
+ ['অনলাইনে বিদ্যুৎ বিল পরিশোধ করা হলো','g','সরকারি সেবা ঘরে বসেই।']
+];
+function l3(){sortPlay('l3box','l3s',L3,{e:'📚 শিক্ষা',h:'🏥 স্বাস্থ্য',a:'🌾 কৃষি',b:'💳 ব্যবসা ও অর্থ',g:'🏛️ সরকারি সেবা'},6);}
+$('l3r').onclick=l3;l3();
+
+/* ---------- ল্যাব ৪: খবর পাঠানো ---------- */
+var MD=[['✉️ ডাকে চিঠি','✉️',6,'২–৩ দিন','আরও ৩–৪ দিন','ডাকঘরে চিঠি জমা, গাড়িতে করে আরেক শহরে, তারপর ডাকপিয়ন বাড়িতে পৌঁছে দেন।'],
+ ['🚌 নিজে গিয়ে','🚌',4.5,'প্রায় ৬ ঘণ্টা','সাথে সাথে (কিন্তু যেতে-আসতে ১২ ঘণ্টা)','বাসে করে নিজে গেলে সময় আর ভাড়া দুটোই অনেক লাগে।'],
+ ['📞 মোবাইল ফোনে কল','📞',1.2,'কয়েক সেকেন্ড','সাথে সাথে','তারবিহীন যোগাযোগ প্রযুক্তি: কথা সাথে সাথে পৌঁছায়।'],
+ ['💬 মেসেজ/ইমেইল','💬',.8,'১ সেকেন্ডেরও কম','নানু দেখলেই','লেখা, ছবি বা ভিডিও সাথে সাথে পৌঁছায়; সংরক্ষণও থাকে।'],
+ ['🎥 ভিডিও কল','🎥',1,'১ সেকেন্ডেরও কম','সাথে সাথে, মুখ দেখে কথা','ইন্টারনেটের মাধ্যমে দূরের মানুষকেও চোখের সামনে দেখা যায়।']];
+var md=0,busy=false,done={};
+$('l4m').innerHTML=MD.map(function(m,i){return '<button class="btn'+(i?' alt':'')+'" data-m="'+i+'">'+m[0]+'</button>';}).join('');
+$('l4m').onclick=function(e){var b=e.target.closest('button');if(!b||busy)return;md=+b.getAttribute('data-m');Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('alt',x!==b);});$('l4dot').textContent=MD[md][1];$('l4dot').style.left='0%';$('l4t').textContent=MD[md][0]+' বেছে নিয়েছ। এবার "পাঠাও" চাপো।';};
+$('l4go').onclick=function(){if(busy)return;busy=true;var m=MD[md],dot=$('l4dot'),t0=null,dur=m[2]*1000;dot.textContent=m[1];
+  function step(ts){if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/dur);dot.style.left=(u*100)+'%';if(u<1)requestAnimationFrame(step);else{busy=false;
+    $('l4t').innerHTML='<b>'+m[0]+':</b> পৌঁছাতে '+m[3]+'। '+m[5];
+    if(!done[md]){done[md]=1;$('l4tb').insertAdjacentHTML('beforeend','<tr><td>'+m[0]+'</td><td>'+m[3]+'</td><td>'+m[4]+'</td></tr>');}
+    if(Object.keys(done).length>=3)$('l4t').innerHTML+='<div class="fb" style="color:#1d7a6f">💡 যোগাযোগ প্রযুক্তি (মোবাইল, ইন্টারনেট) সময় আর খরচ দুটোই অনেক কমিয়ে দিয়েছে। এটাই আইসিটির বড় গুরুত্ব।</div>';}}
+  requestAnimationFrame(step);};
+
+/* ---------- কুইজ ---------- */
+var QUIZ=[];function M(q,c,w,e){QUIZ.push({q:q,o:[c].concat(w),a:0,e:e});}
+M('ICT-এর পূর্ণরূপ কী?','Information and Communication Technology',['Internet and Computer Technology','Information and Computer Training','Internal Communication Tool'],'তথ্য ও যোগাযোগ প্রযুক্তি।');
+M('প্রক্রিয়া না করা আলাদা আলাদা সংখ্যা বা শব্দকে কী বলে?','উপাত্ত',['তথ্য','জ্ঞান','প্রজ্ঞা'],'উপাত্ত হলো কাঁচামাল।');
+M('উপাত্ত প্রক্রিয়া করলে কী পাওয়া যায়?','তথ্য',['প্রজ্ঞা','উপাত্ত','সফটওয়্যার'],'উপাত্ত → প্রক্রিয়া → তথ্য।');
+M('জ্ঞান পিরামিডের সবচেয়ে ওপরের ধাপ কোনটি?','প্রজ্ঞা',['জ্ঞান','তথ্য','উপাত্ত'],'নিচ থেকে: উপাত্ত, তথ্য, জ্ঞান, প্রজ্ঞা।');
+M('জ্ঞান পিরামিডের সবচেয়ে নিচের ধাপ কোনটি?','উপাত্ত',['তথ্য','জ্ঞান','প্রজ্ঞা'],'পিরামিড নিচ থেকে উপাত্ত দিয়ে শুরু হয়।');
+M('কোনটি তথ্য?','আজ ক্লাসে ৪০ জনের মধ্যে ৩৫ জন উপস্থিত',['৩৫, ৪০','রহিম, করিম','লাল, সবুজ'],'সাজানো ও অর্থপূর্ণ কথা তথ্য।');
+M('দূর থেকে ভিডিও কলে ডাক্তারের পরামর্শ নেওয়াকে কী বলে?','টেলিমেডিসিন',['টেলিভিশন','ই-কমার্স','ই-বুক'],'স্বাস্থ্যসেবায় আইসিটি।');
+M('মোবাইলে টাকা পাঠানো আইসিটির কোন ক্ষেত্রের ব্যবহার?','ব্যবসা ও অর্থ',['কৃষি','স্বাস্থ্য','বিনোদন'],'মোবাইল ব্যাংকিং।');
+M('কোনটি যোগাযোগ প্রযুক্তির উদাহরণ?','মোবাইল ফোন',['ক্যালকুলেটর','হাতুড়ি','কলম'],'তথ্য এক জায়গা থেকে আরেক জায়গায় পাঠায়।');
+M('জ্ঞানকে কাজে লাগিয়ে সঠিক সিদ্ধান্ত নেওয়ার ক্ষমতাকে কী বলে?','প্রজ্ঞা',['উপাত্ত','তথ্য','প্রোগ্রাম'],'পিরামিডের চূড়া।');
+M('ইউনিয়ন ডিজিটাল সেন্টার থেকে জন্মনিবন্ধন কোন ধরনের সেবা?','সরকারি সেবা',['বিনোদন','কৃষি','খেলাধুলা'],'সরকারি সেবায় আইসিটি।');
+M('খবর পাঠাতে সবচেয়ে কম সময় লাগে কোনটিতে?','ইমেইল বা মেসেজ',['ডাকে চিঠি','বাসে নিজে গিয়ে','কুরিয়ার'],'ইন্টারনেটে সাথে সাথে পৌঁছায়।');
+M('কৃষকের জন্য আইসিটির একটি ব্যবহার কোনটি?','মোবাইলে আবহাওয়ার খবর জানা',['অনলাইন গেম খেলা','ভিডিও সম্পাদনা','টাইপিং শেখা'],'আবহাওয়া জেনে ফসল রক্ষা করা যায়।');
+M('আইসিটি ব্যবহারে কোন সতর্কতা দরকার?','অপরিচিতকে ব্যক্তিগত তথ্য না দেওয়া',['বেশি সময় অনলাইনে থাকা','পাসওয়ার্ড সবাইকে বলা','যেকোনো খবর বিশ্বাস করা'],'নিরাপদ ব্যবহার জরুরি।');
+M('তথ্য প্রযুক্তির কাজ কোনটি?','তথ্য সংগ্রহ, সংরক্ষণ ও প্রক্রিয়াকরণ',['শুধু গান শোনা','শুধু ছবি আঁকা','শুধু খেলা'],'তথ্য প্রযুক্তি তথ্য নিয়ে কাজ করে।');
+var answered=0,correct=0;
+(function(){
+  $('qn').textContent=bn(QUIZ.length);var box=$('quizbox');
+  QUIZ.forEach(function(item,qi){
+    var idx=shuffle(item.o.map(function(t,k){return k;}));
+    var div=document.createElement('div');div.className='q';
+    var html='<p>'+bn(qi+1)+'. '+item.q+'</p>';
+    idx.forEach(function(k){html+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+item.o[k]+'</button>';});
+    html+='<div class="exp" id="exp'+qi+'">💡 '+item.e+'</div>';
+    div.innerHTML=html;box.appendChild(div);
+  });
+  box.addEventListener('click',function(ev){
+    var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;
+    var qi=+b.getAttribute('data-q'),oi=+b.getAttribute('data-o');
+    b.parentNode.setAttribute('data-done','1');
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll('.opt'),function(x){if(+x.getAttribute('data-o')===QUIZ[qi].a)x.classList.add('ok');});
+    if(oi===QUIZ[qi].a)correct++;else b.classList.add('no');
+    $('exp'+qi).style.display='block';answered++;
+    if(answered===QUIZ.length)$('score').textContent='🎉 তোমার স্কোর: '+bn(correct)+' / '+bn(QUIZ.length);
+  });
+})();
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['১. তথ্য ও যোগাযোগ প্রযুক্তি কাকে বলে?','তথ্য সংগ্রহ, সংরক্ষণ, প্রক্রিয়াকরণ ও ব্যবহারের প্রযুক্তি (তথ্য প্রযুক্তি) আর সেই তথ্য এক জায়গা থেকে আরেক জায়গায় পাঠানোর প্রযুক্তি (যোগাযোগ প্রযুক্তি), এই দুটো মিলে তথ্য ও যোগাযোগ প্রযুক্তি বা আইসিটি। যেমন কম্পিউটার, মোবাইল ফোন, ইন্টারনেট।'],
+ ['২. উপাত্ত ও তথ্যের পার্থক্য উদাহরণসহ লেখো।','উপাত্ত হলো প্রক্রিয়া না করা আলাদা সংখ্যা বা শব্দ, যার একা অর্থ বোঝা যায় না; যেমন ৮৫, ৭২, ৯০। তথ্য হলো উপাত্ত সাজিয়ে বা হিসাব করে পাওয়া অর্থপূর্ণ ফল; যেমন "ক্লাসে গণিতে গড় নম্বর ৮২"। উপাত্ত কাঁচামাল, তথ্য তৈরি জিনিস।'],
+ ['৩. জ্ঞান পিরামিডের ধাপগুলো লেখো।','নিচ থেকে ওপরে: উপাত্ত → তথ্য → জ্ঞান → প্রজ্ঞা। উপাত্ত প্রক্রিয়া করে তথ্য, তথ্য বুঝে ও অভিজ্ঞতার সাথে মিলিয়ে জ্ঞান, আর জ্ঞান কাজে লাগিয়ে সঠিক সিদ্ধান্ত নেওয়ার ক্ষমতা প্রজ্ঞা।'],
+ ['৪. শিক্ষাক্ষেত্রে আইসিটির দুটি ব্যবহার লেখো।','অনলাইন ক্লাস ও ডিজিটাল কনটেন্ট দিয়ে পড়াশোনা; ভার্চুয়াল ল্যাবে বিজ্ঞানের পরীক্ষা করা; পরীক্ষার ফল অনলাইনে বা SMS-এ জানা।'],
+ ['৫. স্বাস্থ্যসেবায় আইসিটি কীভাবে কাজে লাগে?','টেলিমেডিসিনে দূর থেকে ডাক্তারের পরামর্শ নেওয়া যায়, হাসপাতালে অনলাইনে সিরিয়াল নেওয়া যায়, ডিজিটাল এক্স-রে ও রিপোর্ট দ্রুত পাওয়া যায়, আর হেল্পলাইনে ফোন করে স্বাস্থ্য পরামর্শ পাওয়া যায়।'],
+ ['৬. কৃষকেরা কীভাবে আইসিটির সুবিধা পান?','মোবাইলে আবহাওয়ার খবর জেনে ফসল রক্ষা করেন, কৃষি তথ্য সেবা থেকে ফসলের রোগ ও ওষুধ জানেন, আর অনলাইনে বাজারদর জেনে ন্যায্য দামে ফসল বিক্রি করেন।'],
+ ['৭. আমাদের জীবনে আইসিটির গুরুত্ব লেখো।','আইসিটি সময় ও খরচ বাঁচায়, ঘরে বসে শিক্ষা, চিকিৎসা ও সরকারি সেবা পাওয়া যায়, দূরের মানুষের সাথে সাথে সাথে যোগাযোগ করা যায়, আর ফ্রিল্যান্সিং ও অনলাইন ব্যবসার মতো নতুন কাজের সুযোগ তৈরি হয়।'],
+ ['৮. আইসিটি ব্যবহারে কী কী সতর্কতা দরকার?','অতিরিক্ত সময় স্ক্রিনে না থাকা, অপরিচিত কাউকে ব্যক্তিগত তথ্য বা পাসওয়ার্ড না দেওয়া, যাচাই না করে কোনো খবর বিশ্বাস বা শেয়ার না করা, আর অভিভাবকের অনুমতি নিয়ে ইন্টারনেট ব্যবহার করা।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>

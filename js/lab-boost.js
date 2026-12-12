@@ -15,6 +15,7 @@
   var cur = 2;
   try {
     var sv = localStorage.getItem('sl_speed2');
+    if (sv === null && window.SLTheme && SLTheme.def('speed') !== null) sv = SLTheme.def('speed');
     if (sv !== null && LV[+sv]) cur = +sv;
   } catch (e) {}
 

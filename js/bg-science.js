@@ -6,7 +6,7 @@
    বাইরের কোনো লাইব্রেরি নেই, তাই CSP ('self') ঠিক থাকে। */
 (function(){
  'use strict';
- if(window.__slBg)return;window.__slBg=1;
+ if(window.__slBg)return;window.__slBg=1;var _h=document.documentElement;if(_h.classList.contains('slt-nobg')||(_h.getAttribute('data-slt')&&_h.getAttribute('data-slt')!=='space'))return;
  var d=document,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  var cv=d.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='sl-bg';
  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;transform:translateZ(0)';
