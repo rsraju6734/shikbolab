@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XLuAmyw4M2vMqLpsabsyF6jyHIlKpY/1i9unZqf9SDg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মানবদেহের প্রতিরক্ষা (ইমিউনিটি) - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🛡️ একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ২য় পত্র অধ্যায় ১০ (মানবদেহের প্রতিরক্ষা: ইমিউনিটি) — লসিকা অঙ্গ ও প্রতিরক্ষা কোষ, প্রথম, দ্বিতীয় ও তৃতীয় প্রতিরক্ষা স্তর, ফ্যাগোসাইটোসিস, প্রদাহ, অ্যান্টিজেন ও অ্যান্টিবডি, সহজাত ও অর্জিত প্রতিরক্ষা, টিকা, স্মৃতিকোষ ও EPI-এর বাংলা নোট, ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=9"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ১০</div>
+  <h1 class="title">🛡️ মানবদেহের প্রতিরক্ষা (ইমিউনিটি)</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> রোগ প্রতিরোধ ব্যবস্থা ও এর অঙ্গ-কোষ; প্রথম প্রতিরক্ষা স্তর (ত্বক, শ্লেষ্মা, এসিড ও এনজাইম); দ্বিতীয় স্তর (ফ্যাগোসাইটোসিস, প্রদাহ, জ্বর, ইন্টারফেরন, NK কোষ, কমপ্লিমেন্ট); তৃতীয় স্তর (B ও T কোষ, অ্যান্টিবডি); সহজাত ও অর্জিত প্রতিরক্ষা; অ্যান্টিজেন ও অ্যান্টিবডি; টিকা, স্মৃতিকোষ ও বুস্টার ডোজ।</div>
+    <p>যে প্রক্রিয়ায় দেহ ক্ষতিকর অণুজীব ও বিষাক্ত পদার্থের সম্ভাব্য ক্ষতি থেকে নিজেকে রক্ষা করে তাকে <b>ইমিউনিটি বা অনাক্রম্যতা</b> বলে। দেহের প্রতিরক্ষা তিন স্তরে কাজ করে: প্রথম দুটি সবার জন্মগত (<b>সহজাত</b>, অনির্দিষ্ট), তৃতীয়টি নির্দিষ্ট জীবাণুর বিরুদ্ধে জীবনে <b>অর্জিত</b> ও স্মৃতিসম্পন্ন। ইমিউনিটি দুর্বল হলে টিকা দিয়ে সবল করা যায়।</p>
+
+    <h3>১০.১ রোগ প্রতিরোধ ব্যবস্থার অঙ্গ ও কোষ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>মুখ্য (প্রাথমিক) লসিকা অঙ্গ:</b> <b>অস্থিমজ্জা</b> (সব রক্তকণিকা তৈরি; B লিম্ফোসাইট এখানেই পরিপক্ব হয়), <b>থাইমাস</b> (বুকের ওপরে; T লিম্ফোসাইট পরিপক্ব হয়; শিশুকালে বড়)।</li>
+      <li><b>গৌণ লসিকা অঙ্গ:</b> <b>লসিকা গ্রন্থি</b> (লসিকা ছেঁকে জীবাণু আটকায়; সংক্রমণে ফুলে ব্যথা হয়), <b>প্লীহা</b> (রক্ত ছেঁকে পুরনো লোহিত কণিকা ও জীবাণু সরায়, লিম্ফোসাইট রাখে), <b>টনসিল ও অ্যাডিনয়েড</b>, <b>অ্যাপেন্ডিক্স</b> ও ক্ষুদ্রান্ত্রের <b>পেয়ার্স প্যাচ</b> (MALT), লসিকানালি।</li>
+      <li><b>কোষ (শ্বেত রক্তকণিকা):</b> <b>নিউট্রোফিল</b> (৬০–৭০%, সবচেয়ে বেশি; প্রথমে আসে, ফ্যাগোসাইটোসিস; মরে পুঁজ হয়), <b>মনোসাইট → ম্যাক্রোফেজ</b> (টিস্যুতে বড় ভক্ষক কোষ, অ্যান্টিজেন উপস্থাপন), <b>ইওসিনোফিল</b> (পরজীবী কৃমি ও অ্যালার্জি), <b>বেসোফিল ও মাস্ট কোষ</b> (হিস্টামিন: প্রদাহ, অ্যালার্জি), <b>ডেনড্রাইটিক কোষ</b> (অ্যান্টিজেন উপস্থাপক), <b>NK কোষ</b> (ভাইরাস-আক্রান্ত ও ক্যানসার কোষ মারে), <b>B লিম্ফোসাইট</b> (প্লাজমা কোষ হয়ে অ্যান্টিবডি), <b>T লিম্ফোসাইট</b> (হেলপার T, সাইটোটক্সিক বা ঘাতক T, রেগুলেটরি T), <b>স্মৃতিকোষ</b> (B ও T)।</li>
+    </ul>
+
+    <h3>১০.২ প্রথম প্রতিরক্ষা স্তর: বাহ্যিক বাধা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ত্বক:</b> বাইরের এপিডার্মিসের মৃত কোষের শক্ত <b>কেরাটিন</b> স্তর জীবাণুর অভেদ্য দেয়াল; ক্রমাগত খসে পড়ে জীবাণুও ঝরে যায়। <b>সেবাম</b> (তৈলগ্রন্থির রস) ও ঘামের ফ্যাটি এসিড ত্বককে অম্লীয় (pH ~৪–৫.৫) রাখে; ঘামের লবণ ও <b>লাইসোজাইম</b> ব্যাকটেরিয়ার কোষপ্রাচীর ভাঙে; ত্বকের স্বাভাবিক নিরীহ ব্যাকটেরিয়া (নর্মাল ফ্লোরা) ক্ষতিকর জীবাণুকে জায়গা ও খাদ্য দেয় না। ত্বক কাটলে বা পুড়লে সংক্রমণ সহজ হয়।</li>
+      <li><b>শ্লেষ্মা ঝিল্লি:</b> নাক, শ্বাসনালি, পৌষ্টিকনালি ও মূত্র-জননপথের আবরণ; আঠালো <b>মিউকাস</b> জীবাণু আটকায়, শ্বাসনালির <b>সিলিয়া</b> তা গলার দিকে ঠেলে দেয় (মিউকোসিলিয়ারি চলন), কাশি ও হাঁচিতে বের হয়; নাকের লোম ধুলা আটকায়।</li>
+      <li><b>রাসায়নিক বাধা:</b> অশ্রু, লালা ও নাকের রসে লাইসোজাইম; পাকস্থলীর <b>HCl</b> (pH ~১.৫–৩.৫) খাদ্যের সাথে আসা বেশিরভাগ ব্যাকটেরিয়া মেরে ফেলে, <b>পেপসিন</b> ও অন্ত্রের এনজাইম-পিত্তলবণ অনেক জীবাণুর প্রোটিন ও পর্দা ভাঙে; যোনির অম্লীয় পরিবেশ; কানের খোল (সেরুমেন); মূত্রের প্রবাহ মূত্রপথ ধুয়ে দেয়।</li>
+      <li><b>জৈবিক বাধা:</b> অন্ত্র ও ত্বকের উপকারী ব্যাকটেরিয়া (যেমন ল্যাকটোব্যাসিলাস) প্রতিযোগিতা করে ও এসিড তৈরি করে ক্ষতিকর জীবাণু ঠেকায়। অপ্রয়োজনে অ্যান্টিবায়োটিক খেলে এরা মরে, ডায়রিয়া বা ছত্রাক সংক্রমণ হতে পারে।</li>
+    </ul>
+
+    <h3>১০.৩ দ্বিতীয় প্রতিরক্ষা স্তর: অভ্যন্তরীণ অনির্দিষ্ট প্রতিরক্ষা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ফ্যাগোসাইটোসিস:</b> নিউট্রোফিল ও ম্যাক্রোফেজ জীবাণুকে গিলে হজম করে। ধাপ: রাসায়নিক আকর্ষণে জীবাণুর দিকে যাওয়া (<b>কেমোট্যাক্সিস</b>) → জীবাণুর গায়ে লেগে যাওয়া (অ্যান্টিবডি বা কমপ্লিমেন্ট লাগলে সহজ: অপসোনাইজেশন) → ছদ্মপদ দিয়ে ঘিরে গিলে ফেলা → <b>ফ্যাগোসোম</b> তৈরি → <b>লাইসোসোম</b> মিশে <b>ফ্যাগোলাইসোসোম</b> → এনজাইম ও বিষাক্ত অক্সিজেন যৌগে জীবাণু ধ্বংস → অবশিষ্টাংশ বের করে দেওয়া। ম্যাক্রোফেজ জীবাণুর টুকরো (অ্যান্টিজেন) নিজের গায়ে রেখে T কোষকে দেখায়।</li>
+      <li><b>প্রদাহ (ইনফ্লামেশন):</b> ক্ষতস্থানে মাস্ট কোষ <b>হিস্টামিন</b> ও অন্যান্য রাসায়নিক ছাড়ে → রক্তনালি প্রসারিত ও ভেদ্য হয় → বেশি রক্ত, প্লাজমা ও শ্বেতকণিকা আসে। চার লক্ষণ: লাল হওয়া, গরম হওয়া, ফোলা, ব্যথা (কখনো কাজ ব্যাহত)। জীবাণু আটকে রাখে ও সারাইয়ের পথ তৈরি করে।</li>
+      <li><b>জ্বর:</b> ম্যাক্রোফেজের পাইরোজেন হাইপোথ্যালামাসের তাপ-নিয়ন্ত্রক কেন্দ্রের মাত্রা বাড়ায়। মাঝারি জ্বর অনেক জীবাণুর বৃদ্ধি কমায় ও প্রতিরক্ষা কোষকে সক্রিয় করে; কিন্তু খুব বেশি জ্বর (>৪০°C) বিপজ্জনক।</li>
+      <li><b>ইন্টারফেরন:</b> ভাইরাস-আক্রান্ত কোষ যে প্রোটিন ছাড়ে, তা পাশের সুস্থ কোষকে ভাইরাসের বংশবৃদ্ধি ঠেকানোর প্রোটিন তৈরিতে উৎসাহ দেয় এবং NK কোষ সক্রিয় করে।</li>
+      <li><b>NK (ন্যাচারাল কিলার) কোষ:</b> ভাইরাস-আক্রান্ত ও টিউমার কোষকে চিনে পারফোরিন দিয়ে ছিদ্র করে মেরে ফেলে (অ্যান্টিবডি ছাড়াই)।</li>
+      <li><b>কমপ্লিমেন্ট তন্ত্র:</b> রক্তরসের প্রায় ৩০টি প্রোটিন; ধাপে ধাপে সক্রিয় হয়ে জীবাণুর পর্দায় ছিদ্র করে (লাইসিস), ফ্যাগোসাইটোসিস সহজ করে ও প্রদাহ বাড়ায়।</li>
+    </ul>
+
+    <h3>১০.৪ তৃতীয় প্রতিরক্ষা স্তর: নির্দিষ্ট (অর্জিত) প্রতিরক্ষা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>বৈশিষ্ট্য:</b> নির্দিষ্টতা (প্রতিটি লিম্ফোসাইট একটি নির্দিষ্ট অ্যান্টিজেন চেনে), বৈচিত্র্য (কোটি কোটি ভিন্ন জীবাণু চিনতে পারে), নিজ ও পর চেনা (নিজের কোষ আক্রমণ করে না), এবং <b>স্মৃতি</b> (দ্বিতীয়বার দ্রুত ও জোরালো সাড়া)।</li>
+      <li><b>হিউমোরাল (অ্যান্টিবডি-নির্ভর) প্রতিরক্ষা:</b> নির্দিষ্ট অ্যান্টিজেন একটি B কোষের রিসেপ্টরে যুক্ত হয়, হেলপার T কোষ সংকেত দেয় → সেই B কোষ বারবার বিভাজিত হয় (<b>ক্লোনাল নির্বাচন</b>) → বেশিরভাগ <b>প্লাজমা কোষ</b> হয়ে সেকেন্ডে হাজার হাজার অ্যান্টিবডি ছাড়ে, কিছু <b>স্মৃতি B কোষ</b> হয়ে বহু বছর থাকে। রক্ত ও দেহরসের জীবাণু ও বিষের বিরুদ্ধে কার্যকর।</li>
+      <li><b>কোষীয় (কোষ-নির্ভর) প্রতিরক্ষা:</b> অ্যান্টিজেন-উপস্থাপক কোষ (ম্যাক্রোফেজ, ডেনড্রাইটিক) T কোষকে অ্যান্টিজেন দেখায় → <b>হেলপার T (CD4)</b> সক্রিয় হয়ে সাইটোকাইন দিয়ে B কোষ, ঘাতক T ও ম্যাক্রোফেজকে উদ্দীপিত করে → <b>সাইটোটক্সিক T (CD8)</b> ভাইরাস-আক্রান্ত, ক্যানসার ও প্রতিস্থাপিত অঙ্গের কোষকে সরাসরি মেরে ফেলে; স্মৃতি T কোষ থেকে যায়। HIV হেলপার T ধ্বংস করে বলে পুরো ব্যবস্থা ভেঙে পড়ে।</li>
+    </ul>
+
+    <h3>১০.৫ অ্যান্টিজেন ও অ্যান্টিবডি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>অ্যান্টিজেন:</b> যে বহিরাগত অণু (সাধারণত প্রোটিন বা পলিস্যাকারাইড) দেহে অ্যান্টিবডি তৈরি বা প্রতিরক্ষা সাড়া জাগায়; জীবাণুর কোষপ্রাচীর, ক্যাপসুল, ফ্ল্যাজেলা, বিষ (টক্সিন), পরাগরেণু, অন্যের রক্তকণিকার প্রোটিন। অ্যান্টিজেনের যে ছোট অংশে অ্যান্টিবডি যুক্ত হয় তা <b>এপিটোপ</b>, আর অ্যান্টিবডির যে অংশ তাকে ধরে তা <b>প্যারাটোপ</b>।</li>
+      <li><b>অ্যান্টিবডি (ইমিউনোগ্লোবিউলিন, Ig):</b> প্লাজমা কোষের তৈরি Y আকৃতির গ্লাইকোপ্রোটিন; দুটি লম্বা <b>ভারী শৃঙ্খল</b> ও দুটি ছোট <b>হালকা শৃঙ্খল</b> ডাইসালফাইড বন্ধনে যুক্ত; দুই বাহুর আগায় <b>পরিবর্তনশীল অংশ</b> (অ্যান্টিজেন-বন্ধন স্থান, প্রতিটি অ্যান্টিবডিতে ২টি), বাকিটা <b>স্থির অংশ</b>; বাহুর মাঝে নমনীয় <b>হিঞ্জ</b>।</li>
+      <li><b>পাঁচ প্রকার:</b> <b>IgG</b> (৭৫–৮০%, রক্তে সবচেয়ে বেশি; একমাত্র যা অমরা পেরিয়ে গর্ভের শিশুকে সুরক্ষা দেয়; দ্বিতীয় সাড়ার প্রধান), <b>IgA</b> (লালা, অশ্রু, মিউকাস ও বুকের দুধে; দুটি একক জোড়া, ডাইমার; শ্লেষ্মা ঝিল্লি রক্ষা), <b>IgM</b> (পাঁচটি একক মিলে পেন্টামার, সবচেয়ে বড়; সংক্রমণে প্রথমে তৈরি; অ্যাগ্লুটিনেশনে দক্ষ; রক্তের ABO অ্যান্টিবডি), <b>IgE</b> (মাস্ট কোষে যুক্ত; অ্যালার্জি ও কৃমির বিরুদ্ধে), <b>IgD</b> (B কোষের গায়ে রিসেপ্টর)।</li>
+      <li><b>অ্যান্টিবডির কাজ:</b> <b>নিউট্রালাইজেশন</b> (বিষ বা ভাইরাসের সংযোগস্থল ঢেকে নিষ্ক্রিয় করা), <b>অ্যাগ্লুটিনেশন</b> (কোষ বা জীবাণুকে দলা পাকানো), <b>প্রেসিপিটেশন</b> (দ্রবণীয় অ্যান্টিজেনকে অদ্রবণীয় করে তলানি), <b>অপসোনাইজেশন</b> (জীবাণুর গায়ে লেগে ফ্যাগোসাইটোসিস সহজ করা), <b>কমপ্লিমেন্ট সক্রিয় করা</b> (জীবাণুর লাইসিস)।</li>
+    </ul>
+
+    <h3>১০.৬ সহজাত ও অর্জিত প্রতিরক্ষা ⭐⭐⭐</h3>
+    <ul>
+      <li><b>সহজাত:</b> জন্মগত, সব জীবাণুর বিরুদ্ধে অনির্দিষ্ট, তাৎক্ষণিক (মিনিট-ঘণ্টা), স্মৃতি নেই, বারবার একইভাবে কাজ করে; ত্বক, শ্লেষ্মা, ফ্যাগোসাইট, প্রদাহ, জ্বর, ইন্টারফেরন, NK, কমপ্লিমেন্ট।</li>
+      <li><b>অর্জিত:</b> জীবনে জীবাণু বা টিকার সংস্পর্শে তৈরি, নির্দিষ্ট, সময় লাগে (প্রথমবার ৫–১০ দিন), স্মৃতি আছে, দ্বিতীয়বার দ্রুত ও জোরালো; B ও T লিম্ফোসাইট, অ্যান্টিবডি।</li>
+      <li><b>অর্জিত প্রতিরক্ষার প্রকার:</b> <b>প্রাকৃতিক সক্রিয়</b> (রোগে আক্রান্ত হয়ে সেরে উঠে; যেমন হাম হলে আজীবন সুরক্ষা), <b>কৃত্রিম সক্রিয়</b> (টিকা নিয়ে; দীর্ঘস্থায়ী), <b>প্রাকৃতিক নিষ্ক্রিয়</b> (মায়ের IgG অমরা দিয়ে এবং IgA বুকের দুধ দিয়ে শিশুর দেহে; কয়েক মাস স্থায়ী), <b>কৃত্রিম নিষ্ক্রিয়</b> (তৈরি অ্যান্টিবডি বা অ্যান্টিসিরাম ইনজেকশন, যেমন সাপের বিষের অ্যান্টিভেনম, জলাতঙ্ক ও টিটেনাসের ইমিউনোগ্লোবিউলিন; তাৎক্ষণিক কিন্তু স্বল্পস্থায়ী, স্মৃতি নেই)।</li>
+    </ul>
+
+    <h3>১০.৭ টিকা ও স্মৃতিকোষ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>টিকা (ভ্যাকসিন):</b> দুর্বল বা মৃত জীবাণু, তার বিষের নিষ্ক্রিয় রূপ (টক্সয়েড) বা জীবাণুর নির্দিষ্ট অংশ, যা দেহে প্রবেশ করালে রোগ হয় না কিন্তু অ্যান্টিবডি ও স্মৃতিকোষ তৈরি হয়। প্রকার: জীবন্ত দুর্বল (BCG, মুখে খাওয়ার পোলিও OPV, হাম-রুবেলা MR), মৃত বা নিষ্ক্রিয় (IPV পোলিও, জলাতঙ্ক), টক্সয়েড (টিটেনাস, ডিপথেরিয়া), সাবইউনিট বা রিকম্বিন্যান্ট (হেপাটাইটিস-বি, HPV), mRNA (কিছু কোভিড-১৯ টিকা)।</li>
+      <li><b>ইতিহাস:</b> ১৭৯৬ সালে <b>এডওয়ার্ড জেনার</b> গো-বসন্তের (কাউপক্স) রস দিয়ে গুটিবসন্তের প্রথম টিকা দেন; "vacca" (গরু) থেকে ভ্যাকসিন নাম। <b>লুই পাস্তুর</b> জলাতঙ্ক ও অ্যানথ্রাক্সের টিকা তৈরি করেন। টিকার মাধ্যমে <b>গুটিবসন্ত</b> পৃথিবী থেকে নির্মূল হয় (১৯৮০ সালে WHO ঘোষণা; শেষ প্রাকৃতিক রোগী বাংলাদেশের রহিমা বানু, ১৯৭৫)।</li>
+      <li><b>স্মৃতিকোষের ভূমিকা:</b> প্রথম সংস্পর্শে <b>প্রাথমিক সাড়া</b> ধীর (৫–১০ দিনের সুপ্তকাল), দুর্বল, প্রথমে IgM; এতে স্মৃতি B ও T কোষ তৈরি হয়। পরে একই জীবাণু ঢুকলে স্মৃতিকোষ চিনে ফেলে <b>দ্বিতীয় সাড়া</b> দেয়: ১–৩ দিনে, অনেক বেশি পরিমাণে, দীর্ঘক্ষণ ধরে, মূলত IgG; ফলে রোগ হওয়ার আগেই জীবাণু ধ্বংস হয়। এটিই দীর্ঘমেয়াদি প্রতিরক্ষা ও টিকার মূলনীতি।</li>
+      <li><b>বুস্টার ডোজ:</b> কিছু টিকার স্মৃতি সময়ের সাথে কমে যায়, তাই নির্দিষ্ট বিরতিতে আবার ডোজ দিয়ে অ্যান্টিবডি ও স্মৃতিকোষ বাড়ানো হয় (যেমন টিটেনাস/Td, কোভিড-১৯)।</li>
+      <li><b>গোষ্ঠী প্রতিরক্ষা (হার্ড ইমিউনিটি):</b> সমাজের বেশিরভাগ মানুষ টিকা নিলে জীবাণু ছড়ানোর পথ পায় না, ফলে নবজাতক বা অসুস্থ যারা টিকা নিতে পারে না তারাও সুরক্ষা পায় (হামে ~৯৫% টিকাদান দরকার)।</li>
+      <li><b>বাংলাদেশের EPI (সম্প্রসারিত টিকাদান কর্মসূচি, ১৯৭৯):</b> জন্মের পরপর BCG; ৬, ১০ ও ১৪ সপ্তাহে পেন্টাভ্যালেন্ট (ডিপথেরিয়া, হুপিং কাশি, টিটেনাস, হেপাটাইটিস-বি, হিব), OPV ও PCV (নিউমোনিয়া); ৬ ও ১৪ সপ্তাহে IPV; ৯ ও ১৫ মাসে MR (হাম-রুবেলা); ১৫–৪৯ বছরের নারীদের Td/TT টিকা; কিশোরীদের HPV টিকা।</li>
+      <li><b>প্রতিরক্ষার ত্রুটি:</b> <b>অ্যালার্জি</b> (নিরীহ বস্তুতে IgE-র অতিরিক্ত সাড়া; হাঁচি, চুলকানি, হাঁপানি), <b>অটোইমিউন রোগ</b> (নিজের কোষকে পর ভেবে আক্রমণ; টাইপ-১ ডায়াবেটিস, রিউমাটয়েড আর্থ্রাইটিস), <b>ইমিউনোডেফিশিয়েন্সি</b> (জন্মগত বা HIV-জনিত দুর্বলতা)।</li>
+    </ul>
+    <div class="key">🧮 <b>সংখ্যাগত তথ্য:</b> নিউট্রোফিল শ্বেতকণিকার ৬০–৭০%; ত্বকের pH ~৪–৫.৫; পাকস্থলীর pH ~১.৫–৩.৫; কমপ্লিমেন্ট প্রোটিন ~৩০টি; অ্যান্টিবডিতে ৪টি পলিপেপটাইড শৃঙ্খল ও ২টি বন্ধন স্থান; IgG ৭৫–৮০%, IgM পেন্টামার, IgA ডাইমার; প্রাথমিক সাড়ার সুপ্তকাল ৫–১০ দিন, দ্বিতীয় ১–৩ দিন; জেনার ১৭৯৬; গুটিবসন্ত নির্মূল ১৯৮০; বাংলাদেশে EPI ১৯৭৯; হামে গোষ্ঠী প্রতিরক্ষায় ~৯৫% টিকাদান।</div>
+    <div class="warn">ℹ️ নোটগুলো পাঠ্যবইয়ের বিষয়বস্তু অনুসরণ করে নিজের ভাষায় সাজানো; বোর্ড পরীক্ষার আগে শিক্ষকের নির্দেশনা ও পাঠ্যবই মিলিয়ে নাও। টিকার সময়সূচি পরিবর্তন হতে পারে; নিকটস্থ টিকাকেন্দ্র থেকে হালনাগাদ তথ্য নাও।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🫀 ল্যাব ১: রোগ প্রতিরোধ ব্যবস্থার অঙ্গ</h2>
+    <p>দেহের মানচিত্রে যেকোনো লসিকা অঙ্গে ক্লিক করো।</p>
+    <canvas class="cv" id="c1" width="540" height="380" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🦠 ল্যাব ২: প্রতিরক্ষার সৈনিক কোষ</h2>
+    <p>কোষ বেছে নাও: চেহারা, সংখ্যা আর কোন স্তরে কী কাজ করে দেখো।</p>
+    <div class="pr sm" id="m2"></div>
+    <canvas class="cv" id="c2" width="540" height="240"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🏰 ল্যাব ৩: তিন স্তরের প্রতিরক্ষা দুর্গ</h2>
+    <p>জীবাণু পাঠাও আর দেখো কোন স্তরে কতগুলো আটকে যায়। একেকটি স্তর বন্ধ করে কী হয় পরীক্ষা করো।</p>
+    <div class="pr"><button class="btn" id="go3">🦠 জীবাণু পাঠাও</button> <label><input type="checkbox" id="l13" checked> ১ম স্তর</label> <label><input type="checkbox" id="l23" checked> ২য় স্তর</label> <label><input type="checkbox" id="l33" checked> ৩য় স্তর</label></div>
+    <canvas class="cv" id="c3" width="540" height="260"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🧴 ল্যাব ৪: ত্বক: প্রথম প্রতিরক্ষা দেয়াল</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#handwash-bread" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>ত্বকের অংশে ক্লিক করো। "কেটে যাক" চাপলে দেখো জীবাণু কীভাবে ঢুকে পড়ে।</p>
+    <div class="pr"><button class="btn" id="cut4">🔪 কেটে যাক / সেরে যাক</button></div>
+    <canvas class="cv" id="c4" width="540" height="280" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🌬️ ল্যাব ৫: শ্লেষ্মা, সিলিয়া ও অন্যান্য বাধা</h2>
+    <p>শ্বাসনালিতে মিউকাস-সিলিয়ার চলন দেখো; ধূমপানে সিলিয়া অচল হলে কী হয় দেখো। তারপর বাধাগুলোকে ধরন অনুযায়ী সাজাও।</p>
+    <div class="pr"><label><input type="checkbox" id="sm5"> 🚬 ধূমপায়ীর শ্বাসনালি</label></div>
+    <canvas class="cv" id="c5" width="540" height="220"></canvas>
+    <div class="pcard" id="o5"></div>
+    <div id="s5"></div><div class="pr"><button class="btn alt" id="r5">🔄 নতুন সেট</button></div><div class="score" id="sc5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🧪 ল্যাব ৬: পাকস্থলীর এসিড ও এনজাইম বনাম খাদ্যের ব্যাকটেরিয়া</h2>
+    <p>পাকস্থলীর pH বদলাও আর অ্যান্টাসিড বা খাবারের পরিমাণ দেখো: কত ব্যাকটেরিয়া বেঁচে অন্ত্রে পৌঁছায়?</p>
+    <div class="ctl2"><label>পাকস্থলীর pH: <span id="ph6v"></span><br><input type="range" id="ph6" min="10" max="70" value="20"></label><label>পেপসিন: <span id="pe6v"></span>%<br><input type="range" id="pe6" min="0" max="100" value="100"></label></div>
+    <canvas class="cv" id="c6" width="540" height="240"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🍽️ ল্যাব ৭: ফ্যাগোসাইটোসিস</h2>
+    <p>একটি ম্যাক্রোফেজ কীভাবে ব্যাকটেরিয়া খুঁজে, গিলে ও হজম করে, ধাপে ধাপে দেখো।</p>
+    <div class="pr"><button class="btn alt" id="p7">⏮️ আগের ধাপ</button><button class="btn" id="a7">▶️ চালাও</button><button class="btn alt" id="n7">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c7" width="540" height="260"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🔥 ল্যাব ৮: প্রদাহ: লাল, গরম, ফোলা, ব্যথা</h2>
+    <p>কাঁটা ফুটিয়ে দাও আর দেখো রক্তনালি, হিস্টামিন ও শ্বেতকণিকা কীভাবে সাড়া দেয়। অ্যান্টিহিস্টামিন দিলে কী হয়?</p>
+    <div class="pr"><button class="btn" id="th8">🌵 কাঁটা ফোটাও</button> <label><input type="checkbox" id="ah8"> 💊 অ্যান্টিহিস্টামিন</label></div>
+    <canvas class="cv" id="c8" width="540" height="260"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🌡️ ল্যাব ৯: জ্বর, ইন্টারফেরন, NK কোষ ও কমপ্লিমেন্ট</h2>
+    <p>দ্বিতীয় স্তরের অস্ত্রগুলো একে একে বেছে নিয়ে দেখো কীভাবে কাজ করে।</p>
+    <div class="pr sm" id="m9"></div>
+    <div class="ctl2"><label>দেহের তাপমাত্রা (জ্বরে): <span id="tp9v"></span>°C<br><input type="range" id="tp9" min="365" max="415" value="370"></label></div>
+    <canvas class="cv" id="c9" width="540" height="240"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>⚖️ ল্যাব ১০: সহজাত বনাম অর্জিত প্রতিরক্ষা</h2>
+    <p>সংক্রমণের পর সময় এগোলে কোন প্রতিরক্ষা কখন সক্রিয় হয় দেখো, তারপর উদাহরণগুলো সাজাও।</p>
+    <canvas class="cv" id="c10" width="540" height="220"></canvas>
+    <div class="pcard" id="o10"></div>
+    <div id="s10"></div><div class="pr"><button class="btn alt" id="r10">🔄 নতুন সেট</button></div><div class="score" id="sc10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🧩 ল্যাব ১১: অ্যান্টিবডির গঠন</h2>
+    <p>Y আকৃতির অ্যান্টিবডির যেকোনো অংশে ক্লিক করো। দেখো অ্যান্টিজেনের এপিটোপ কীভাবে প্যারাটোপে তালা-চাবির মতো বসে।</p>
+    <canvas class="cv" id="c11" width="540" height="300" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🔠 ল্যাব ১২: পাঁচ ধরনের অ্যান্টিবডি</h2>
+    <p>অ্যান্টিবডির শ্রেণি বেছে নাও: আকৃতি, কোথায় থাকে আর কী কাজ করে দেখো।</p>
+    <div class="pr sm" id="m12"></div>
+    <canvas class="cv" id="c12" width="540" height="240"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🤝 ল্যাব ১৩: অ্যান্টিজেন-অ্যান্টিবডি বিক্রিয়া</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#blood-agglutination" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>বিক্রিয়ার ধরন বেছে নাও আর দেখো অ্যান্টিবডি কীভাবে জীবাণু বা বিষকে অকেজো করে।</p>
+    <div class="pr sm" id="m13"></div>
+    <canvas class="cv" id="c13" width="540" height="240"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🎯 ল্যাব ১৪: B কোষ ও T কোষের কাজ (ক্লোনাল নির্বাচন)</h2>
+    <p>একটি ভাইরাস ঢোকার পর হিউমোরাল ও কোষীয় প্রতিরক্ষা কীভাবে একসাথে কাজ করে, ধাপে ধাপে দেখো।</p>
+    <div class="pr"><button class="btn alt" id="p14">⏮️ আগের ধাপ</button><button class="btn" id="a14">▶️ চালাও</button><button class="btn alt" id="n14">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c14" width="540" height="280"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>📈 ল্যাব ১৫: প্রাথমিক ও দ্বিতীয় সাড়া: স্মৃতিকোষের জাদু</h2>
+    <p>প্রথমবার জীবাণু দাও, অপেক্ষা করো, তারপর আবার দাও। অ্যান্টিবডির রেখা দুবার কেমন আলাদা হয় দেখো।</p>
+    <div class="pr"><button class="btn" id="e15">🦠 জীবাণুর সংস্পর্শ</button><button class="btn alt" id="r15">🔄 নতুন করে শুরু</button></div>
+    <canvas class="cv" id="c15" width="540" height="260"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🧭 ল্যাব ১৬: অর্জিত প্রতিরক্ষার চার ধরন</h2>
+    <p>ছকের যেকোনো ঘরে ক্লিক করো, তারপর উদাহরণগুলোকে ঠিক ধরনে সাজাও।</p>
+    <canvas class="cv" id="c16" width="540" height="230" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o16"></div>
+    <div id="s16"></div><div class="pr"><button class="btn alt" id="r16">🔄 নতুন সেট</button></div><div class="score" id="sc16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>💉 ল্যাব ১৭: টিকা কীভাবে কাজ করে</h2>
+    <p>টিকা নেওয়া আর না-নেওয়া দুজন মানুষের দেহে একই জীবাণু ঢুকলে কী হয়, পাশাপাশি দেখো।</p>
+    <div class="pr"><button class="btn" id="go17">▶️ শুরু করো</button></div>
+    <canvas class="cv" id="c17" width="540" height="260"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🧫 ল্যাব ১৮: টিকার প্রকারভেদ</h2>
+    <p>টিকার ধরন বেছে নাও: কী দিয়ে তৈরি, উদাহরণ, সুবিধা ও সাবধানতা দেখো।</p>
+    <div class="pr sm" id="m18"></div>
+    <canvas class="cv" id="c18" width="540" height="220"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>👥 ল্যাব ১৯: গোষ্ঠী প্রতিরক্ষা (হার্ড ইমিউনিটি)</h2>
+    <p>টিকাদানের হার বদলাও আর একজন রোগী থেকে সংক্রমণ কতদূর ছড়ায় দেখো।</p>
+    <div class="ctl2"><label>টিকাদানের হার: <span id="cv19v"></span>%<br><input type="range" id="cv19" min="0" max="100" value="40"></label></div>
+    <div class="pr"><button class="btn" id="go19">🦠 একজন রোগী আসুক</button></div>
+    <canvas class="cv" id="c19" width="540" height="280"></canvas>
+    <div class="pcard" id="o19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>📅 ল্যাব ২০: বাংলাদেশের EPI টিকাসূচি</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#vaccine-card" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>সময়রেখার যেকোনো বয়সে ক্লিক করো: সে সময় কোন টিকা, কোন রোগের বিরুদ্ধে দেখো।</p>
+    <canvas class="cv" id="c20" width="540" height="240" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>⚠️ ল্যাব ২১: প্রতিরক্ষার ভুল: অ্যালার্জি, অটোইমিউন ও দুর্বলতা</h2>
+    <p>ধরন বেছে নাও: প্রতিরক্ষা কাকে ভুল করে আক্রমণ করছে বা কেন দুর্বল দেখো।</p>
+    <div class="pr sm" id="m21"></div>
+    <canvas class="cv" id="c21" width="540" height="230"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; মানবদেহের প্রতিরক্ষা (জীববিজ্ঞান ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ১০)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+/* ---------- অধ্যায় ৫ সহায়ক ---------- */
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+/* ফ্ল্যাজেলা: (X,Y) থেকে ang দিকে দোলায়মান রেখা */
+function flag(x,X,Y,ang,len,t,col){x.strokeStyle=col||'#cbd5e1';x.lineWidth=1.3;x.beginPath();for(var k=0;k<=14;k++){var d=k/14*len,w=Math.sin(k*0.9-t*12)*3*k/14;x.lineTo(X+Math.cos(ang)*d-Math.sin(ang)*w,Y+Math.sin(ang)*d+Math.cos(ang)*w);}x.stroke();}
+/* চলনশীল কোষ (জুস্পোর/গ্যামেট): nf = ফ্ল্যাজেলার সংখ্যা */
+function swimmer(x,X,Y,r,ang,nf,t,col){ell(x,X,Y,r,r*0.8,rgba(col||[52,211,153],0.55),rgba(col||[52,211,153],1),1.2);var b=ang+Math.PI;for(var i=0;i<nf;i++){var a=b+(i-(nf-1)/2)*0.45;flag(x,X+Math.cos(b)*r*0.9,Y+Math.sin(b)*r*0.9,a,r*2.4,t+i,'#cbd5e1');}}
+function drChlamy(x,X,Y,s,t){x.save();x.translate(X,Y);x.scale(s,s);
+  ell(x,0,0,30,40,'rgba(52,211,153,.12)',GR,2);x.strokeStyle='rgba(52,211,153,.85)';x.lineWidth=12;x.beginPath();x.ellipse(0,4,23,31,0,0.1*Math.PI,0.9*Math.PI);x.stroke();
+  ell(x,0,28,6,5,'#fde68a');ell(x,0,-4,7,7,'rgba(147,197,253,.7)','#93c5fd',1);ell(x,20,-14,3,4,'#ef4444');
+  flag(x,-3,-40,-Math.PI/2-0.55,48,t);flag(x,3,-40,-Math.PI/2+0.55,48,t+1);x.restore();}
+/* সূত্রাকার শৈবাল: style = girdle | spiral | net | none; hold = গোড়ায় আসঞ্জক কোষ */
+function drFil(x,X0,Y0,n,cw,ch,t,amp,style,hold,caps){
+  for(var i=0;i<n;i++){var cx=X0+i*cw,cy=Y0+Math.sin(i*0.35+t)*amp;
+    if(hold&&i===0){x.fillStyle='rgba(226,232,240,.10)';x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();x.moveTo(cx+cw,cy-ch/2);x.lineTo(cx+8,cy-ch/2+3);x.quadraticCurveTo(cx-8,cy,cx+4,cy+ch/2+10);x.lineTo(cx+cw,cy+ch/2);x.closePath();x.fill();x.stroke();continue;}
+    x.fillStyle='rgba(52,211,153,.07)';x.fillRect(cx,cy-ch/2,cw,ch);x.strokeStyle=GR;x.lineWidth=1.5;x.strokeRect(cx,cy-ch/2,cw,ch);
+    if(style==='girdle'){x.fillStyle='rgba(52,211,153,.55)';x.fillRect(cx+3,cy-ch*0.34,cw-6,ch*0.68);ell(x,cx+cw*0.3,cy,3,3,'#fde68a');ell(x,cx+cw*0.7,cy,3,3,'#fde68a');ell(x,cx+cw/2,cy,4,4,'rgba(147,197,253,.9)');}
+    else if(style==='spiral'){x.strokeStyle='rgba(52,211,153,.9)';x.lineWidth=3.5;x.beginPath();for(var k=0;k<=24;k++){var xx=cx+k/24*cw;x.lineTo(xx,cy+Math.sin(k/24*Math.PI*3+t*1.5+i)*ch*0.36);}x.stroke();for(var p=0;p<3;p++){var px=cx+(p+0.5)/3*cw;ell(x,px,cy+Math.sin((p+0.5)/3*Math.PI*3+t*1.5+i)*ch*0.36,2.5,2.5,'#fde68a');}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');}
+    else if(style==='net'){x.strokeStyle='rgba(52,211,153,.8)';x.lineWidth=2;for(var q=0;q<4;q++){x.beginPath();x.moveTo(cx+2,cy-ch/2+4+q*ch/4);x.lineTo(cx+cw-2,cy-ch/2+ch/4*(q+0.5)+2);x.stroke();x.beginPath();x.moveTo(cx+3+q*cw/4,cy-ch/2+2);x.lineTo(cx+cw/4*(q+0.6),cy+ch/2-2);x.stroke();}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');
+      if(caps&&i%4===2){x.strokeStyle='#e2e8f0';x.lineWidth=1;for(var c=0;c<3;c++){x.beginPath();x.moveTo(cx+cw-2-c*3,cy-ch/2);x.lineTo(cx+cw-2-c*3,cy-ch/2+5);x.stroke();}}}
+  }}
+function drVolvox(x,X,Y,R,t){ell(x,X,Y,R,R,'rgba(52,211,153,.06)',GR,1.5);var N=150;
+  for(var i=0;i<N;i++){var zz=1-2*(i+0.5)/N,r=Math.sqrt(1-zz*zz),a=i*2.39996+t*0.5,px=Math.cos(a)*r,pz=Math.sin(a)*r;ell(x,X+px*R*0.95,Y+zz*R*0.95,2.4,2.4,rgba([52,211,153],pz>0?0.95:0.25));}
+  [[-0.35,-0.2,0.28],[0.3,0.25,0.24],[0.05,0.4,0.18]].forEach(function(d,k){ell(x,X+d[0]*R+Math.sin(t+k)*3,Y+d[1]*R,d[2]*R,d[2]*R,'rgba(52,211,153,.35)','#6ee7b7',1);});}
+
+/* ---------- অধ্যায় ৬ সহায়ক ---------- */
+/* Riccia থ্যালাস: (X,Y) থেকে ang দিকে, d বার দ্বিবিভাজন */
+function thal(x,X,Y,ang,L,W,d,lab,t){var ex=X+Math.cos(ang)*L,ey=Y+Math.sin(ang)*L;x.lineCap='round';x.strokeStyle='#15803d';x.lineWidth=W+3;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.strokeStyle='#4ade80';x.lineWidth=W;x.stroke();
+  x.strokeStyle='rgba(20,83,45,.9)';x.lineWidth=Math.max(1,W*0.18);x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.lineCap='butt';
+  if(d>0){var sp=0.42+Math.sin(t||0)*0.02;thal(x,ex,ey,ang-sp,L*0.78,W*0.86,d-1,lab,t);thal(x,ex,ey,ang+sp,L*0.78,W*0.86,d-1,lab,t);}
+  else{var nx=ex+Math.cos(ang)*W*0.3,ny=ey+Math.sin(ang)*W*0.3;x.fillStyle='#0b1424';x.beginPath();x.moveTo(nx,ny);x.lineTo(ex+Math.cos(ang+2.4)*W*0.55,ey+Math.sin(ang+2.4)*W*0.55);x.lineTo(ex+Math.cos(ang-2.4)*W*0.55,ey+Math.sin(ang-2.4)*W*0.55);x.closePath();x.fill();if(lab)lab.push([ex,ey]);}}
+/* ফার্নের পাতা (ফ্রন্ড) */
+function frond(x,X,Y,ang,L,np,pl,t,sori){var a=ang+Math.sin(t*0.8+X)*0.03,ex=X+Math.cos(a)*L,ey=Y+Math.sin(a)*L;x.strokeStyle='#65a30d';x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();
+  for(var i=0;i<np;i++){var k=0.3+0.68*i/np,px=X+Math.cos(a)*L*k,py=Y+Math.sin(a)*L*k,len=pl*(1-0.45*i/np);[-1,1].forEach(function(sd){x.save();x.translate(px,py);x.rotate(a+sd*1.05);ell(x,len/2,0,len/2,Math.max(2,len*0.11),'rgba(74,222,128,.85)','#16a34a',1);if(sori){x.strokeStyle='#92400e';x.lineWidth=1.6;x.beginPath();x.moveTo(len*0.15,len*0.09);x.lineTo(len*0.85,len*0.04);x.moveTo(len*0.15,-len*0.09);x.lineTo(len*0.85,-len*0.04);x.stroke();}x.restore();});}
+  x.save();x.translate(ex,ey);x.rotate(a);ell(x,pl*0.3,0,pl*0.3,pl*0.08,'rgba(74,222,128,.85)','#16a34a',1);x.restore();}
+/* জীবনচক্রের বৃত্ত */
+function cycleRing(x,RX,RY,R,S,s){x.strokeStyle='#334155';x.lineWidth=2;x.beginPath();x.arc(RX,RY,R,0,7);x.stroke();var N=S.length;
+  for(var j=0;j<N;j++){var aa=-Math.PI/2+j/N*Math.PI*2,px=RX+Math.cos(aa)*R,py=RY+Math.sin(aa)*R;dot(x,px,py,j===s?AMB:(S[j][2]?'#a78bfa':'#334155'),j===s?12:9);T(x,bn(j+1),px,py+4,j===s?'#0b1424':INK,11,'center','800');}
+  T(x,'বেগুনি = 2n',RX,RY-4,'#c4b5fd',11,'center','700');T(x,'ধূসর = n',RX,RY+14,DIM,11,'center');}
+function heart(x,X,Y,s,fill,stroke){x.beginPath();x.moveTo(X,Y-28*s);x.bezierCurveTo(X+12*s,Y-58*s,X+72*s,Y-50*s,X+62*s,Y+2*s);x.bezierCurveTo(X+52*s,Y+42*s,X+16*s,Y+52*s,X,Y+64*s);x.bezierCurveTo(X-16*s,Y+52*s,X-52*s,Y+42*s,X-62*s,Y+2*s);x.bezierCurveTo(X-72*s,Y-50*s,X-12*s,Y-58*s,X,Y-28*s);x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke();}}
+function sperm(x,X,Y,ang,t,nf,col){x.strokeStyle=col||'#93c5fd';x.lineWidth=2;x.beginPath();for(var k=0;k<=12;k++){var a=k*0.7,r=1+k*0.35;x.lineTo(X+Math.cos(ang)*(-k*0.6)+Math.cos(a+t*8)*r*0.6,Y+Math.sin(ang)*(-k*0.6)+Math.sin(a+t*8)*r*0.6);}x.stroke();for(var f=0;f<(nf||2);f++)flag(x,X,Y,ang+Math.PI+(f-(nf-1)/2)*0.4,9,t+f,'#cbd5e1');}
+
+
+/* ---------- অধ্যায় ৮ সহায়ক ---------- */
+function ring(x,CX,CY,r0,r1,fill){x.beginPath();x.arc(CX,CY,r1,0,7);x.arc(CX,CY,r0,0,7,true);x.fillStyle=fill;x.fill();}
+function cellsRing(x,CX,CY,r0,r1,size,col){for(var r=r0+size/2;r<r1;r+=size){var n=Math.floor(2*Math.PI*r/size);for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(r*0.37%1);ell(x,CX+Math.cos(a)*r,CY+Math.sin(a)*r,size*0.46,size*0.46,null,col,0.8);}}}
+function hl8(on,t){return on?rgba([255,209,102],0.35+0.35*(0.5+0.5*Math.sin(t*4))):null;}
+/* মূলের প্রস্থচ্ছেদ; mono = একবীজপত্রী; sel = নির্বাচিত অংশ */
+function rootTS(x,CX,CY,R,mono,sel,t){var n=mono?10:4,re=R*0.44,rp=mono?R*0.2:0;
+  for(var h=0;h<22;h++){var a=h/22*Math.PI*2+0.1;x.strokeStyle=sel==='hair'?AMB:'#cbd5e1';x.lineWidth=1.6;x.beginPath();x.moveTo(CX+Math.cos(a)*R,CY+Math.sin(a)*R);x.quadraticCurveTo(CX+Math.cos(a+0.06)*(R+10),CY+Math.sin(a+0.06)*(R+10),CX+Math.cos(a+0.12)*(R+16),CY+Math.sin(a+0.12)*(R+16));x.stroke();}
+  ring(x,CX,CY,R-6,R,hl8(sel==='epi',t)||'#e2e8f0');ring(x,CX,CY,re+3,R-6,hl8(sel==='cortex',t)||'rgba(226,232,240,.12)');cellsRing(x,CX,CY,re+3,R-6,9,'rgba(203,213,225,.35)');
+  ring(x,CX,CY,re-2,re+3,hl8(sel==='endo',t)||'#a16207');ring(x,CX,CY,re-7,re-2,hl8(sel==='peri',t)||'#fde68a');
+  ell(x,CX,CY,re-7,re-7,hl8(sel==='stele',t)||'rgba(226,232,240,.08)');
+  if(mono){ell(x,CX,CY,rp,rp,hl8(sel==='pith',t)||'rgba(241,245,249,.18)','#94a3b8',1);cellsRing(x,CX,CY,0,rp,8,'rgba(203,213,225,.35)');}
+  for(var i=0;i<n;i++){var a2=i/n*Math.PI*2-Math.PI/2,ap=a2+Math.PI/n,rx=re-12;
+    if(mono){ell(x,CX+Math.cos(a2)*(rx-2),CY+Math.sin(a2)*(rx-2),3,3,hl8(sel==='xyl',t)||'#ef4444');ell(x,CX+Math.cos(a2)*(rp+8),CY+Math.sin(a2)*(rp+8),6,6,hl8(sel==='xyl',t)||'#dc2626','#7f1d1d',1);}
+    else{x.strokeStyle=hl8(sel==='xyl',t)||'#dc2626';x.lineWidth=10;x.beginPath();x.moveTo(CX,CY);x.lineTo(CX+Math.cos(a2)*rx,CY+Math.sin(a2)*rx);x.stroke();for(var k=0;k<4;k++)ell(x,CX+Math.cos(a2)*(rx-k*10),CY+Math.sin(a2)*(rx-k*10),2+k*1.3,2+k*1.3,'#fecaca');}
+    ell(x,CX+Math.cos(ap)*(re-16),CY+Math.sin(ap)*(re-16),mono?6:10,mono?5:8,hl8(sel==='phl',t)||'#3b82f6');}}
+function rootRegion(dx,dy,R,mono){var r=Math.sqrt(dx*dx+dy*dy),re=R*0.44,n=mono?10:4,rp=mono?R*0.2:0;if(r>R)return r<R+18?'hair':null;if(r>R-6)return'epi';if(r>re+3)return'cortex';if(r>re-2)return'endo';if(r>re-7)return'peri';
+  if(mono&&r<rp)return'pith';var a=Math.atan2(dy,dx)+Math.PI/2;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);var f=(a/(2*Math.PI/n))%1;return (f<0.25||f>0.75)?'xyl':'phl';}
+/* একবীজপত্রী কাণ্ডের বান্ডল */
+var MSB=(function(){var L=[],s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280;}for(var i=0;i<60;i++){var r=Math.sqrt(rnd())*0.86,a=rnd()*Math.PI*2;if(L.every(function(b){return Math.hypot(b[0]-Math.cos(a)*r,b[1]-Math.sin(a)*r)>0.13;}))L.push([Math.cos(a)*r,Math.sin(a)*r,0.5+0.5*(1-r)]);}return L;})();
+function bsz(b){return 0.7+0.35*(Math.hypot(b[0],b[1])<0.5?1.3:0.9);}
+function msBundle(x,X,Y,s,ang,sel,t){x.save();x.translate(X,Y);x.rotate(ang);ell(x,0,0,11*s,14*s,hl8(sel==='sheath',t)||'#a8a29e','#57534e',1);ell(x,0,-5*s,6*s,5*s,hl8(sel==='bphl',t)||'#60a5fa');
+  ell(x,-6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,0,6*s,2*s,2*s,hl8(sel==='bxyl',t)||'#f87171');ell(x,0,10*s,2.6*s,2.2*s,hl8(sel==='cav',t)||'#0b1424');x.restore();}
+function monoStemTS(x,CX,CY,R,sel,t){ell(x,CX,CY,R,R,hl8(sel==='epi',t)||'#e2e8f0');ell(x,CX,CY,R-4,R-4,hl8(sel==='hypo',t)||'#78716c');ell(x,CX,CY,R-13,R-13,hl8(sel==='ground',t)||'rgba(241,245,249,.15)');cellsRing(x,CX,CY,0,R-13,10,'rgba(203,213,225,.25)');
+  MSB.forEach(function(b){msBundle(x,CX+b[0]*(R-16),CY+b[1]*(R-16),bsz(b),Math.atan2(b[1],b[0])+Math.PI/2,sel,t);});}
+function monoStemRegion(dx,dy,R){var r=Math.hypot(dx,dy);if(r>R)return null;if(r>R-4)return'epi';if(r>R-13)return'hypo';
+  for(var i=0;i<MSB.length;i++){var b=MSB[i],bx=b[0]*(R-16),by=b[1]*(R-16),s=bsz(b),a=Math.atan2(b[1],b[0])+Math.PI/2,lx=(dx-bx)*Math.cos(-a)-(dy-by)*Math.sin(-a),ly=(dx-bx)*Math.sin(-a)+(dy-by)*Math.cos(-a);
+    if((lx*lx)/(121*s*s)+(ly*ly)/(196*s*s)<=1){if(ly<-1*s)return Math.hypot(lx,ly+5*s)<6*s?'bphl':'sheath';if(ly>8*s)return'cav';return Math.abs(lx)<9*s?'bxyl':'sheath';}}return'ground';}
+function dicotStemTS(x,CX,CY,R,t){for(var h=0;h<16;h++){var a=h/16*Math.PI*2;x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();for(var k=0;k<4;k++)x.lineTo(CX+Math.cos(a)*(R+k*4),CY+Math.sin(a)*(R+k*4)+(k%2)*2);x.stroke();}
+  ell(x,CX,CY,R,R,'#e2e8f0');ell(x,CX,CY,R-4,R-4,'#86efac');ell(x,CX,CY,R-14,R-14,'rgba(241,245,249,.15)');cellsRing(x,CX,CY,R*0.62,R-14,8,'rgba(203,213,225,.3)');ring(x,CX,CY,R*0.6,R*0.62,'#a16207');
+  for(var i=0;i<12;i++){var b=i/12*Math.PI*2;x.save();x.translate(CX+Math.cos(b)*R*0.46,CY+Math.sin(b)*R*0.46);x.rotate(b+Math.PI/2);ell(x,0,-9,8,6,'#78716c');ell(x,0,-3,8,5,'#60a5fa');x.fillStyle='#fde047';x.fillRect(-8,1,16,2);ell(x,0,8,7,7,'#dc2626');x.restore();}
+  ell(x,CX,CY,R*0.32,R*0.32,'rgba(241,245,249,.2)');cellsRing(x,CX,CY,0,R*0.32,8,'rgba(203,213,225,.3)');}
+
+
+/* ---------- সহায়ক: চক্রের নোড ---------- */
+function node9(x,X,Y,s,col,on){x.fillStyle=on?'rgba(255,209,102,.25)':'rgba(30,41,59,.9)';x.strokeStyle=on?AMB:col;x.lineWidth=on?2.5:1.5;x.beginPath();x.ellipse(X,Y,Math.max(34,s.length*3.4),15,0,0,7);x.fill();x.stroke();T(x,s,X,Y+4,on?AMB:col,10,'center','700');}
+function ledger(x,X,Y,rows){x.fillStyle='rgba(30,41,59,.85)';x.fillRect(X,Y,150,rows.length*20+12);x.strokeStyle='#475569';x.strokeRect(X,Y,150,rows.length*20+12);rows.forEach(function(r,i){T(x,r[0],X+8,Y+20+i*20,r[2]||INK,11);T(x,String(r[1]),X+142,Y+20+i*20,r[2]||INK,11,'right','800');});}
+
+
+/* ---------- ২য় পত্র অধ্যায় ১ সহায়ক: প্রাণী আঁকা ---------- */
+function ANI(x,k,X,Y,s,t){s=s||1;t=t||0;x.save();x.translate(X,Y);x.scale(s,s);var sw=Math.sin(t*2);
+  if(k==='sponge'){x.fillStyle='#fde68a';x.beginPath();x.moveTo(-22,50);x.quadraticCurveTo(-34,0,-14,-50);x.lineTo(14,-50);x.quadraticCurveTo(34,0,22,50);x.closePath();x.fill();x.strokeStyle='#a16207';x.lineWidth=2;x.stroke();for(var i=0;i<26;i++)dot(x,-16+((i*37)%32),-40+((i*53)%86),'#a16207',2);ell(x,0,-50,14,4,'#0b1424');}
+  else if(k==='hydra'){x.strokeStyle='#86efac';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(0,60);x.quadraticCurveTo(sw*4,10,0,-30);x.stroke();x.lineCap='butt';ell(x,0,62,10,4,'#4ade80');ell(x,0,-34,7,6,'#4ade80');for(var j=0;j<6;j++){var a=-Math.PI/2+(j-2.5)*0.35;x.strokeStyle='#bbf7d0';x.lineWidth=2;x.beginPath();x.moveTo(0,-36);x.quadraticCurveTo(Math.cos(a)*30,-40+Math.sin(a)*30,Math.cos(a)*44+sw*4,-36+Math.sin(a)*58);x.stroke();}x.strokeStyle='#86efac';x.lineWidth=5;x.beginPath();x.moveTo(4,20);x.lineTo(22,8);x.stroke();for(var b=0;b<3;b++){x.lineWidth=1.5;x.beginPath();x.moveTo(22,8);x.lineTo(30+b*3,-4);x.stroke();}}
+  else if(k==='jelly'){x.fillStyle='rgba(196,181,253,.6)';x.beginPath();x.arc(0,0,40,Math.PI,0);x.quadraticCurveTo(0,14,-40,0);x.fill();for(var c=0;c<8;c++){x.strokeStyle='rgba(196,181,253,.8)';x.lineWidth=2;x.beginPath();x.moveTo(-34+c*10,4);x.quadraticCurveTo(-34+c*10+sw*6,40,-34+c*10,70);x.stroke();}}
+  else if(k==='tape'){x.strokeStyle='#f5f5f4';x.lineWidth=1;for(var p=0;p<40;p++){var px=-100+p*5,py=Math.sin(p*0.3+t)*10;x.fillStyle='#e7e5e4';x.fillRect(px,py-3-p*0.08,5,6+p*0.16);x.strokeRect(px,py-3-p*0.08,5,6+p*0.16);}ell(x,-104,Math.sin(t)*10,5,4,'#fef3c7','#a8a29e',1);}
+  else if(k==='ascaris'){x.strokeStyle='#fecaca';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(-90,0);for(var q=0;q<=36;q++)x.lineTo(-90+q*5,Math.sin(q*0.25+t)*12);x.stroke();x.lineCap='butt';}
+  else if(k==='earthworm'){for(var e=0;e<34;e++){var ex=-90+e*5.5,ey=Math.sin(e*0.25+t*2)*8;ell(x,ex,ey,3.5,6,e>=12&&e<=15?'#be185d':'#f472b6');}}
+  else if(k==='cockroach'){ell(x,0,0,26,46,'#92400e','#451a03',2);ell(x,0,-48,12,10,'#78350f');x.strokeStyle='#a16207';x.lineWidth=1.5;[-1,1].forEach(function(d){x.beginPath();x.moveTo(d*4,-56);x.quadraticCurveTo(d*30,-90,d*44+sw*3,-110);x.stroke();for(var l=0;l<3;l++){x.beginPath();x.moveTo(d*18,-14+l*16);x.lineTo(d*40,-20+l*22);x.lineTo(d*52,-6+l*26);x.stroke();}});x.strokeStyle='#451a03';x.beginPath();x.moveTo(0,-36);x.lineTo(0,44);x.stroke();}
+  else if(k==='snail'){ell(x,10,20,46,10,'#d6d3d1');for(var r=0;r<40;r++){var a2=r*0.35,rr=34-r*0.8;dot(x,Math.cos(a2)*rr,Math.sin(a2)*rr-6,'#a16207',4);}ell(x,0,-6,36,32,null,'#78350f',3);x.strokeStyle='#d6d3d1';x.lineWidth=2;x.beginPath();x.moveTo(50,16);x.lineTo(60,0);x.moveTo(48,16);x.lineTo(52,-2);x.stroke();}
+  else if(k==='starfish'){x.fillStyle='#f97316';x.beginPath();for(var v=0;v<10;v++){var a3=-Math.PI/2+v*Math.PI/5,rr2=v%2?18:52;x.lineTo(Math.cos(a3)*rr2,Math.sin(a3)*rr2);}x.closePath();x.fill();x.strokeStyle='#9a3412';x.lineWidth=2;x.stroke();for(var d2=0;d2<18;d2++)dot(x,Math.cos(d2*2.4)*Math.sqrt(d2)*7,Math.sin(d2*2.4)*Math.sqrt(d2)*7,'#fde68a',1.6);}
+  else if(k==='shark'||k==='rohu'||k==='lungfish'||k==='hagfish'){var col={shark:'#64748b',rohu:'#cbd5e1',lungfish:'#a16207',hagfish:'#f9a8d4'}[k];ell(x,0,0,70,k==='hagfish'?10:22,col,'#1e293b',1.5);dot(x,48,-5,'#0b1424',3);
+    if(k==='shark'){x.fillStyle=col;x.beginPath();x.moveTo(-60,0);x.lineTo(-100,-40);x.lineTo(-84,0);x.lineTo(-96,18);x.closePath();x.fill();x.beginPath();x.moveTo(-6,-20);x.lineTo(8,-46);x.lineTo(20,-20);x.fill();for(var g=0;g<5;g++){x.strokeStyle='#1e293b';x.beginPath();x.moveTo(30-g*5,-8);x.lineTo(28-g*5,8);x.stroke();}}
+    else if(k==='rohu'){x.fillStyle=col;x.beginPath();x.moveTo(-64,0);x.lineTo(-96,-24);x.lineTo(-86,0);x.lineTo(-96,24);x.closePath();x.fill();for(var sc=0;sc<20;sc++){x.strokeStyle='rgba(30,41,59,.4)';x.beginPath();x.arc(-40+(sc%7)*12,-10+Math.floor(sc/7)*10,5,-1,1);x.stroke();}x.strokeStyle='#1e293b';x.beginPath();x.arc(36,0,14,-1.2,1.2);x.stroke();x.strokeStyle='#f87171';x.beginPath();x.moveTo(-60,0);x.lineTo(40,0);x.stroke();}
+    else if(k==='lungfish'){x.fillStyle=col;x.beginPath();x.moveTo(-60,-14);x.quadraticCurveTo(-110,0,-60,14);x.fill();}
+    else{for(var hg=0;hg<4;hg++){x.strokeStyle='#be185d';x.beginPath();x.moveTo(70,-3+hg*2);x.lineTo(82,-6+hg*4);x.stroke();}}}
+  else if(k==='frog'){ell(x,0,0,34,24,'#65a30d','#365314',2);ell(x,26,-10,14,12,'#65a30d');dot(x,32,-18,'#facc15',4);dot(x,32,-18,'#0b1424',2);x.strokeStyle='#4d7c0f';x.lineWidth=6;x.beginPath();x.moveTo(-20,10);x.lineTo(-50,24);x.lineTo(-30,36);x.lineTo(-60,40);x.moveTo(20,14);x.lineTo(30,34);x.stroke();}
+  else if(k==='lizard'){ell(x,0,0,40,12,'#a3a35a','#4d4d1a',1.5);ell(x,44,-2,14,9,'#a3a35a');x.strokeStyle='#a3a35a';x.lineWidth=5;x.beginPath();x.moveTo(-38,0);x.quadraticCurveTo(-80,8+sw*6,-110,-4);x.stroke();x.lineWidth=3;[[-20,1],[20,1],[-20,-1],[20,-1]].forEach(function(o){x.beginPath();x.moveTo(o[0],o[1]*8);x.lineTo(o[0]+8,o[1]*24);x.stroke();});dot(x,50,-6,'#0b1424',2);}
+  else if(k==='bird'){ell(x,0,0,30,18,'#0b1424','#e2e8f0',1);ell(x,26,-14,11,10,'#0b1424');x.fillStyle='#fde047';x.beginPath();x.moveTo(36,-14);x.lineTo(50,-12);x.lineTo(36,-10);x.fill();x.fillStyle='#f8fafc';x.beginPath();x.moveTo(-6,-6);x.quadraticCurveTo(-16,-30-sw*10,-34,-24);x.quadraticCurveTo(-20,-10,-6,-6);x.fill();x.fillStyle='#0b1424';x.beginPath();x.moveTo(-26,4);x.lineTo(-60,-6);x.lineTo(-58,10);x.closePath();x.fill();x.strokeStyle='#a8a29e';x.lineWidth=2;x.beginPath();x.moveTo(0,16);x.lineTo(-2,32);x.moveTo(8,16);x.lineTo(8,32);x.stroke();dot(x,30,-16,'#f8fafc',1.5);}
+  else if(k==='rat'){ell(x,0,0,38,20,'#a8a29e','#57534e',1.5);ell(x,38,-6,16,12,'#a8a29e');ell(x,30,-18,6,8,'#f9a8d4','#57534e',1);dot(x,46,-8,'#0b1424',2);x.strokeStyle='#f9a8d4';x.lineWidth=2;x.beginPath();x.moveTo(-36,4);x.quadraticCurveTo(-70,20,-100,0);x.stroke();x.strokeStyle='#e7e5e4';x.lineWidth=1;for(var w=0;w<3;w++){x.beginPath();x.moveTo(52,-4);x.lineTo(66,-8+w*5);x.stroke();}}
+  else if(k==='octopus'){ell(x,0,-20,30,28,'#e879f9','#86198f',2);for(var o2=0;o2<8;o2++){x.strokeStyle='#e879f9';x.lineWidth=5;x.beginPath();x.moveTo(-24+o2*7,0);x.quadraticCurveTo(-40+o2*11+sw*6,30,-50+o2*14,50);x.stroke();}dot(x,-10,-22,'#0b1424',3);dot(x,10,-22,'#0b1424',3);}
+  x.restore();}
+
+
+/* ---------- ২য় পত্র অধ্যায় ১০ সহায়ক ---------- */
+function HX(sel,k,t,c){if(c===undefined&&typeof t==='string'){c=t;t=performance.now()/1000;}return hl8(sel===k,t)||c;}
+function segX(px,py,x1,y1,x2,y2){var dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy,u=L?((px-x1)*dx+(py-y1)*dy)/L:0;u=Math.max(0,Math.min(1,u));return Math.hypot(px-x1-u*dx,py-y1-u*dy);}
+function pickX(cv,e,Z){var p=cxy(cv,e),best=null,bd=1e9;Z.forEach(function(z){var r=z.length>5?z[5]:z[3],d=(z.length>5?segX(p[0],p[1],z[1],z[2],z[3],z[4]):Math.hypot(p[0]-z[1],p[1]-z[2]))-r,sc=d<0?-1000+r:d;if(sc<bd){bd=sc;best=z[0];}});return bd<8?best:null;}
+function lnX(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function bug(x,X,Y,r,col,t,dead){x.save();x.translate(X,Y);x.rotate((t||0)*0.5);ell(x,0,0,r*1.5,r,dead?'#64748b':col||'#22c55e');if(!dead)for(var i=0;i<4;i++){x.strokeStyle=col||'#22c55e';x.lineWidth=1;x.beginPath();x.moveTo(-r*1.5,0);x.quadraticCurveTo(-r*2.2,Math.sin((t||0)*8+i)*r,-r*3,(i-1.5)*r*0.5);x.stroke();}x.restore();}
+function abY(x,X,Y,s,col,rot){x.save();x.translate(X,Y);x.rotate(rot||0);x.scale(s,s);lnX(x,[[0,30],[0,0]],col,6);lnX(x,[[0,0],[-18,-22]],col,6);lnX(x,[[0,0],[18,-22]],col,6);x.restore();}
+
+/* ---------- ল্যাব ১: লসিকা অঙ্গ ---------- */
+(function(){
+  var I={bm:['অস্থিমজ্জা','মুখ্য লসিকা অঙ্গ','লম্বা অস্থি ও চ্যাপ্টা অস্থির লাল মজ্জায় সব রক্তকণিকা তৈরি হয়; B লিম্ফোসাইট এখানেই পরিপক্ব হয়।'],thy:['থাইমাস','মুখ্য লসিকা অঙ্গ','স্টার্নামের পেছনে; T লিম্ফোসাইট পরিপক্ব হয় ও নিজের কোষ না আক্রমণ করা শেখে; শিশুকালে বড়, বয়সে চর্বিতে বদলে যায়।'],ton:['টনসিল ও অ্যাডিনয়েড','গৌণ লসিকা অঙ্গ','গলার প্রবেশপথে লসিকা টিস্যু; খাবার ও শ্বাসের সাথে আসা জীবাণু আটকায়। ফুলে গেলে টনসিলাইটিস।'],ln:['লসিকা গ্রন্থি','গৌণ লসিকা অঙ্গ','ঘাড়, বগল, কুঁচকিতে গুচ্ছাকারে; লসিকা ছেঁকে জীবাণু আটকায়, B ও T কোষ সক্রিয় হয়; সংক্রমণে ফুলে ব্যথা।'],spl:['প্লীহা','গৌণ লসিকা অঙ্গ','পেটের বাঁ পাশে; রক্ত ছেঁকে পুরনো লোহিত কণিকা ও জীবাণু সরায়, লিম্ফোসাইট ও মনোসাইট জমা রাখে।'],pp:['পেয়ার্স প্যাচ ও অ্যাপেন্ডিক্স','গৌণ লসিকা অঙ্গ (MALT)','ক্ষুদ্রান্ত্রের প্রাচীর ও অ্যাপেন্ডিক্সের লসিকা টিস্যু; খাদ্যের সাথে আসা জীবাণুর বিরুদ্ধে IgA তৈরি।'],lv:['লসিকানালি','লসিকাতন্ত্র','টিস্যু থেকে বাড়তি তরল (লসিকা) ও শ্বেতকণিকা বহন করে রক্তে ফেরায়; একমুখী কপাটিকা থাকে।']};
+  var Z=[['ton',270,70,10],['thy',270,122,14],['spl',305,200,14],['pp',255,240,14],['ln',240,92,9],['ln',300,92,9],['ln',215,150,9],['ln',325,150,9],['ln',240,290,9],['ln',300,290,9],['bm',250,330,250,370,8],['bm',290,330,290,370,8],['lv',220,160,240,280,4],['lv',320,160,300,280,4]];
+  var cv=$('c1'),x=cv.getContext('2d'),sel='thy';
+  function info(){var d=I[sel];$('o1').innerHTML='<b>'+d[0]+'</b> ['+d[1]+']: '+d[2];}
+  cv.onclick=function(e){var k=pickX(cv,e,Z);if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);ell(x,270,40,26,30,'#334155');x.fillStyle='#334155';x.fillRect(258,66,24,24);x.beginPath();x.moveTo(205,90);x.lineTo(335,90);x.lineTo(320,300);x.lineTo(220,300);x.fill();x.fillRect(235,300,30,75);x.fillRect(275,300,30,75);
+    lnX(x,[[240,92],[215,150],[240,290]],HX(sel,'lv',t,'#86efac'),3);lnX(x,[[300,92],[325,150],[300,290]],HX(sel,'lv',t,'#86efac'),3);
+    ell(x,270,70,10,7,HX(sel,'ton',t,'#f472b6'));ell(x,270,122,16,13,HX(sel,'thy',t,'#fb923c'));ell(x,305,200,15,10,HX(sel,'spl',t,'#a855f7'));for(var p=0;p<5;p++)ell(x,240+p*7,240+Math.sin(p)*6,4,4,HX(sel,'pp',t,'#facc15'));
+    [[240,92],[300,92],[215,150],[325,150],[240,290],[300,290]].forEach(function(n){ell(x,n[0],n[1],6,5,HX(sel,'ln',t,'#4ade80'));});lnX(x,[[250,320],[250,372]],HX(sel,'bm',t,'#ef4444'),6);lnX(x,[[290,320],[290,372]],HX(sel,'bm',t,'#ef4444'),6);
+    var f=(t*0.3)%1;dot(x,lerp(240,215,f),lerp(92,150,f),'#facc15',3);T(x,I[sel][0],530,30,AMB,14,'right','800');});
+})();
+
+/* ---------- ল্যাব ২: প্রতিরক্ষা কোষ ---------- */
+(function(){
+  var C=[['নিউট্রোফিল','৬০–৭০%','#f9a8d4','multi','সংক্রমণে সবার আগে পৌঁছায় (মিনিটে); ফ্যাগোসাইটোসিস করে, নিজেও মরে পুঁজ তৈরি হয়। দ্বিতীয় স্তর।'],['ম্যাক্রোফেজ','মনোসাইট ২–১০%','#a78bfa','bean','মনোসাইট টিস্যুতে গিয়ে বড় ভক্ষক কোষ হয়; জীবাণু ও মৃত কোষ গেলে, অ্যান্টিজেন T কোষকে দেখায় (দ্বিতীয় ও তৃতীয় স্তরের সেতু)।'],['ইওসিনোফিল','১–৪%','#fb923c','bi','লাল দানাদার; পরজীবী কৃমিকে বিষাক্ত প্রোটিনে মারে; অ্যালার্জিতে বাড়ে।'],['বেসোফিল ও মাস্ট কোষ','<১%','#60a5fa','bi','হিস্টামিন ও হেপারিন ছাড়ে: প্রদাহ ও অ্যালার্জির প্রতিক্রিয়া।'],['NK কোষ','লিম্ফোসাইটের ~১০%','#34d399','round','ভাইরাস-আক্রান্ত ও ক্যানসার কোষকে অ্যান্টিবডি ছাড়াই চিনে পারফোরিন দিয়ে মারে। দ্বিতীয় স্তর।'],['B লিম্ফোসাইট','লিম্ফোসাইটের ~১৫%','#facc15','round','অস্থিমজ্জায় পরিপক্ব; নির্দিষ্ট অ্যান্টিজেনে প্লাজমা কোষ হয়ে অ্যান্টিবডি তৈরি; স্মৃতি B কোষ। তৃতীয় স্তর (হিউমোরাল)।'],['হেলপার T (CD4)','লিম্ফোসাইটের অংশ','#38bdf8','round','থাইমাসে পরিপক্ব; সাইটোকাইন দিয়ে B কোষ, ঘাতক T ও ম্যাক্রোফেজকে নির্দেশ দেয়: প্রতিরক্ষার "সেনাপতি"। HIV এদের ধ্বংস করে।'],['সাইটোটক্সিক T (CD8)','লিম্ফোসাইটের অংশ','#f87171','round','আক্রান্ত কোষের গায়ের অ্যান্টিজেন চিনে সরাসরি মেরে ফেলে; প্রতিস্থাপিত অঙ্গ প্রত্যাখ্যানও করে। তৃতীয় স্তর (কোষীয়)।']],k=0,cv=$('c2'),x=cv.getContext('2d');
+  btnGroup('m2',C.map(function(c){return c[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var c=C[k];bg(x,cv);var X=150,Y=120,b=1+Math.sin(t*2)*0.03;x.save();x.translate(X,Y);x.scale(b,b);ell(x,0,0,70,66,c[2]);
+    if(c[3]==='multi'){for(var i=0;i<4;i++)ell(x,-30+i*20,Math.sin(i*1.7)*14,14,11,'#7e22ce');}else if(c[3]==='bean'){x.fillStyle='#5b21b6';x.beginPath();x.ellipse(-10,0,30,22,0.3,0,7);x.fill();for(var p=0;p<5;p++){x.strokeStyle=c[2];x.lineWidth=12;x.beginPath();x.moveTo(Math.cos(p*1.3)*66,Math.sin(p*1.3)*62);x.lineTo(Math.cos(p*1.3)*(86+Math.sin(t*3+p)*6),Math.sin(p*1.3)*(82+Math.sin(t*3+p)*6));x.stroke();}}else if(c[3]==='bi'){ell(x,-22,0,20,18,'#7e22ce');ell(x,22,0,20,18,'#7e22ce');for(var g=0;g<20;g++)dot(x,Math.cos(g*2.4)*45,Math.sin(g*1.7)*42,k===2?'#dc2626':'#1e3a8a',3);}else{ell(x,0,0,50,48,'#4c1d95');}x.restore();
+    T(x,c[0],280,60,AMB,16,'left','800');T(x,'শ্বেতকণিকায়: '+c[1],280,90,INK,12);$('o2').innerHTML='<b>'+c[0]+'</b> ('+c[1]+'): '+c[4];});
+})();
+
+/* ---------- ল্যাব ৩: তিন স্তর ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),B=[],st=[0,0,0,0];$('go3').onclick=function(){for(var i=0;i<30;i++)B.push({x:-10-i*12,y:30+Math.random()*200,s:0,v:60+Math.random()*30});st=[0,0,0,0];};
+  loop(cv,function(t,dt){var on=[$('l13').checked,$('l23').checked,$('l33').checked];bg(x,cv);var W=[[120,'#60a5fa','ত্বক ও শ্লেষ্মা',0.75],[260,'#a78bfa','ফ্যাগোসাইট, প্রদাহ, জ্বর',0.7],[400,'#facc15','B ও T কোষ, অ্যান্টিবডি',0.97]];
+    W.forEach(function(w,i){x.fillStyle=on[i]?w[1]:'#1e293b';x.globalAlpha=on[i]?0.35:1;x.fillRect(w[0]-15,10,30,240);x.globalAlpha=1;T(x,bn(i+1)+'ম স্তর',w[0],24,on[i]?w[1]:DIM,11,'center','800');T(x,w[2],w[0],244,DIM,9,'center');});x.fillStyle='rgba(239,68,68,.15)';x.fillRect(470,10,70,240);T(x,'দেহকোষ',505,130,'#fca5a5',11,'center','700');
+    B.forEach(function(b){if(b.s<0)return;b.x+=b.v*dt;for(var i=0;i<3;i++){if(b.s===i&&b.x>W[i][0]-15){if(on[i]&&((b.y*7+i*13)%1>=0)&&(Math.sin(b.y*12.9+i*7)*0.5+0.5)<W[i][3]){b.s=-1;st[i]++;}else b.s=i+1;}}if(b.x>470&&b.s===3){b.s=-2;st[3]++;}});
+    B.forEach(function(b){if(b.s>=0||b.s===-2)bug(x,b.x,b.y,5,b.s===-2?'#ef4444':'#22c55e',t);});
+    var tot=st[0]+st[1]+st[2]+st[3];$('o3').innerHTML=tot?'আটকেছে: ১ম স্তরে '+bn(st[0])+', ২য় স্তরে '+bn(st[1])+', ৩য় স্তরে '+bn(st[2])+'; দেহকোষে পৌঁছেছে <b>'+bn(st[3])+'</b>টি।<br>'+(st[3]>5?'⚠️ প্রতিরক্ষার স্তর বন্ধ থাকায় অনেক জীবাণু ঢুকে রোগ সৃষ্টি করছে।':'✅ তিন স্তর মিলে প্রায় সব জীবাণু ঠেকিয়েছে।')+' 💡 ১ম ও ২য় স্তর সহজাত (সবার বিরুদ্ধে, তাৎক্ষণিক), ৩য় স্তর অর্জিত (নির্দিষ্ট, স্মৃতিসহ)।':'"জীবাণু পাঠাও" চাপো।';});
+})();
+
+/* ---------- ল্যাব ৪: ত্বক ---------- */
+(function(){
+  var I={ker:['কেরাটিন স্তর (মৃত কোষ)','এপিডার্মিসের সবচেয়ে বাইরের চ্যাপ্টা মৃত কোষ; শক্ত কেরাটিন প্রোটিনে জীবাণু ভেদ করতে পারে না; প্রতিনিয়ত খসে পড়ে জীবাণুও ঝরে।'],epi:['জীবিত এপিডার্মিস','নিচে নতুন কোষ তৈরি হয়ে ওপরে উঠে আসে; রক্তনালি নেই।'],seb:['তৈলগ্রন্থি ও সেবাম','চুলের গোড়ায়; সেবামের ফ্যাটি এসিড ত্বককে অম্লীয় (pH ~৪–৫.৫) ও তেলতেলে রাখে, অনেক ব্যাকটেরিয়া-ছত্রাক জন্মাতে পারে না।'],swt:['ঘর্মগ্রন্থি','ঘামের লবণ, ল্যাকটিক এসিড ও লাইসোজাইম ব্যাকটেরিয়া দমন করে।'],flo:['নর্মাল ফ্লোরা','ত্বকের নিরীহ ব্যাকটেরিয়া; জায়গা ও খাদ্য দখল করে রাখে, ক্ষতিকর জীবাণু বসতে পারে না।'],der:['ডার্মিস ও রক্তনালি','রক্তনালি, স্নায়ু ও যোজক টিস্যু; ক্ষত হলে এখান থেকে শ্বেতকণিকা আসে।'],hair:['লোম','ধুলা ও জীবাণু ত্বকের গভীরে যেতে দেয় না।']};
+  var cv=$('c4'),x=cv.getContext('2d'),sel='ker',cut=false,Bs=[];for(var i=0;i<14;i++)Bs.push([40+i*36,40+Math.random()*10,Math.random()]);$('cut4').onclick=function(){cut=!cut;Bs.forEach(function(b){b[1]=40+Math.random()*10;});};
+  var Z=[['flo',100,62,10],['flo',380,62,10],['hair',190,60,190,120,4],['seb',210,150,12],['swt',360,190,14],['ker',120,80,14],['epi',120,108,14],['der',120,200,30]];
+  function info(){$('o4').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1]+(cut?'<br>⚠️ ত্বক কেটে গেছে: প্রথম দেয়াল ভাঙায় জীবাণু সরাসরি ডার্মিসের রক্তে ঢুকছে; এখন দ্বিতীয় স্তর (প্রদাহ, ফ্যাগোসাইট) কাজ শুরু করবে। ক্ষত সাবান-পানিতে ধুয়ে ঢেকে রাখো।':'');}
+  cv.onclick=function(e){var k=pickX(cv,e,Z);if(k){sel=k;info();}};info();
+  loop(cv,function(t,dt){bg(x,cv);x.fillStyle=HX(sel,'ker',t,'#fef3c7');x.fillRect(0,70,540,20);x.fillStyle=HX(sel,'epi',t,'#fcd9b6');x.fillRect(0,90,540,40);x.fillStyle=HX(sel,'der',t,'#fda4af');x.fillRect(0,130,540,150);
+    x.strokeStyle='#dc2626';x.lineWidth=4;x.beginPath();x.moveTo(0,240);for(var X=0;X<=540;X+=30)x.lineTo(X,240+Math.sin(X/40)*10);x.stroke();lnX(x,[[190,140],[190,40]],HX(sel,'hair',t,'#57534e'),3);ell(x,210,150,12,10,HX(sel,'seb',t,'#fde68a'));lnX(x,[[360,70],[360,170]],HX(sel,'swt',t,'#7dd3fc'),3);x.strokeStyle=HX(sel,'swt',t,'#7dd3fc');x.lineWidth=3;x.beginPath();x.arc(360,185,14,0,7);x.stroke();
+    if(cut){x.fillStyle='#0b1424';x.beginPath();x.moveTo(250,70);x.lineTo(290,70);x.lineTo(275,180);x.lineTo(265,180);x.fill();}
+    Bs.forEach(function(b,i){var inGap=cut&&b[0]>240&&b[0]<300;if(inGap){b[1]=Math.min(230,b[1]+dt*40);b[0]+= (270-b[0])*dt;}else b[1]=Math.min(64,b[1]+dt*10);bug(x,b[0],b[1],4,inGap?'#ef4444':'#22c55e',t+i);});
+    for(var f=0;f<10;f++)ell(x,60+f*48,62,4,3,HX(sel,'flo',t,'#a3e635'));T(x,I[sel][0],530,24,AMB,13,'right','800');T(x,'pH ≈ ৫',20,24,'#fde68a',12,'left','700');});
+})();
+
+/* ---------- ল্যাব ৫: শ্লেষ্মা ও সিলিয়া ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),P=[];for(var i=0;i<16;i++)P.push([Math.random()*540,60+Math.random()*30]);
+  loop(cv,function(t,dt){var sm=$('sm5').checked;bg(x,cv);x.fillStyle='#f9a8d4';x.fillRect(0,110,540,60);for(var c=0;c<27;c++){ell(x,10+c*20,140,9,26,'#fbcfe8','#db2777',1);var ang=sm?0.1:Math.sin(t*6-c*0.5)*0.5;if(!sm||c%3===0){x.save();x.translate(10+c*20,112);x.rotate(ang);lnX(x,[[0,0],[0,-22]],'#be185d',2);x.restore();}}
+    x.fillStyle=sm?'rgba(120,113,108,.6)':'rgba(254,240,138,.55)';x.fillRect(0,sm?72:80,540,sm?20:12);P.forEach(function(p){if(!sm){p[0]-=dt*45;if(p[0]<-10)p[0]=550;}p[1]=sm?Math.min(100,p[1]+dt*8):84;bug(x,p[0],p[1],4,sm?'#ef4444':'#22c55e',t);});
+    T(x,'← গলার দিকে (কাশি বা গিলে ফেলা)',20,40,'#fde68a',12,'left','700');T(x,'ফুসফুসের দিকে →',520,40,DIM,11,'right');T(x,sm?'সিলিয়া অচল, ঘন মিউকাস জমেছে':'মিউকাস (হলুদ) + সিলিয়ার ঢেউ',270,200,sm?'#fca5a5':'#86efac',13,'center','800');
+    $('o5').innerHTML=sm?'⚠️ ধূমপানে শ্বাসনালির সিলিয়া অবশ ও নষ্ট হয়, মিউকাস বেশি ও ঘন হয়। জীবাণু ও ময়লা আর বাইরে যায় না: "ধূমপায়ীর কাশি", ব্রংকাইটিস ও নিউমোনিয়া বেশি হয়।':'✅ গবলেট কোষের আঠালো মিউকাস ধুলা ও জীবাণু আটকায়; সিলিয়া একসাথে ঢেউয়ের মতো নড়ে মিউকাসকে গলার দিকে ঠেলে দেয় (মিউকোসিলিয়ারি চলন), তারপর কাশিতে বের হয় বা গিলে পাকস্থলীর এসিডে মরে।';});
+  var go=function(){sortGame('s5','sc5',[['ত্বকের কেরাটিন স্তর','mech'],['নাকের লোম','mech'],['শ্বাসনালির সিলিয়া','mech'],['হাঁচি ও কাশি','mech'],['মূত্রের প্রবাহ','mech'],['অশ্রু ও লালার লাইসোজাইম','chem'],['পাকস্থলীর HCl','chem'],['ঘাম ও সেবামের অম্লতা','chem'],['পিত্তলবণ','chem'],['অন্ত্রের উপকারী ব্যাকটেরিয়া','bio'],['ত্বকের নর্মাল ফ্লোরা','bio']],{mech:'🧱 যান্ত্রিক',chem:'⚗️ রাসায়নিক',bio:'🦠 জৈবিক'},8);};go();$('r5').onclick=go;
+})();
+
+/* ---------- ল্যাব ৬: পাকস্থলীর এসিড ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d');
+  loop(cv,function(t){var ph=num('ph6',20)/10,pe=num('pe6',100)/100;$('ph6v').textContent=fx(ph,1);$('pe6v').textContent=bn(Math.round(pe*100));var surv=Math.min(1,Math.pow(10,(ph-4.5)*0.9))*(1-0.4*pe*(ph<4?1:0.2)),alive=Math.round(surv*100);bg(x,cv);
+    x.fillStyle='#fda4af';x.beginPath();x.ellipse(190,130,150,90,-0.2,0,7);x.fill();var acid=Math.max(0,(4.5-ph)/3.5);x.fillStyle='rgba(250,204,21,'+(0.2+acid*0.5)+')';x.beginPath();x.ellipse(190,140,130,70,-0.2,0,7);x.fill();
+    for(var i=0;i<40;i++){var a=i*2.39,r=(i%7)*16,X=190+Math.cos(a)*r*1.5,Y=140+Math.sin(a)*r*0.8,dead=i>=Math.round(alive*0.4);bug(x,X,Y,4,'#22c55e',t+i,dead);}
+    T(x,'pH '+fx(ph,1),190,30,AMB,15,'center','800');x.fillStyle='#334155';x.fillRect(380,60,130,16);x.fillStyle=alive>30?'#ef4444':'#22c55e';x.fillRect(380,60,1.3*alive,16);T(x,'অন্ত্রে পৌঁছায় ~'+bn(alive)+'%',380,52,INK,12);
+    $('o6').innerHTML=(ph<3?'✅ পাকস্থলীর প্যারাইটাল কোষের <b>HCl</b> (pH ~১.৫–৩.৫) খাবারের সাথে আসা বেশিরভাগ ব্যাকটেরিয়ার প্রোটিন বিকৃত করে মেরে ফেলে; <b>পেপসিন</b> জীবাণুর প্রোটিন ভাঙে।':ph<4.5?'⚠️ অম্লতা কমায় কিছু ব্যাকটেরিয়া বেঁচে যাচ্ছে।':'❌ অম্লতা খুব কম (অ্যান্টাসিডের অতিরিক্ত ব্যবহার, বয়স্ক বা কিছু রোগে): অনেক জীবাণু অন্ত্রে পৌঁছে ডায়রিয়া, টাইফয়েড, কলেরার ঝুঁকি বাড়ে।')+'<br>💡 লালার লাইসোজাইম, অন্ত্রের পিত্তলবণ ও এনজাইম, আর উপকারী ব্যাকটেরিয়াও পৌষ্টিকনালির প্রতিরক্ষা। Helicobacter pylori ইউরিয়েজ দিয়ে চারপাশ ক্ষারীয় করে বেঁচে থাকে, তাই আলসার করে।';});
+})();
+
+/* ---------- ল্যাব ৭: ফ্যাগোসাইটোসিস ---------- */
+(function(){
+  var ST=[['কেমোট্যাক্সিস','ব্যাকটেরিয়া ও ক্ষতিগ্রস্ত টিস্যুর রাসায়নিক সংকেতের ঘনত্ব বেয়ে ম্যাক্রোফেজ (বা নিউট্রোফিল) জীবাণুর দিকে এগিয়ে যায়।'],['সংযুক্তি (অ্যাডহেরেন্স)','কোষের রিসেপ্টর জীবাণুর গায়ের অণুতে আটকে যায়; জীবাণুর গায়ে অ্যান্টিবডি বা কমপ্লিমেন্ট লেগে থাকলে আরও সহজ (অপসোনাইজেশন)।'],['গিলে ফেলা','ছদ্মপদ (সিউডোপোডিয়া) জীবাণুকে চারপাশ থেকে ঘিরে ফেলে।'],['ফ্যাগোসোম','জীবাণু পর্দার থলিতে বন্দি হয়ে কোষের ভেতরে ঢোকে।'],['লাইসোসোম মিলন','লাইসোসোম ফ্যাগোসোমের সাথে মিশে ফ্যাগোলাইসোসোম তৈরি করে; হাইড্রোলাইটিক এনজাইম ও বিষাক্ত অক্সিজেন যৌগ ঢালে।'],['ধ্বংস ও অপসারণ','জীবাণু টুকরো টুকরো হয়; অবশিষ্টাংশ এক্সোসাইটোসিসে বের হয়; কিছু টুকরো (অ্যান্টিজেন) কোষপর্দায় সাজিয়ে T কোষকে দেখানো হয়।']];
+  var S=stepper('7',ST.length,3),cv=$('c7'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){S.tick(dt);var s=S.s,u=sm(0,1,S.u);$('o7').innerHTML='<b>ধাপ '+bn(s+1)+'/'+bn(ST.length)+': '+ST[s][0]+'</b><br>'+ST[s][1];bg(x,cv);
+    var MX=s===0?lerp(120,250,u):250,MY=130,bx=s<3?(s===2?lerp(340,320,u):340):s===3?lerp(320,270,u):270,by=130;
+    if(s===0)for(var g=0;g<20;g++){x.fillStyle='rgba(250,204,21,'+(0.05+0.4*(1-Math.abs(g-10)/10))+')';x.beginPath();x.arc(340,130,20+g*8,0,7);x.fill();}
+    x.fillStyle='#a78bfa';x.beginPath();for(var a=0;a<=64;a++){var th=a/64*Math.PI*2,r=60+Math.sin(th*5+t*2)*6;if(s>=1&&s<=2){var d=Math.abs(((th+Math.PI)%(Math.PI*2))-Math.PI);if(d<0.7)r+=(s===1?10*u:30*u+10)*(1-d/0.7);}var X=MX+Math.cos(th)*r,Y=MY+Math.sin(th)*r;a?x.lineTo(X,Y):x.moveTo(X,Y);}x.fill();ell(x,MX-25,MY+10,18,14,'#5b21b6');
+    if(s>=3)ell(x,bx,by,20,16,'rgba(253,230,138,.5)','#fde68a',2);if(s<5||u<0.5)bug(x,bx,by,8,'#22c55e',t,s>=5);
+    var ly=[[230,90],[215,170]];ly.forEach(function(l){var lx=s>=4?lerp(l[0],bx-6,s===4?u:1):l[0],lyy=s>=4?lerp(l[1],by,s===4?u:1):l[1];if(s<5)ell(x,lx,lyy,8,8,'#f472b6');});T(x,'লাইসোসোম',200,82,'#f9a8d4',9,'center');
+    if(s===5){for(var p=0;p<5;p++)dot(x,lerp(270,360,u)+p*4,130+(p-2)*10,'#94a3b8',3);for(var q=0;q<3;q++)ell(x,MX+Math.cos(q*2)*60,MY+Math.sin(q*2)*60,5,5,'#fde68a');T(x,'অ্যান্টিজেন উপস্থাপন',MX,MY-80,'#fde68a',10,'center');}});
+})();
+
+/* ---------- ল্যাব ৮: প্রদাহ ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),t0=-9;$('th8').onclick=function(){t0=performance.now()/1000;};
+  loop(cv,function(t){var u=performance.now()/1000-t0,ah=$('ah8').checked,on=u>0&&u<14,lv=on?Math.min(1,u/2)*(u>10?Math.max(0,(14-u)/4):1)*(ah?0.35:1):0;bg(x,cv);
+    x.fillStyle=lv>0.1?'rgba(239,68,68,'+(0.25+lv*0.35)+')':'#fcd9b6';x.fillRect(0,40,540,60);x.fillStyle='#fda4af';x.fillRect(0,100,540,160);var sw=lv*18;x.fillStyle='rgba(186,230,253,'+(lv*0.6)+')';x.beginPath();x.ellipse(270,150,120+sw*3,40+sw,0,0,7);x.fill();
+    var w=10+lv*10;x.fillStyle='#dc2626';x.fillRect(0,200-w/2,540,w);for(var r=0;r<14;r++){dot(x,((t*80+r*40)%560)-10,200,'#fecaca',3);}
+    if(on){x.fillStyle='#78350f';x.beginPath();x.moveTo(262,10);x.lineTo(278,10);x.lineTo(270,130);x.fill();for(var b=0;b<6;b++)bug(x,250+b*8,120+(b%3)*8,3,'#22c55e',t+b,u>7);
+     ell(x,190,135,14,12,'#60a5fa');for(var h=0;h<Math.round(lv*12);h++)dot(x,190+Math.cos(h)*lerp(10,60,(t*0.8+h/12)%1),135+Math.sin(h)*lerp(10,40,(t*0.8+h/12)%1),'#facc15',2.5);T(x,'মাস্ট কোষ',190,112,'#93c5fd',9,'center');
+     for(var n=0;n<Math.round(lv*5);n++){var p=Math.min(1,(u-1)/3);ell(x,lerp(100+n*70,250+n*6,p),lerp(200,150,p),9,9,'#f9a8d4');}}
+    var L=[['🔴 লাল',lv>0.3],['🌡️ গরম',lv>0.3],['🎈 ফোলা',lv>0.4],['😣 ব্যথা',lv>0.2]];L.forEach(function(l,i){T(x,l[0],40+i*130,30,l[1]?'#fca5a5':DIM,13,'left',l[1]?'800':'400');});
+    $('o8').innerHTML=!on?'"কাঁটা ফোটাও" চাপো।':(u<2?'আঘাত ও জীবাণু: মাস্ট কোষ <b>হিস্টামিন</b> (হলুদ) ছাড়ছে।':u<7?'হিস্টামিনে রক্তনালি প্রসারিত ও ভেদ্য হয়েছে → বেশি রক্ত (লাল, গরম), প্লাজমা টিস্যুতে চুঁইয়ে (ফোলা), স্নায়ুতে চাপ ও রাসায়নিক (ব্যথা); নিউট্রোফিল ও ম্যাক্রোফেজ রক্তনালি পেরিয়ে জীবাণুর দিকে যাচ্ছে।':'জীবাণু ধ্বংস হলো; মৃত কোষ ও জীবাণু মিলে পুঁজ হতে পারে; ধীরে প্রদাহ কমে, টিস্যু সারতে শুরু করে।')+(ah?'<br>💊 অ্যান্টিহিস্টামিন হিস্টামিনের কাজ আটকায়, তাই ফোলা ও চুলকানি কম (অ্যালার্জিতে ব্যবহৃত)।':'');});
+})();
+
+/* ---------- ল্যাব ৯: দ্বিতীয় স্তরের অস্ত্র ---------- */
+(function(){
+  var M=['🌡️ জ্বর','📡 ইন্টারফেরন','🔪 NK কোষ','🧩 কমপ্লিমেন্ট'],k=0,cv=$('c9'),x=cv.getContext('2d');btnGroup('m9',M,function(i){k=i;},0);
+  loop(cv,function(t){var tp=num('tp9',370)/10;$('tp9v').textContent=fx(tp,1);bg(x,cv);var msg='';
+    if(k===0){var grow=Math.max(0,1-(tp-37)/2.5),act=Math.min(1,0.5+(tp-37)/3);x.fillStyle='#334155';x.fillRect(60,60,160,16);x.fillStyle='#22c55e';x.fillRect(60,60,160*grow,16);T(x,'জীবাণুর বৃদ্ধি',60,52,INK,11);x.fillStyle='#334155';x.fillRect(60,120,160,16);x.fillStyle='#a78bfa';x.fillRect(60,120,160*act,16);T(x,'প্রতিরক্ষা কোষের সক্রিয়তা',60,112,INK,11);
+      x.fillStyle='#e2e8f0';x.fillRect(380,30,16,170);x.fillStyle=tp>40?'#ef4444':tp>38?'#f97316':'#38bdf8';var h=(tp-36)/6*150;x.fillRect(383,190-h,10,h);ell(x,388,205,14,14,x.fillStyle);T(x,fx(tp,1)+'°C',420,190-h,INK,13,'left','800');
+      msg=tp<37.6?'স্বাভাবিক তাপমাত্রা।':tp<=39.5?'মাঝারি জ্বর: ম্যাক্রোফেজের পাইরোজেন হাইপোথ্যালামাসের "থার্মোস্ট্যাট" বাড়িয়েছে; বেশি তাপে অনেক জীবাণুর এনজাইম কম কাজ করে, প্রতিরক্ষা কোষ দ্রুত কাজ করে, যকৃৎ-প্লীহা আয়রন আটকে জীবাণুকে বঞ্চিত করে।':'⚠️ ৪০°C-এর বেশি: দেহের নিজের প্রোটিন ও মস্তিষ্কের ক্ষতি, শিশুদের খিঁচুনি; দ্রুত ঠান্ডা পানিতে স্পঞ্জ ও চিকিৎসকের পরামর্শ।';}
+    if(k===1){for(var c=0;c<5;c++){var X=70+c*100,inf=c===0,prot=c>0&&(t%4)>c*0.5;ell(x,X,120,40,40,inf?'#fca5a5':prot?'#86efac':'#e2e8f0');ell(x,X,120,12,12,'#7c3aed');if(inf)for(var v=0;v<6;v++)dot(x,X+Math.cos(v+t)*25,120+Math.sin(v+t)*25,'#ef4444',4);if(prot)T(x,'🛡️',X,90,'#fff',14,'center');}for(var f=0;f<8;f++){var p=((t*0.5+f/8)%1);dot(x,70+p*400,120+Math.sin(f*2)*30,'#facc15',3);}T(x,'হলুদ = ইন্টারফেরন',270,210,'#fde68a',11,'center');
+      msg='ভাইরাস-আক্রান্ত কোষ (লাল) নিজে বাঁচতে না পারলেও <b>ইন্টারফেরন</b> প্রোটিন ছাড়ে; এটি পাশের সুস্থ কোষের রিসেপ্টরে বসে এমন প্রোটিন তৈরি করায় যা ভাইরাসের বংশবৃদ্ধি থামায় (সবুজ, সুরক্ষিত), আর NK কোষ ও ম্যাক্রোফেজকে সক্রিয় করে। এটি অনির্দিষ্ট, সব ভাইরাসের বিরুদ্ধে।';}
+    if(k===2){var u=(t%4)/4;ell(x,330,120,46,46,u>0.7?'#64748b':'#fca5a5');ell(x,330,120,14,14,'#7c3aed');ell(x,lerp(80,260,Math.min(1,u*2)),120,36,36,'#34d399');ell(x,lerp(80,260,Math.min(1,u*2)),120,14,14,'#065f46');if(u>0.5)for(var q=0;q<6;q++)dot(x,lerp(280,310,(u-0.5)*2),105+q*6,'#a3e635',3);T(x,u>0.7?'আক্রান্ত কোষ মরে গেল':'NK কোষ',270,210,INK,12,'center','700');
+      msg='<b>NK (ন্যাচারাল কিলার) কোষ</b> অ্যান্টিবডি বা পূর্ব-পরিচয় ছাড়াই ভাইরাস-আক্রান্ত বা ক্যানসার কোষের গায়ে স্বাভাবিক চিহ্ন (MHC-I) কম দেখলে চিনে ফেলে, <b>পারফোরিন</b> দিয়ে ছিদ্র করে ও এনজাইম ঢুকিয়ে কোষটিকে আত্মঘাতী (অ্যাপোপটোসিস) করে।';}
+    if(k===3){var u2=(t%5)/5;bug(x,270,120,30,u2>0.8?'#64748b':'#22c55e',0,u2>0.8);for(var m=0;m<9;m++){var a=m/9*Math.PI*2,rr=lerp(110,48,Math.min(1,u2*1.6));ell(x,270+Math.cos(a)*rr*1.4,120+Math.sin(a)*rr,7,7,'#38bdf8');}if(u2>0.6)for(var hh=0;hh<5;hh++){ell(x,250+hh*10,108+(hh%2)*20,4,4,'#0b1424');}T(x,'কমপ্লিমেন্ট প্রোটিন (নীল) → পর্দায় ছিদ্র (MAC)',270,215,'#7dd3fc',11,'center');
+      msg='রক্তরসের প্রায় ৩০টি <b>কমপ্লিমেন্ট</b> প্রোটিন জীবাণুর গায়ে (বা অ্যান্টিবডি লাগা জীবাণুতে) ধাপে ধাপে সক্রিয় হয়: পর্দা-আক্রমণ জটিল (MAC) তৈরি করে ছিদ্র করে জীবাণুকে ফাটিয়ে দেয় (লাইসিস), গায়ে লেগে ফ্যাগোসাইটোসিস সহজ করে, আর প্রদাহ বাড়ায়।';}
+    $('o9').innerHTML=msg;});
+})();
+
+/* ---------- ল্যাব ১০: সহজাত বনাম অর্জিত ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d');
+  loop(cv,function(t){bg(x,cv);var o={L:50,R:520,T:20,B:180,x0:0,x1:14,y0:0,y1:1.1,xt:[0,2,4,7,10,14],yt:[],xl:'সংক্রমণের পর দিন',yl:'সক্রিয়তা'};G(x,o);var d=(t*2)%16;
+    curve(x,o,function(v){return v>d?NaN:Math.min(1,v*3)*Math.exp(-v/5)*1.2;},0,14,'#a78bfa',3);curve(x,o,function(v){return v>d?NaN:1/(1+Math.exp(-(v-7)*1.2));},0,14,'#facc15',3);
+    T(x,'সহজাত (ঘণ্টায় শুরু)',o.X(1.5),o.Y(0.95),'#c4b5fd',11,'center','700');T(x,'অর্জিত (৫–১০ দিনে চূড়া)',o.X(10),o.Y(1.05),'#fde68a',11,'center','700');});
+  $('o10').innerHTML='💡 সহজাত প্রতিরক্ষা জন্মগত, সব জীবাণুর বিরুদ্ধে একই রকম, তাৎক্ষণিক কিন্তু স্মৃতি নেই। অর্জিত প্রতিরক্ষা নির্দিষ্ট জীবাণুর বিরুদ্ধে, প্রথমবার শুরু হতে কয়েক দিন লাগে, কিন্তু স্মৃতিকোষ থাকায় পরেরবার দ্রুত ও জোরালো।';
+  var go=function(){sortGame('s10','sc10',[['ত্বক ও শ্লেষ্মা','in'],['নিউট্রোফিলের ফ্যাগোসাইটোসিস','in'],['প্রদাহ','in'],['জ্বর','in'],['ইন্টারফেরন','in'],['NK কোষ','in'],['প্লাজমা কোষের অ্যান্টিবডি','ac'],['সাইটোটক্সিক T কোষ','ac'],['স্মৃতি B কোষ','ac'],['টিকার পর সুরক্ষা','ac'],['হাম হওয়ার পর আজীবন সুরক্ষা','ac']],{in:'🧬 সহজাত',ac:'🎯 অর্জিত'},8);};go();$('r10').onclick=go;
+})();
+
+/* ---------- ল্যাব ১১: অ্যান্টিবডির গঠন ---------- */
+(function(){
+  var I={hv:['ভারী শৃঙ্খল (Heavy chain)','দুটি লম্বা পলিপেপটাইড শৃঙ্খল; Y-এর কাণ্ড ও বাহুর ভেতরের অংশ গড়ে; এর স্থির অংশের ধরন থেকেই IgG, IgA, IgM, IgE, IgD শ্রেণি নির্ধারিত হয়।'],lt:['হালকা শৃঙ্খল (Light chain)','দুটি ছোট শৃঙ্খল; প্রতিটি বাহুর বাইরের দিকে।'],var:['পরিবর্তনশীল অংশ (V region)','বাহুর আগায়; অ্যামাইনো এসিডের ক্রম প্রতিটি অ্যান্টিবডিতে আলাদা; এ কারণেই কোটি কোটি ভিন্ন অ্যান্টিজেন চেনা যায়।'],par:['অ্যান্টিজেন বন্ধন স্থান (প্যারাটোপ)','ভারী ও হালকা শৃঙ্খলের পরিবর্তনশীল অংশ মিলে খাঁজ; অ্যান্টিজেনের এপিটোপ তালা-চাবির মতো বসে। প্রতি অ্যান্টিবডিতে ২টি।'],con:['স্থির অংশ (C region / Fc)','কাণ্ডের অংশ; ফ্যাগোসাইট ও কমপ্লিমেন্ট এখানে যুক্ত হয়।'],hin:['হিঞ্জ অঞ্চল','বাহু ও কাণ্ডের মাঝের নমনীয় অংশ; বাহু খুলে-বন্ধ হয়ে দূরের দুটি অ্যান্টিজেন একসাথে ধরতে পারে।'],ss:['ডাইসালফাইড বন্ধন','–S–S– বন্ধন চারটি শৃঙ্খলকে একসাথে বেঁধে রাখে।'],ag:['অ্যান্টিজেন ও এপিটোপ','জীবাণুর গায়ের অণু; এর যে ছোট অংশ প্যারাটোপে বসে তা এপিটোপ।']};
+  var Z=[['par',190,60,14],['par',350,60,14],['ag',150,30,14],['ss',270,150,8],['hin',270,140,12],['var',205,82,8],['var',335,82,8],['lt',178,108,8],['lt',362,108,8],['hv',225,110,250,140,8],['hv',315,110,290,140,8],['con',270,170,270,260,12]];
+  var cv=$('c11'),x=cv.getContext('2d'),sel='par';
+  function info(){$('o11').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1];}
+  cv.onclick=function(e){var k=pickX(cv,e,Z);if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);var sw=Math.sin(t*1.5)*0.08;
+    x.save();x.translate(270,150);[-1,1].forEach(function(s){x.save();x.rotate(s*(0.65+sw));lnX(x,[[0,0],[0,-110]],HX(sel,'hv',t,'#60a5fa'),14);lnX(x,[[s*-16,-30],[s*-16,-110]],HX(sel,'lt',t,'#f472b6'),10);x.fillStyle=HX(sel,'var',t,'rgba(250,204,21,.85)');x.fillRect(-26,-110,36,26);x.restore();});
+    lnX(x,[[-8,0],[-8,110]],HX(sel,'con',t,'#3b82f6'),14);lnX(x,[[8,0],[8,110]],HX(sel,'con',t,'#3b82f6'),14);ell(x,0,-6,12,10,HX(sel,'hin',t,'#94a3b8'));x.strokeStyle=HX(sel,'ss',t,'#fde047');x.lineWidth=3;x.beginPath();x.moveTo(-10,4);x.lineTo(10,4);x.stroke();x.restore();
+    [[190,60],[350,60]].forEach(function(p,i){ell(x,p[0],p[1],10,10,HX(sel,'par',t,'#0b1424'),'#fde047',2);});var ax=lerp(110,170,(Math.sin(t)*0.5+0.5));bug(x,ax-30,30,14,HX(sel,'ag',t,'#22c55e'),0);x.fillStyle=HX(sel,'ag',t,'#16a34a');x.beginPath();x.moveTo(ax-8,40);x.lineTo(ax+8,40);x.lineTo(ax,52);x.fill();
+    T(x,'নীল = ভারী শৃঙ্খল, গোলাপি = হালকা, হলুদ = পরিবর্তনশীল',270,290,DIM,10,'center');T(x,I[sel][0],530,24,AMB,12,'right','800');});
+})();
+
+/* ---------- ল্যাব ১২: অ্যান্টিবডির শ্রেণি ---------- */
+(function(){
+  var C=[['IgG',1,'৭৫–৮০% (সবচেয়ে বেশি)','রক্ত ও টিস্যুরস','দ্বিতীয় সাড়ার প্রধান অ্যান্টিবডি; একমাত্র যা অমরা পেরিয়ে গর্ভের শিশুকে প্রথম কয়েক মাস রক্ষা করে; অপসোনাইজেশন, নিউট্রালাইজেশন, কমপ্লিমেন্ট সক্রিয় করা।'],['IgA',2,'১০–১৫%','লালা, অশ্রু, শ্লেষ্মা, বুকের দুধ (শাল দুধে প্রচুর)','দুটি একক জোড়া (ডাইমার) ও একটি সিক্রেটরি অংশ; শ্লেষ্মা ঝিল্লিতে জীবাণুকে লেগে থাকতে দেয় না; মায়ের দুধ দিয়ে শিশুর অন্ত্র রক্ষা।'],['IgM',5,'৫–১০%','রক্ত','পাঁচটি একক মিলে পেন্টামার, সবচেয়ে বড়, ১০টি বন্ধন স্থান; সংক্রমণে সবার আগে তৈরি (প্রাথমিক সাড়া); অ্যাগ্লুটিনেশন ও কমপ্লিমেন্ট সক্রিয়করণে সবচেয়ে দক্ষ; রক্তের A-B অ্যান্টিবডি।'],['IgE',1,'<০.০১%','মাস্ট কোষ ও বেসোফিলের গায়ে','অ্যালার্জেন যুক্ত হলে মাস্ট কোষ হিস্টামিন ছাড়ে: অ্যালার্জি, হাঁপানি; পরজীবী কৃমির বিরুদ্ধে।'],['IgD',1,'<১%','B কোষের পৃষ্ঠে','B কোষের অ্যান্টিজেন রিসেপ্টর হিসেবে কাজ করে; B কোষ সক্রিয় করায় ভূমিকা।']],k=0,cv=$('c12'),x=cv.getContext('2d');
+  btnGroup('m12',C.map(function(c){return c[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var c=C[k],n=c[1];bg(x,cv);var r=Math.sin(t)*0.1;
+    if(n===1){abY(x,150,140,1.6,k===3?'#f97316':k===4?'#a78bfa':'#60a5fa',r);if(k===3){ell(x,150,215,60,16,'#60a5fa');T(x,'মাস্ট কোষ',150,220,'#0b1424',10,'center','700');}if(k===4){x.fillStyle='#facc15';x.fillRect(80,195,140,14);T(x,'B কোষের পর্দা',150,225,DIM,10,'center');}}
+    else for(var i=0;i<n;i++){var a=i/n*Math.PI*2+t*0.2+(n===2?Math.PI/2:0),d=n===2?32:38;abY(x,150+Math.cos(a)*d,130+Math.sin(a)*d,1,'#34d399',a+Math.PI/2);}if(n===5)ell(x,150,130,8,8,'#fde68a');
+    T(x,c[0],280,50,AMB,22,'left','800');T(x,'পরিমাণ: '+c[2],280,85,INK,12);T(x,'কোথায়: '+c[3],280,110,INK,11);T(x,n===5?'পেন্টামার':n===2?'ডাইমার':'মনোমার',280,140,'#86efac',12,'left','700');
+    $('o12').innerHTML='<b>'+c[0]+'</b>: '+c[4];});
+})();
+
+/* ---------- ল্যাব ১৩: অ্যান্টিজেন-অ্যান্টিবডি বিক্রিয়া ---------- */
+(function(){
+  var M=[['নিউট্রালাইজেশন','অ্যান্টিবডি বিষ (টক্সিন) বা ভাইরাসের সংযোগস্থল ঢেকে দেয়, তাই তারা কোষে বসতে পারে না; টিটেনাস-ডিপথেরিয়ার টক্সয়েড টিকা ও সাপের অ্যান্টিভেনম এভাবে কাজ করে।'],['অ্যাগ্লুটিনেশন','দুই বাহুর অ্যান্টিবডি (বিশেষত IgM) একাধিক জীবাণু বা কোষকে জুড়ে দলা পাকায়; চলাচল বন্ধ হয়, ফ্যাগোসাইট সহজে গিলতে পারে। রক্তের গ্রুপ পরীক্ষা এর ওপর ভিত্তি করে।'],['প্রেসিপিটেশন','দ্রবণীয় অ্যান্টিজেন অ্যান্টিবডির সাথে জাল তৈরি করে অদ্রবণীয় তলানি হয়ে পড়ে; পরে ফ্যাগোসাইট সরিয়ে দেয়।'],['অপসোনাইজেশন','অ্যান্টিবডি জীবাণুর গায়ে লেগে "খাবার" চিহ্ন দেয়; ফ্যাগোসাইটের রিসেপ্টর অ্যান্টিবডির স্থির অংশ ধরে দ্রুত গিলে ফেলে।'],['কমপ্লিমেন্ট সক্রিয়করণ','জীবাণুর গায়ে লাগা অ্যান্টিবডি কমপ্লিমেন্ট প্রোটিনকে সক্রিয় করে, যারা জীবাণুর পর্দায় ছিদ্র করে ফাটিয়ে দেয় (লাইসিস)।']],k=0,cv=$('c13'),x=cv.getContext('2d');
+  btnGroup('m13',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){bg(x,cv);var u=(t%5)/5,g=sm(0,0.6,u);
+    if(k===0){ell(x,420,120,60,60,'#fcd9b6');for(var i=0;i<4;i++){var Y=60+i*40;var X=lerp(80,330,g);x.fillStyle='#a855f7';x.beginPath();x.arc(X,Y,10,0,7);x.fill();if(i<3){abY(x,X-22,Y,0.6,'#60a5fa',-Math.PI/2);}if(u>0.6&&i===3)T(x,'☠️ কোষে ঢুকছে',X-30,Y-14,'#fca5a5',10);}T(x,'বেগুনি = বিষ/ভাইরাস, নীল Y = অ্যান্টিবডি',270,225,DIM,10,'center');}
+    if(k===1){for(var j=0;j<9;j++){var a=j*0.7,d=lerp(100,25+(j%3)*12,g);bug(x,270+Math.cos(a)*d*1.6,120+Math.sin(a)*d,7,'#22c55e',t);}if(g>0.5)for(var m=0;m<6;m++)abY(x,270+Math.cos(m)*30,120+Math.sin(m)*20,0.4,'#34d399',m);}
+    if(k===2){for(var p=0;p<30;p++){var px=60+(p*41)%420,py=lerp(40+(p*29)%120,200+(p%4)*5,sm(0.3,0.9,u));dot(x,px,py,'#fbbf24',3);}x.strokeStyle='#e2e8f0';x.strokeRect(40,30,460,190);T(x,'তলানি',270,215,'#fde68a',11,'center');}
+    if(k===3){bug(x,330,120,16,'#22c55e',t,u>0.85);for(var q=0;q<5;q++)abY(x,330+Math.cos(q*1.25)*30,120+Math.sin(q*1.25)*22,0.45,'#60a5fa',q*1.25+Math.PI/2);var MX=lerp(120,300,sm(0.3,0.8,u));ell(x,MX,120,50,46,'rgba(167,139,250,.7)');}
+    if(k===4){bug(x,270,120,26,'#22c55e',t,u>0.8);for(var c=0;c<8;c++){var a2=c/8*Math.PI*2;abY(x,270+Math.cos(a2)*44,120+Math.sin(a2)*30,0.4,'#60a5fa',a2+Math.PI/2);ell(x,270+Math.cos(a2)*lerp(110,60,g)*1.2,120+Math.sin(a2)*lerp(90,48,g),6,6,'#38bdf8');}if(u>0.6)for(var h=0;h<4;h++)ell(x,255+h*10,115+(h%2)*10,3,3,'#0b1424');}
+    T(x,M[k][0],20,26,AMB,15,'left','800');$('o13').innerHTML='<b>'+M[k][0]+'</b>: '+M[k][1];});
+})();
+
+/* ---------- ল্যাব ১৪: ক্লোনাল নির্বাচন ---------- */
+(function(){
+  var ST=[['ভাইরাস প্রবেশ','ভাইরাস দেহে ঢুকে কিছু কোষে বংশবৃদ্ধি শুরু করেছে।'],['অ্যান্টিজেন উপস্থাপন','ম্যাক্রোফেজ বা ডেনড্রাইটিক কোষ ভাইরাস গিলে তার টুকরো (অ্যান্টিজেন) MHC অণুর সাথে নিজের পৃষ্ঠে সাজিয়ে লসিকা গ্রন্থিতে নিয়ে যায়।'],['হেলপার T সক্রিয়','যে হেলপার T (CD4) কোষের রিসেপ্টর ঠিক ওই অ্যান্টিজেন চেনে, সেটি সক্রিয় হয়ে সংখ্যায় বাড়ে ও সাইটোকাইন ছাড়ে।'],['B কোষের ক্লোনাল নির্বাচন','হাজারো B কোষের মধ্যে শুধু যার রিসেপ্টরে অ্যান্টিজেন মেলে, সেটিই হেলপার T-র সংকেতে বারবার বিভাজিত হয়ে একই রকম কোষের ক্লোন তৈরি করে।'],['প্লাজমা কোষ ও অ্যান্টিবডি','বেশিরভাগ ক্লোন প্লাজমা কোষ হয়ে প্রচুর নির্দিষ্ট অ্যান্টিবডি ছাড়ে (হিউমোরাল প্রতিরক্ষা): রক্তে ভাসমান ভাইরাস নিষ্ক্রিয় হয়।'],['ঘাতক T কোষ','সাইটোটক্সিক T (CD8) কোষও ক্লোন তৈরি করে আক্রান্ত দেহকোষকে খুঁজে মারে (কোষীয় প্রতিরক্ষা), কারণ কোষের ভেতরের ভাইরাসে অ্যান্টিবডি পৌঁছায় না।'],['স্মৃতিকোষ','সংক্রমণ শেষে বেশিরভাগ কোষ মরে যায়, কিন্তু কিছু স্মৃতি B ও স্মৃতি T কোষ বহু বছর বেঁচে থাকে: পরেরবার দ্রুত সাড়া।']];
+  var S=stepper('14',ST.length,3),cv=$('c14'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){S.tick(dt);var s=S.s,u=sm(0,1,S.u);$('o14').innerHTML='<b>ধাপ '+bn(s+1)+'/'+bn(ST.length)+': '+ST[s][0]+'</b><br>'+ST[s][1];bg(x,cv);
+    function vir(X,Y){x.save();x.translate(X,Y);ell(x,0,0,8,8,'#ef4444');for(var i=0;i<6;i++){lnX(x,[[Math.cos(i)*8,Math.sin(i)*8],[Math.cos(i)*12,Math.sin(i)*12]],'#ef4444',2);}x.restore();}
+    if(s<=1)for(var v=0;v<6;v++)vir(60+v*25+Math.sin(t+v)*4,40+(v%2)*20);ell(x,110,150,34,32,'#a78bfa');if(s>=1){vir(110,150);T(x,'ম্যাক্রোফেজ',110,200,'#c4b5fd',10,'center');}
+    if(s>=2){var hn=s===2?1+Math.floor(u*3):4;for(var h=0;h<hn;h++)ell(x,230+(h%2)*30,90+Math.floor(h/2)*30,13,13,'#38bdf8');T(x,'হেলপার T',245,60,'#7dd3fc',10,'center');}
+    for(var b=0;b<5;b++){var match=b===2;ell(x,340+b*0,0,0,0,'#000');}var bn0=s<3?5:0;for(var b2=0;b2<bn0;b2++)ell(x,340+b2*34,140,13,13,b2===2?'#facc15':'#64748b');
+    if(s>=3){var cl=s===3?1+Math.floor(u*7):8;for(var c=0;c<cl;c++)ell(x,330+(c%4)*30,120+Math.floor(c/4)*30,12,12,'#facc15');T(x,'B কোষের ক্লোন',375,95,'#fde68a',10,'center');}
+    if(s>=4){for(var p=0;p<4;p++)ell(x,330+p*34,200,15,13,'#fbbf24','#a16207',2);for(var a=0;a<10;a++){var f=((t*0.6+a/10)%1);abY(x,lerp(380,100,f),lerp(200,40,f)+Math.sin(a)*15,0.3,'#60a5fa',0);}T(x,'প্লাজমা কোষ',380,230,'#fde68a',10,'center');}
+    if(s>=5){ell(x,490,60,22,22,s===5&&u>0.7?'#64748b':'#fca5a5');vir(490,60);ell(x,lerp(400,465,s===5?u:1),70,12,12,'#f87171');T(x,'ঘাতক T',440,100,'#fca5a5',10,'center');}
+    if(s>=6){ell(x,480,200,12,12,'#facc15','#fff',2);ell(x,505,215,12,12,'#38bdf8','#fff',2);T(x,'স্মৃতিকোষ',492,245,'#fff',11,'center','800');}});
+})();
+
+/* ---------- ল্যাব ১৫: প্রাথমিক ও দ্বিতীয় সাড়া ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),E=[],d0=0,T0=null;$('e15').onclick=function(){E.push(d0);};$('r15').onclick=function(){E=[];T0=null;};
+  function ab(d){var v=0,mm=0,gg=0;E.forEach(function(e,i){var dd=d-e;if(dd<0)return;var lag=i?1.5:7,pk=i?100:10,w=i?18:8;var g=dd<lag?0:pk*Math.min(1,(dd-lag)/(i?5:7))*Math.exp(-Math.max(0,dd-lag-(i?5:7))/w);v+=g;if(i)gg+=g*0.9,mm+=g*0.1;else mm+=g*0.7,gg+=g*0.3;});return [v,mm,gg];}
+  loop(cv,function(t){if(T0===null)T0=t;d0=Math.min(80,(t-T0)*3);bg(x,cv);var o={L:50,R:520,T:20,B:200,x0:0,x1:80,y0:0,y1:120,xt:[0,20,40,60,80],yt:[0,50,100],xl:'দিন',yl:'অ্যান্টিবডি'};G(x,o);
+    curve(x,o,function(v){return v>d0?NaN:ab(v)[0];},0,80,'#facc15',3);curve(x,o,function(v){return v>d0?NaN:ab(v)[1];},0,80,'#f472b6',1.5,[4,3]);curve(x,o,function(v){return v>d0?NaN:ab(v)[2];},0,80,'#60a5fa',1.5,[4,3]);
+    E.forEach(function(e,i){x.strokeStyle='#ef4444';x.beginPath();x.moveTo(o.X(e),o.T);x.lineTo(o.X(e),o.B);x.stroke();T(x,i?'২য় সংস্পর্শ':'১ম সংস্পর্শ',o.X(e)+4,o.T+10+i*14,'#fca5a5',10);});T(x,'হলুদ = মোট, গোলাপি = IgM, নীল = IgG',o.L+6,o.B+34,DIM,10);
+    $('o15').innerHTML=!E.length?'"জীবাণুর সংস্পর্শ" চাপো (প্রথমবার), তারপর ২০–৩০ দিন পর আবার চাপো।':E.length===1?'<b>প্রাথমিক সাড়া</b>: ৫–১০ দিনের সুপ্তকাল, অ্যান্টিবডি কম (মূলত IgM), দ্রুত কমে যায়; এ সময় মানুষ অসুস্থ হতে পারে। কিন্তু <b>স্মৃতি B ও T কোষ</b> তৈরি হয়ে গেছে।':'<b>দ্বিতীয় সাড়া</b>: স্মৃতিকোষ চিনে ফেলায় ১–৩ দিনেই অ্যান্টিবডি দ্রুত বাড়ে, পরিমাণ প্রায় ১০ গুণ, মূলত IgG, দীর্ঘ সময় থাকে; জীবাণু রোগ সৃষ্টির আগেই ধ্বংস হয়। 💡 টিকার প্রথম ডোজ "প্রথম সংস্পর্শ"-এর কাজ করে; বুস্টার ডোজ এই দ্বিতীয় সাড়া জাগিয়ে সুরক্ষা আরও দীর্ঘ করে।';});
+})();
+
+/* ---------- ল্যাব ১৬: অর্জিত প্রতিরক্ষার চার ধরন ---------- */
+(function(){
+  var I={na:['প্রাকৃতিক সক্রিয়','জীবাণুতে আক্রান্ত হয়ে সেরে ওঠার পর নিজের দেহ অ্যান্টিবডি ও স্মৃতিকোষ তৈরি করে; দীর্ঘস্থায়ী (অনেক সময় আজীবন)। উদাহরণ: হাম, জলবসন্ত হওয়ার পর।'],aa:['কৃত্রিম সক্রিয়','টিকা নিয়ে নিজের দেহে অ্যান্টিবডি ও স্মৃতিকোষ তৈরি; রোগে না ভুগেই দীর্ঘস্থায়ী সুরক্ষা। উদাহরণ: BCG, পোলিও, হাম-রুবেলা টিকা।'],np:['প্রাকৃতিক নিষ্ক্রিয়','মায়ের তৈরি অ্যান্টিবডি শিশু পায়: IgG অমরা দিয়ে, IgA শাল দুধ ও বুকের দুধ দিয়ে; তাৎক্ষণিক কিন্তু কয়েক মাস স্থায়ী, স্মৃতি তৈরি হয় না।'],ap:['কৃত্রিম নিষ্ক্রিয়','অন্যের (মানুষ বা ঘোড়া) তৈরি অ্যান্টিবডি ইনজেকশন: সাপের অ্যান্টিভেনম, জলাতঙ্ক ও টিটেনাসের ইমিউনোগ্লোবিউলিন; সাথে সাথে কাজ করে, কিন্তু কয়েক সপ্তাহে শেষ হয়; জরুরি অবস্থায়।']};
+  var cv=$('c16'),x=cv.getContext('2d'),sel='aa',G4=[['na',120,70],['aa',380,70],['np',120,170],['ap',380,170]];
+  function info(){$('o16').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1]+'<br>💡 সক্রিয় = নিজের দেহ অ্যান্টিবডি বানায় (ধীর, দীর্ঘস্থায়ী, স্মৃতিসহ); নিষ্ক্রিয় = তৈরি অ্যান্টিবডি পাওয়া (দ্রুত, স্বল্পস্থায়ী)।';}
+  cv.onclick=function(e){var p=cxy(cv,e);G4.forEach(function(g){if(Math.abs(p[0]-g[1])<120&&Math.abs(p[1]-g[2])<45)sel=g[0];});info();};info();
+  loop(cv,function(t){bg(x,cv);G4.forEach(function(g){x.fillStyle=HX(sel,g[0],t,'#1e293b');x.fillRect(g[1]-115,g[2]-42,230,84);x.strokeStyle='#475569';x.strokeRect(g[1]-115,g[2]-42,230,84);T(x,I[g[0]][0],g[1],g[2]-6,sel===g[0]?'#0b1424':INK,14,'center','800');T(x,{na:'🤒 রোগ থেকে',aa:'💉 টিকা থেকে',np:'🤱 মা থেকে',ap:'💉 অ্যান্টিসিরাম'}[g[0]],g[1],g[2]+20,sel===g[0]?'#0b1424':DIM,11,'center');});T(x,'সক্রিয়',120+130,14,DIM,10,'center');T(x,'প্রাকৃতিক',60,224,DIM,10,'center');T(x,'কৃত্রিম',440,224,DIM,10,'center');});
+  var go=function(){sortGame('s16','sc16',[['হাম থেকে সেরে ওঠা','na'],['জলবসন্তের পর সুরক্ষা','na'],['BCG টিকা','aa'],['পোলিও টিকা','aa'],['হেপাটাইটিস-বি টিকা','aa'],['অমরা দিয়ে মায়ের IgG','np'],['শাল দুধের IgA','np'],['সাপের অ্যান্টিভেনম','ap'],['জলাতঙ্কের ইমিউনোগ্লোবিউলিন','ap']],{na:'প্রাকৃতিক সক্রিয়',aa:'কৃত্রিম সক্রিয়',np:'প্রাকৃতিক নিষ্ক্রিয়',ap:'কৃত্রিম নিষ্ক্রিয়'},7);};go();$('r16').onclick=go;
+})();
+
+/* ---------- ল্যাব ১৭: টিকা কীভাবে কাজ করে ---------- */
+(function(){
+  var cv=$('c17'),x=cv.getContext('2d'),t0=-99;$('go17').onclick=function(){t0=performance.now()/1000;};
+  loop(cv,function(t){var u=performance.now()/1000-t0;bg(x,cv);[0,1].forEach(function(p){var X=p?405:135,vac=p===0,ph=u<0?-1:u<3?0:u<6?1:u<12?2:3;x.fillStyle='#1e293b';x.fillRect(X-125,20,250,220);T(x,vac?'💉 টিকা নিয়েছে':'❌ টিকা নেয়নি',X,42,vac?'#86efac':'#fca5a5',13,'center','800');
+    if(vac&&ph===0){T(x,'দুর্বল/মৃত জীবাণু',X,80,DIM,11,'center');for(var i=0;i<4;i++)bug(x,X-40+i*25,110,5,'#94a3b8',t,true);T(x,'→ স্মৃতিকোষ তৈরি',X,150,'#fde68a',12,'center','700');}
+    if(vac&&ph>=1){for(var m=0;m<4;m++)ell(x,X-60+m*40,80,9,9,'#facc15','#fff',1.5);T(x,'স্মৃতিকোষ প্রস্তুত',X,104,'#fde68a',10,'center');}
+    if(ph>=2){var n=vac?Math.max(0,8-Math.floor((u-6)*2)):Math.min(30,4+Math.floor((u-6)*4));for(var b=0;b<n;b++)bug(x,X-90+(b*37)%180,130+((b*23)%80),5,'#22c55e',t+b);if(vac)for(var a=0;a<10;a++)abY(x,X-90+(a*29)%180,130+((a*41)%80),0.35,'#60a5fa',a);T(x,vac?'আসল জীবাণু: দ্রুত দ্বিতীয় সাড়া':'আসল জীবাণু: প্রথম সাড়া, ধীর',X,224,INK,10,'center');}
+    if(ph===3)T(x,vac?'😊 সুস্থ':'🤒 অসুস্থ',X,180,'#fff',26,'center');});
+    $('o17').innerHTML=u<0?'"শুরু করো" চাপো।':u<3?'টিকায় দুর্বল, মৃত বা জীবাণুর অংশ (অ্যান্টিজেন) থাকে; রোগ হয় না কিন্তু প্রাথমিক সাড়ায় অ্যান্টিবডি ও স্মৃতিকোষ তৈরি হয়।':u<6?'কয়েক সপ্তাহ পর: টিকা নেওয়া মানুষের দেহে নির্দিষ্ট স্মৃতি B ও T কোষ প্রস্তুত।':u<12?'এখন একই আসল জীবাণু দুজনের দেহেই ঢুকেছে: টিকা নেওয়া দেহে স্মৃতিকোষ ১–৩ দিনেই প্রচুর অ্যান্টিবডি তৈরি করছে; অন্যজনের দেহে প্রথম সাড়া শুরু হতে ৫–১০ দিন লাগছে, ততক্ষণে জীবাণু বাড়ছে।':'ফল: টিকা নেওয়া মানুষ অসুস্থ হয়নি বা খুব হালকা হয়েছে; টিকা না নেওয়া মানুষ অসুস্থ হয়েছে এবং অন্যদেরও সংক্রমিত করতে পারে।';});
+})();
+
+/* ---------- ল্যাব ১৮: টিকার প্রকার ---------- */
+(function(){
+  var V=[['জীবন্ত দুর্বল (Live attenuated)','বারবার কালচার করে দুর্বল করা জীবন্ত জীবাণু','BCG (যক্ষ্মা), OPV (মুখে পোলিও), MR (হাম-রুবেলা)','প্রাকৃতিক সংক্রমণের মতো জোরালো ও দীর্ঘস্থায়ী সুরক্ষা, অনেক সময় এক-দুই ডোজই যথেষ্ট।','দুর্বল রোগপ্রতিরোধের মানুষ ও গর্ভবতীকে সাধারণত দেওয়া হয় না; ঠান্ডায় সংরক্ষণ (কোল্ড চেইন) জরুরি।'],['মৃত বা নিষ্ক্রিয় (Inactivated)','তাপ বা রাসায়নিকে মেরে ফেলা পুরো জীবাণু','IPV (ইনজেকশন পোলিও), জলাতঙ্ক, হেপাটাইটিস-এ','রোগ হওয়ার কোনো ঝুঁকি নেই, নিরাপদ।','সুরক্ষা তুলনামূলক দুর্বল; একাধিক ডোজ ও বুস্টার লাগে।'],['টক্সয়েড (Toxoid)','জীবাণুর বিষকে নিষ্ক্রিয় করা রূপ','টিটেনাস (TT/Td), ডিপথেরিয়া','বিষের বিরুদ্ধে অ্যান্টিবডি (নিউট্রালাইজেশন)।','বুস্টার ডোজ লাগে।'],['সাবইউনিট/রিকম্বিন্যান্ট','জীবাণুর নির্দিষ্ট প্রোটিন বা অংশ (জিন প্রকৌশলে তৈরি)','হেপাটাইটিস-বি, HPV, হিব (কনজুগেট)','খুব নিরাপদ, পার্শ্বপ্রতিক্রিয়া কম।','একাধিক ডোজ লাগে, কখনো সহায়ক উপাদান (অ্যাডজুভ্যান্ট) দরকার।'],['mRNA','জীবাণুর প্রোটিন তৈরির নির্দেশ (mRNA) লিপিড আবরণে','কিছু কোভিড-১৯ টিকা','দ্রুত তৈরি ও পরিবর্তন করা যায়; কোষ নিজেই অ্যান্টিজেন বানায়।','খুব ঠান্ডায় সংরক্ষণ; mRNA দ্রুত ভেঙে যায়, DNA-তে মেশে না।']],k=0,cv=$('c18'),x=cv.getContext('2d');
+  btnGroup('m18',V.map(function(v){return v[0].split(' (')[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var v=V[k];bg(x,cv);x.save();x.translate(130,110);var b=1+Math.sin(t*2)*0.04;x.scale(b,b);
+    if(k===0)bug(x,0,0,22,'#86efac',t);if(k===1)bug(x,0,0,22,'#94a3b8',0,true);if(k===2){ell(x,0,0,30,30,'#a855f7');x.strokeStyle='#e2e8f0';x.lineWidth=4;x.beginPath();x.moveTo(-26,-26);x.lineTo(26,26);x.stroke();}if(k===3){for(var i=0;i<6;i++)ell(x,Math.cos(i)*24,Math.sin(i)*24,8,8,'#f59e0b');}if(k===4){ell(x,0,0,36,36,'rgba(253,230,138,.4)','#fde68a',3);x.strokeStyle='#f472b6';x.lineWidth=3;x.beginPath();for(var j=0;j<30;j++)x.lineTo(-22+j*1.5,Math.sin(j*0.8+t*3)*8);x.stroke();}x.restore();
+    T(x,'💉',130,200,'#fff',22,'center');T(x,v[0],240,40,AMB,14,'left','800');T(x,v[1],240,66,INK,11);T(x,'উদাহরণ: '+v[2],240,92,'#86efac',11);
+    $('o18').innerHTML='<b>'+v[0]+'</b>: '+v[1]+'।<br>📍 উদাহরণ: '+v[2]+'<br>✅ সুবিধা: '+v[3]+'<br>⚠️ সাবধানতা: '+v[4];});
+})();
+
+/* ---------- ল্যাব ১৯: গোষ্ঠী প্রতিরক্ষা ---------- */
+(function(){
+  var cv=$('c19'),x=cv.getContext('2d'),N=20,M=10,G=[],t0=-9,lastCov=-1;
+  function seed(c){G=[];for(var i=0;i<N*M;i++){var r=Math.sin(i*12.9898)*43758.5453;r=r-Math.floor(r);G.push({v:r<c/100,s:0,ti:0});}}
+  $('go19').onclick=function(){lastCov=num('cv19',40);seed(lastCov);t0=performance.now()/1000;var c=Math.floor(M/2)*N+Math.floor(N/2);G[c].v=false;G[c].s=1;G[c].ti=0;};
+  loop(cv,function(t,dt){var cov=num('cv19',40);$('cv19v').textContent=bn(cov);if(cov!==lastCov){seed(cov);lastCov=cov;t0=-9;}var u=performance.now()/1000-t0;bg(x,cv);
+    if(t0>0&&u<20){G.forEach(function(g,i){if(g.s===1){g.ti+=dt;if(g.ti>0.6){g.s=2;var r=Math.floor(i/N),c=i%N;[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]].forEach(function(d,j){var rr=r+d[0],cc=c+d[1];if(rr<0||rr>=M||cc<0||cc>=N)return;var nb=G[rr*N+cc];var p=Math.sin((i+j)*7.7+r)*0.5+0.5;if(!nb.v&&nb.s===0&&p<0.75){nb.s=1;nb.ti=0;}});}}});}
+    var inf=0,vac=0;G.forEach(function(g,i){var X=30+(i%N)*24.5,Y=20+Math.floor(i/N)*24;if(g.s)inf++;if(g.v)vac++;ell(x,X,Y,9,9,g.s===1?'#ef4444':g.s===2?'#7f1d1d':g.v?'#60a5fa':'#e2e8f0');});
+    T(x,'নীল = টিকা নেওয়া, সাদা = টিকা ছাড়া, লাল = আক্রান্ত',270,268,DIM,10,'center');
+    $('o19').innerHTML=t0<0?'টিকাদানের হার ঠিক করে "একজন রোগী আসুক" চাপো।':'আক্রান্ত: <b>'+bn(inf)+'</b> জন ('+bn(N*M-vac)+' জন টিকা ছাড়া মানুষের মধ্যে)। '+(inf>40?'⚠️ টিকার হার কম, তাই সংক্রমণ মহামারির মতো ছড়িয়ে পড়ছে।':inf<8?'✅ বেশিরভাগ মানুষ টিকা নেওয়ায় জীবাণু নতুন মানুষ খুঁজে পায় না, সংক্রমণ দ্রুত থেমে যায়; টিকা না নেওয়া মানুষও (নবজাতক, অসুস্থ) সুরক্ষা পায়: <b>গোষ্ঠী প্রতিরক্ষা</b>।':'সংক্রমণ কিছুটা ছড়িয়েছে।')+'<br>💡 যে রোগ যত সংক্রামক, গোষ্ঠী প্রতিরক্ষার জন্য তত বেশি টিকাদান লাগে: হামে ~৯৫%, পোলিওতে ~৮০%।';});
+})();
+
+/* ---------- ল্যাব ২০: EPI টিকাসূচি ---------- */
+(function(){
+  var A=[['জন্মের পর','BCG','যক্ষ্মা (শিশুর মারাত্মক যক্ষ্মা ও মেনিনজাইটিস)'],['৬ সপ্তাহ','পেন্টা-১, OPV-১, PCV-১, IPV-১','ডিপথেরিয়া, হুপিং কাশি, টিটেনাস, হেপাটাইটিস-বি, হিব (মেনিনজাইটিস-নিউমোনিয়া); পোলিও; নিউমোকক্কাল নিউমোনিয়া'],['১০ সপ্তাহ','পেন্টা-২, OPV-২, PCV-২','একই রোগের দ্বিতীয় ডোজ'],['১৪ সপ্তাহ','পেন্টা-৩, OPV-৩, PCV-৩, IPV-২','তৃতীয় ডোজে পূর্ণ সুরক্ষা'],['৯ মাস','MR-১','হাম ও রুবেলা'],['১৫ মাস','MR-২','হাম-রুবেলার দ্বিতীয় ডোজ'],['কিশোরী (১০–১৪)','HPV','জরায়ুমুখ ক্যানসারের কারণ HPV ভাইরাস'],['নারী ১৫–৪৯','Td/TT ৫ ডোজ','মা ও নবজাতকের টিটেনাস']],sel=0,cv=$('c20'),x=cv.getContext('2d');
+  function info(){var a=A[sel];$('o20').innerHTML='<b>'+a[0]+'</b>: 💉 '+a[1]+'<br>🛡️ রোগ: '+a[2]+'<br>💡 বাংলাদেশে সম্প্রসারিত টিকাদান কর্মসূচি (EPI) ১৯৭৯ সালে শুরু; টিকা সরকারি কেন্দ্রে বিনামূল্যে। শিশুর টিকা কার্ড যত্নে রাখো; কোনো ডোজ বাদ পড়লে দেরি হলেও দিয়ে নাও। (সূচি সময়ে সময়ে হালনাগাদ হয়।)';}
+  cv.onclick=function(e){var p=cxy(cv,e),i=Math.round((p[0]-50)/63);if(i>=0&&i<A.length){sel=i;info();}};info();
+  loop(cv,function(t){bg(x,cv);x.strokeStyle='#475569';x.lineWidth=4;x.beginPath();x.moveTo(40,120);x.lineTo(510,120);x.stroke();A.forEach(function(a,i){var X=50+i*63,on=sel===i;ell(x,X,120,on?16:11,on?16:11,on?hl8(true,t)||AMB:'#38bdf8');T(x,'💉',X,125,'#0b1424',on?14:10,'center');T(x,a[0],X,i%2?165:85,on?AMB:INK,10,'center',on?'800':'400');});T(x,'শিশু ← → বড়',270,220,DIM,10,'center');});
+})();
+
+/* ---------- ল্যাব ২১: প্রতিরক্ষার ত্রুটি ---------- */
+(function(){
+  var D=[['🤧 অ্যালার্জি','নিরীহ বস্তুর (পরাগরেণু, ধুলার মাইট, চিংড়ি, ওষুধ) বিরুদ্ধে অতিরিক্ত IgE তৈরি হয়; IgE মাস্ট কোষে লেগে থাকে, পরেরবার অ্যালার্জেন লাগলে মাস্ট কোষ হিস্টামিন ছাড়ে: হাঁচি, চোখ-নাক দিয়ে পানি, চুলকানি, চাকা চাকা ফুসকুড়ি, হাঁপানি; গুরুতর হলে অ্যানাফাইল্যাক্সিস (জরুরি অবস্থা)।','অ্যালার্জেন এড়ানো, অ্যান্টিহিস্টামিন, চিকিৎসকের পরামর্শ।'],['🎯 অটোইমিউন রোগ','প্রতিরক্ষা নিজের কোষকে "পর" ভেবে আক্রমণ করে: টাইপ-১ ডায়াবেটিস (অগ্ন্যাশয়ের β-কোষ ধ্বংস), রিউমাটয়েড আর্থ্রাইটিস (অস্থিসন্ধি), লুপাস, গ্রেভস রোগ (থাইরয়েড)।','প্রতিরক্ষা দমনকারী ওষুধ ও নিয়মিত চিকিৎসা।'],['🕳️ ইমিউনোডেফিশিয়েন্সি','জন্মগত ত্রুটি বা HIV, অপুষ্টি, ক্যানসারের চিকিৎসা, অঙ্গ প্রতিস্থাপনের ওষুধে প্রতিরক্ষা দুর্বল হয়; সাধারণ জীবাণুতেও বারবার মারাত্মক সংক্রমণ।','কারণের চিকিৎসা (যেমন ART), পুষ্টি, টিকা, সংক্রমণ এড়ানো।'],['🫀 প্রতিস্থাপনে প্রত্যাখ্যান','অন্যের অঙ্গ বা টিস্যুর কোষের অ্যান্টিজেন (HLA) ভিন্ন হওয়ায় ঘাতক T কোষ সেগুলো আক্রমণ করে।','দাতা-গ্রহীতার টিস্যু মিলিয়ে নেওয়া ও আজীবন প্রতিরক্ষা দমনকারী ওষুধ।']],k=0,cv=$('c21'),x=cv.getContext('2d');
+  btnGroup('m21',D.map(function(d){return d[0];}),function(i){k=i;},0);
+  loop(cv,function(t){bg(x,cv);var u=(t%4)/4;
+    if(k===0){for(var p=0;p<8;p++)dot(x,lerp(20,200,u)+p*10,60+Math.sin(p+t)*20,'#fde047',4);ell(x,300,120,46,42,'#60a5fa');for(var a=0;a<6;a++)abY(x,300+Math.cos(a)*48,120+Math.sin(a)*44,0.35,'#f97316',a+Math.PI/2);if(u>0.5)for(var h=0;h<12;h++)dot(x,300+Math.cos(h)*lerp(50,140,u),120+Math.sin(h)*lerp(46,100,u),'#facc15',3);T(x,'পরাগরেণু → IgE → মাস্ট কোষ → হিস্টামিন',270,220,DIM,10,'center');}
+    if(k===1){ell(x,330,120,50,46,'#fbcfe8');ell(x,330,120,14,14,'#7c3aed');for(var b=0;b<4;b++){var X=lerp(80,270,u),Y=70+b*35;ell(x,X,Y,12,12,'#f87171');}T(x,'নিজের কোষ',330,185,'#f9a8d4',11,'center');T(x,'ভুল করে আক্রমণ!',150,215,'#fca5a5',12,'center','800');}
+    if(k===2){for(var c=0;c<8;c++)ell(x,60+c*40,200,10,10,c<2?'#38bdf8':'#334155');for(var g=0;g<Math.floor(u*25);g++)bug(x,80+(g*53)%380,40+(g*29)%120,5,'#22c55e',t+g);T(x,'প্রতিরক্ষা কোষ কম',200,228,DIM,10,'center');}
+    if(k===3){x.fillStyle='#be123c';x.beginPath();x.ellipse(330,120,60,46,0,0,7);x.fill();T(x,'প্রতিস্থাপিত অঙ্গ',330,185,'#fda4af',11,'center');for(var q=0;q<5;q++)ell(x,lerp(60,270,u),60+q*25,10,10,'#f87171');}
+    T(x,D[k][0],20,26,AMB,15,'left','800');$('o21').innerHTML='<b>'+D[k][0]+'</b>: '+D[k][1]+'<br>🩺 করণীয়: '+D[k][2];});
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['ইমিউনিটি বলতে কী বোঝায়?','রোগজীবাণু ও বিষ থেকে দেহের সুরক্ষা ক্ষমতা',['খাদ্য হজম ক্ষমতা','রক্ত জমাট বাঁধা','হরমোন ক্ষরণ'],'অনাক্রম্যতা।'],
+ ['T লিম্ফোসাইট কোথায় পরিপক্ব হয়?','থাইমাস',['অস্থিমজ্জা','প্লীহা','যকৃৎ'],'T = Thymus।'],
+ ['B লিম্ফোসাইট কোথায় পরিপক্ব হয়?','অস্থিমজ্জা',['থাইমাস','টনসিল','লসিকা গ্রন্থি'],'মুখ্য লসিকা অঙ্গ।'],
+ ['কোনটি গৌণ লসিকা অঙ্গ?','প্লীহা',['থাইমাস','অস্থিমজ্জা','যকৃৎ'],'লসিকা গ্রন্থিও।'],
+ ['শ্বেত রক্তকণিকার মধ্যে সবচেয়ে বেশি কোনটি?','নিউট্রোফিল',['লিম্ফোসাইট','মনোসাইট','বেসোফিল'],'৬০–৭০%।'],
+ ['টিস্যুতে মনোসাইট কী হয়?','ম্যাক্রোফেজ',['প্লাজমা কোষ','মাস্ট কোষ','NK কোষ'],'বড় ভক্ষক।'],
+ ['পরজীবী কৃমির বিরুদ্ধে কাজ করে কোন কোষ?','ইওসিনোফিল',['নিউট্রোফিল','B কোষ','লোহিত কণিকা'],'অ্যালার্জিতে বাড়ে।'],
+ ['হিস্টামিন ক্ষরণ করে কোন কোষ?','মাস্ট কোষ ও বেসোফিল',['নিউট্রোফিল','প্লাজমা কোষ','T কোষ'],'প্রদাহ।'],
+ ['ত্বকের কোন প্রোটিন জীবাণুর প্রবেশ ঠেকায়?','কেরাটিন',['হিমোগ্লোবিন','অ্যাকটিন','ইনসুলিন'],'মৃত কোষ স্তর।'],
+ ['ত্বককে অম্লীয় রাখে কোনটি?','সেবাম ও ঘামের ফ্যাটি এসিড',['মেলানিন','রক্ত','কোলাজেন'],'pH ~৫।'],
+ ['অশ্রু ও লালার জীবাণুনাশক এনজাইম কোনটি?','লাইসোজাইম',['পেপসিন','অ্যামাইলেজ','লাইপেজ'],'কোষপ্রাচীর ভাঙে।'],
+ ['শ্বাসনালিতে মিউকাস ঠেলে গলার দিকে নেয় কোনটি?','সিলিয়া',['ফ্ল্যাজেলা','মাইক্রোভিলাই','অ্যালভিওলাই'],'মিউকোসিলিয়ারি চলন।'],
+ ['পাকস্থলীর কোন এসিড খাদ্যের ব্যাকটেরিয়া মারে?','HCl',['H₂SO₄','HNO₃','অ্যাসিটিক এসিড'],'pH ১.৫–৩.৫।'],
+ ['পাকস্থলীর স্বাভাবিক pH প্রায় কত?','১.৫–৩.৫',['৭','৯','১২'],'তীব্র অম্লীয়।'],
+ ['ধূমপানে শ্বাসনালির কোন প্রতিরক্ষা নষ্ট হয়?','সিলিয়া',['কেরাটিন','IgE','লোহিত কণিকা'],'ধূমপায়ীর কাশি।'],
+ ['অন্ত্রের উপকারী ব্যাকটেরিয়া কোন ধরনের বাধা?','জৈবিক',['যান্ত্রিক','রাসায়নিক','অর্জিত'],'নর্মাল ফ্লোরা।'],
+ ['ফ্যাগোসাইটের জীবাণুর দিকে যাওয়াকে কী বলে?','কেমোট্যাক্সিস',['অপসোনাইজেশন','এক্সোসাইটোসিস','লাইসিস'],'রাসায়নিক আকর্ষণ।'],
+ ['ফ্যাগোসোম ও লাইসোসোম মিলে কী হয়?','ফ্যাগোলাইসোসোম',['রাইবোসোম','নিউক্লিওসোম','পারঅক্সিসোম'],'জীবাণু ধ্বংস।'],
+ ['প্রদাহের লক্ষণ কোনটি নয়?','ত্বক নীল হয়ে যাওয়া',['লাল হওয়া','ফোলা','ব্যথা'],'চার লক্ষণ: লাল, গরম, ফোলা, ব্যথা।'],
+ ['প্রদাহে রক্তনালি প্রসারিত করে কোনটি?','হিস্টামিন',['ইনসুলিন','অ্যাড্রেনালিন','থাইরক্সিন'],'মাস্ট কোষ থেকে।'],
+ ['জ্বর সৃষ্টি করে কোন পদার্থ?','পাইরোজেন',['ইন্টারফেরন','হিস্টামিন','লাইসোজাইম'],'হাইপোথ্যালামাসে কাজ।'],
+ ['ইন্টারফেরন তৈরি করে কোন কোষ?','ভাইরাস-আক্রান্ত কোষ',['লোহিত কণিকা','প্লাটিলেট','অস্টিওসাইট'],'পাশের কোষকে সুরক্ষা।'],
+ ['অ্যান্টিবডি ছাড়াই ভাইরাস-আক্রান্ত কোষ মারে কোনটি?','NK কোষ',['B কোষ','প্লাজমা কোষ','লোহিত কণিকা'],'পারফোরিন।'],
+ ['জীবাণুর পর্দায় ছিদ্র করে কোন প্রোটিন তন্ত্র?','কমপ্লিমেন্ট',['অ্যান্টিজেন','হিমোগ্লোবিন','অ্যালবুমিন'],'MAC।'],
+ ['অ্যান্টিবডি তৈরি করে কোন কোষ?','প্লাজমা কোষ',['হেলপার T','ম্যাক্রোফেজ','NK কোষ'],'B কোষ থেকে।'],
+ ['প্রতিরক্ষার "সেনাপতি" কোন কোষ?','হেলপার T (CD4)',['সাইটোটক্সিক T','নিউট্রোফিল','লোহিত কণিকা'],'সাইটোকাইন।'],
+ ['কোষের ভেতরের ভাইরাস ধ্বংসে কোনটি সবচেয়ে কার্যকর?','সাইটোটক্সিক T কোষ',['অ্যান্টিবডি','লাইসোজাইম','HCl'],'কোষীয় প্রতিরক্ষা।'],
+ ['নির্দিষ্ট অ্যান্টিজেনে নির্দিষ্ট B কোষের বিভাজনকে কী বলে?','ক্লোনাল নির্বাচন',['মিয়োসিস','ফ্যাগোসাইটোসিস','অ্যাগ্লুটিনেশন'],'ক্লোন তৈরি।'],
+ ['HIV কোন কোষ ধ্বংস করে প্রতিরক্ষা ভেঙে দেয়?','হেলপার T',['B কোষ','নিউট্রোফিল','লোহিত কণিকা'],'CD4।'],
+ ['অ্যান্টিজেনের যে অংশে অ্যান্টিবডি যুক্ত হয়?','এপিটোপ',['প্যারাটোপ','হিঞ্জ','Fc'],'নির্ধারক অংশ।'],
+ ['অ্যান্টিবডির অ্যান্টিজেন-বন্ধন স্থানকে কী বলে?','প্যারাটোপ',['এপিটোপ','হ্যাপটেন','টক্সয়েড'],'পরিবর্তনশীল অংশে।'],
+ ['একটি অ্যান্টিবডিতে কয়টি পলিপেপটাইড শৃঙ্খল?','৪টি',['২টি','৩টি','৫টি'],'২ ভারী + ২ হালকা।'],
+ ['অ্যান্টিবডির শৃঙ্খলগুলো কোন বন্ধনে যুক্ত?','ডাইসালফাইড',['হাইড্রোজেন মাত্র','পেপটাইড','ফসফোডাইএস্টার'],'–S–S–।'],
+ ['কোন অ্যান্টিবডি অমরা পেরোতে পারে?','IgG',['IgM','IgA','IgE'],'শিশুর সুরক্ষা।'],
+ ['বুকের দুধে কোন অ্যান্টিবডি বেশি?','IgA',['IgG','IgE','IgD'],'শ্লেষ্মা রক্ষা।'],
+ ['পেন্টামার অ্যান্টিবডি কোনটি?','IgM',['IgG','IgA','IgD'],'সবচেয়ে বড়।'],
+ ['সংক্রমণে সবার আগে তৈরি হয় কোন অ্যান্টিবডি?','IgM',['IgG','IgE','IgA'],'প্রাথমিক সাড়া।'],
+ ['অ্যালার্জির সাথে জড়িত অ্যান্টিবডি কোনটি?','IgE',['IgG','IgM','IgD'],'মাস্ট কোষ।'],
+ ['রক্তে সবচেয়ে বেশি অ্যান্টিবডি কোনটি?','IgG',['IgM','IgA','IgE'],'৭৫–৮০%।'],
+ ['জীবাণুকে দলা পাকানোকে কী বলে?','অ্যাগ্লুটিনেশন',['প্রেসিপিটেশন','নিউট্রালাইজেশন','লাইসিস'],'রক্তের গ্রুপ পরীক্ষা।'],
+ ['অ্যান্টিবডি জীবাণুর গায়ে লেগে ফ্যাগোসাইটোসিস সহজ করাকে কী বলে?','অপসোনাইজেশন',['অ্যাগ্লুটিনেশন','প্রেসিপিটেশন','কেমোট্যাক্সিস'],'খাবার চিহ্ন।'],
+ ['বিষকে নিষ্ক্রিয় করার প্রক্রিয়া কোনটি?','নিউট্রালাইজেশন',['অপসোনাইজেশন','লাইসিস','ক্লিভেজ'],'অ্যান্টিটক্সিন।'],
+ ['কোনটি সহজাত প্রতিরক্ষা?','ফ্যাগোসাইটোসিস',['প্লাজমা কোষের অ্যান্টিবডি','স্মৃতি T কোষ','টিকার সুরক্ষা'],'অনির্দিষ্ট।'],
+ ['অর্জিত প্রতিরক্ষার বিশেষ বৈশিষ্ট্য কোনটি?','স্মৃতি',['অনির্দিষ্টতা','জন্মগত','তাৎক্ষণিক সবসময়'],'দ্বিতীয়বার দ্রুত।'],
+ ['টিকা নিয়ে অর্জিত প্রতিরক্ষা কোন ধরনের?','কৃত্রিম সক্রিয়',['প্রাকৃতিক সক্রিয়','প্রাকৃতিক নিষ্ক্রিয়','কৃত্রিম নিষ্ক্রিয়'],'নিজের দেহ বানায়।'],
+ ['মায়ের দুধের অ্যান্টিবডি শিশুকে দেয় কোন প্রতিরক্ষা?','প্রাকৃতিক নিষ্ক্রিয়',['কৃত্রিম সক্রিয়','প্রাকৃতিক সক্রিয়','কৃত্রিম নিষ্ক্রিয়'],'স্বল্পস্থায়ী।'],
+ ['সাপের অ্যান্টিভেনম কোন ধরনের প্রতিরক্ষা?','কৃত্রিম নিষ্ক্রিয়',['কৃত্রিম সক্রিয়','প্রাকৃতিক সক্রিয়','সহজাত'],'তৈরি অ্যান্টিবডি।'],
+ ['টিকার জনক কে?','এডওয়ার্ড জেনার',['লুই পাস্তুর','রবার্ট কখ','আলেকজান্ডার ফ্লেমিং'],'১৭৯৬।'],
+ ['জেনার কোন রোগের টিকা দেন?','গুটিবসন্ত',['জলাতঙ্ক','যক্ষ্মা','পোলিও'],'কাউপক্স রস।'],
+ ['জলাতঙ্কের টিকা আবিষ্কার করেন কে?','লুই পাস্তুর',['জেনার','কখ','সাল্ক'],'১৮৮৫।'],
+ ['গুটিবসন্ত নির্মূল ঘোষণা কবে?','১৯৮০',['১৯৭৫','১৯৯০','১৯৬০'],'WHO।'],
+ ['টিটেনাসের টিকা কোন ধরনের?','টক্সয়েড',['জীবন্ত দুর্বল','mRNA','মৃত পুরো জীবাণু'],'নিষ্ক্রিয় বিষ।'],
+ ['BCG কোন রোগের টিকা?','যক্ষ্মা',['পোলিও','হাম','টিটেনাস'],'জন্মের পর।'],
+ ['প্রাথমিক সাড়ার সুপ্তকাল প্রায় কত দিন?','৫–১০ দিন',['১ ঘণ্টা','১–৩ দিন','৩০ দিন'],'দ্বিতীয় সাড়া ১–৩ দিন।'],
+ ['দ্বিতীয় সাড়ায় প্রধান অ্যান্টিবডি কোনটি?','IgG',['IgM','IgE','IgD'],'বেশি ও দীর্ঘস্থায়ী।'],
+ ['বুস্টার ডোজের উদ্দেশ্য কী?','স্মৃতি ও অ্যান্টিবডি বাড়িয়ে সুরক্ষা দীর্ঘ করা',['রোগ সৃষ্টি','অ্যালার্জি কমানো','রক্তের গ্রুপ বদলানো'],'দ্বিতীয় সাড়া।'],
+ ['বাংলাদেশে EPI কবে শুরু হয়?','১৯৭৯',['১৯৭১','১৯৯০','২০০০'],'সম্প্রসারিত টিকাদান।'],
+ ['হামের টিকা (MR) প্রথম ডোজ কখন?','৯ মাসে',['জন্মের পর','৬ সপ্তাহে','৫ বছরে'],'দ্বিতীয় ১৫ মাসে।'],
+ ['অনেকে টিকা নিলে টিকা না নেওয়ারাও সুরক্ষা পাওয়াকে কী বলে?','গোষ্ঠী প্রতিরক্ষা',['অটোইমিউনিটি','অ্যালার্জি','নিষ্ক্রিয় প্রতিরক্ষা'],'হার্ড ইমিউনিটি।'],
+ ['টাইপ-১ ডায়াবেটিস কোন ধরনের ত্রুটি?','অটোইমিউন',['অ্যালার্জি','ইমিউনোডেফিশিয়েন্সি','সংক্রমণ'],'β-কোষ আক্রমণ।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['মানবদেহের তিন স্তরের প্রতিরক্ষা ব্যবস্থা বর্ণনা করো।','প্রথম স্তর বাহ্যিক বাধা: ত্বক, শ্লেষ্মা ঝিল্লি, লোম, সিলিয়া, অশ্রু-লালার লাইসোজাইম, পাকস্থলীর এসিড ও উপকারী ব্যাকটেরিয়া জীবাণুকে ঢুকতেই দেয় না। দ্বিতীয় স্তর অভ্যন্তরীণ অনির্দিষ্ট প্রতিরক্ষা: ফ্যাগোসাইটোসিস, প্রদাহ, জ্বর, ইন্টারফেরন, NK কোষ ও কমপ্লিমেন্ট ঢুকে পড়া জীবাণু ধ্বংস করে। তৃতীয় স্তর নির্দিষ্ট অর্জিত প্রতিরক্ষা: B কোষ (অ্যান্টিবডি) ও T কোষ নির্দিষ্ট জীবাণু চিনে ধ্বংস করে এবং স্মৃতিকোষ রাখে। প্রথম দুটি সহজাত, তৃতীয়টি অর্জিত।'],
+ ['প্রথম প্রতিরক্ষা স্তর হিসেবে ত্বকের ভূমিকা লেখো।','ত্বকের বাইরের এপিডার্মিসের মৃত কোষের শক্ত কেরাটিন স্তর জীবাণুর অভেদ্য দেয়াল, যা ক্রমাগত খসে পড়ে জীবাণুও সরিয়ে দেয়; তৈলগ্রন্থির সেবাম ও ঘামের ফ্যাটি এসিড ত্বককে অম্লীয় (pH ~৫) রাখে, অনেক ব্যাকটেরিয়া-ছত্রাক জন্মাতে পারে না; ঘামের লবণ ও লাইসোজাইম ব্যাকটেরিয়া মারে; ত্বকের নিরীহ নর্মাল ফ্লোরা ক্ষতিকর জীবাণুকে জায়গা ও খাদ্য দেয় না। ত্বক কাটলে বা পুড়লে এই দেয়াল ভেঙে সংক্রমণ সহজ হয়।'],
+ ['খাদ্যের ব্যাকটেরিয়া ধ্বংসে পৌষ্টিকনালির এসিড ও এনজাইমের ভূমিকা লেখো।','লালার লাইসোজাইম মুখেই কিছু ব্যাকটেরিয়ার কোষপ্রাচীর ভাঙে। পাকস্থলীর প্যারাইটাল কোষের HCl পরিবেশকে তীব্র অম্লীয় (pH ১.৫–৩.৫) করে খাবারের সাথে আসা বেশিরভাগ ব্যাকটেরিয়ার প্রোটিন বিকৃত করে মেরে ফেলে; পেপসিন জীবাণুর প্রোটিন ভাঙে। ক্ষুদ্রান্ত্রের পিত্তলবণ ও এনজাইম অনেক জীবাণুর পর্দা নষ্ট করে, আর উপকারী ব্যাকটেরিয়া ক্ষতিকর জীবাণুর সাথে প্রতিযোগিতা করে। অম্লতা কমে গেলে ডায়রিয়া-টাইফয়েডের ঝুঁকি বাড়ে।'],
+ ['ব্যাকটেরিয়া ধ্বংসে ম্যাক্রোফেজ ও নিউট্রোফিলের ভূমিকা লেখো।','সংক্রমণে নিউট্রোফিল সবার আগে রক্তনালি পেরিয়ে ক্ষতস্থানে যায় ও ব্যাকটেরিয়া গিলে ফেলে, নিজেও মরে পুঁজ তৈরি করে। মনোসাইট টিস্যুতে বড় ম্যাক্রোফেজ হয়ে দীর্ঘক্ষণ ধরে জীবাণু ও মৃত কোষ খায়। ফ্যাগোসাইটোসিসের ধাপ: কেমোট্যাক্সিসে জীবাণুর দিকে যাওয়া, সংযুক্তি, ছদ্মপদে গিলে ফ্যাগোসোম তৈরি, লাইসোসোম মিশে এনজাইম ও বিষাক্ত অক্সিজেন যৌগে ধ্বংস, অবশিষ্টাংশ বের করা। ম্যাক্রোফেজ জীবাণুর অ্যান্টিজেন T কোষকে দেখিয়ে অর্জিত প্রতিরক্ষাও চালু করে।'],
+ ['প্রদাহ কী? এর গুরুত্ব লেখো।','টিস্যুতে আঘাত বা সংক্রমণে সহজাত প্রতিরক্ষার স্থানীয় প্রতিক্রিয়াকে প্রদাহ বলে। মাস্ট কোষের হিস্টামিন রক্তনালি প্রসারিত ও ভেদ্য করে, ফলে জায়গাটি লাল ও গরম হয়, প্লাজমা চুঁইয়ে ফুলে যায় এবং ব্যথা হয়। এতে বেশি রক্ত, অ্যান্টিবডি, কমপ্লিমেন্ট ও শ্বেতকণিকা ক্ষতস্থানে পৌঁছায়, জীবাণু আটকে থাকে ও ধ্বংস হয় এবং টিস্যু সারাইয়ের পথ তৈরি হয়।'],
+ ['সহজাত ও অর্জিত প্রতিরক্ষার পার্থক্য লেখো।','সহজাত প্রতিরক্ষা জন্মগত, সব জীবাণুর বিরুদ্ধে অনির্দিষ্ট, তাৎক্ষণিক কাজ করে, স্মৃতি নেই এবং বারবার একই মাত্রায় সাড়া দেয়; যেমন ত্বক, ফ্যাগোসাইট, প্রদাহ, জ্বর, ইন্টারফেরন, NK কোষ। অর্জিত প্রতিরক্ষা জীবনে জীবাণু বা টিকার সংস্পর্শে তৈরি হয়, নির্দিষ্ট জীবাণুর বিরুদ্ধে, প্রথমবার কয়েক দিন সময় নেয়, স্মৃতি থাকায় পরেরবার দ্রুত ও জোরালো; যেমন B কোষ, অ্যান্টিবডি, T কোষ।'],
+ ['অ্যান্টিজেন ও অ্যান্টিবডির পার্থক্য লেখো।','অ্যান্টিজেন বহিরাগত অণু (জীবাণুর প্রোটিন, পলিস্যাকারাইড, বিষ, পরাগরেণু), যা দেহে প্রতিরক্ষা সাড়া ও অ্যান্টিবডি তৈরি করায়; এর নির্দিষ্ট অংশ এপিটোপ। অ্যান্টিবডি দেহের প্লাজমা কোষে তৈরি Y আকৃতির গ্লাইকোপ্রোটিন (ইমিউনোগ্লোবিউলিন), যার প্যারাটোপ নির্দিষ্ট অ্যান্টিজেনের এপিটোপে তালা-চাবির মতো যুক্ত হয়ে তাকে নিষ্ক্রিয় বা ধ্বংসযোগ্য করে।'],
+ ['অ্যান্টিবডির গঠন বর্ণনা করো।','অ্যান্টিবডি Y আকৃতির; দুটি অভিন্ন ভারী শৃঙ্খল ও দুটি অভিন্ন হালকা শৃঙ্খল ডাইসালফাইড বন্ধনে যুক্ত। দুই বাহুর আগায় ভারী ও হালকা শৃঙ্খলের পরিবর্তনশীল অংশ মিলে দুটি অ্যান্টিজেন-বন্ধন স্থান (প্যারাটোপ); বাকি অংশ স্থির, কাণ্ডের স্থির অংশে (Fc) ফ্যাগোসাইট ও কমপ্লিমেন্ট যুক্ত হয়। বাহু ও কাণ্ডের মাঝে নমনীয় হিঞ্জ অঞ্চল থাকে। ভারী শৃঙ্খলের ধরন অনুযায়ী IgG, IgA, IgM, IgE ও IgD শ্রেণি।'],
+ ['প্রতিরক্ষা ব্যবস্থায় অ্যান্টিবডির ভূমিকা লেখো।','অ্যান্টিবডি বিষ ও ভাইরাসের সংযোগস্থল ঢেকে নিষ্ক্রিয় করে (নিউট্রালাইজেশন), জীবাণু বা কোষকে দলা পাকিয়ে চলাচল বন্ধ করে (অ্যাগ্লুটিনেশন), দ্রবণীয় অ্যান্টিজেনকে তলানি করে (প্রেসিপিটেশন), জীবাণুর গায়ে লেগে ফ্যাগোসাইটোসিস সহজ করে (অপসোনাইজেশন) এবং কমপ্লিমেন্ট সক্রিয় করে জীবাণুর লাইসিস ঘটায়। IgG অমরা দিয়ে গর্ভের শিশুকে, IgA বুকের দুধ দিয়ে শিশুর অন্ত্রকে রক্ষা করে।'],
+ ['হিউমোরাল ও কোষীয় প্রতিরক্ষার পার্থক্য লেখো।','হিউমোরাল প্রতিরক্ষা B লিম্ফোসাইট নির্ভর; প্লাজমা কোষের তৈরি অ্যান্টিবডি রক্ত ও দেহরসে মুক্ত জীবাণু ও বিষের বিরুদ্ধে কাজ করে; স্মৃতি B কোষ তৈরি হয়। কোষীয় প্রতিরক্ষা T লিম্ফোসাইট নির্ভর; সাইটোটক্সিক T কোষ সরাসরি ভাইরাস-আক্রান্ত, ক্যানসার ও প্রতিস্থাপিত অঙ্গের কোষ মেরে ফেলে, হেলপার T কোষ দুই ধরনের প্রতিরক্ষাকেই নির্দেশ দেয়; স্মৃতি T কোষ তৈরি হয়।'],
+ ['প্রতিরক্ষা ব্যবস্থা তৈরিতে টিকার ভূমিকা লেখো।','টিকায় দুর্বল বা মৃত জীবাণু, নিষ্ক্রিয় বিষ (টক্সয়েড) বা জীবাণুর অংশ থাকে, যা রোগ সৃষ্টি না করে প্রাথমিক সাড়ায় নির্দিষ্ট অ্যান্টিবডি ও স্মৃতি B-T কোষ তৈরি করে (কৃত্রিম সক্রিয় প্রতিরক্ষা)। পরে আসল জীবাণু ঢুকলে স্মৃতিকোষ দ্রুত দ্বিতীয় সাড়া দিয়ে রোগ হওয়ার আগেই তাকে ধ্বংস করে। বেশিরভাগ মানুষ টিকা নিলে গোষ্ঠী প্রতিরক্ষা তৈরি হয়; টিকার মাধ্যমেই গুটিবসন্ত নির্মূল হয়েছে এবং পোলিও প্রায় নির্মূল।'],
+ ['দীর্ঘমেয়াদি প্রতিরক্ষায় স্মৃতিকোষের ভূমিকা লেখো।','প্রথম সংক্রমণ বা টিকার পর সক্রিয় B ও T কোষের ক্লোনের একটি অংশ স্মৃতি B ও স্মৃতি T কোষ হয়ে বহু বছর, কখনো আজীবন বেঁচে থাকে। একই জীবাণু আবার এলে এরা দ্রুত চিনে ফেলে এবং ১–৩ দিনের মধ্যেই প্রচুর পরিমাণে, দীর্ঘস্থায়ী ও শক্তিশালী (মূলত IgG) অ্যান্টিবডি এবং ঘাতক T কোষ তৈরি করে, ফলে রোগ হয় না বা খুব হালকা হয়। বুস্টার ডোজ এই স্মৃতিকে নবায়ন করে।'],
+ ['অর্জিত প্রতিরক্ষার চার ধরন উদাহরণসহ লেখো।','প্রাকৃতিক সক্রিয়: রোগে আক্রান্ত হয়ে সেরে উঠে নিজের দেহে অ্যান্টিবডি ও স্মৃতি তৈরি (হামের পর আজীবন সুরক্ষা)। কৃত্রিম সক্রিয়: টিকা নিয়ে (BCG, পোলিও, MR)। প্রাকৃতিক নিষ্ক্রিয়: মায়ের IgG অমরা দিয়ে ও IgA বুকের দুধ দিয়ে শিশু পায়, কয়েক মাস স্থায়ী। কৃত্রিম নিষ্ক্রিয়: তৈরি অ্যান্টিবডি ইনজেকশন (অ্যান্টিভেনম, জলাতঙ্ক ও টিটেনাসের ইমিউনোগ্লোবিউলিন), তাৎক্ষণিক কিন্তু স্বল্পস্থায়ী ও স্মৃতিহীন।'],
+ ['প্রাথমিক ও দ্বিতীয় প্রতিরক্ষা সাড়ার পার্থক্য লেখো।','প্রাথমিক সাড়া প্রথম সংস্পর্শে হয়; সুপ্তকাল দীর্ঘ (৫–১০ দিন), অ্যান্টিবডির পরিমাণ কম, প্রধানত IgM, অল্প সময় থাকে এবং এ সময় রোগ হতে পারে; এ সাড়ায় স্মৃতিকোষ তৈরি হয়। দ্বিতীয় সাড়া পরের সংস্পর্শে স্মৃতিকোষের কারণে হয়; সুপ্তকাল অল্প (১–৩ দিন), অ্যান্টিবডি অনেক বেশি, প্রধানত IgG, দীর্ঘস্থায়ী এবং সাধারণত রোগ হতে দেয় না।'],
+ ['গোষ্ঠী প্রতিরক্ষা কী? কেন জরুরি?','কোনো সমাজের বেশিরভাগ মানুষ টিকা বা আগের সংক্রমণে প্রতিরক্ষা পেলে জীবাণু নতুন সংবেদনশীল মানুষ খুঁজে পায় না, ফলে সংক্রমণের শৃঙ্খল ভেঙে যায়; একে গোষ্ঠী প্রতিরক্ষা বলে। এতে নবজাতক, বয়স্ক, গর্ভবতী বা অসুস্থ যারা টিকা নিতে পারে না তারাও সুরক্ষা পায় এবং মহামারি ঠেকানো যায়। রোগ যত সংক্রামক, তত বেশি টিকাদান লাগে (হামে ~৯৫%)।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
