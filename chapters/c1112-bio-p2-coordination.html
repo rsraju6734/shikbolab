@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-49ZXYlMoIPjH5tYtNeLEer0a8E99TDq1BfuXbb1dVk8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সমন্বয় ও নিয়ন্ত্রণ - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🧠 একাদশ-দ্বাদশ শ্রেণি জীববিজ্ঞান ২য় পত্র অধ্যায় ৮ (মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ) — নিউরন, স্নায়ু উদ্দীপনা ও সিন্যাপস, মস্তিষ্ক, করোটিক স্নায়ু, প্রতিবর্ত ক্রিয়া, চোখ ও দর্শন, কান ও শ্রবণ-ভারসাম্য, অন্তঃক্ষরা গ্রন্থি ও হরমোনের বাংলা নোট, ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=9"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#biology">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">🧬 জীববিজ্ঞান ২য় পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৮</div>
+  <h1 class="title">🧠 মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> স্নায়বিক সমন্বয়: নিউরন, স্নায়ু উদ্দীপনা ও সিন্যাপস; মস্তিষ্কের গঠন, অংশ ও কাজ; ১২ জোড়া করোটিক স্নায়ু; প্রতিবর্ত ক্রিয়া; চোখের গঠন, আনুষঙ্গিক অংশ, প্রতিবিম্ব গঠন ও দর্শন কৌশল; কানের গঠন, শ্রবণ ও ভারসাম্য; রাসায়নিক সমন্বয়: অন্তঃক্ষরা গ্রন্থি ও হরমোন; হরমোনের প্রভাব ও অনিয়ন্ত্রিত ব্যবহারের ফলাফল।</div>
+    <p>দেহের ভেতরে-বাইরে যে পরিবর্তন শনাক্ত করা যায় ও যাতে সাড়া দেওয়া যায় তাকে <b>উদ্দীপনা</b> বলে। উদ্দীপনা <b>রিসেপ্টর</b> (গ্রাহক) গ্রহণ করে, <b>নিউরন</b> বহন করে, আর <b>ইফেক্টর</b> (পেশি বা গ্রন্থি) সাড়া দেয়। বিভিন্ন অঙ্গতন্ত্রের পারস্পরিক সহযোগিতায় দেহের সব কাজ সুষ্ঠুভাবে চলার প্রক্রিয়াই <b>সমন্বয়</b>। দেহে দুটি সমন্বয়তন্ত্র: দ্রুত, বৈদ্যুতিক <b>স্নায়ুতন্ত্র</b> (ভৌত সমন্বয়) আর ধীর কিন্তু দীর্ঘস্থায়ী, রাসায়নিক <b>অন্তঃক্ষরাতন্ত্র</b> (রাসায়নিক সমন্বয়)।</p>
+
+    <h3>৮.১ স্নায়ুতন্ত্র ও নিউরন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ভাগ:</b> কেন্দ্রীয় স্নায়ুতন্ত্র (মস্তিষ্ক ও সুষুম্নাকাণ্ড); প্রান্তীয় স্নায়ুতন্ত্র (১২ জোড়া করোটিক ও ৩১ জোড়া সুষুম্না স্নায়ু); স্বয়ংক্রিয় স্নায়ুতন্ত্র (সিমপ্যাথেটিক: বিপদে হৃৎস্পন্দন ও শ্বাস বাড়ায়; প্যারাসিমপ্যাথেটিক: বিশ্রামে হজম বাড়ায়, হৃৎস্পন্দন কমায়)।</li>
+      <li><b>নিউরন:</b> স্নায়ুতন্ত্রের গঠনগত ও কার্যগত একক; বিভাজিত হয় না। <b>কোষদেহ (সোমা/সাইটন)</b>: নিউক্লিয়াস, <b>নিসল দানা</b> (প্রোটিন তৈরি) ও নিউরোফাইব্রিল। <b>ডেনড্রাইট</b>: ছোট শাখা, উদ্দীপনা কোষদেহের দিকে আনে। <b>অ্যাক্সন</b>: একটি লম্বা তন্তু, উদ্দীপনা কোষদেহ থেকে দূরে নেয়; গোড়া <b>অ্যাক্সন হিলক</b>, ওপরে <b>মায়েলিন আবরণ</b> (শোয়ান কোষে তৈরি চর্বিময় অন্তরক), দুই মায়েলিনের ফাঁক <b>র‍্যানভিয়ারের পর্ব</b>, শেষে শাখায় <b>টার্মিনাল বাটন</b>।</li>
+      <li><b>মেরু অনুযায়ী:</b> অ্যাপোলার, ইউনিপোলার, বাইপোলার (রেটিনা, ঘ্রাণ), সিউডো-ইউনিপোলার (সুষুম্না স্নায়ুর গ্যাংলিয়ন), মাল্টিপোলার (মস্তিষ্ক ও মোটর নিউরন, সবচেয়ে বেশি)। <b>কাজ অনুযায়ী:</b> সংবেদী/অন্তর্মুখী (রিসেপ্টর → CNS), চেষ্টীয়/মোটর/বহির্মুখী (CNS → ইফেক্টর), সংযোজক/ইন্টারনিউরন (CNS-এর ভেতরে দুটিকে জোড়ে)।</li>
+      <li><b>নিউরোগ্লিয়া:</b> নিউরনকে ধারণ, পুষ্টি ও সুরক্ষা দেয়; অ্যাস্ট্রোসাইট, অলিগোডেনড্রোসাইট (CNS-এ মায়েলিন), মাইক্রোগ্লিয়া (ফ্যাগোসাইটোসিস), এপেনডাইমা (ভেন্ট্রিকলের আবরণ)।</li>
+    </ul>
+
+    <h3>৮.২ স্নায়ু উদ্দীপনা ও সিন্যাপস ⭐⭐⭐</h3>
+    <ul>
+      <li><b>বিশ্রাম বিভব (−৭০ mV):</b> বাইরে Na⁺ বেশি, ভেতরে K⁺ ও ঋণাত্মক প্রোটিন; Na⁺-K⁺ পাম্প ATP খরচ করে ৩Na⁺ বাইরে ও ২K⁺ ভেতরে নেয়। পর্দা তখন <b>পোলারাইজড</b>।</li>
+      <li><b>ক্রিয়া বিভব:</b> উদ্দীপনা থ্রেশহোল্ড (~−৫৫ mV) ছাড়ালে Na⁺ চ্যানেল খুলে Na⁺ ভেতরে ঢোকে, বিভব +৩০ mV (<b>ডিপোলারাইজেশন</b>); তারপর K⁺ বেরিয়ে আগের অবস্থায় (<b>রিপোলারাইজেশন</b>), ক্ষণিক আরও ঋণাত্মক (হাইপারপোলারাইজেশন); এ সময় নতুন উদ্দীপনায় সাড়া দেয় না (<b>রিফ্র্যাক্টরি পিরিয়ড</b>)। "সব অথবা কিছুই না" নীতি মানে। মায়েলিনযুক্ত তন্তুতে উদ্দীপনা পর্ব থেকে পর্বে লাফিয়ে চলে (<b>সল্টেটরি পরিবহন</b>, ~১২০ m/s পর্যন্ত); মায়েলিনহীন তন্তুতে ধীর (~০.৫–২ m/s)।</li>
+      <li><b>সিন্যাপস:</b> এক নিউরনের অ্যাক্সন প্রান্ত ও পরের নিউরনের ডেনড্রাইট বা কোষদেহের মিলনস্থল; মাঝে ~২০ nm <b>সিন্যাপটিক ক্লেফট</b>। ধরন: অ্যাক্সো-ডেনড্রাইটিক, অ্যাক্সো-সোমাটিক, অ্যাক্সো-অ্যাক্সনিক; রাসায়নিক ও বৈদ্যুতিক।</li>
+      <li><b>সিন্যাপটিক পরিবহন:</b> উদ্দীপনা প্রান্তে পৌঁছালে Ca²⁺ ঢোকে → সিন্যাপটিক ভেসিকল থেকে <b>নিউরোট্রান্সমিটার</b> (অ্যাসিটাইলকোলিন, নরঅ্যাড্রেনালিন, ডোপামিন, সেরোটোনিন, GABA, গ্লুটামেট) ক্লেফটে মুক্ত → পোস্টসিন্যাপটিক পর্দার রিসেপ্টরে যুক্ত হয়ে Na⁺ চ্যানেল খোলে → পরের নিউরনে নতুন ক্রিয়া বিভব → <b>অ্যাসিটাইলকোলিনেস্টারেজ</b> ট্রান্সমিটার ভেঙে দেয়। পরিবহন একমুখী; ~০.৫ ms বিলম্ব হয়।</li>
+    </ul>
+
+    <h3>৮.৩ মস্তিষ্ক: গঠন, অংশ ও কাজ ⭐⭐⭐</h3>
+    <ul>
+      <li>করোটির ভেতরে, ওজন ~১.৩–১.৪ kg; তিন স্তরের আবরণ <b>মেনিনজেস</b>: বাইরে পুরু <b>ডুরা ম্যাটার</b>, মাঝে জালের মতো <b>অ্যারাকনয়েড</b>, ভেতরে মস্তিষ্ক-লাগোয়া পাতলা রক্তনালিময় <b>পায়া ম্যাটার</b>। অ্যারাকনয়েড ও পায়ার মাঝে এবং মস্তিষ্কের চারটি <b>ভেন্ট্রিকলে</b> থাকে <b>সেরিব্রোস্পাইনাল তরল (CSF)</b>: ধাক্কা শোষণ, পুষ্টি ও বর্জ্য পরিবহন। মেনিনজেসের প্রদাহ: মেনিনজাইটিস।</li>
+      <li><b>অগ্রমস্তিষ্ক:</b> <b>সেরিব্রাম</b> (সবচেয়ে বড়, ডান-বাম দুই গোলার্ধ <b>কর্পাস ক্যালোসাম</b> দিয়ে জোড়া; বাইরে ভাঁজযুক্ত ধূসর কর্টেক্স, ভেতরে সাদা পদার্থ; বুদ্ধি, চিন্তা, স্মৃতি, ইচ্ছাধীন চলন, ভাষা)। লোব: <b>ফ্রন্টাল</b> (চিন্তা, পরিকল্পনা, ঐচ্ছিক চলন, কথা বলা), <b>প্যারাইটাল</b> (স্পর্শ, ব্যথা, তাপ), <b>টেম্পোরাল</b> (শ্রবণ, স্মৃতি), <b>অক্সিপিটাল</b> (দর্শন)। <b>থ্যালামাস</b>: সংবেদী সংকেতের রিলে কেন্দ্র (ঘ্রাণ ছাড়া)। <b>হাইপোথ্যালামাস</b>: দেহতাপ, ক্ষুধা, তৃষ্ণা, ঘুম, আবেগ নিয়ন্ত্রণ; পিটুইটারিকে নিয়ন্ত্রণ করে, ADH ও অক্সিটোসিন তৈরি করে।</li>
+      <li><b>মধ্যমস্তিষ্ক:</b> করপোরা কোয়াড্রিজেমিনা (দর্শন ও শ্রবণ প্রতিবর্ত, যেমন হঠাৎ শব্দে মাথা ঘোরানো) ও সেরিব্রাল পেডাঙ্কল (সংযোগ পথ)।</li>
+      <li><b>পশ্চাৎমস্তিষ্ক:</b> <b>সেরিবেলাম</b> (দেহের ভারসাম্য, পেশির সমন্বয় ও ভঙ্গি; ক্ষতিতে টলমল হাঁটা), <b>পনস</b> (শ্বসন নিয়ন্ত্রণে সাহায্য, সেরিবেলামের দুই অংশ ও মস্তিষ্কের অন্য অংশের সেতু), <b>মেডালা অবলংগাটা</b> (হৃৎস্পন্দন, শ্বসন, রক্তচাপ এবং গলাধঃকরণ, হাঁচি, কাশি, বমির প্রতিবর্ত কেন্দ্র; সুষুম্নাকাণ্ডে মেশে)।</li>
+    </ul>
+
+    <h3>৮.৪ করোটিক স্নায়ু ও প্রতিবর্ত ক্রিয়া ⭐⭐⭐</h3>
+    <ul>
+      <li>মস্তিষ্ক থেকে ১২ জোড়া <b>করোটিক স্নায়ু</b>: I অলফ্যাক্টরি (সংবেদী, ঘ্রাণ), II অপটিক (সংবেদী, দর্শন), III অকুলোমোটর (চেষ্টীয়, চোখের ৪টি পেশি ও তারারন্ধ্র), IV ট্রকলিয়ার (চেষ্টীয়, ঊর্ধ্ব অবলিক পেশি), V ট্রাইজেমিনাল (মিশ্র, মুখের সংবেদন ও চর্বণ), VI অ্যাবডুসেন্স (চেষ্টীয়, পার্শ্বীয় রেক্টাস), VII ফেসিয়াল (মিশ্র, মুখভঙ্গি, জিভের সামনের স্বাদ, লালা-অশ্রু), VIII ভেস্টিবুলোকক্লিয়ার/অডিটরি (সংবেদী, শ্রবণ ও ভারসাম্য), IX গ্লসোফ্যারিঞ্জিয়াল (মিশ্র, জিভের পেছনের স্বাদ, গলাধঃকরণ), X ভেগাস (মিশ্র, হৃৎপিণ্ড, ফুসফুস, পাকস্থলী; দীর্ঘতম বিস্তৃত), XI স্পাইনাল অ্যাক্সেসরি (চেষ্টীয়, ঘাড় ও কাঁধের পেশি), XII হাইপোগ্লসাল (চেষ্টীয়, জিভ নাড়ানো)। মোট সংবেদী ৩, চেষ্টীয় ৫, মিশ্র ৪।</li>
+      <li><b>প্রতিবর্ত ক্রিয়া:</b> উদ্দীপনায় মস্তিষ্কের ইচ্ছা ছাড়াই দ্রুত, স্বয়ংক্রিয় সাড়া (গরম জিনিসে হাত সরানো, হাঁটু-ঝাঁকুনি, চোখের পলক)। পথ বা <b>প্রতিবর্ত চাপ</b>: রিসেপ্টর → সংবেদী নিউরন → সুষুম্নাকাণ্ড (ইন্টারনিউরন) → চেষ্টীয় নিউরন → ইফেক্টর পেশি। হাঁটু-ঝাঁকুনিতে ইন্টারনিউরন নেই (একসিন্যাপসীয়)।</li>
+    </ul>
+
+    <h3>৮.৫ চোখের গঠন ⭐⭐⭐</h3>
+    <ul>
+      <li>অক্ষিকোটরে গোলাকার অক্ষিগোলক; প্রাচীরের তিন স্তর: <b>স্ক্লেরা</b> (বাইরের সাদা শক্ত স্তর; সামনে স্বচ্ছ উত্তল <b>কর্নিয়া</b>, আলো প্রবেশ ও প্রতিসরণ), <b>কোরয়েড</b> (মাঝের কালো রক্তনালিময় স্তর, আলো শোষণ; সামনে <b>সিলিয়ারি বডি</b> ও রঙিন <b>আইরিস</b>, আইরিসের মাঝে ছিদ্র <b>পিউপিল</b> বা তারারন্ধ্র), <b>রেটিনা</b> (ভেতরের আলোকসংবেদী স্তর)।</li>
+      <li><b>লেন্স:</b> স্বচ্ছ, দ্বি-উত্তল, স্থিতিস্থাপক; <b>সাসপেনসরি লিগামেন্ট</b> দিয়ে সিলিয়ারি বডিতে ঝোলানো। লেন্সের সামনে জলীয় <b>অ্যাকুয়াস হিউমার</b> (কর্নিয়া-লেন্সে পুষ্টি, চাপ বজায়), পেছনে জেলির মতো <b>ভিট্রিয়াস হিউমার</b> (গোলকের আকৃতি রাখে)।</li>
+      <li><b>রেটিনা:</b> <b>রড কোষ</b> (~১২ কোটি; মৃদু আলোয় দেখা, রোডপসিন রঞ্জক, ভিটামিন A লাগে; অভাবে রাতকানা), <b>কোন কোষ</b> (~৬–৭ মিলিয়ন; উজ্জ্বল আলো ও রঙ, আয়োডপসিন; লাল, সবুজ, নীল তিন ধরন)। <b>পীতবিন্দু (ফোভিয়া)</b>: শুধু ঘন কোন কোষ, সবচেয়ে স্পষ্ট দেখা। <b>অন্ধবিন্দু</b>: যেখান দিয়ে অপটিক স্নায়ু বের হয়, কোনো রড-কোন নেই, প্রতিবিম্ব পড়লে দেখা যায় না।</li>
+      <li><b>আনুষঙ্গিক অংশ:</b> ভ্রূ (ঘাম আটকায়), চোখের পাতা ও পাপড়ি (ধুলা ও তীব্র আলো থেকে রক্ষা, পলকে চোখ ভেজা রাখে), <b>কনজাংটিভা</b> (পাতার ভেতরে ও কর্নিয়ার ওপরে স্বচ্ছ পাতলা পর্দা; প্রদাহে চোখ ওঠা), <b>অশ্রুগ্রন্থি</b> (চোখের ওপরে-বাইরে; অশ্রুতে লাইসোজাইম জীবাণু মারে; অশ্রুনালি দিয়ে নাকে যায়), ছয়টি বাহ্যিক পেশি (৪টি রেক্টাস, ২টি অবলিক) চোখ ঘোরায়।</li>
+    </ul>
+
+    <h3>৮.৬ প্রতিবিম্ব গঠন ও দর্শন কৌশল ⭐⭐⭐</h3>
+    <ul>
+      <li>বস্তুর আলো → কর্নিয়া → অ্যাকুয়াস হিউমার → পিউপিল → লেন্স → ভিট্রিয়াস হিউমার → রেটিনায় <b>বাস্তব, উল্টো ও ছোট</b> প্রতিবিম্ব → রড-কোন আলোক রাসায়নিক বিক্রিয়ায় স্নায়ু উদ্দীপনা তৈরি করে → অপটিক স্নায়ু → মস্তিষ্কের অক্সিপিটাল লোব, যা প্রতিবিম্বকে সোজা করে ব্যাখ্যা করে। দুই চোখের সামান্য ভিন্ন ছবি মিলিয়ে গভীরতা বোঝা যায় (<b>দ্বিনেত্র দর্শন</b>)।</li>
+      <li><b>পিউপিলের প্রতিবর্ত:</b> উজ্জ্বল আলোয় আইরিসের বৃত্তাকার পেশি সংকুচিত হয়ে পিউপিল ছোট; অন্ধকারে অরীয় পেশি সংকুচিত হয়ে পিউপিল বড়।</li>
+      <li><b>উপযোজন (অ্যাকোমোডেশন):</b> কাছের বস্তু দেখতে সিলিয়ারি পেশি সংকুচিত → সাসপেনসরি লিগামেন্ট ঢিলা → লেন্স মোটা ও বেশি বাঁকা (ফোকাস দূরত্ব কমে)। দূরের বস্তুতে সিলিয়ারি পেশি শিথিল → লিগামেন্ট টানটান → লেন্স পাতলা। সুস্থ চোখের নিকট বিন্দু ~২৫ সেমি, দূর বিন্দু অসীম।</li>
+      <li><b>ত্রুটি:</b> <b>মায়োপিয়া/নিকটদৃষ্টি</b> (অক্ষিগোলক লম্বা বা লেন্স বেশি বাঁকা; দূরের প্রতিবিম্ব রেটিনার সামনে; অবতল লেন্স), <b>হাইপারমেট্রোপিয়া/দূরদৃষ্টি</b> (গোলক ছোট; কাছের প্রতিবিম্ব রেটিনার পেছনে; উত্তল লেন্স), <b>প্রেসবায়োপিয়া/চালশে</b> (বয়সে লেন্সের স্থিতিস্থাপকতা কমে; উত্তল বা বাইফোকাল), <b>অ্যাস্টিগম্যাটিজম</b> (কর্নিয়ার অসম বক্রতা; সিলিন্ড্রিক্যাল লেন্স), <b>ছানি (ক্যাটারাক্ট)</b> (লেন্স ঘোলা; অপারেশনে কৃত্রিম লেন্স), <b>বর্ণান্ধতা</b> (কোন কোষের ত্রুটি, বংশগত)।</li>
+    </ul>
+
+    <h3>৮.৭ কানের গঠন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>বহিঃকর্ণ:</b> তরুণাস্থির <b>কর্ণছত্র (পিনা)</b> শব্দ সংগ্রহ করে; ~২.৫ সেমি <b>কর্ণকুহর</b>, যার গ্রন্থি কানের খোল (সেরুমেন) ক্ষরণ করে ধুলা-জীবাণু আটকায়।</li>
+      <li><b>মধ্যকর্ণ:</b> শুরুতে পাতলা <b>কর্ণপটহ (টিমপ্যানিক পর্দা)</b>; বাতাসপূর্ণ গহ্বরে তিনটি অস্থিকা <b>ম্যালিয়াস</b> (হাতুড়ি), <b>ইনকাস</b> (নেহাই), <b>স্টেপিস</b> (রেকাব), যারা কম্পন ~২০ গুণ বাড়িয়ে <b>ডিম্বাকার জানালায়</b> পৌঁছায়। <b>ইউস্টেশিয়ান নালি</b> মধ্যকর্ণকে গলবিলের সাথে জুড়ে পর্দার দুপাশে বায়ুচাপ সমান রাখে (বিমানে কান বন্ধ হলে ঢোক গিললে খোলে)।</li>
+      <li><b>অন্তঃকর্ণ (ল্যাবিরিন্থ):</b> অস্থিময় গোলকধাঁধার ভেতরে পর্দাময় গোলকধাঁধা; ভেতরে <b>এন্ডোলিম্ফ</b>, বাইরে <b>পেরিলিম্ফ</b>। অংশ: শামুকের মতো ~২.৭৫ পাক <b>ককলিয়া</b> (ভেতরে বেসিলার পর্দার ওপর শ্রবণের রিসেপ্টর <b>অর্গান অব কর্টি</b>); <b>ভেস্টিবিউল</b> (ইউট্রিকল ও স্যাকিউল; চুনের দানা <b>অটোলিথ</b> ও সংবেদী রোম; স্থির ভারসাম্য); তিনটি পরস্পর লম্ব <b>অর্ধবৃত্তাকার নালি</b> (প্রতিটির ফোলা গোড়া <b>অ্যাম্পুলা</b>, ভেতরে ক্রিস্টা; গতিশীল ভারসাম্য)।</li>
+    </ul>
+
+    <h3>৮.৮ শ্রবণ ও ভারসাম্যের কৌশল ⭐⭐⭐</h3>
+    <ul>
+      <li><b>শ্রবণ:</b> শব্দতরঙ্গ → পিনা → কর্ণকুহর → কর্ণপটহ কাঁপে → ম্যালিয়াস → ইনকাস → স্টেপিস (কম্পন বিবর্ধিত) → ডিম্বাকার জানালা → ককলিয়ার পেরিলিম্ফ ও এন্ডোলিম্ফে তরঙ্গ → বেসিলার পর্দা কাঁপে → অর্গান অব কর্টির রোম-কোষ টেক্টোরিয়াল পর্দায় বেঁকে স্নায়ু উদ্দীপনা তৈরি করে → অডিটরি স্নায়ু → টেম্পোরাল লোবের শ্রবণকেন্দ্র। তরঙ্গের চাপ গোল জানালা দিয়ে মুক্ত হয়। মানুষ শোনে ~২০–২০,০০০ Hz; উঁচু কম্পাঙ্ক ককলিয়ার গোড়ায়, নিচু কম্পাঙ্ক আগায় সাড়া জাগায়।</li>
+      <li><b>ভারসাম্য:</b> মাথা হেলালে অভিকর্ষে অটোলিথ সরে রোম-কোষ বাঁকায় (<b>স্থির ভারসাম্য</b>: মাথার অবস্থান); মাথা ঘোরালে অর্ধবৃত্তাকার নালির এন্ডোলিম্ফ পিছিয়ে পড়ে অ্যাম্পুলার কিউপুলা বাঁকায় (<b>গতিশীল ভারসাম্য</b>: ঘূর্ণন)। সংকেত ভেস্টিবুলার স্নায়ু হয়ে সেরিবেলামে যায়। অনেকক্ষণ ঘুরে থামলেও তরল চলতে থাকে বলে মাথা ঘোরে।</li>
+    </ul>
+
+    <h3>৮.৯ রাসায়নিক সমন্বয়: অন্তঃক্ষরা গ্রন্থি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>হরমোন:</b> নালিহীন (অন্তঃক্ষরা) গ্রন্থিতে তৈরি জৈব রাসায়নিক বার্তাবাহক, যা অল্প পরিমাণে রক্তে মিশে দূরের নির্দিষ্ট <b>লক্ষ্য কোষে</b> কাজ করে; কাজ শেষে ভেঙে যায়, জমা থাকে না। রাসায়নিকভাবে প্রোটিন/পেপটাইড (ইনসুলিন), অ্যামাইনো এসিডজাত (থাইরক্সিন, অ্যাড্রেনালিন) বা স্টেরয়েড (কর্টিসল, টেস্টোস্টেরন)।</li>
+      <li><b>পিটুইটারি</b> (মস্তিষ্কের তলায়, মটরদানার মতো; "প্রভু গ্রন্থি"): অগ্র অংশ: <b>GH</b> (বৃদ্ধি), <b>TSH</b> (থাইরয়েড), <b>ACTH</b> (অ্যাড্রেনাল কর্টেক্স), <b>FSH</b> ও <b>LH</b> (জননগ্রন্থি), <b>প্রোল্যাকটিন</b> (দুধ তৈরি); পশ্চাৎ অংশ (হাইপোথ্যালামাসে তৈরি হরমোন জমা ও ক্ষরণ): <b>ADH</b> (পানি পুনঃশোষণ), <b>অক্সিটোসিন</b> (প্রসবে জরায়ু সংকোচন, দুধ নিঃসরণ)। হাইপোথ্যালামাস রিলিজিং হরমোন দিয়ে পিটুইটারিকে নিয়ন্ত্রণ করে।</li>
+      <li><b>থাইরয়েড</b> (গলায়, শ্বাসনালির দুপাশে প্রজাপতির মতো): <b>থাইরক্সিন (T₄) ও T₃</b> (আয়োডিন লাগে; বিপাকের হার, দেহতাপ, বৃদ্ধি ও মস্তিষ্কের বিকাশ), <b>ক্যালসিটোনিন</b> (রক্তে Ca²⁺ কমায়)। অভাবে শিশুর <b>ক্রেটিনিজম</b>, বড়দের <b>মিক্সিডিমা</b>; আয়োডিনের অভাবে <b>গলগণ্ড</b>; বেশি হলে <b>গ্রেভস রোগ</b> (চোখ ঠেলে বের হওয়া, বুক ধড়ফড়, ওজন কমা)।</li>
+      <li><b>প্যারাথাইরয়েড</b> (থাইরয়েডের পেছনে ৪টি): <b>প্যারাথরমোন</b> রক্তে Ca²⁺ বাড়ায়; অভাবে পেশির খিঁচুনি (<b>টিটানি</b>)।</li>
+      <li><b>অ্যাড্রেনাল</b> (বৃক্কের মাথায়): কর্টেক্স: <b>কর্টিসল</b> (গ্লুকোজ বাড়ায়, পীড়ন সামলায়, প্রদাহ কমায়), <b>অ্যালডোস্টেরন</b> (Na⁺ ধরে রাখে), যৌন হরমোন; মেডালা: <b>অ্যাড্রেনালিন ও নরঅ্যাড্রেনালিন</b> ("লড়াই বা পালাও" হরমোন: হৃৎস্পন্দন, রক্তচাপ, শ্বাস ও রক্তে গ্লুকোজ বাড়ায়)।</li>
+      <li><b>অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যানস</b>: α-কোষ <b>গ্লুকাগন</b> (রক্তে গ্লুকোজ বাড়ায়), β-কোষ <b>ইনসুলিন</b> (গ্লুকোজ কমায়, কোষে ঢোকায়, যকৃতে গ্লাইকোজেন জমায়; অভাবে ডায়াবেটিস মেলাইটাস), δ-কোষ সোমাটোস্ট্যাটিন। অগ্ন্যাশয় মিশ্র গ্রন্থি (বহিঃক্ষরা অংশ পাচকরস দেয়)।</li>
+      <li><b>জননগ্রন্থি:</b> শুক্রাশয় <b>টেস্টোস্টেরন</b> (পুরুষের গৌণ যৌন বৈশিষ্ট্য: দাড়ি-গোঁফ, ভারী কণ্ঠ, পেশি); ডিম্বাশয় <b>ইস্ট্রোজেন</b> (নারীর গৌণ যৌন বৈশিষ্ট্য, ঋতুচক্র) ও <b>প্রোজেস্টেরন</b> (গর্ভাবস্থা রক্ষা)। অন্যান্য: পিনিয়াল (<b>মেলাটোনিন</b>, ঘুম-জাগরণ চক্র), থাইমাস (<b>থাইমোসিন</b>, T-লিম্ফোসাইট পরিপক্বতা; শিশুকালে বড়), পৌষ্টিকনালির গ্যাস্ট্রিন, সিক্রেটিন, CCK।</li>
+      <li><b>ফিডব্যাক:</b> বেশিরভাগ হরমোন নেতিবাচক ফিডব্যাকে চলে: যেমন থাইরক্সিন বেশি হলে হাইপোথ্যালামাস-পিটুইটারি TSH কমায়; রক্তে গ্লুকোজ বাড়লে ইনসুলিন, কমলে গ্লুকাগন।</li>
+      <li><b>হরমোন বনাম এনজাইম:</b> হরমোন নালিহীন গ্রন্থিতে তৈরি, রক্তে দূরে গিয়ে কাজ করে, প্রোটিন বা স্টেরয়েড বা অ্যামাইনোজাত, কাজের পর ভেঙে যায়, ধীরে কাজ করে; এনজাইম কোষে বা নালিযুক্ত গ্রন্থিতে তৈরি, উৎপত্তিস্থলে বা নালি দিয়ে কাছেই কাজ করে, সবসময় প্রোটিন, বিক্রিয়ায় অপরিবর্তিত থাকে ও বারবার কাজ করে, দ্রুত কাজ করে।</li>
+    </ul>
+
+    <h3>৮.১০ হরমোনের প্রভাব ও অনিয়ন্ত্রিত ব্যবহার ⭐⭐</h3>
+    <ul>
+      <li><b>বৃদ্ধিতে:</b> শিশুকালে GH কম হলে <b>বামনত্ব</b> (দেহ ছোট কিন্তু বুদ্ধি স্বাভাবিক), বেশি হলে <b>অতিকায়ত্ব</b>; বড় হওয়ার পর বেশি হলে হাত-পা-চোয়াল মোটা (<b>অ্যাক্রোমেগালি</b>)। থাইরক্সিনের অভাবে শিশুর বৃদ্ধি ও বুদ্ধি দুটিই কমে (ক্রেটিনিজম)। বয়ঃসন্ধিতে যৌন হরমোন দ্রুত দৈহিক পরিবর্তন আনে।</li>
+      <li><b>আচরণে:</b> অ্যাড্রেনালিনে ভয়, রাগ, সতর্কতা; টেস্টোস্টেরন আক্রমণাত্মকতা ও প্রতিযোগিতা বাড়ায়; ইস্ট্রোজেন-প্রোজেস্টেরনের ওঠানামায় মেজাজ বদলায়; অক্সিটোসিন মা-শিশুর বন্ধন গড়ে; মেলাটোনিন ঘুম আনে; থাইরক্সিন বেশি হলে অস্থিরতা ও কম হলে অলসতা।</li>
+      <li><b>অনিয়ন্ত্রিত ব্যবহারের ফল:</b> শরীরচর্চায় <b>অ্যানাবলিক স্টেরয়েড</b>: যকৃতের ক্ষতি, হৃদরোগ, উচ্চ রক্তচাপ, বন্ধ্যত্ব, ব্রণ, মেজাজ খিটখিটে; মুখে খাওয়া <b>জন্মনিয়ন্ত্রণ বড়ি</b> চিকিৎসকের পরামর্শ ছাড়া: রক্ত জমাট, উচ্চ রক্তচাপ; <b>কর্টিকোস্টেরয়েড</b> (ত্বক ফর্সা করার ক্রিম বা ব্যথার ওষুধে): ত্বক পাতলা, হাড় ক্ষয়, ডায়াবেটিস, মুখ ফোলা; বেশি <b>ইনসুলিন</b>: হাইপোগ্লাইসেমিয়া ও অজ্ঞান হওয়া; <b>থাইরক্সিন</b> দিয়ে ওজন কমানো: বুক ধড়ফড়, হাড় ক্ষয়; গবাদি পশু মোটাতাজা করতে স্টেরয়েড: মাংসে অবশিষ্টাংশ, মানুষের স্বাস্থ্যঝুঁকি। হরমোন শুধু চিকিৎসকের পরামর্শে।</li>
+    </ul>
+    <div class="key">🧮 <b>সংখ্যাগত তথ্য:</b> করোটিক স্নায়ু ১২ জোড়া (সংবেদী ৩, চেষ্টীয় ৫, মিশ্র ৪), সুষুম্না স্নায়ু ৩১ জোড়া; বিশ্রাম বিভব −৭০ mV, থ্রেশহোল্ড ~−৫৫ mV, ক্রিয়া বিভবের চূড়া ~+৩০ mV; Na⁺-K⁺ পাম্প ৩Na⁺ বাইরে, ২K⁺ ভেতরে; মায়েলিনযুক্ত তন্তুতে ~১২০ m/s; সিন্যাপটিক ক্লেফট ~২০ nm; মস্তিষ্ক ~১.৩৬ kg; রড ~১২ কোটি, কোন ~৬–৭ মিলিয়ন; নিকট বিন্দু ২৫ সেমি; কর্ণকুহর ~২.৫ সেমি; অস্থিকা কম্পন ~২০ গুণ বাড়ায়; ককলিয়া ~২.৭৫ পাক; শ্রবণসীমা ২০–২০,০০০ Hz; প্যারাথাইরয়েড ৪টি।</div>
+    <div class="warn">ℹ️ নোটগুলো পাঠ্যবইয়ের বিষয়বস্তু অনুসরণ করে নিজের ভাষায় সাজানো; বোর্ড পরীক্ষার আগে শিক্ষকের নির্দেশনা ও পাঠ্যবই মিলিয়ে নাও। হরমোন বা ওষুধ নিজে থেকে নয়, চিকিৎসকের পরামর্শে।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🧬 ল্যাব ১: নিউরন এক্সপ্লোরার</h2>
+    <p>একটি মাল্টিপোলার মোটর নিউরন। যেকোনো অংশে ক্লিক করো; হলুদ বিন্দু দেখাচ্ছে উদ্দীপনা কোন দিকে চলে।</p>
+    <canvas class="cv" id="c1" width="540" height="300" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>⚡ ল্যাব ২: ক্রিয়া বিভব ও উদ্দীপনার গতি</h2>
+    <p>উদ্দীপনার শক্তি ঠিক করে "উদ্দীপনা দাও" চাপো। থ্রেশহোল্ড না ছাড়ালে কী হয়? মায়েলিন চালু-বন্ধ করে গতি তুলনা করো।</p>
+    <div class="ctl2"><label>উদ্দীপনার শক্তি: <span id="sg2v"></span> mV<br><input type="range" id="sg2" min="0" max="30" value="20"></label></div>
+    <div class="pr"><button class="btn" id="st2">⚡ উদ্দীপনা দাও</button> <label><input type="checkbox" id="my2" checked> মায়েলিন আছে</label></div>
+    <canvas class="cv" id="c2" width="540" height="300"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🔗 ল্যাব ৩: সিন্যাপসে সংকেত পার হওয়া</h2>
+    <p>উদ্দীপনা কীভাবে এক নিউরন থেকে পরের নিউরনে রাসায়নিক বার্তায় পার হয়, ধাপে ধাপে দেখো।</p>
+    <div class="pr"><button class="btn alt" id="p3">⏮️ আগের ধাপ</button><button class="btn" id="a3">▶️ চালাও</button><button class="btn alt" id="n3">⏭️ পরের ধাপ</button></div>
+    <canvas class="cv" id="c3" width="540" height="280"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🌿 ল্যাব ৪: নিউরনের প্রকারভেদ</h2>
+    <p>মেরুর সংখ্যা অনুযায়ী নিউরনের আকৃতি দেখো, তারপর কাজ অনুযায়ী নিউরনগুলোকে সাজাও।</p>
+    <div class="pr sm" id="m4"></div>
+    <canvas class="cv" id="c4" width="540" height="220"></canvas>
+    <div class="pcard" id="o4"></div>
+    <div id="s4"></div><div class="pr"><button class="btn alt" id="r4">🔄 নতুন সেট</button></div><div class="score" id="sc4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🧠 ল্যাব ৫: মস্তিষ্কের অংশ ও কাজ</h2>
+    <p>মস্তিষ্কের লম্বচ্ছেদে যেকোনো অংশে ক্লিক করো: কোন ভাগের (অগ্র, মধ্য, পশ্চাৎ) অংশ আর কী কাজ করে দেখো।</p>
+    <canvas class="cv" id="c5" width="540" height="330" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🩺 ল্যাব ৬: কোন অংশে আঘাত?</h2>
+    <p>রোগীর লক্ষণ পড়ে মস্তিষ্কের কোন অংশ ক্ষতিগ্রস্ত তা বেছে নাও। তারপর কাজগুলোকে ঠিক অংশে সাজাও।</p>
+    <div class="pr"><button class="btn alt" id="r6c">🔄 নতুন রোগী</button></div>
+    <canvas class="cv" id="c6" width="540" height="200"></canvas>
+    <div class="pr sm" id="k6"></div>
+    <div class="pcard" id="o6"></div>
+    <div id="s6"></div><div class="pr"><button class="btn alt" id="r6">🔄 নতুন সেট</button></div><div class="score" id="sc6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🛡️ ল্যাব ৭: মেনিনজেস ও সেরিব্রোস্পাইনাল তরল</h2>
+    <p>মাথার আবরণের স্তরগুলোতে ক্লিক করো। "ধাক্কা দাও" চাপলে দেখবে CSF কীভাবে মস্তিষ্ককে বাঁচায়।</p>
+    <div class="pr"><button class="btn" id="hit7">👊 ধাক্কা দাও</button> <label><input type="checkbox" id="cs7" checked> CSF আছে</label></div>
+    <canvas class="cv" id="c7" width="540" height="280" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🔢 ল্যাব ৮: ১২ জোড়া করোটিক স্নায়ু</h2>
+    <p>যেকোনো স্নায়ুতে ক্লিক করো: নাম, প্রকৃতি (সংবেদী, চেষ্টীয়, মিশ্র) আর কাজ দেখো। "পরীক্ষা" চাপলে কাজ দেখে স্নায়ু চিনতে হবে।</p>
+    <div class="pr"><button class="btn" id="qz8">🎯 পরীক্ষা</button></div>
+    <canvas class="cv" id="c8" width="540" height="320" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🔨 ল্যাব ৯: প্রতিবর্ত চাপ: হাঁটু-ঝাঁকুনি ও গরম জিনিসে হাত</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#knee-reflex" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>উদ্দীপনা দাও আর দেখো সংকেত কোন পথে চলে। মস্তিষ্ক কখন জানতে পারে? কোনো নিউরন কেটে দিলে কী হয়?</p>
+    <div class="pr sm" id="m9"></div>
+    <div class="pr"><button class="btn" id="go9">👆 উদ্দীপনা দাও</button> <label><input type="checkbox" id="cut9"> মোটর নিউরন ক্ষতিগ্রস্ত</label></div>
+    <canvas class="cv" id="c9" width="540" height="300"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>👁️ ল্যাব ১০: চোখের গঠন</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#eye-dissect" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>অক্ষিগোলকের লম্বচ্ছেদে যেকোনো অংশে ক্লিক করো। হলুদ রেখা দেখাচ্ছে আলোর পথ।</p>
+    <canvas class="cv" id="c10" width="540" height="320" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🔆 ল্যাব ১১: আলোয় পিউপিলের প্রতিবর্ত</h2>
+    <p>আলোর তীব্রতা বদলাও: আইরিসের কোন পেশি সংকুচিত হয় আর পিউপিল কত বড় হয় দেখো।</p>
+    <div class="ctl2"><label>আলো: <span id="lt11v"></span>%<br><input type="range" id="lt11" min="0" max="100" value="50"></label></div>
+    <canvas class="cv" id="c11" width="540" height="250"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🔍 ল্যাব ১২: উপযোজন: কাছে ও দূরে দেখা</h2>
+    <p>বস্তুটি কাছে-দূরে সরাও। লেন্স মোটা-পাতলা হয়ে কীভাবে ফোকাস রেটিনায় রাখে দেখো। বয়স বাড়ালে কী হয়?</p>
+    <div class="ctl2"><label>বস্তুর দূরত্ব: <span id="d12v"></span> সেমি<br><input type="range" id="d12" min="10" max="600" value="300"></label><label>বয়স: <span id="ag12v"></span> বছর<br><input type="range" id="ag12" min="10" max="70" value="18"></label></div>
+    <canvas class="cv" id="c12" width="540" height="260"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🔄 ল্যাব ১৩: রেটিনায় উল্টো প্রতিবিম্ব</h2>
+    <p>আলোকরশ্মি কর্নিয়া ও লেন্সে প্রতিসৃত হয়ে রেটিনায় উল্টো ছবি তৈরি করে। বস্তু বদলাও, দেখো মস্তিষ্ক কী করে।</p>
+    <div class="pr sm" id="m13"></div>
+    <canvas class="cv" id="c13" width="540" height="270"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🌙 ল্যাব ১৪: রড ও কোন: রাতে রং দেখা যায় না কেন?</h2>
+    <p>আলো কমাও-বাড়াও। দেখো কোন কোষ কাজ করছে আর দৃশ্যটি কেমন দেখায়। ভিটামিন A কমালে কী হয়?</p>
+    <div class="ctl2"><label>আলো: <span id="lt14v"></span><br><input type="range" id="lt14" min="0" max="100" value="80"></label><label>ভিটামিন A: <span id="va14v"></span>%<br><input type="range" id="va14" min="0" max="100" value="100"></label></div>
+    <canvas class="cv" id="c14" width="540" height="250"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>👓 ল্যাব ১৫: চোখের ত্রুটি ও প্রতিকার</h2>
+    <p>ত্রুটি বেছে নাও: প্রতিবিম্ব কোথায় পড়ছে দেখো, তারপর চশমা লাগিয়ে সংশোধন করো।</p>
+    <div class="pr sm" id="m15"></div>
+    <div class="pr"><label><input type="checkbox" id="cr15"> 👓 সংশোধনী লেন্স লাগাও</label></div>
+    <canvas class="cv" id="c15" width="540" height="250"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>⚫ ল্যাব ১৬: অন্ধবিন্দু খুঁজে বের করো</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/biology.html#blind-spot" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>বাম চোখ বন্ধ, ডান চোখে ক্রস (+) চিহ্নের দিকে তাকিয়ে আছ ধরে নাও। মুখ থেকে কাগজের দূরত্ব বদলাও: কোন দূরত্বে কালো বিন্দু অদৃশ্য হয়?</p>
+    <div class="ctl2"><label>চোখ থেকে কাগজের দূরত্ব: <span id="d16v"></span> সেমি<br><input type="range" id="d16" min="10" max="60" value="45"></label></div>
+    <canvas class="cv" id="c16" width="540" height="280"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>👂 ল্যাব ১৭: কানের গঠন</h2>
+    <p>বহিঃকর্ণ, মধ্যকর্ণ ও অন্তঃকর্ণের যেকোনো অংশে ক্লিক করো।</p>
+    <canvas class="cv" id="c17" width="540" height="300" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🎵 ল্যাব ১৮: শব্দ শোনার পথ</h2>
+    <p>শব্দতরঙ্গ কান হয়ে মস্তিষ্কে পৌঁছানোর ধাপগুলো দেখো। কম্পাঙ্ক বদলে দেখো ককলিয়ার কোথায় সাড়া জাগে।</p>
+    <div class="pr"><button class="btn alt" id="p18">⏮️ আগের ধাপ</button><button class="btn" id="a18">▶️ চালাও</button><button class="btn alt" id="n18">⏭️ পরের ধাপ</button></div>
+    <div class="ctl2"><label>কম্পাঙ্ক: <span id="fq18v"></span> Hz<br><input type="range" id="fq18" min="0" max="100" value="40"></label></div>
+    <canvas class="cv" id="c18" width="540" height="280"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🎢 ল্যাব ১৯: ভারসাম্য: অটোলিথ ও অর্ধবৃত্তাকার নালি</h2>
+    <p>মাথা হেলাও অথবা ঘোরাও। কোন অংশ কোন ধরনের নড়াচড়া টের পায় দেখো।</p>
+    <div class="ctl2"><label>মাথা হেলানো: <span id="tl19v"></span>°<br><input type="range" id="tl19" min="-60" max="60" value="0"></label></div>
+    <div class="pr"><button class="btn" id="sp19">🌀 ঘোরাও / থামাও</button></div>
+    <canvas class="cv" id="c19" width="540" height="270"></canvas>
+    <div class="pcard" id="o19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>🧪 ল্যাব ২০: অন্তঃক্ষরা গ্রন্থির মানচিত্র</h2>
+    <p>দেহের যেকোনো গ্রন্থিতে ক্লিক করো: কোথায় থাকে, কী হরমোন ক্ষরণ করে আর কী কাজ করে দেখো।</p>
+    <canvas class="cv" id="c20" width="540" height="380" style="cursor:pointer"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>⚖️ ল্যাব ২১: হরমোন কম-বেশি হলে</h2>
+    <p>একটি হরমোন বেছে নিয়ে মাত্রা কমাও-বাড়াও: দেহে কী পরিবর্তন বা রোগ হয় দেখো। শেষ বোতামে অনিয়ন্ত্রিত ব্যবহারের ফল।</p>
+    <div class="pr sm" id="m21"></div>
+    <div class="ctl2"><label>হরমোনের মাত্রা: <span id="lv21v"></span><br><input type="range" id="lv21" min="0" max="100" value="50"></label></div>
+    <canvas class="cv" id="c21" width="540" height="260"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ (জীববিজ্ঞান ২য় পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৮)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+/* ---------- অধ্যায় ৫ সহায়ক ---------- */
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+/* ফ্ল্যাজেলা: (X,Y) থেকে ang দিকে দোলায়মান রেখা */
+function flag(x,X,Y,ang,len,t,col){x.strokeStyle=col||'#cbd5e1';x.lineWidth=1.3;x.beginPath();for(var k=0;k<=14;k++){var d=k/14*len,w=Math.sin(k*0.9-t*12)*3*k/14;x.lineTo(X+Math.cos(ang)*d-Math.sin(ang)*w,Y+Math.sin(ang)*d+Math.cos(ang)*w);}x.stroke();}
+/* চলনশীল কোষ (জুস্পোর/গ্যামেট): nf = ফ্ল্যাজেলার সংখ্যা */
+function swimmer(x,X,Y,r,ang,nf,t,col){ell(x,X,Y,r,r*0.8,rgba(col||[52,211,153],0.55),rgba(col||[52,211,153],1),1.2);var b=ang+Math.PI;for(var i=0;i<nf;i++){var a=b+(i-(nf-1)/2)*0.45;flag(x,X+Math.cos(b)*r*0.9,Y+Math.sin(b)*r*0.9,a,r*2.4,t+i,'#cbd5e1');}}
+function drChlamy(x,X,Y,s,t){x.save();x.translate(X,Y);x.scale(s,s);
+  ell(x,0,0,30,40,'rgba(52,211,153,.12)',GR,2);x.strokeStyle='rgba(52,211,153,.85)';x.lineWidth=12;x.beginPath();x.ellipse(0,4,23,31,0,0.1*Math.PI,0.9*Math.PI);x.stroke();
+  ell(x,0,28,6,5,'#fde68a');ell(x,0,-4,7,7,'rgba(147,197,253,.7)','#93c5fd',1);ell(x,20,-14,3,4,'#ef4444');
+  flag(x,-3,-40,-Math.PI/2-0.55,48,t);flag(x,3,-40,-Math.PI/2+0.55,48,t+1);x.restore();}
+/* সূত্রাকার শৈবাল: style = girdle | spiral | net | none; hold = গোড়ায় আসঞ্জক কোষ */
+function drFil(x,X0,Y0,n,cw,ch,t,amp,style,hold,caps){
+  for(var i=0;i<n;i++){var cx=X0+i*cw,cy=Y0+Math.sin(i*0.35+t)*amp;
+    if(hold&&i===0){x.fillStyle='rgba(226,232,240,.10)';x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();x.moveTo(cx+cw,cy-ch/2);x.lineTo(cx+8,cy-ch/2+3);x.quadraticCurveTo(cx-8,cy,cx+4,cy+ch/2+10);x.lineTo(cx+cw,cy+ch/2);x.closePath();x.fill();x.stroke();continue;}
+    x.fillStyle='rgba(52,211,153,.07)';x.fillRect(cx,cy-ch/2,cw,ch);x.strokeStyle=GR;x.lineWidth=1.5;x.strokeRect(cx,cy-ch/2,cw,ch);
+    if(style==='girdle'){x.fillStyle='rgba(52,211,153,.55)';x.fillRect(cx+3,cy-ch*0.34,cw-6,ch*0.68);ell(x,cx+cw*0.3,cy,3,3,'#fde68a');ell(x,cx+cw*0.7,cy,3,3,'#fde68a');ell(x,cx+cw/2,cy,4,4,'rgba(147,197,253,.9)');}
+    else if(style==='spiral'){x.strokeStyle='rgba(52,211,153,.9)';x.lineWidth=3.5;x.beginPath();for(var k=0;k<=24;k++){var xx=cx+k/24*cw;x.lineTo(xx,cy+Math.sin(k/24*Math.PI*3+t*1.5+i)*ch*0.36);}x.stroke();for(var p=0;p<3;p++){var px=cx+(p+0.5)/3*cw;ell(x,px,cy+Math.sin((p+0.5)/3*Math.PI*3+t*1.5+i)*ch*0.36,2.5,2.5,'#fde68a');}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');}
+    else if(style==='net'){x.strokeStyle='rgba(52,211,153,.8)';x.lineWidth=2;for(var q=0;q<4;q++){x.beginPath();x.moveTo(cx+2,cy-ch/2+4+q*ch/4);x.lineTo(cx+cw-2,cy-ch/2+ch/4*(q+0.5)+2);x.stroke();x.beginPath();x.moveTo(cx+3+q*cw/4,cy-ch/2+2);x.lineTo(cx+cw/4*(q+0.6),cy+ch/2-2);x.stroke();}ell(x,cx+cw/2,cy,3.5,3.5,'rgba(147,197,253,.9)');
+      if(caps&&i%4===2){x.strokeStyle='#e2e8f0';x.lineWidth=1;for(var c=0;c<3;c++){x.beginPath();x.moveTo(cx+cw-2-c*3,cy-ch/2);x.lineTo(cx+cw-2-c*3,cy-ch/2+5);x.stroke();}}}
+  }}
+function drVolvox(x,X,Y,R,t){ell(x,X,Y,R,R,'rgba(52,211,153,.06)',GR,1.5);var N=150;
+  for(var i=0;i<N;i++){var zz=1-2*(i+0.5)/N,r=Math.sqrt(1-zz*zz),a=i*2.39996+t*0.5,px=Math.cos(a)*r,pz=Math.sin(a)*r;ell(x,X+px*R*0.95,Y+zz*R*0.95,2.4,2.4,rgba([52,211,153],pz>0?0.95:0.25));}
+  [[-0.35,-0.2,0.28],[0.3,0.25,0.24],[0.05,0.4,0.18]].forEach(function(d,k){ell(x,X+d[0]*R+Math.sin(t+k)*3,Y+d[1]*R,d[2]*R,d[2]*R,'rgba(52,211,153,.35)','#6ee7b7',1);});}
+
+/* ---------- অধ্যায় ৬ সহায়ক ---------- */
+/* Riccia থ্যালাস: (X,Y) থেকে ang দিকে, d বার দ্বিবিভাজন */
+function thal(x,X,Y,ang,L,W,d,lab,t){var ex=X+Math.cos(ang)*L,ey=Y+Math.sin(ang)*L;x.lineCap='round';x.strokeStyle='#15803d';x.lineWidth=W+3;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.strokeStyle='#4ade80';x.lineWidth=W;x.stroke();
+  x.strokeStyle='rgba(20,83,45,.9)';x.lineWidth=Math.max(1,W*0.18);x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();x.lineCap='butt';
+  if(d>0){var sp=0.42+Math.sin(t||0)*0.02;thal(x,ex,ey,ang-sp,L*0.78,W*0.86,d-1,lab,t);thal(x,ex,ey,ang+sp,L*0.78,W*0.86,d-1,lab,t);}
+  else{var nx=ex+Math.cos(ang)*W*0.3,ny=ey+Math.sin(ang)*W*0.3;x.fillStyle='#0b1424';x.beginPath();x.moveTo(nx,ny);x.lineTo(ex+Math.cos(ang+2.4)*W*0.55,ey+Math.sin(ang+2.4)*W*0.55);x.lineTo(ex+Math.cos(ang-2.4)*W*0.55,ey+Math.sin(ang-2.4)*W*0.55);x.closePath();x.fill();if(lab)lab.push([ex,ey]);}}
+/* ফার্নের পাতা (ফ্রন্ড) */
+function frond(x,X,Y,ang,L,np,pl,t,sori){var a=ang+Math.sin(t*0.8+X)*0.03,ex=X+Math.cos(a)*L,ey=Y+Math.sin(a)*L;x.strokeStyle='#65a30d';x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y);x.lineTo(ex,ey);x.stroke();
+  for(var i=0;i<np;i++){var k=0.3+0.68*i/np,px=X+Math.cos(a)*L*k,py=Y+Math.sin(a)*L*k,len=pl*(1-0.45*i/np);[-1,1].forEach(function(sd){x.save();x.translate(px,py);x.rotate(a+sd*1.05);ell(x,len/2,0,len/2,Math.max(2,len*0.11),'rgba(74,222,128,.85)','#16a34a',1);if(sori){x.strokeStyle='#92400e';x.lineWidth=1.6;x.beginPath();x.moveTo(len*0.15,len*0.09);x.lineTo(len*0.85,len*0.04);x.moveTo(len*0.15,-len*0.09);x.lineTo(len*0.85,-len*0.04);x.stroke();}x.restore();});}
+  x.save();x.translate(ex,ey);x.rotate(a);ell(x,pl*0.3,0,pl*0.3,pl*0.08,'rgba(74,222,128,.85)','#16a34a',1);x.restore();}
+/* জীবনচক্রের বৃত্ত */
+function cycleRing(x,RX,RY,R,S,s){x.strokeStyle='#334155';x.lineWidth=2;x.beginPath();x.arc(RX,RY,R,0,7);x.stroke();var N=S.length;
+  for(var j=0;j<N;j++){var aa=-Math.PI/2+j/N*Math.PI*2,px=RX+Math.cos(aa)*R,py=RY+Math.sin(aa)*R;dot(x,px,py,j===s?AMB:(S[j][2]?'#a78bfa':'#334155'),j===s?12:9);T(x,bn(j+1),px,py+4,j===s?'#0b1424':INK,11,'center','800');}
+  T(x,'বেগুনি = 2n',RX,RY-4,'#c4b5fd',11,'center','700');T(x,'ধূসর = n',RX,RY+14,DIM,11,'center');}
+function heart(x,X,Y,s,fill,stroke){x.beginPath();x.moveTo(X,Y-28*s);x.bezierCurveTo(X+12*s,Y-58*s,X+72*s,Y-50*s,X+62*s,Y+2*s);x.bezierCurveTo(X+52*s,Y+42*s,X+16*s,Y+52*s,X,Y+64*s);x.bezierCurveTo(X-16*s,Y+52*s,X-52*s,Y+42*s,X-62*s,Y+2*s);x.bezierCurveTo(X-72*s,Y-50*s,X-12*s,Y-58*s,X,Y-28*s);x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke();}}
+function sperm(x,X,Y,ang,t,nf,col){x.strokeStyle=col||'#93c5fd';x.lineWidth=2;x.beginPath();for(var k=0;k<=12;k++){var a=k*0.7,r=1+k*0.35;x.lineTo(X+Math.cos(ang)*(-k*0.6)+Math.cos(a+t*8)*r*0.6,Y+Math.sin(ang)*(-k*0.6)+Math.sin(a+t*8)*r*0.6);}x.stroke();for(var f=0;f<(nf||2);f++)flag(x,X,Y,ang+Math.PI+(f-(nf-1)/2)*0.4,9,t+f,'#cbd5e1');}
+
+
+/* ---------- অধ্যায় ৮ সহায়ক ---------- */
+function ring(x,CX,CY,r0,r1,fill){x.beginPath();x.arc(CX,CY,r1,0,7);x.arc(CX,CY,r0,0,7,true);x.fillStyle=fill;x.fill();}
+function cellsRing(x,CX,CY,r0,r1,size,col){for(var r=r0+size/2;r<r1;r+=size){var n=Math.floor(2*Math.PI*r/size);for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(r*0.37%1);ell(x,CX+Math.cos(a)*r,CY+Math.sin(a)*r,size*0.46,size*0.46,null,col,0.8);}}}
+function hl8(on,t){return on?rgba([255,209,102],0.35+0.35*(0.5+0.5*Math.sin(t*4))):null;}
+/* মূলের প্রস্থচ্ছেদ; mono = একবীজপত্রী; sel = নির্বাচিত অংশ */
+function rootTS(x,CX,CY,R,mono,sel,t){var n=mono?10:4,re=R*0.44,rp=mono?R*0.2:0;
+  for(var h=0;h<22;h++){var a=h/22*Math.PI*2+0.1;x.strokeStyle=sel==='hair'?AMB:'#cbd5e1';x.lineWidth=1.6;x.beginPath();x.moveTo(CX+Math.cos(a)*R,CY+Math.sin(a)*R);x.quadraticCurveTo(CX+Math.cos(a+0.06)*(R+10),CY+Math.sin(a+0.06)*(R+10),CX+Math.cos(a+0.12)*(R+16),CY+Math.sin(a+0.12)*(R+16));x.stroke();}
+  ring(x,CX,CY,R-6,R,hl8(sel==='epi',t)||'#e2e8f0');ring(x,CX,CY,re+3,R-6,hl8(sel==='cortex',t)||'rgba(226,232,240,.12)');cellsRing(x,CX,CY,re+3,R-6,9,'rgba(203,213,225,.35)');
+  ring(x,CX,CY,re-2,re+3,hl8(sel==='endo',t)||'#a16207');ring(x,CX,CY,re-7,re-2,hl8(sel==='peri',t)||'#fde68a');
+  ell(x,CX,CY,re-7,re-7,hl8(sel==='stele',t)||'rgba(226,232,240,.08)');
+  if(mono){ell(x,CX,CY,rp,rp,hl8(sel==='pith',t)||'rgba(241,245,249,.18)','#94a3b8',1);cellsRing(x,CX,CY,0,rp,8,'rgba(203,213,225,.35)');}
+  for(var i=0;i<n;i++){var a2=i/n*Math.PI*2-Math.PI/2,ap=a2+Math.PI/n,rx=re-12;
+    if(mono){ell(x,CX+Math.cos(a2)*(rx-2),CY+Math.sin(a2)*(rx-2),3,3,hl8(sel==='xyl',t)||'#ef4444');ell(x,CX+Math.cos(a2)*(rp+8),CY+Math.sin(a2)*(rp+8),6,6,hl8(sel==='xyl',t)||'#dc2626','#7f1d1d',1);}
+    else{x.strokeStyle=hl8(sel==='xyl',t)||'#dc2626';x.lineWidth=10;x.beginPath();x.moveTo(CX,CY);x.lineTo(CX+Math.cos(a2)*rx,CY+Math.sin(a2)*rx);x.stroke();for(var k=0;k<4;k++)ell(x,CX+Math.cos(a2)*(rx-k*10),CY+Math.sin(a2)*(rx-k*10),2+k*1.3,2+k*1.3,'#fecaca');}
+    ell(x,CX+Math.cos(ap)*(re-16),CY+Math.sin(ap)*(re-16),mono?6:10,mono?5:8,hl8(sel==='phl',t)||'#3b82f6');}}
+function rootRegion(dx,dy,R,mono){var r=Math.sqrt(dx*dx+dy*dy),re=R*0.44,n=mono?10:4,rp=mono?R*0.2:0;if(r>R)return r<R+18?'hair':null;if(r>R-6)return'epi';if(r>re+3)return'cortex';if(r>re-2)return'endo';if(r>re-7)return'peri';
+  if(mono&&r<rp)return'pith';var a=Math.atan2(dy,dx)+Math.PI/2;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);var f=(a/(2*Math.PI/n))%1;return (f<0.25||f>0.75)?'xyl':'phl';}
+/* একবীজপত্রী কাণ্ডের বান্ডল */
+var MSB=(function(){var L=[],s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280;}for(var i=0;i<60;i++){var r=Math.sqrt(rnd())*0.86,a=rnd()*Math.PI*2;if(L.every(function(b){return Math.hypot(b[0]-Math.cos(a)*r,b[1]-Math.sin(a)*r)>0.13;}))L.push([Math.cos(a)*r,Math.sin(a)*r,0.5+0.5*(1-r)]);}return L;})();
+function bsz(b){return 0.7+0.35*(Math.hypot(b[0],b[1])<0.5?1.3:0.9);}
+function msBundle(x,X,Y,s,ang,sel,t){x.save();x.translate(X,Y);x.rotate(ang);ell(x,0,0,11*s,14*s,hl8(sel==='sheath',t)||'#a8a29e','#57534e',1);ell(x,0,-5*s,6*s,5*s,hl8(sel==='bphl',t)||'#60a5fa');
+  ell(x,-6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,6*s,3*s,3.4*s,3.4*s,hl8(sel==='bxyl',t)||'#dc2626');ell(x,0,6*s,2*s,2*s,hl8(sel==='bxyl',t)||'#f87171');ell(x,0,10*s,2.6*s,2.2*s,hl8(sel==='cav',t)||'#0b1424');x.restore();}
+function monoStemTS(x,CX,CY,R,sel,t){ell(x,CX,CY,R,R,hl8(sel==='epi',t)||'#e2e8f0');ell(x,CX,CY,R-4,R-4,hl8(sel==='hypo',t)||'#78716c');ell(x,CX,CY,R-13,R-13,hl8(sel==='ground',t)||'rgba(241,245,249,.15)');cellsRing(x,CX,CY,0,R-13,10,'rgba(203,213,225,.25)');
+  MSB.forEach(function(b){msBundle(x,CX+b[0]*(R-16),CY+b[1]*(R-16),bsz(b),Math.atan2(b[1],b[0])+Math.PI/2,sel,t);});}
+function monoStemRegion(dx,dy,R){var r=Math.hypot(dx,dy);if(r>R)return null;if(r>R-4)return'epi';if(r>R-13)return'hypo';
+  for(var i=0;i<MSB.length;i++){var b=MSB[i],bx=b[0]*(R-16),by=b[1]*(R-16),s=bsz(b),a=Math.atan2(b[1],b[0])+Math.PI/2,lx=(dx-bx)*Math.cos(-a)-(dy-by)*Math.sin(-a),ly=(dx-bx)*Math.sin(-a)+(dy-by)*Math.cos(-a);
+    if((lx*lx)/(121*s*s)+(ly*ly)/(196*s*s)<=1){if(ly<-1*s)return Math.hypot(lx,ly+5*s)<6*s?'bphl':'sheath';if(ly>8*s)return'cav';return Math.abs(lx)<9*s?'bxyl':'sheath';}}return'ground';}
+function dicotStemTS(x,CX,CY,R,t){for(var h=0;h<16;h++){var a=h/16*Math.PI*2;x.strokeStyle='#cbd5e1';x.lineWidth=1.5;x.beginPath();for(var k=0;k<4;k++)x.lineTo(CX+Math.cos(a)*(R+k*4),CY+Math.sin(a)*(R+k*4)+(k%2)*2);x.stroke();}
+  ell(x,CX,CY,R,R,'#e2e8f0');ell(x,CX,CY,R-4,R-4,'#86efac');ell(x,CX,CY,R-14,R-14,'rgba(241,245,249,.15)');cellsRing(x,CX,CY,R*0.62,R-14,8,'rgba(203,213,225,.3)');ring(x,CX,CY,R*0.6,R*0.62,'#a16207');
+  for(var i=0;i<12;i++){var b=i/12*Math.PI*2;x.save();x.translate(CX+Math.cos(b)*R*0.46,CY+Math.sin(b)*R*0.46);x.rotate(b+Math.PI/2);ell(x,0,-9,8,6,'#78716c');ell(x,0,-3,8,5,'#60a5fa');x.fillStyle='#fde047';x.fillRect(-8,1,16,2);ell(x,0,8,7,7,'#dc2626');x.restore();}
+  ell(x,CX,CY,R*0.32,R*0.32,'rgba(241,245,249,.2)');cellsRing(x,CX,CY,0,R*0.32,8,'rgba(203,213,225,.3)');}
+
+
+/* ---------- সহায়ক: চক্রের নোড ---------- */
+function node9(x,X,Y,s,col,on){x.fillStyle=on?'rgba(255,209,102,.25)':'rgba(30,41,59,.9)';x.strokeStyle=on?AMB:col;x.lineWidth=on?2.5:1.5;x.beginPath();x.ellipse(X,Y,Math.max(34,s.length*3.4),15,0,0,7);x.fill();x.stroke();T(x,s,X,Y+4,on?AMB:col,10,'center','700');}
+function ledger(x,X,Y,rows){x.fillStyle='rgba(30,41,59,.85)';x.fillRect(X,Y,150,rows.length*20+12);x.strokeStyle='#475569';x.strokeRect(X,Y,150,rows.length*20+12);rows.forEach(function(r,i){T(x,r[0],X+8,Y+20+i*20,r[2]||INK,11);T(x,String(r[1]),X+142,Y+20+i*20,r[2]||INK,11,'right','800');});}
+
+
+/* ---------- ২য় পত্র অধ্যায় ১ সহায়ক: প্রাণী আঁকা ---------- */
+function ANI(x,k,X,Y,s,t){s=s||1;t=t||0;x.save();x.translate(X,Y);x.scale(s,s);var sw=Math.sin(t*2);
+  if(k==='sponge'){x.fillStyle='#fde68a';x.beginPath();x.moveTo(-22,50);x.quadraticCurveTo(-34,0,-14,-50);x.lineTo(14,-50);x.quadraticCurveTo(34,0,22,50);x.closePath();x.fill();x.strokeStyle='#a16207';x.lineWidth=2;x.stroke();for(var i=0;i<26;i++)dot(x,-16+((i*37)%32),-40+((i*53)%86),'#a16207',2);ell(x,0,-50,14,4,'#0b1424');}
+  else if(k==='hydra'){x.strokeStyle='#86efac';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(0,60);x.quadraticCurveTo(sw*4,10,0,-30);x.stroke();x.lineCap='butt';ell(x,0,62,10,4,'#4ade80');ell(x,0,-34,7,6,'#4ade80');for(var j=0;j<6;j++){var a=-Math.PI/2+(j-2.5)*0.35;x.strokeStyle='#bbf7d0';x.lineWidth=2;x.beginPath();x.moveTo(0,-36);x.quadraticCurveTo(Math.cos(a)*30,-40+Math.sin(a)*30,Math.cos(a)*44+sw*4,-36+Math.sin(a)*58);x.stroke();}x.strokeStyle='#86efac';x.lineWidth=5;x.beginPath();x.moveTo(4,20);x.lineTo(22,8);x.stroke();for(var b=0;b<3;b++){x.lineWidth=1.5;x.beginPath();x.moveTo(22,8);x.lineTo(30+b*3,-4);x.stroke();}}
+  else if(k==='jelly'){x.fillStyle='rgba(196,181,253,.6)';x.beginPath();x.arc(0,0,40,Math.PI,0);x.quadraticCurveTo(0,14,-40,0);x.fill();for(var c=0;c<8;c++){x.strokeStyle='rgba(196,181,253,.8)';x.lineWidth=2;x.beginPath();x.moveTo(-34+c*10,4);x.quadraticCurveTo(-34+c*10+sw*6,40,-34+c*10,70);x.stroke();}}
+  else if(k==='tape'){x.strokeStyle='#f5f5f4';x.lineWidth=1;for(var p=0;p<40;p++){var px=-100+p*5,py=Math.sin(p*0.3+t)*10;x.fillStyle='#e7e5e4';x.fillRect(px,py-3-p*0.08,5,6+p*0.16);x.strokeRect(px,py-3-p*0.08,5,6+p*0.16);}ell(x,-104,Math.sin(t)*10,5,4,'#fef3c7','#a8a29e',1);}
+  else if(k==='ascaris'){x.strokeStyle='#fecaca';x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(-90,0);for(var q=0;q<=36;q++)x.lineTo(-90+q*5,Math.sin(q*0.25+t)*12);x.stroke();x.lineCap='butt';}
+  else if(k==='earthworm'){for(var e=0;e<34;e++){var ex=-90+e*5.5,ey=Math.sin(e*0.25+t*2)*8;ell(x,ex,ey,3.5,6,e>=12&&e<=15?'#be185d':'#f472b6');}}
+  else if(k==='cockroach'){ell(x,0,0,26,46,'#92400e','#451a03',2);ell(x,0,-48,12,10,'#78350f');x.strokeStyle='#a16207';x.lineWidth=1.5;[-1,1].forEach(function(d){x.beginPath();x.moveTo(d*4,-56);x.quadraticCurveTo(d*30,-90,d*44+sw*3,-110);x.stroke();for(var l=0;l<3;l++){x.beginPath();x.moveTo(d*18,-14+l*16);x.lineTo(d*40,-20+l*22);x.lineTo(d*52,-6+l*26);x.stroke();}});x.strokeStyle='#451a03';x.beginPath();x.moveTo(0,-36);x.lineTo(0,44);x.stroke();}
+  else if(k==='snail'){ell(x,10,20,46,10,'#d6d3d1');for(var r=0;r<40;r++){var a2=r*0.35,rr=34-r*0.8;dot(x,Math.cos(a2)*rr,Math.sin(a2)*rr-6,'#a16207',4);}ell(x,0,-6,36,32,null,'#78350f',3);x.strokeStyle='#d6d3d1';x.lineWidth=2;x.beginPath();x.moveTo(50,16);x.lineTo(60,0);x.moveTo(48,16);x.lineTo(52,-2);x.stroke();}
+  else if(k==='starfish'){x.fillStyle='#f97316';x.beginPath();for(var v=0;v<10;v++){var a3=-Math.PI/2+v*Math.PI/5,rr2=v%2?18:52;x.lineTo(Math.cos(a3)*rr2,Math.sin(a3)*rr2);}x.closePath();x.fill();x.strokeStyle='#9a3412';x.lineWidth=2;x.stroke();for(var d2=0;d2<18;d2++)dot(x,Math.cos(d2*2.4)*Math.sqrt(d2)*7,Math.sin(d2*2.4)*Math.sqrt(d2)*7,'#fde68a',1.6);}
+  else if(k==='shark'||k==='rohu'||k==='lungfish'||k==='hagfish'){var col={shark:'#64748b',rohu:'#cbd5e1',lungfish:'#a16207',hagfish:'#f9a8d4'}[k];ell(x,0,0,70,k==='hagfish'?10:22,col,'#1e293b',1.5);dot(x,48,-5,'#0b1424',3);
+    if(k==='shark'){x.fillStyle=col;x.beginPath();x.moveTo(-60,0);x.lineTo(-100,-40);x.lineTo(-84,0);x.lineTo(-96,18);x.closePath();x.fill();x.beginPath();x.moveTo(-6,-20);x.lineTo(8,-46);x.lineTo(20,-20);x.fill();for(var g=0;g<5;g++){x.strokeStyle='#1e293b';x.beginPath();x.moveTo(30-g*5,-8);x.lineTo(28-g*5,8);x.stroke();}}
+    else if(k==='rohu'){x.fillStyle=col;x.beginPath();x.moveTo(-64,0);x.lineTo(-96,-24);x.lineTo(-86,0);x.lineTo(-96,24);x.closePath();x.fill();for(var sc=0;sc<20;sc++){x.strokeStyle='rgba(30,41,59,.4)';x.beginPath();x.arc(-40+(sc%7)*12,-10+Math.floor(sc/7)*10,5,-1,1);x.stroke();}x.strokeStyle='#1e293b';x.beginPath();x.arc(36,0,14,-1.2,1.2);x.stroke();x.strokeStyle='#f87171';x.beginPath();x.moveTo(-60,0);x.lineTo(40,0);x.stroke();}
+    else if(k==='lungfish'){x.fillStyle=col;x.beginPath();x.moveTo(-60,-14);x.quadraticCurveTo(-110,0,-60,14);x.fill();}
+    else{for(var hg=0;hg<4;hg++){x.strokeStyle='#be185d';x.beginPath();x.moveTo(70,-3+hg*2);x.lineTo(82,-6+hg*4);x.stroke();}}}
+  else if(k==='frog'){ell(x,0,0,34,24,'#65a30d','#365314',2);ell(x,26,-10,14,12,'#65a30d');dot(x,32,-18,'#facc15',4);dot(x,32,-18,'#0b1424',2);x.strokeStyle='#4d7c0f';x.lineWidth=6;x.beginPath();x.moveTo(-20,10);x.lineTo(-50,24);x.lineTo(-30,36);x.lineTo(-60,40);x.moveTo(20,14);x.lineTo(30,34);x.stroke();}
+  else if(k==='lizard'){ell(x,0,0,40,12,'#a3a35a','#4d4d1a',1.5);ell(x,44,-2,14,9,'#a3a35a');x.strokeStyle='#a3a35a';x.lineWidth=5;x.beginPath();x.moveTo(-38,0);x.quadraticCurveTo(-80,8+sw*6,-110,-4);x.stroke();x.lineWidth=3;[[-20,1],[20,1],[-20,-1],[20,-1]].forEach(function(o){x.beginPath();x.moveTo(o[0],o[1]*8);x.lineTo(o[0]+8,o[1]*24);x.stroke();});dot(x,50,-6,'#0b1424',2);}
+  else if(k==='bird'){ell(x,0,0,30,18,'#0b1424','#e2e8f0',1);ell(x,26,-14,11,10,'#0b1424');x.fillStyle='#fde047';x.beginPath();x.moveTo(36,-14);x.lineTo(50,-12);x.lineTo(36,-10);x.fill();x.fillStyle='#f8fafc';x.beginPath();x.moveTo(-6,-6);x.quadraticCurveTo(-16,-30-sw*10,-34,-24);x.quadraticCurveTo(-20,-10,-6,-6);x.fill();x.fillStyle='#0b1424';x.beginPath();x.moveTo(-26,4);x.lineTo(-60,-6);x.lineTo(-58,10);x.closePath();x.fill();x.strokeStyle='#a8a29e';x.lineWidth=2;x.beginPath();x.moveTo(0,16);x.lineTo(-2,32);x.moveTo(8,16);x.lineTo(8,32);x.stroke();dot(x,30,-16,'#f8fafc',1.5);}
+  else if(k==='rat'){ell(x,0,0,38,20,'#a8a29e','#57534e',1.5);ell(x,38,-6,16,12,'#a8a29e');ell(x,30,-18,6,8,'#f9a8d4','#57534e',1);dot(x,46,-8,'#0b1424',2);x.strokeStyle='#f9a8d4';x.lineWidth=2;x.beginPath();x.moveTo(-36,4);x.quadraticCurveTo(-70,20,-100,0);x.stroke();x.strokeStyle='#e7e5e4';x.lineWidth=1;for(var w=0;w<3;w++){x.beginPath();x.moveTo(52,-4);x.lineTo(66,-8+w*5);x.stroke();}}
+  else if(k==='octopus'){ell(x,0,-20,30,28,'#e879f9','#86198f',2);for(var o2=0;o2<8;o2++){x.strokeStyle='#e879f9';x.lineWidth=5;x.beginPath();x.moveTo(-24+o2*7,0);x.quadraticCurveTo(-40+o2*11+sw*6,30,-50+o2*14,50);x.stroke();}dot(x,-10,-22,'#0b1424',3);dot(x,10,-22,'#0b1424',3);}
+  x.restore();}
+
+
+/* ---------- ২য় পত্র অধ্যায় ৮ সহায়ক ---------- */
+function H8(sel,k,t,c){if(c===undefined&&typeof t==='string'){c=t;t=performance.now()/1000;}return hl8(sel===k,t)||c;}
+function seg8(px,py,x1,y1,x2,y2){var dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy,u=L?((px-x1)*dx+(py-y1)*dy)/L:0;u=Math.max(0,Math.min(1,u));return Math.hypot(px-x1-u*dx,py-y1-u*dy);}
+function pick8(cv,e,Z){var p=cxy(cv,e),best=null,bd=1e9;Z.forEach(function(z){var r=z.length>5?z[5]:z[3],d=(z.length>5?seg8(p[0],p[1],z[1],z[2],z[3],z[4]):Math.hypot(p[0]-z[1],p[1]-z[2]))-r,sc=d<0?-1000+r:d;if(sc<bd){bd=sc;best=z[0];}});return bd<8?best:null;}
+function ln8(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function at8(P,f){var L=0,i;for(i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L*=Math.max(0,Math.min(1,f));for(i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(L<=d){var k=d?L/d:0;return [lerp(P[i-1][0],P[i][0],k),lerp(P[i-1][1],P[i][1],k)];}L-=d;}return P[P.length-1];}
+/* মস্তিষ্ক (পাশ থেকে, মুখ বাঁয়ে) */
+function brain8(x,t,sel,inner){var h=function(k,c){return sel===null?c:H8(sel,k,t,c);};x.save();x.beginPath();x.ellipse(260,140,190,115,0,0,7);x.clip();
+  x.fillStyle=h('fro','#f9a8d4');x.fillRect(60,20,170,240);x.fillStyle=h('par','#fcd34d');x.beginPath();x.moveTo(230,20);x.lineTo(380,20);x.lineTo(360,140);x.lineTo(240,150);x.lineTo(230,20);x.fill();
+  x.fillStyle=h('occ','#93c5fd');x.beginPath();x.moveTo(380,20);x.lineTo(460,20);x.lineTo(460,260);x.lineTo(340,260);x.lineTo(360,140);x.fill();x.fillStyle=h('tem','#86efac');x.beginPath();x.moveTo(160,200);x.quadraticCurveTo(200,150,350,150);x.lineTo(345,260);x.lineTo(150,260);x.fill();
+  x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=2;for(var i=0;i<14;i++){x.beginPath();x.arc(100+i*26,60+(i%3)*40,24,0.3,2.6);x.stroke();}x.restore();
+  x.strokeStyle='#7c2d12';x.lineWidth=2;x.beginPath();x.moveTo(160,200);x.quadraticCurveTo(200,150,350,150);x.stroke();
+  x.fillStyle=h('cbl','#c084fc');x.beginPath();x.ellipse(395,250,72,42,0.1,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.5;for(var j=0;j<5;j++){x.beginPath();x.arc(395,250,10+j*7,Math.PI*0.9,Math.PI*1.9);x.stroke();}
+  x.fillStyle=h('pon','#fb923c');x.beginPath();x.ellipse(305,258,24,22,0,0,7);x.fill();x.fillStyle=h('med','#f87171');x.beginPath();x.moveTo(292,276);x.lineTo(322,276);x.lineTo(316,318);x.lineTo(300,318);x.fill();x.fillStyle='#e2e8f0';x.fillRect(301,318,14,14);
+  if(inner){x.setLineDash([4,3]);x.lineWidth=2;x.strokeStyle=h('cc','#fef3c7');x.beginPath();x.ellipse(265,135,85,26,0,Math.PI*1.05,Math.PI*1.95);x.stroke();x.setLineDash([]);
+   x.fillStyle=h('tha','rgba(253,230,138,.85)');x.beginPath();x.ellipse(280,165,24,15,0,0,7);x.fill();x.fillStyle=h('hyp','rgba(254,202,202,.9)');x.beginPath();x.ellipse(248,192,16,10,0,0,7);x.fill();
+   x.fillStyle=h('pit','#a855f7');x.beginPath();x.ellipse(238,214,9,8,0,0,7);x.fill();x.strokeStyle='#a855f7';x.lineWidth=3;x.beginPath();x.moveTo(244,200);x.lineTo(240,207);x.stroke();x.fillStyle=h('mid','rgba(251,146,60,.85)');x.beginPath();x.ellipse(296,214,20,14,0,0,7);x.fill();}}
+
+/* ---------- ল্যাব ১: নিউরন ---------- */
+(function(){
+  var I={den:['ডেনড্রাইট','কোষদেহ থেকে বের হওয়া ছোট শাখাযুক্ত প্রবর্ধন; অন্য নিউরন বা রিসেপ্টর থেকে উদ্দীপনা গ্রহণ করে কোষদেহের দিকে আনে।'],body:['কোষদেহ (সোমা/সাইটন)','নিউরনের প্রধান অংশ; নিউক্লিয়াস, সাইটোপ্লাজম, নিসল দানা ও নিউরোফাইব্রিল থাকে; বিপাকের কেন্দ্র।'],nuc:['নিউক্লিয়াস','বড় গোল নিউক্লিয়াস, স্পষ্ট নিউক্লিওলাস। পরিণত নিউরনে সেন্ট্রিওল নেই, তাই বিভাজন হয় না।'],nis:['নিসল দানা','সাইটোপ্লাজমের রাইবোসোমযুক্ত দানা; প্রোটিন তৈরি করে। অ্যাক্সন হিলকে থাকে না।'],hil:['অ্যাক্সন হিলক','অ্যাক্সনের গোড়ার শঙ্কু; এখানেই প্রথম ক্রিয়া বিভব তৈরি হয়।'],axn:['অ্যাক্সন','একটি লম্বা তন্তু (কয়েক মাইক্রোমিটার থেকে ১ মিটার পর্যন্ত); উদ্দীপনা কোষদেহ থেকে দূরে নেয়। আবরণ অ্যাক্সোলেমা, ভেতরে অ্যাক্সোপ্লাজম।'],my:['মায়েলিন আবরণ','শোয়ান কোষের পর্দা বারবার পেঁচিয়ে তৈরি চর্বিময় অন্তরক; উদ্দীপনা দ্রুত চলে। সাদা পদার্থ সাদা দেখায় এ কারণে।'],sch:['শোয়ান কোষের নিউক্লিয়াস','প্রতিটি মায়েলিন খণ্ড একটি শোয়ান কোষ; বাইরের পর্দা নিউরিলেমা কাটা স্নায়ু জোড়া লাগাতে সাহায্য করে।'],nod:['র‍্যানভিয়ারের পর্ব','দুটি মায়েলিন খণ্ডের মাঝের ফাঁক; উদ্দীপনা পর্ব থেকে পর্বে লাফিয়ে চলে (সল্টেটরি পরিবহন)।'],ter:['টার্মিনাল শাখা ও বাটন','অ্যাক্সনের শেষ প্রান্তের শাখা; বাটনে নিউরোট্রান্সমিটারভর্তি ভেসিকল থাকে, এখানেই সিন্যাপস।']};
+  var cv=$('c1'),x=cv.getContext('2d'),sel='axn',D=[];for(var i=0;i<7;i++){var a=Math.PI*0.55+i*0.22+(i>3?0.4:0);D.push([[110+Math.cos(a)*30,150+Math.sin(a)*30],[110+Math.cos(a)*65,150+Math.sin(a)*65],[110+Math.cos(a-0.25)*92,150+Math.sin(a-0.25)*92]]);}
+  var N=[200,265,330,395],Z=[['nuc',110,150,10],['nis',92,132,6],['nis',128,170,6],['hil',150,150,9],['sch',232,138,6],['ter',492,150,30],['body',110,150,34]];N.forEach(function(n){Z.push(['nod',n-6,150,5]);});[[170,194],[206,259],[271,324],[336,389],[401,440]].forEach(function(s){Z.push(['my',s[0],150,s[1],150,10]);});Z.push(['axn',150,150,450,150,12]);D.forEach(function(d){Z.push(['den',d[0][0],d[0][1],d[2][0],d[2][1],5]);});
+  function info(){$('o1').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1]+'<br>💡 উদ্দীপনার দিক: ডেনড্রাইট → কোষদেহ → অ্যাক্সন → টার্মিনাল (একমুখী)।';}
+  cv.onclick=function(e){var k=pick8(cv,e,Z);if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);D.forEach(function(d){ln8(x,d,H8(sel,'den',t,'#a78bfa'),4);ln8(x,[d[1],[d[1][0]+(d[2][0]-d[0][0])*0.2+8,d[1][1]-14]],H8(sel,'den',t,'#a78bfa'),2);});
+    ln8(x,[[140,150],[450,150]],H8(sel,'axn',t,'#c4b5fd'),4);x.fillStyle=H8(sel,'hil',t,'#a78bfa');x.beginPath();x.moveTo(135,136);x.lineTo(160,147);x.lineTo(160,153);x.lineTo(135,164);x.fill();
+    [[170,194],[206,259],[271,324],[336,389],[401,440]].forEach(function(s,i){x.fillStyle=H8(sel,'my',t,'#fde68a');x.beginPath();x.ellipse((s[0]+s[1])/2,150,(s[1]-s[0])/2,11,0,0,7);x.fill();if(i===1)ell(x,232,139,5,3,H8(sel,'sch',t,'#a16207'));});
+    N.forEach(function(n){x.fillStyle=H8(sel,'nod',t,'rgba(56,189,248,.0)');x.beginPath();x.arc(n-6,150,5,0,7);x.fill();});
+    for(var b=0;b<5;b++){var a=-0.8+b*0.4;ln8(x,[[450,150],[480,150+a*30],[505,150+a*55]],H8(sel,'ter',t,'#c4b5fd'),3);ell(x,507,150+a*56,6,6,H8(sel,'ter',t,'#e879f9'));}
+    ell(x,110,150,34,32,H8(sel,'body',t,'#8b5cf6'));for(var q=0;q<14;q++)dot(x,110+Math.cos(q*0.9)*22,150+Math.sin(q*1.3)*20,H8(sel,'nis',t,'#312e81'),2.2);ell(x,110,150,11,10,H8(sel,'nuc',t,'#ede9fe'));dot(x,112,148,'#4c1d95',3);
+    var f=(t*0.35)%1,p=f<0.25?at8(D[2],1-f/0.25):f<0.35?[lerp(80,110,(f-0.25)/0.1),150]:[lerp(140,500,(f-0.35)/0.65),150];dot(x,p[0],p[1],'#facc15',5);
+    T(x,I[sel][0],20,28,AMB,14,'left','800');T(x,'উদ্দীপনা →',470,280,DIM,11,'right');});
+})();
+
+/* ---------- ল্যাব ২: ক্রিয়া বিভব ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),t0=-9,fire=false,last='';
+  $('st2').onclick=function(){t0=performance.now()/1000;fire=num('sg2',20)>=15;};
+  function V(u,s){if(u<0)return -70;if(!fire){return -70+s*Math.exp(-u*8)*Math.min(1,u*40);}if(u<0.05)return -70+15*u/0.05;if(u<0.12)return lerp(-55,30,(u-0.05)/0.07);if(u<0.25)return lerp(30,-80,(u-0.12)/0.13);if(u<0.5)return lerp(-80,-70,(u-0.25)/0.25);return -70;}
+  loop(cv,function(t){var s=num('sg2',20),my=$('my2').checked;$('sg2v').textContent=bn(s);var u=performance.now()/1000-t0;bg(x,cv);
+    var o={L:50,R:300,T:20,B:170,x0:0,x1:0.8,y0:-90,y1:40,xt:[0,0.4,0.8],yt:[-90,-70,-55,0,30],xl:'সময়',yl:'mV'};G(x,o);x.strokeStyle='#64748b';x.setLineDash([4,4]);x.beginPath();x.moveTo(o.L,o.Y(-55));x.lineTo(o.R,o.Y(-55));x.stroke();x.setLineDash([]);T(x,'থ্রেশহোল্ড',o.R,o.Y(-55)-4,DIM,9,'right');
+    x.strokeStyle='#f472b6';x.lineWidth=2.5;x.beginPath();for(var i=0;i<=120;i++){var tt=i/120*0.8,vv=tt<=u?V(tt,s):NaN;var X=o.X(tt),Y=o.Y(isNaN(vv)?-70:vv);if(tt>u)break;i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+    var ph=!fire||u<0||u>0.6?'বিশ্রাম':u<0.05?'থ্রেশহোল্ডের দিকে':u<0.12?'ডিপোলারাইজেশন: Na⁺ ঢুকছে':u<0.25?'রিপোলারাইজেশন: K⁺ বেরোচ্ছে':'হাইপারপোলারাইজেশন / রিফ্র্যাক্টরি';T(x,ph,430,40,AMB,12,'center','800');
+    x.fillStyle='#1e293b';x.fillRect(330,60,200,110);for(var k=0;k<14;k++){var inn=fire&&u>0.05&&u<0.2;dot(x,345+k*13,inn?110+Math.sin(t*9+k)*6:72,'#fbbf24',3);dot(x,345+k*13+6,inn&&u>0.12?72:158,'#a78bfa',3);}x.strokeStyle='#e2e8f0';x.lineWidth=2;x.strokeRect(330,90,200,40);T(x,'বাইরে',332,80,DIM,9);T(x,'ভেতরে',332,150,DIM,9);T(x,'হলুদ Na⁺  বেগুনি K⁺',430,185,DIM,10,'center');
+    var Y=235;x.fillStyle='#a78bfa';x.fillRect(40,Y-3,460,6);if(my)for(var m=0;m<9;m++){x.fillStyle='#fde68a';x.beginPath();x.ellipse(65+m*50,Y,22,9,0,0,7);x.fill();}
+    if(fire&&u>0){var sp=my?1.6:0.12,pos=u*sp;if(pos<=1){var X2=my?40+Math.round(pos*9)*50:40+pos*460;dot(x,Math.min(500,X2),Y,'#facc15',8);}}T(x,my?'মায়েলিনযুক্ত: পর্ব থেকে পর্বে লাফিয়ে':'মায়েলিনহীন: ধীরে একটানা',270,270,my?'#86efac':'#fca5a5',12,'center','700');
+    var msg=!fire&&u>0&&u<1?'❌ উদ্দীপনা মাত্র '+bn(s)+' mV, পর্দা −'+bn(70-s)+' mV পর্যন্ত উঠে আবার নেমে গেল; থ্রেশহোল্ড (−৫৫ mV, অর্থাৎ অন্তত ১৫ mV) ছাড়ায়নি, তাই কোনো ক্রিয়া বিভব নেই। <b>সব অথবা কিছুই না</b>।':fire&&u>0&&u<2?'✅ থ্রেশহোল্ড ছাড়িয়েছে: পূর্ণ ক্রিয়া বিভব (+৩০ mV পর্যন্ত)। উদ্দীপনা আরও জোরালো হলেও চূড়া একই থাকে, শুধু বেশিবার উদ্দীপনা তৈরি হয়।':'বিশ্রাম বিভব −৭০ mV: Na⁺-K⁺ পাম্প ৩Na⁺ বাইরে, ২K⁺ ভেতরে নিয়ে পর্দাকে পোলারাইজড রাখে।';
+    msg+='<br>⏱️ ১ মিটার লম্বা স্নায়ুতে উদ্দীপনা পৌঁছাতে '+(my?'~৮ মিলিসেকেন্ড (~১২০ m/s)':'~১ সেকেন্ড (~১ m/s)')+' লাগে।';if(msg!==last){$('o2').innerHTML=msg;last=msg;}});
+})();
+
+/* ---------- ল্যাব ৩: সিন্যাপস ---------- */
+(function(){
+  var ST=[['উদ্দীপনা প্রান্তে পৌঁছায়','ক্রিয়া বিভব প্রিসিন্যাপটিক নিউরনের অ্যাক্সন প্রান্তে (সিন্যাপটিক নব) এসে পৌঁছায়।'],['Ca²⁺ ঢোকে','বিভবের পরিবর্তনে প্রান্তের Ca²⁺ চ্যানেল খুলে যায়, Ca²⁺ ভেতরে ঢোকে।'],['ভেসিকল থেকে ট্রান্সমিটার মুক্ত','Ca²⁺-এর প্রভাবে সিন্যাপটিক ভেসিকল পর্দার সাথে মিশে নিউরোট্রান্সমিটার (যেমন অ্যাসিটাইলকোলিন) ক্লেফটে ঢেলে দেয় (এক্সোসাইটোসিস)।'],['রিসেপ্টরে যুক্ত হয়','ট্রান্সমিটার ~২০ nm ক্লেফট ব্যাপনে পার হয়ে পোস্টসিন্যাপটিক পর্দার নির্দিষ্ট রিসেপ্টরে যুক্ত হয়।'],['পরের নিউরনে নতুন উদ্দীপনা','রিসেপ্টরের সাথে যুক্ত Na⁺ চ্যানেল খুলে Na⁺ ঢোকে; থ্রেশহোল্ড ছাড়ালে পরের নিউরনে নতুন ক্রিয়া বিভব শুরু হয়।'],['ট্রান্সমিটার ভেঙে যায়','অ্যাসিটাইলকোলিনেস্টারেজ এনজাইম অ্যাসিটাইলকোলিন ভেঙে দেয়, অংশগুলো আবার প্রিসিন্যাপটিক প্রান্তে ফেরত যায়; তাই একটি সংকেত একবারই কাজ করে। ট্রান্সমিটার কেবল প্রিসিন্যাপটিক দিকে থাকে বলে পরিবহন একমুখী।']];
+  var S=stepper('3',ST.length,3),cv=$('c3'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){S.tick(dt);var s=S.s,u=sm(0,1,S.u);$('o3').innerHTML='<b>ধাপ '+bn(s+1)+'/'+bn(ST.length)+': '+ST[s][0]+'</b><br>'+ST[s][1];bg(x,cv);
+    x.fillStyle='#7c3aed';x.beginPath();x.moveTo(0,90);x.lineTo(150,90);x.quadraticCurveTo(250,80,255,140);x.quadraticCurveTo(250,200,150,190);x.lineTo(0,190);x.fill();x.fillStyle='#0e7490';x.beginPath();x.moveTo(540,80);x.lineTo(300,80);x.quadraticCurveTo(285,140,300,200);x.lineTo(540,200);x.fill();
+    T(x,'প্রিসিন্যাপটিক',80,80,'#c4b5fd',11,'center');T(x,'পোস্টসিন্যাপটিক',430,72,'#67e8f9',11,'center');T(x,'ক্লেফট',277,230,DIM,10,'center');
+    if(s===0)dot(x,lerp(10,230,u),140,'#facc15',8);
+    for(var i=0;i<4;i++){if(s<2||(s===2&&u<0.5)){ell(x,190+(i%2)*25,115+i*18,11,11,'#c4b5fd');for(var k=0;k<5;k++)dot(x,190+(i%2)*25+Math.cos(k*1.3)*5,115+i*18+Math.sin(k*1.3)*5,'#f472b6',2);}}
+    if(s===1||s===2){for(var c=0;c<6;c++)dot(x,lerp(255,215,((t*0.8+c/6)%1)),100+c*15,'#22d3ee',3);T(x,'Ca²⁺',255,98,'#67e8f9',11,'left','700');}
+    var rel=s>=2?(s===2?u:1):0,cross=s>=3?(s===3?u:1):0;for(var m=0;m<18;m++){var my=110+(m*17)%70,sx=lerp(250,257,rel),ex=lerp(257,295,cross);var mx=s>=5?lerp(297,262,u)+((m*7)%10):(rel?lerp(sx,ex,(m%3)/2*cross+cross*0.5):255);if(rel&&(s<5||u<0.9))dot(x,mx,my,s>=5?'#94a3b8':'#f472b6',2.5);}
+    for(var r=0;r<5;r++){x.fillStyle=s>=3&&s<5&&cross>0.8?'#facc15':'#155e75';x.fillRect(296,100+r*20,8,10);}
+    if(s>=4){for(var n=0;n<6;n++)dot(x,lerp(296,330,((t*0.8+n/6)%1)),105+n*15,'#fbbf24',3);T(x,'Na⁺',335,98,'#fde68a',11,'left','700');if(s===4)dot(x,lerp(320,530,u),140,'#facc15',8);}
+    if(s===5)T(x,'✂️ এনজাইম',280,250,'#94a3b8',11,'center','700');});
+})();
+
+/* ---------- ল্যাব ৪: নিউরনের প্রকার ---------- */
+(function(){
+  var M=[['মাল্টিপোলার','অনেক ডেনড্রাইট ও একটি অ্যাক্সন; মস্তিষ্ক, সুষুম্নাকাণ্ড ও মোটর নিউরন (সবচেয়ে বেশি)।'],['বাইপোলার','কোষদেহের দুই প্রান্তে একটি ডেনড্রাইট ও একটি অ্যাক্সন; চোখের রেটিনা, নাকের ঘ্রাণ এপিথেলিয়াম, অন্তঃকর্ণ।'],['সিউডো-ইউনিপোলার','একটি প্রবর্ধন বের হয়ে T-এর মতো দুভাগ; সুষুম্না স্নায়ুর পৃষ্ঠমূল গ্যাংলিয়নের সংবেদী নিউরন।'],['ইউনিপোলার','মাত্র একটি প্রবর্ধন; ভ্রূণ অবস্থায় ও কিছু অমেরুদণ্ডী প্রাণীতে।'],['অ্যাপোলার','কোনো স্পষ্ট প্রবর্ধন নেই; ভ্রূণের শুরুতে বা নিম্নশ্রেণির প্রাণীতে।']],k=0,cv=$('c4'),x=cv.getContext('2d');
+  btnGroup('m4',M.map(function(m){return m[0];}),function(i){k=i;},0);
+  loop(cv,function(t){bg(x,cv);var C='#a78bfa',X=200,Y=110,f=(t*0.4)%1;
+    if(k===0){for(var i=0;i<6;i++){var a=Math.PI*0.6+i*0.3;ln8(x,[[X,Y],[X+Math.cos(a)*70,Y+Math.sin(a)*70]],C,3);}ln8(x,[[X,Y],[480,Y]],C,4);}
+    if(k===1){ln8(x,[[60,Y],[X,Y]],C,3);ln8(x,[[X,Y],[480,Y]],C,4);for(var j=0;j<3;j++)ln8(x,[[60,Y],[35,Y-20+j*20]],C,2);}
+    if(k===2){ln8(x,[[X,Y],[X,Y+60]],C,4);ln8(x,[[60,Y+60],[480,Y+60]],C,4);for(var q=0;q<3;q++)ln8(x,[[60,Y+60],[35,Y+40+q*20]],C,2);}
+    if(k===3)ln8(x,[[X,Y],[480,Y]],C,4);
+    if(k<4)for(var b=0;b<4;b++)ln8(x,[[480,k===2?Y+60:Y],[505,(k===2?Y+60:Y)-30+b*20]],C,2);
+    ell(x,X,Y,26,24,'#8b5cf6');ell(x,X,Y,9,9,'#ede9fe');if(k<4){var p=k===2?(f<0.4?[lerp(60,X,f/0.4),Y+60]:[lerp(X,480,(f-0.4)/0.6),Y+60]):[lerp(k===1?60:X,480,f),Y];dot(x,p[0],p[1],'#facc15',5);}
+    T(x,M[k][0],20,28,AMB,15,'left','800');$('o4').innerHTML='<b>'+M[k][0]+' নিউরন</b>: '+M[k][1];});
+  var go=function(){sortGame('s4','sc4',[['চোখ থেকে মস্তিষ্কে সংকেত নেয়','s'],['ত্বকের তাপ-রিসেপ্টরের নিউরন','s'],['জিভের স্বাদ মস্তিষ্কে পাঠায়','s'],['পেশিতে সংকোচনের নির্দেশ দেয়','m'],['লালাগ্রন্থিকে ক্ষরণের সংকেত দেয়','m','গ্রন্থিও ইফেক্টর।'],['হাতের পেশির মোটর নিউরন','m'],['সুষুম্নাকাণ্ডে সংবেদী ও মোটর নিউরনকে জোড়ে','i'],['মস্তিষ্কে চিন্তা ও স্মৃতির জালিকা','i'],['প্রতিবর্ত চাপের মাঝের নিউরন','i']],{s:'📥 সংবেদী (অন্তর্মুখী)',m:'📤 চেষ্টীয় (বহির্মুখী)',i:'🔀 সংযোজক'},7);};go();$('r4').onclick=go;
+})();
+
+/* ---------- ল্যাব ৫: মস্তিষ্ক ---------- */
+var BR8={fro:['ফ্রন্টাল লোব','অগ্রমস্তিষ্ক (সেরিব্রাম)','চিন্তা, বুদ্ধি, পরিকল্পনা, ব্যক্তিত্ব, ঐচ্ছিক পেশির চলন (মোটর কর্টেক্স) ও কথা বলা (ব্রোকার এলাকা)।'],par:['প্যারাইটাল লোব','অগ্রমস্তিষ্ক (সেরিব্রাম)','স্পর্শ, চাপ, ব্যথা, তাপের অনুভূতি (সংবেদী কর্টেক্স); স্থান ও দিকের ধারণা।'],occ:['অক্সিপিটাল লোব','অগ্রমস্তিষ্ক (সেরিব্রাম)','দর্শনকেন্দ্র: চোখের সংকেত থেকে ছবি তৈরি ও ব্যাখ্যা।'],tem:['টেম্পোরাল লোব','অগ্রমস্তিষ্ক (সেরিব্রাম)','শ্রবণকেন্দ্র, ভাষা বোঝা, স্মৃতি ও ঘ্রাণ।'],cc:['কর্পাস ক্যালোসাম','অগ্রমস্তিষ্ক','দুই সেরিব্রাল গোলার্ধকে জোড়া সাদা স্নায়ুতন্তুর পুরু পাত; দুই পাশের তথ্য আদান-প্রদান।'],tha:['থ্যালামাস','অগ্রমস্তিষ্ক (ডায়েনসেফালন)','ঘ্রাণ ছাড়া সব সংবেদী সংকেতের রিলে কেন্দ্র; সংকেত বাছাই করে কর্টেক্সে পাঠায়; ব্যথার মোটামুটি অনুভূতি।'],hyp:['হাইপোথ্যালামাস','অগ্রমস্তিষ্ক (ডায়েনসেফালন)','দেহতাপ, ক্ষুধা, তৃষ্ণা, ঘুম, আবেগ নিয়ন্ত্রণ; পিটুইটারিকে নিয়ন্ত্রণ করে; ADH ও অক্সিটোসিন তৈরি করে। স্নায়ু ও অন্তঃক্ষরাতন্ত্রের সেতু।'],pit:['পিটুইটারি গ্রন্থি','হাইপোথ্যালামাসের নিচে ঝোলানো','মটরদানার মতো অন্তঃক্ষরা "প্রভু গ্রন্থি"; GH, TSH, ACTH, FSH, LH, প্রোল্যাকটিন ইত্যাদি।'],mid:['মধ্যমস্তিষ্ক','মধ্যমস্তিষ্ক','করপোরা কোয়াড্রিজেমিনা: দর্শন ও শ্রবণ প্রতিবর্ত (হঠাৎ আলো বা শব্দে মাথা ঘোরানো); সেরিব্রাল পেডাঙ্কল: ওপর-নিচের সংযোগপথ।'],cbl:['সেরিবেলাম (লঘুমস্তিষ্ক)','পশ্চাৎমস্তিষ্ক','দেহের ভারসাম্য, ঐচ্ছিক পেশির সূক্ষ্ম সমন্বয় ও ভঙ্গি; ভেতরের সাদা পদার্থের গাছের মতো নকশা "আর্বর ভিটি"।'],pon:['পনস','পশ্চাৎমস্তিষ্ক','মেডালা ও মধ্যমস্তিষ্কের এবং সেরিবেলামের দুই পাশের সংযোগ সেতু; শ্বসনের ছন্দ নিয়ন্ত্রণে সাহায্য।'],med:['মেডালা অবলংগাটা','পশ্চাৎমস্তিষ্ক','হৃৎস্পন্দন, শ্বসন, রক্তচাপের কেন্দ্র; গলাধঃকরণ, হাঁচি, কাশি, বমির প্রতিবর্ত। এখানে আঘাত প্রাণঘাতী।']};
+var BRZ=[['pit',238,214,9],['hyp',248,192,12],['tha',280,165,15],['mid',296,214,15],['cc',265,112,260,112,8],['pon',305,258,22],['med',307,295,14],['cbl',395,250,45],['fro',130,120,60],['par',300,60,55],['occ',420,140,40],['tem',250,215,40]];
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),sel='cbl';
+  function info(){var d=BR8[sel];$('o5').innerHTML='<b>'+d[0]+'</b> ['+d[1]+']: '+d[2]+'<br>💡 ভেতরের অংশ (কর্পাস ক্যালোসাম, থ্যালামাস, হাইপোথ্যালামাস, পিটুইটারি, মধ্যমস্তিষ্ক) ঝাপসা রঙে দেখানো।';}
+  cv.onclick=function(e){var k=pick8(cv,e,BRZ);if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);brain8(x,t,sel,true);T(x,BR8[sel][0],520,28,AMB,14,'right','800');T(x,'← সামনে',30,320,DIM,10);T(x,'সুষুম্নাকাণ্ড',330,330,DIM,9);});
+})();
+
+/* ---------- ল্যাব ৬: কোন অংশে আঘাত ---------- */
+(function(){
+  var C=[['হাঁটতে গেলে টলে পড়ে যায়, হাত কাঁপে, আঙুল দিয়ে নাক ছুঁতে পারে না।','cbl'],['মাথার পেছনে আঘাতের পর চোখ ঠিক থাকলেও কিছু দেখতে পায় না।','occ'],['কথা বুঝতে পারে কিন্তু নিজে গুছিয়ে কথা বলতে পারে না; ডান হাত নাড়াতে পারে না।','fro'],['দেহের তাপমাত্রা ঠিক থাকে না, ক্ষুধা-তৃষ্ণার বোধ এলোমেলো।','hyp'],['শ্বাস-প্রশ্বাস ও হৃৎস্পন্দন অনিয়মিত, গিলতে পারে না।','med'],['কানে আঘাত নেই, তবু শব্দ বুঝতে ও পুরনো কথা মনে রাখতে সমস্যা।','tem'],['ত্বকে ছোঁয়া, গরম-ঠান্ডা বা ব্যথা টের পায় না।','par']],k=0,ans=false,cv=$('c6'),x=cv.getContext('2d');
+  function build(){k=Math.floor(Math.random()*C.length);ans=false;var keys=shuffle(['cbl','occ','fro','hyp','med','tem','par']);$('k6').innerHTML=keys.map(function(q){return '<button class="btn" data-k="'+q+'">'+BR8[q][0]+'</button>';}).join('');$('o6').innerHTML='🩺 <b>রোগীর লক্ষণ:</b> '+C[k][0]+'<br>মস্তিষ্কের কোন অংশ ক্ষতিগ্রস্ত?';}
+  $('k6').onclick=function(e){var b=e.target.closest('button');if(!b)return;var ok=b.dataset.k===C[k][1];if(ok)ans=true;$('o6').innerHTML='🩺 '+C[k][0]+'<br>'+(ok?'✅ ঠিক! <b>'+BR8[C[k][1]][0]+'</b>: '+BR8[C[k][1]][2]:'❌ '+BR8[b.dataset.k][0]+' এর কাজ: '+BR8[b.dataset.k][2]+' আবার ভাবো।');};
+  $('r6c').onclick=build;build();
+  loop(cv,function(t){bg(x,cv);x.save();x.translate(150,0);x.scale(0.6,0.6);brain8(x,t,ans?C[k][1]:null,true);x.restore();if(!ans)T(x,'❓',300,110,'#fff',30,'center');T(x,'🧑‍⚕️',60,100,'#fff',40,'center');});
+  var go=function(){sortGame('s6','sc6',[['হৃৎস্পন্দন ও শ্বসনের কেন্দ্র','med'],['হাঁচি-কাশির প্রতিবর্ত','med'],['দেহের ভারসাম্য','cbl'],['সাইকেল চালানোয় পেশির সমন্বয়','cbl'],['চিন্তা ও স্মৃতি','cer'],['দেখা ও শোনার অনুভূতি তৈরি','cer'],['দেহতাপ ও তৃষ্ণা','hyp'],['পিটুইটারি নিয়ন্ত্রণ','hyp']],{med:'মেডালা',cbl:'সেরিবেলাম',cer:'সেরিব্রাম',hyp:'হাইপোথ্যালামাস'},8);};go();$('r6').onclick=go;
+})();
+
+/* ---------- ল্যাব ৭: মেনিনজেস ---------- */
+(function(){
+  var L=[['skn','ত্বক ও চুল','মাথার সবচেয়ে বাইরের আবরণ।',30,'#fcd9b6'],['sku','করোটির অস্থি','শক্ত অস্থির খোল; প্রধান যান্ত্রিক সুরক্ষা।',40,'#e8dcc0'],['dur','ডুরা ম্যাটার','সবচেয়ে বাইরের পুরু, শক্ত তন্তুময় মেনিনজ; করোটির ভেতরের দেয়ালে লাগানো।',14,'#94a3b8'],['ara','অ্যারাকনয়েড ম্যাটার','মাঝের পাতলা মাকড়সার জালের মতো স্তর; রক্তনালি নেই।',6,'#e2e8f0'],['sub','সাবঅ্যারাকনয়েড স্থান ও CSF','অ্যারাকনয়েড ও পায়ার মাঝের ফাঁক; সেরিব্রোস্পাইনাল তরলে (~১৫০ mL) ভরা; ধাক্কা শোষণ, মস্তিষ্ককে ভাসিয়ে রাখা, পুষ্টি ও বর্জ্য পরিবহন। ভেন্ট্রিকলের কোরয়েড প্লেক্সাসে তৈরি।',18,'#38bdf8'],['pia','পায়া ম্যাটার','সবচেয়ে ভেতরের, মস্তিষ্কের খাঁজে খাঁজে লেগে থাকা পাতলা রক্তনালিময় স্তর।',4,'#f472b6'],['brn','মস্তিষ্কের ধূসর পদার্থ (কর্টেক্স)','নিউরনের কোষদেহে গড়া বাইরের স্তর।',60,'#fda4af']];
+  var cv=$('c7'),x=cv.getContext('2d'),sel='sub',hit=-9,B=[];$('hit7').onclick=function(){hit=performance.now()/1000;};
+  function info(){var d=L.filter(function(l){return l[0]===sel;})[0];$('o7').innerHTML='<b>'+d[1]+'</b>: '+d[2]+'<br>💡 মেনিনজেসে জীবাণু সংক্রমণ হলে <b>মেনিনজাইটিস</b> (জ্বর, ঘাড় শক্ত, মাথাব্যথা); নির্ণয়ে মেরুদণ্ড থেকে CSF নিয়ে পরীক্ষা (লাম্বার পাংচার) করা হয়।';}
+  cv.onclick=function(e){var p=cxy(cv,e);B.forEach(function(b){if(p[1]>=b[1]&&p[1]<b[2])sel=b[0];});info();};info();
+  loop(cv,function(t){var cs=$('cs7').checked,u=performance.now()/1000-hit,sh=u>0&&u<1.5?Math.sin(u*25)*Math.exp(-u*3)*14:0,bs=sh*(cs?0.25:1);bg(x,cv);B=[];var y=10;
+    L.forEach(function(l,i){var th=l[0]==='sub'&&!cs?3:l[3],off=i<3?sh:i<5?(sh+bs)/2:bs;x.fillStyle=H8(sel,l[0],t,l[0]==='sub'&&!cs?'#334155':l[4]);x.beginPath();x.moveTo(0,y+off);for(var X=0;X<=540;X+=20)x.lineTo(X,y+off+Math.sin(X/60+i)*3);for(var X2=540;X2>=0;X2-=20)x.lineTo(X2,y+th+off+Math.sin(X2/60+i)*3);x.fill();if(l[0]==='sub'&&cs){for(var d=0;d<12;d++)dot(x,(t*20+d*47)%540,y+th/2+off,'#bae6fd',2);}B.push([l[0],y-2,y+th+2]);T(x,l[1],530,y+th/2+off+4,'#0b1424',10,'right','700');y+=th;});
+    var dmg=u>0&&u<3?(cs?0.15:0.9):0;if(dmg>0.5){T(x,'💥 মস্তিষ্কে আঘাত!',270,250,'#fca5a5',15,'center','800');}else if(u>0&&u<3)T(x,'✅ CSF ধাক্কা শুষে নিল',270,250,'#86efac',14,'center','800');});
+})();
+
+/* ---------- ল্যাব ৮: করোটিক স্নায়ু ---------- */
+(function(){
+  var N=[['I','অলফ্যাক্টরি','s','ঘ্রাণ: নাকের ঘ্রাণ এপিথেলিয়াম থেকে সংকেত।'],['II','অপটিক','s','দর্শন: রেটিনা থেকে সংকেত।'],['III','অকুলোমোটর','m','চোখের ৪টি বাহ্যিক পেশি, চোখের পাতা তোলা, পিউপিল ছোট করা ও লেন্সের উপযোজন।'],['IV','ট্রকলিয়ার','m','চোখের ঊর্ধ্ব অবলিক পেশি (চোখ নিচে-বাইরে ঘোরানো); সবচেয়ে সরু করোটিক স্নায়ু।'],['V','ট্রাইজেমিনাল','x','মুখ, দাঁত, চোখের ত্বকের সংবেদন ও চর্বণ পেশি; সবচেয়ে বড় করোটিক স্নায়ু।'],['VI','অ্যাবডুসেন্স','m','চোখের পার্শ্বীয় রেক্টাস পেশি (চোখ বাইরের দিকে ঘোরানো)।'],['VII','ফেসিয়াল','x','মুখভঙ্গির পেশি, জিভের সামনের ⅔ অংশের স্বাদ, লালা ও অশ্রুগ্রন্থি।'],['VIII','ভেস্টিবুলোকক্লিয়ার (অডিটরি)','s','শ্রবণ (ককলিয়া) ও ভারসাম্য (ভেস্টিবিউল, অর্ধবৃত্তাকার নালি)।'],['IX','গ্লসোফ্যারিঞ্জিয়াল','x','জিভের পেছনের ⅓ অংশের স্বাদ, গলবিলের সংবেদন ও গলাধঃকরণ, প্যারোটিড লালাগ্রন্থি।'],['X','ভেগাস','x','গলবিল-স্বরযন্ত্র, হৃৎপিণ্ড, ফুসফুস, পাকস্থলী ও অন্ত্র; হৃৎস্পন্দন কমায়, হজম বাড়ায়; সবচেয়ে দূর পর্যন্ত বিস্তৃত।'],['XI','স্পাইনাল অ্যাক্সেসরি','m','ঘাড় ও কাঁধের পেশি (স্টার্নোক্লাইডোমাস্টয়েড, ট্রাপিজিয়াস): মাথা ঘোরানো, কাঁধ তোলা।'],['XII','হাইপোগ্লসাল','m','জিভের পেশি: কথা বলা ও খাবার নাড়াচড়ায় জিভ নাড়ানো।']],T8={s:['সংবেদী','#60a5fa'],m:['চেষ্টীয়','#f87171'],x:['মিশ্র','#c084fc']};
+  var cv=$('c8'),x=cv.getContext('2d'),sel=0,qz=-1,score=0;
+  $('qz8').onclick=function(){qz=Math.floor(Math.random()*12);$('o8').innerHTML='🎯 কোন স্নায়ুর কাজ: <b>'+N[qz][3]+'</b><br>সঠিক স্নায়ুতে ক্লিক করো।';};
+  function info(){var n=N[sel];$('o8').innerHTML='<b>'+n[0]+'. '+n[1]+'</b> ('+T8[n[2]][0]+'): '+n[3]+'<br>💡 সংবেদী ৩টি (I, II, VIII), চেষ্টীয় ৫টি (III, IV, VI, XI, XII), মিশ্র ৪টি (V, VII, IX, X)।';}
+  cv.onclick=function(e){var p=cxy(cv,e),i=Math.round((p[1]-30)/23);if(i<0||i>11)return;if(qz>=0){if(i===qz){score++;sel=i;qz=-1;info();$('o8').innerHTML='✅ ঠিক! (মোট ঠিক '+bn(score)+')<br>'+$('o8').innerHTML;}else $('o8').innerHTML='❌ '+N[i][0]+' '+N[i][1]+' নয়; ওটার কাজ: '+N[i][3]+'<br>🎯 আবার চেষ্টা করো: <b>'+N[qz][3]+'</b>';return;}sel=i;info();};info();
+  loop(cv,function(t){bg(x,cv);x.fillStyle='#fda4af';x.beginPath();x.ellipse(270,20,70,26,0,0,Math.PI);x.fill();x.fillStyle='#fb7185';x.fillRect(255,20,30,290);
+    N.forEach(function(n,i){var y=30+i*23,c=T8[n[2]][1],on=qz<0&&sel===i,w=on?4:2.5,g=on?hl8(true,t)||c:c;ln8(x,[[255,y],[150,y+4],[110,y+8]],g,w);ln8(x,[[285,y],[390,y+4],[430,y+8]],g,w);var f=(t*0.6+i*0.08)%1;if(n[2]!=='m'){dot(x,lerp(110,255,f),y+8*(1-f),'#facc15',2.5);}if(n[2]!=='s'){dot(x,lerp(285,430,f),y+8*f,'#fde68a',2.5);}
+      T(x,n[0],270,y+5,'#0b1424',11,'center','800');T(x,qz>=0?'?':n[1],100,y+12,on?AMB:DIM,10,'right',on?'800':'400');});
+    T(x,'নীল = সংবেদী, লাল = চেষ্টীয়, বেগুনি = মিশ্র',270,316,DIM,10,'center');});
+})();
+
+/* ---------- ল্যাব ৯: প্রতিবর্ত চাপ ---------- */
+(function(){
+  var M=['🦵 হাঁটু-ঝাঁকুনি','🔥 গরম জিনিসে হাত'],k=0,t0=-9,cv=$('c9'),x=cv.getContext('2d');btnGroup('m9',M,function(i){k=i;t0=-9;},0);$('go9').onclick=function(){t0=performance.now()/1000;};
+  var SC=[380,110],SEN=[[90,230],[200,200],[300,140],[350,105],[372,104]],INT=[[372,104],[380,120],[388,130]],MOT=[[388,132],[400,150],[300,190],[140,240]],BRN=[[372,104],[365,40],[365,0]];
+  loop(cv,function(t){var u=performance.now()/1000-t0,cut=$('cut9').checked;bg(x,cv);
+    x.fillStyle='#e2e8f0';x.beginPath();x.ellipse(SC[0],SC[1],58,44,0,0,7);x.fill();x.fillStyle='#94a3b8';x.beginPath();x.moveTo(SC[0],SC[1]);x.bezierCurveTo(SC[0]-60,SC[1]-60,SC[0]-50,SC[1]+50,SC[0],SC[1]+10);x.bezierCurveTo(SC[0]+50,SC[1]+50,SC[0]+60,SC[1]-60,SC[0],SC[1]);x.fill();ell(x,SC[0],SC[1]+2,4,4,'#0b1424');T(x,'সুষুম্নাকাণ্ড (প্রস্থচ্ছেদ)',SC[0],SC[1]+64,DIM,10,'center');T(x,'ধূসর পদার্থ',SC[0]+70,SC[1]-20,DIM,9);
+    ell(x,312,135,11,8,'#c4b5fd');T(x,'গ্যাংলিয়ন',310,160,DIM,9,'center');
+    ln8(x,SEN,'#60a5fa',4);if(k===1)ln8(x,INT,'#a3e635',4);ln8(x,MOT,cut?'#475569':'#f87171',4);if(cut){T(x,'✂',270,205,'#fca5a5',18,'center');}ln8(x,BRN,'#fbbf24',3);T(x,'↑ মস্তিষ্কে',372,14,'#fde68a',10,'left');
+    T(x,'সংবেদী',200,190,'#93c5fd',10,'center');T(x,'চেষ্টীয়',300,212,'#fca5a5',10,'center');if(k===1)T(x,'সংযোজক',410,135,'#bef264',10,'left');
+    var kick=0;if(u>0&&u<4){var f1=u/0.5,f2=(u-0.5)/(k?0.15:0.001),f3=(u-(k?0.65:0.5))/0.5;if(f1<1)dot(x,at8(SEN,f1)[0],at8(SEN,f1)[1],'#facc15',7);else if(k&&f2<1)dot(x,at8(INT,f2)[0],at8(INT,f2)[1],'#facc15',7);else if(f3<1){if(!cut)dot(x,at8(MOT,f3)[0],at8(MOT,f3)[1],'#facc15',7);}else if(!cut)kick=Math.max(0,Math.sin(Math.min(1,(f3-1)*2)*Math.PI));var fb=(u-0.3)/1.4;if(fb>0&&fb<1)dot(x,at8(BRN,fb)[0],at8(BRN,fb)[1],'#fde68a',5);}
+    if(k===0){bone8(x,40,150,120,230);x.save();x.translate(120,232);x.rotate(-kick*0.7);bone8(x,0,0,-10,80);x.restore();T(x,'🔨',90+(u>0&&u<0.3?0:-14),205,'#fff',20,'center');T(x,'হাঁটুর টেনডন',60,260,DIM,9);}
+    else{x.save();x.translate(90,230);x.translate(-kick*40,-kick*15);T(x,'✋',0,0,'#fff',32,'center');x.restore();T(x,'🔥',90,280,'#fff',24,'center');}
+    var res=u<0||u>5?'"উদ্দীপনা দাও" চাপো।':u<(k?0.65:0.5)?'সংকেত চলছে…':cut?'⚠️ মোটর নিউরন কাটা: পেশি সাড়া দিল না! কিন্তু সংবেদী পথ অক্ষত বলে মস্তিষ্ক স্পর্শ বা ব্যথা ঠিকই টের পেল।':(k?'✅ হাত ঝট করে সরে গেল; মস্তিষ্কে ব্যথার অনুভূতি পৌঁছাল তার একটু পরে। পথ: তাপ-রিসেপ্টর → সংবেদী নিউরন → সুষুম্নাকাণ্ডের সংযোজক নিউরন → চেষ্টীয় নিউরন → বাহুর পেশি (দুই সিন্যাপস)।':'✅ পা লাফিয়ে উঠল! পথ: টেনডনের প্রসারণ-রিসেপ্টর → সংবেদী নিউরন → সুষুম্নাকাণ্ডে সরাসরি চেষ্টীয় নিউরন → উরুর কোয়াড্রিসেপস পেশি। মাঝে সংযোজক নিউরন নেই (একসিন্যাপসীয়), তাই খুব দ্রুত।');
+    $('o9').innerHTML=res+'<br>💡 প্রতিবর্ত ক্রিয়া মস্তিষ্কের সিদ্ধান্তের অপেক্ষা করে না বলে দ্রুত ও আত্মরক্ষামূলক; চিকিৎসকেরা হাঁটু-ঝাঁকুনি দিয়ে সুষুম্নাকাণ্ড ও স্নায়ু পরীক্ষা করেন।';});
+  function bone8(x,x1,y1,x2,y2){ln8(x,[[x1,y1],[x2,y2]],'#fcd9b6',22);}
+})();
+
+/* ---------- ল্যাব ১০: চোখের গঠন ---------- */
+(function(){
+  var I={cor:['কর্নিয়া','স্ক্লেরার সামনের স্বচ্ছ উত্তল অংশ; রক্তনালি নেই; আলোর প্রবেশপথ ও সবচেয়ে বেশি প্রতিসরণ এখানে।'],con:['কনজাংটিভা','কর্নিয়ার সামনে ও চোখের পাতার ভেতরে স্বচ্ছ পাতলা পর্দা; প্রদাহে চোখ ওঠা (কনজাংটিভাইটিস)।'],aq:['অ্যাকুয়াস হিউমার','কর্নিয়া ও লেন্সের মাঝের জলীয় তরল; কর্নিয়া-লেন্সে পুষ্টি দেয়, চাপ বজায় রাখে (চাপ বাড়লে গ্লুকোমা)।'],iri:['আইরিস','কোরয়েডের রঙিন অগ্রভাগ (চোখের রং); বৃত্তাকার ও অরীয় পেশি দিয়ে পিউপিলের আকার বদলায়।'],pup:['পিউপিল (তারারন্ধ্র)','আইরিসের মাঝের ছিদ্র; আলো এখান দিয়ে লেন্সে যায়।'],len:['লেন্স','স্বচ্ছ, দ্বি-উত্তল, স্থিতিস্থাপক; আকার বদলে ফোকাস করে (উপযোজন)। ঘোলা হলে ছানি।'],cil:['সিলিয়ারি বডি ও পেশি','কোরয়েডের মোটা অংশ; পেশির সংকোচন-শিথিলনে লেন্সের বক্রতা বদলায়; অ্যাকুয়াস হিউমার তৈরি করে।'],sus:['সাসপেনসরি লিগামেন্ট','লেন্সকে সিলিয়ারি বডির সাথে ঝুলিয়ে রাখা সূক্ষ্ম তন্তু।'],vit:['ভিট্রিয়াস হিউমার','লেন্সের পেছনের বড় প্রকোষ্ঠে স্বচ্ছ জেলি; অক্ষিগোলকের আকৃতি রাখে, রেটিনাকে চেপে রাখে।'],ret:['রেটিনা','সবচেয়ে ভেতরের আলোকসংবেদী স্তর; রড ও কোন কোষ থাকে; এখানে প্রতিবিম্ব পড়ে।'],cho:['কোরয়েড','মাঝের কালো রক্তনালিময় স্তর; রেটিনায় পুষ্টি দেয়, ভেতরের আলো শোষণ করে প্রতিফলন রোধ করে।'],scl:['স্ক্লেরা','বাইরের সাদা শক্ত তন্তুময় স্তর; আকৃতি ও সুরক্ষা; বাহ্যিক পেশি এতে যুক্ত।'],fov:['পীতবিন্দু (ফোভিয়া)','রেটিনার কেন্দ্রের হলুদ খাঁজ; শুধু ঘন কোন কোষ; সবচেয়ে স্পষ্ট ও রঙিন দেখা।'],bli:['অন্ধবিন্দু','অপটিক স্নায়ু যেখানে বের হয়; রড-কোন নেই, প্রতিবিম্ব পড়লে দেখা যায় না।'],opt:['অপটিক স্নায়ু','দ্বিতীয় করোটিক স্নায়ু; রেটিনার সংকেত মস্তিষ্কের দর্শনকেন্দ্রে নেয়।']};
+  var cv=$('c10'),x=cv.getContext('2d'),sel='len',C=[270,160],R=120;
+  var Z=[['pup',140,160,8],['len',172,160,16],['sus',178,112,8],['sus',178,208,8],['cil',178,96,10],['cil',178,224,10],['iri',150,128,9],['iri',150,192,9],['aq',140,160,14],['con',118,160,5],['cor',125,160,10],['fov',388,160,8],['bli',384,195,9],['opt',430,205,14],['vit',280,160,60],['ret',270,48,5],['cho',270,42,4],['scl',270,35,6]];
+  function info(){$('o10').innerHTML='<b>'+I[sel][0]+'</b>: '+I[sel][1]+'<br>💡 আলোর পথ: কর্নিয়া → অ্যাকুয়াস হিউমার → পিউপিল → লেন্স → ভিট্রিয়াস হিউমার → রেটিনা → অপটিক স্নায়ু → মস্তিষ্ক।';}
+  cv.onclick=function(e){var p=cxy(cv,e),k=pick8(cv,e,Z);var d=Math.hypot(p[0]-C[0],p[1]-C[1]);if(p[0]>150&&d>108&&d<130&&!(p[0]>360&&Math.abs(p[1]-160)<50)){k=d>123?'scl':d>116?'cho':'ret';}if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);x.save();x.beginPath();x.arc(C[0],C[1],R+8,0,7);x.fillStyle=H8(sel,'scl',t,'#f1f5f9');x.fill();x.beginPath();x.arc(C[0],C[1],R,0,7);x.fillStyle=H8(sel,'cho',t,'#3f1d1d');x.fill();x.beginPath();x.arc(C[0],C[1],R-6,0,7);x.fillStyle=H8(sel,'ret',t,'#fda4af');x.fill();x.beginPath();x.arc(C[0],C[1],R-11,0,7);x.fillStyle=H8(sel,'vit',t,'#1e3a5f');x.fill();x.restore();
+    x.fillStyle='#0b1424';x.fillRect(140,60,40,200);x.fillStyle=H8(sel,'aq',t,'rgba(125,211,252,.35)');x.beginPath();x.ellipse(150,160,30,72,0,Math.PI*0.5,Math.PI*1.5);x.fill();x.fillRect(150,88,22,144);
+    x.strokeStyle=H8(sel,'cor',t,'#bae6fd');x.lineWidth=5;x.beginPath();x.ellipse(150,160,32,75,0,Math.PI*0.55,Math.PI*1.45);x.stroke();x.strokeStyle=H8(sel,'con',t,'rgba(255,255,255,.5)');x.lineWidth=1.5;x.beginPath();x.ellipse(146,160,36,80,0,Math.PI*0.55,Math.PI*1.45);x.stroke();
+    x.fillStyle=H8(sel,'iri',t,'#2563eb');x.fillRect(146,96,9,52);x.fillRect(146,172,9,52);x.fillStyle=H8(sel,'pup',t,'rgba(0,0,0,0)');x.fillRect(146,148,9,24);
+    x.fillStyle=H8(sel,'cil',t,'#7f1d1d');x.beginPath();x.moveTo(168,52);x.lineTo(190,58);x.lineTo(184,104);x.lineTo(168,100);x.fill();x.beginPath();x.moveTo(168,268);x.lineTo(190,262);x.lineTo(184,216);x.lineTo(168,220);x.fill();
+    x.strokeStyle=H8(sel,'sus',t,'#e2e8f0');x.lineWidth=1.5;for(var s=0;s<4;s++){x.beginPath();x.moveTo(178,104+s*2);x.lineTo(172,128+s);x.moveTo(178,216-s*2);x.lineTo(172,192-s);x.stroke();}
+    x.fillStyle=H8(sel,'len',t,'rgba(254,243,199,.9)');x.beginPath();x.ellipse(172,160,16,34,0,0,7);x.fill();
+    x.fillStyle=H8(sel,'opt',t,'#fde68a');x.beginPath();x.moveTo(380,182);x.lineTo(460,198);x.lineTo(460,222);x.lineTo(380,208);x.fill();ell(x,384,195,8,9,H8(sel,'bli',t,'#fef9c3'));ell(x,388,160,6,6,H8(sel,'fov',t,'#facc15'));
+    x.strokeStyle='rgba(250,204,21,.7)';x.lineWidth=1.5;[[-30,0],[30,0]].forEach(function(r){x.beginPath();x.moveTo(20,160+r[0]);x.lineTo(150,160+r[0]*0.4);x.lineTo(172,160+r[0]*0.3);x.lineTo(388,160);x.stroke();});var f=(t*0.5)%1;dot(x,lerp(20,388,f),160,'#facc15',4);
+    T(x,I[sel][0],530,28,AMB,14,'right','800');T(x,'আলো →',20,140,'#fde68a',10);});
+})();
+
+/* ---------- ল্যাব ১১: পিউপিল ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),pr=20;
+  loop(cv,function(t,dt){var lt=num('lt11',50)/100;$('lt11v').textContent=bn(Math.round(lt*100));var tg=lerp(36,7,lt);pr+=(tg-pr)*Math.min(1,dt*3);bg(x,cv);x.fillStyle='rgba(250,204,21,'+(lt*0.25)+')';x.fillRect(0,0,540,250);T(x,lt>0.6?'☀️':lt<0.25?'🌙':'💡',40,50,'#fff',30,'center');
+    ell(x,270,125,150,80,'#f8fafc');ell(x,270,125,70,70,'#2563eb');var circ=lt>0.5,rad=lt<0.5;
+    x.strokeStyle=circ?hl8(true,t)||'#93c5fd':'#1d4ed8';x.lineWidth=circ?5:2;x.beginPath();x.arc(270,125,pr+8,0,7);x.stroke();
+    x.strokeStyle=rad?hl8(true,t)||'#93c5fd':'#1e40af';x.lineWidth=rad?3:1.5;for(var i=0;i<24;i++){var a=i*Math.PI/12;x.beginPath();x.moveTo(270+Math.cos(a)*(pr+12),125+Math.sin(a)*(pr+12));x.lineTo(270+Math.cos(a)*66,125+Math.sin(a)*66);x.stroke();}
+    ell(x,270,125,pr,pr,'#020617');dot(x,258,112,'rgba(255,255,255,.8)',5);T(x,'পিউপিলের ব্যাস ≈ '+fx(pr/36*8,1)+' mm',270,232,AMB,13,'center','800');
+    $('o11').innerHTML=(circ?'উজ্জ্বল আলো: আইরিসের <b>বৃত্তাকার পেশি</b> সংকুচিত (প্যারাসিমপ্যাথেটিক, অকুলোমোটর স্নায়ু) → পিউপিল ছোট → কম আলো ঢোকে, রেটিনা ঝলসে যায় না।':rad?'কম আলো: আইরিসের <b>অরীয় পেশি</b> সংকুচিত (সিমপ্যাথেটিক) → পিউপিল বড় → বেশি আলো ঢুকে দেখতে সাহায্য করে। ভয় পেলেও অ্যাড্রেনালিনে পিউপিল বড় হয়।':'মাঝারি আলো: দুই পেশির ভারসাম্য।')+'<br>💡 এটি একটি প্রতিবর্ত ক্রিয়া; চিকিৎসকেরা টর্চ জ্বেলে মস্তিষ্ক ও স্নায়ু ঠিক আছে কিনা পরীক্ষা করেন। পিউপিল ~২ থেকে ~৮ mm পর্যন্ত বদলায়।';});
+})();
+
+/* ---------- চোখ (সরল) আঁকা ---------- */
+function eye8(x,cx,cy,r,lt){ell(x,cx,cy,r+4,r+4,'#f1f5f9');ell(x,cx,cy,r,r,'#1e3a5f');x.strokeStyle='#fda4af';x.lineWidth=4;x.beginPath();x.arc(cx,cy,r-2,-Math.PI*0.6,Math.PI*0.6);x.stroke();x.strokeStyle='#bae6fd';x.lineWidth=3;x.beginPath();x.arc(cx,cy,r+3,Math.PI*0.75,Math.PI*1.25);x.stroke();ell(x,cx-r*0.72,cy,lt||9,r*0.32,'rgba(254,243,199,.9)');}
+
+/* ---------- ল্যাব ১২: উপযোজন ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),A=[[10,7],[20,10],[30,14],[40,22],[50,40],[60,80],[70,100]];
+  function np(a){for(var i=1;i<A.length;i++)if(a<=A[i][0])return lerp(A[i-1][1],A[i][1],(a-A[i-1][0])/(A[i][0]-A[i-1][0]));return 100;}
+  loop(cv,function(t){var d=num('d12',300),ag=num('ag12',18);$('d12v').textContent=bn(d);$('ag12v').textContent=bn(ag);var n=np(ag),need=Math.min(1,25/d),maxAcc=Math.min(1,25/n),acc=Math.min(need,maxAcc),blur=need>maxAcc+0.02;bg(x,cv);
+    var ox=lerp(250,20,Math.log(d/10)/Math.log(60)),EX=400,EY=130;T(x,'🌸',ox,EY+8,'#fff',26,'center');x.strokeStyle='rgba(250,204,21,.6)';x.lineWidth=1.5;[-26,26].forEach(function(o){x.beginPath();x.moveTo(ox,EY);x.lineTo(EX-60,EY+o*Math.min(1,0.5+need));x.lineTo(EX+(blur?80:96),EY+(blur?o*0.2:0));x.stroke();});
+    ell(x,EX,EY,100,100,'#1e3a5f');x.strokeStyle='#fda4af';x.lineWidth=5;x.beginPath();x.arc(EX,EY,96,-0.9,0.9);x.stroke();var th=lerp(9,24,acc);
+    x.fillStyle=blur?'rgba(254,243,199,.6)':'rgba(254,243,199,.95)';x.beginPath();x.ellipse(EX-60,EY,th,36,0,0,7);x.fill();
+    x.fillStyle=acc>0.3?hl8(true,t)||'#ef4444':'#7f1d1d';x.fillRect(EX-68,EY-82,16,30);x.fillRect(EX-68,EY+52,16,30);x.strokeStyle='#e2e8f0';x.lineWidth=1.5;x.beginPath();x.moveTo(EX-60,EY-52);x.lineTo(EX-60,EY-36+acc*4);x.moveTo(EX-60,EY+52);x.lineTo(EX-60,EY+36-acc*4);x.stroke();
+    T(x,blur?'😵 ঝাপসা':'✅ স্পষ্ট',EX+40,EY-110+10,blur?'#fca5a5':'#86efac',14,'center','800');T(x,'নিকট বিন্দু ~'+bn(Math.round(n))+' সেমি',20,240,DIM,11);
+    $('o12').innerHTML=(d<60?'কাছের বস্তু: <b>সিলিয়ারি পেশি সংকুচিত</b> → সাসপেনসরি লিগামেন্ট ঢিলা → স্থিতিস্থাপক লেন্স নিজে থেকে <b>মোটা ও বেশি বাঁকা</b> হয় → ফোকাস দূরত্ব কমে।':'দূরের বস্তু: <b>সিলিয়ারি পেশি শিথিল</b> → সাসপেনসরি লিগামেন্ট টানটান → লেন্স <b>পাতলা ও চ্যাপ্টা</b>।')+(blur?'<br>⚠️ এই বয়সে লেন্স আর এত মোটা হতে পারে না ('+bn(Math.round(n))+' সেমির কাছে স্পষ্ট দেখা যায় না)। বয়সে লেন্সের স্থিতিস্থাপকতা কমে: <b>প্রেসবায়োপিয়া (চালশে)</b>; উত্তল লেন্সের চশমা লাগে।':'')+'<br>💡 সুস্থ তরুণ চোখের নিকট বিন্দু ~২৫ সেমি ধরা হয় (স্পষ্ট দর্শনের নিকটতম দূরত্ব)।';});
+})();
+
+/* ---------- ল্যাব ১৩: উল্টো প্রতিবিম্ব ---------- */
+(function(){
+  var O=['🌳 গাছ','🔤 অক্ষর F','🕯️ মোমবাতি'],k=0,cv=$('c13'),x=cv.getContext('2d');btnGroup('m13',O,function(i){k=i;},0);
+  function obj(x,X,Y,s,flip){x.save();x.translate(X,Y);x.scale(s,flip?-s:s);if(k===0){x.fillStyle='#a16207';x.fillRect(-4,-10,8,40);x.fillStyle='#22c55e';x.beginPath();x.arc(0,-24,20,0,7);x.fill();}else if(k===1){x.fillStyle='#f472b6';x.fillRect(-12,-30,8,60);x.fillRect(-12,-30,30,8);x.fillRect(-12,-6,22,8);}else{x.fillStyle='#e2e8f0';x.fillRect(-6,-8,12,38);x.fillStyle='#f59e0b';x.beginPath();x.ellipse(0,-18,6,11,0,0,7);x.fill();}x.restore();}
+  loop(cv,function(t){bg(x,cv);var L=[300,130];obj(x,80,130,1.4,false);eye8(x,370,130,80,12);x.strokeStyle='rgba(250,204,21,.7)';x.lineWidth=1.5;x.beginPath();x.moveTo(80,80);x.lineTo(L[0],L[1]-8);x.lineTo(440,175);x.moveTo(80,175);x.lineTo(L[0],L[1]+8);x.lineTo(440,88);x.stroke();
+    obj(x,440,130,0.55,true);T(x,'রেটিনায়: উল্টো, ছোট, বাস্তব',440,232,'#fda4af',11,'center','700');x.fillStyle='#1e293b';x.fillRect(470,20,62,62);obj(x,501,52,0.55,false);T(x,'🧠 মস্তিষ্ক দেখে',501,96,'#c4b5fd',9,'center');
+    $('o13').innerHTML='কর্নিয়া (সবচেয়ে বেশি) ও লেন্স মিলে উত্তল লেন্সের মতো আলো প্রতিসৃত করে; ফলে রেটিনায় বস্তুর <b>বাস্তব, উল্টো ও ছোট</b> প্রতিবিম্ব হয় (ওপরের আলো নিচে, ডানের আলো বাঁয়ে)। রড-কোন এই আলোকে স্নায়ু উদ্দীপনায় বদলায়; অপটিক স্নায়ু হয়ে মস্তিষ্কের অক্সিপিটাল লোব শৈশব থেকে শেখা অভিজ্ঞতায় ছবিটিকে <b>সোজা করে</b> বুঝে নেয়।<br>💡 দুই চোখের ছবি সামান্য আলাদা; মস্তিষ্ক মিলিয়ে দূরত্ব ও গভীরতা বোঝে (দ্বিনেত্র দর্শন)।';});
+})();
+
+/* ---------- ল্যাব ১৪: রড ও কোন ---------- */
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d');
+  function mix(c,s,b){var g=(c[0]*0.3+c[1]*0.59+c[2]*0.11);return 'rgb('+[0,1,2].map(function(i){return Math.round((g+(c[i]-g)*s)*b);}).join(',')+')';}
+  loop(cv,function(t){var L=num('lt14',80),va=num('va14',100);$('lt14v').textContent=L<15?'রাত':L<45?'গোধূলি':'দিন';$('va14v').textContent=bn(va);var cone=sm(25,55,L),rod=1-sm(40,80,L),bri=Math.max(cone*(0.4+0.6*L/100),rod*Math.min(1,0.25+L/40)*(va/100)),sat=cone;bg(x,cv);
+    x.fillStyle=mix([125,211,252],sat,bri);x.fillRect(20,20,300,140);x.fillStyle=mix([74,222,128],sat,bri);x.fillRect(20,160,300,70);x.fillStyle=mix([248,113,113],sat,bri);x.fillRect(60,90,90,70);x.fillStyle=mix([120,53,15],sat,bri);x.beginPath();x.moveTo(50,90);x.lineTo(105,50);x.lineTo(160,90);x.fill();
+    [[200,190,[239,68,68]],[240,200,[250,204,21]],[280,186,[168,85,247]],[180,210,[59,130,246]]].forEach(function(f){x.fillStyle=mix(f[2],sat,bri);x.beginPath();x.arc(f[0],f[1],10,0,7);x.fill();});x.fillStyle=mix([253,224,71],sat,bri);x.beginPath();x.arc(270,55,18,0,7);x.fill();x.strokeStyle='#e2e8f0';x.strokeRect(20,20,300,210);
+    x.fillStyle='#334155';x.fillRect(350,60,150,14);x.fillStyle='#94a3b8';x.fillRect(350,60,150*rod*(va/100),14);T(x,'রড কোষ সক্রিয়',350,54,DIM,11);x.fillStyle='#334155';x.fillRect(350,120,150,14);var g=x.createLinearGradient(350,0,500,0);g.addColorStop(0,'#ef4444');g.addColorStop(0.5,'#22c55e');g.addColorStop(1,'#3b82f6');x.fillStyle=g;x.fillRect(350,120,150*cone,14);T(x,'কোন কোষ সক্রিয়',350,114,DIM,11);
+    $('o14').innerHTML=(L<40?'মৃদু আলো: শুধু <b>রড কোষ</b> কাজ করে (সংবেদনশীল কিন্তু রং বোঝে না, সূক্ষ্ম খুঁটিনাটি অস্পষ্ট), তাই সব ধূসর দেখায়।':'উজ্জ্বল আলো: <b>কোন কোষ</b> কাজ করে; লাল, সবুজ ও নীল তিন ধরনের কোন কোষের মিশ্র সাড়ায় সব রং ও স্পষ্ট খুঁটিনাটি দেখা যায়।')+(va<50&&L<40?'<br>⚠️ ভিটামিন A কম: রডের রঞ্জক <b>রোডপসিন</b> (অপসিন + রেটিনাল) যথেষ্ট তৈরি হচ্ছে না → অন্ধকারে প্রায় কিছুই দেখা যায় না: <b>রাতকানা</b>। গাজর, মিষ্টি কুমড়া, কলিজা, সবুজ শাক খাও।':'')+'<br>💡 রোডপসিন আলোয় ভেঙে যায়, অন্ধকারে আবার তৈরি হতে কয়েক মিনিট লাগে; তাই উজ্জ্বল জায়গা থেকে অন্ধকার ঘরে ঢুকলে প্রথমে কিছু দেখা যায় না।';});
+})();
+
+/* ---------- ল্যাব ১৫: চোখের ত্রুটি ---------- */
+(function(){
+  var D=[['মায়োপিয়া (নিকটদৃষ্টি)','far',-1,'অবতল','অক্ষিগোলক লম্বা বা লেন্স বেশি বাঁকা; দূরের বস্তুর প্রতিবিম্ব রেটিনার <b>সামনে</b> পড়ে, দূরের জিনিস ঝাপসা।'],['হাইপারমেট্রোপিয়া (দূরদৃষ্টি)','near',1,'উত্তল','অক্ষিগোলক ছোট বা লেন্স কম বাঁকা; কাছের বস্তুর প্রতিবিম্ব রেটিনার <b>পেছনে</b> পড়ে, কাছের জিনিস ঝাপসা।'],['প্রেসবায়োপিয়া (চালশে)','near',1,'উত্তল বা বাইফোকাল','বয়সে লেন্সের স্থিতিস্থাপকতা ও সিলিয়ারি পেশির শক্তি কমে; কাছের বস্তুতে লেন্স মোটা হতে পারে না।'],['অ্যাস্টিগম্যাটিজম','far',0,'সিলিন্ড্রিক্যাল','কর্নিয়া বা লেন্সের বক্রতা সব দিকে সমান নয়; খাড়া ও আড়াআড়ি রেখা একসাথে স্পষ্ট দেখা যায় না।'],['ছানি (ক্যাটারাক্ট)','far',2,'অপারেশনে কৃত্রিম লেন্স (IOL)','বয়স, ডায়াবেটিস বা অতিবেগুনি রশ্মিতে লেন্সের প্রোটিন ঘোলা হয়; আলো ছড়িয়ে যায়, সব ঝাপসা।']],k=0,cv=$('c15'),x=cv.getContext('2d');
+  btnGroup('m15',D.map(function(d){return d[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var d=D[k],cr=$('cr15').checked,EX=380,EY=125,R=95,rx=EX+R-6;bg(x,cv);
+    var eyeR=k===0?R+10:k===1?R-12:R;ell(x,EX+(eyeR-R)/2,EY,eyeR,R,'#1e3a5f');x.strokeStyle='#fda4af';x.lineWidth=5;x.beginPath();x.ellipse(EX+(eyeR-R)/2,EY,eyeR-3,R-3,0,-0.8,0.8);x.stroke();var ret=EX+(eyeR-R)/2+eyeR-6;
+    var lx=EX-R+30;ell(x,lx,EY,k===0?16:k===1?8:11,34,k===4&&!cr?'rgba(203,213,225,.95)':'rgba(254,243,199,.9)');
+    var near=d[1]==='near',sx=near?150:10,fx2=cr?ret:d[2]===-1?ret-50:d[2]===1?ret+45:ret;
+    if(cr&&k<4){var gx=lx-70;x.strokeStyle='#e2e8f0';x.lineWidth=3;x.beginPath();if(d[2]<0){x.moveTo(gx-6,EY-45);x.quadraticCurveTo(gx+6,EY,gx-6,EY+45);x.moveTo(gx+6,EY-45);x.quadraticCurveTo(gx-6,EY,gx+6,EY+45);}else if(d[2]>0){x.moveTo(gx,EY-45);x.quadraticCurveTo(gx+14,EY,gx,EY+45);x.moveTo(gx,EY-45);x.quadraticCurveTo(gx-14,EY,gx,EY+45);}else{x.rect(gx-5,EY-45,10,90);}x.stroke();T(x,'👓',gx,EY-55,'#fff',16,'center');}
+    if(cr&&k===4)T(x,'IOL',lx,EY-44,'#86efac',11,'center','800');
+    x.strokeStyle='rgba(250,204,21,.8)';x.lineWidth=1.5;[-30,0,30].forEach(function(o,i){var sy=near?EY+o*0.3:EY+o;x.beginPath();x.moveTo(sx,sy);x.lineTo(lx,EY+o);if(k===4&&!cr){x.lineTo(ret,EY+o*1.6+Math.sin(t*3+i)*10);}else if(k===3&&!cr){x.lineTo(i===1?ret:ret-25*(i-1),EY);}else{x.lineTo(fx2,EY);if(fx2<ret)x.lineTo(ret,EY-o*(ret-fx2)/(fx2-lx));}x.stroke();});
+    if(near)T(x,'🔸',150,EY+5,'#fff',14,'center');else T(x,'দূরের বস্তু ←',20,EY-40,DIM,10);ell(x,Math.min(fx2,ret+40),EY,4,4,fx2===ret?'#22c55e':'#ef4444');T(x,fx2===ret&&k!==4&&!(k===3&&!cr)?'✅ রেটিনায় ফোকাস':'❌ ফোকাস রেটিনায় নয়',EX,235,fx2===ret&&!(k===4&&!cr)&&!(k===3&&!cr)?'#86efac':'#fca5a5',12,'center','800');
+    $('o15').innerHTML='<b>'+d[0]+'</b>: '+d[4]+'<br>🛠️ প্রতিকার: <b>'+d[3]+'</b>'+(k===0?' লেন্স আলোকে একটু ছড়িয়ে দেয়, ফোকাস পিছিয়ে রেটিনায় আসে।':k===1||k===2?' লেন্স আলোকে আগেই কিছুটা কেন্দ্রীভূত করে, ফোকাস এগিয়ে রেটিনায় আসে।':k===3?' লেন্স শুধু এক তলে বক্রতা সংশোধন করে।':' ঘোলা লেন্স সরিয়ে স্বচ্ছ কৃত্রিম লেন্স বসানো হয়।')+(cr?'':'<br>👉 "সংশোধনী লেন্স লাগাও" চেপে দেখো।');});
+})();
+
+/* ---------- ল্যাব ১৬: অন্ধবিন্দু ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d');
+  loop(cv,function(t){var d=num('d16',45);$('d16v').textContent=bn(d);var ang=Math.atan(8/d)*180/Math.PI,gone=ang>13.6&&ang<17.4;bg(x,cv);
+    x.fillStyle='#f8fafc';x.fillRect(30,30,300,110);x.fillStyle='#0f172a';x.font='bold 30px sans-serif';x.textAlign='center';x.fillText('+',90,96);x.textAlign='left';if(!gone){x.beginPath();x.arc(270,86,12,0,7);x.fill();}T(x,'(৮ সেমি দূরে দূরে)',180,132,'#64748b',10,'center');T(x,'তোমার ডান চোখে যা দেখছ:',30,22,DIM,11);
+    var EX=430,EY=215,s=2.2;x.strokeStyle='#64748b';x.setLineDash([3,3]);x.beginPath();x.moveTo(EX-d*s*0.0+0,EY);x.stroke();x.setLineDash([]);ell(x,EX,EY,26,26,'#1e3a5f');x.strokeStyle='#fda4af';x.lineWidth=3;x.beginPath();x.arc(EX,EY,24,-Math.PI*0.5-0.9,-Math.PI*0.5+0.9);x.stroke();
+    var py=EY-Math.min(130,d*1.8),fov=[EX,EY+24],bs=[EX+Math.sin(15.5*Math.PI/180)*24,EY+24*Math.cos(15.5*Math.PI/180)];x.fillStyle='#f8fafc';x.fillRect(EX-6,py-6,12,12);T(x,'+',EX,py+5,'#0f172a',12,'center','800');var dx=EX-Math.tan(ang*Math.PI/180)*(EY-py);
+    T(x,'•',dx,py+6,gone?'#475569':'#0f172a',22,'center','800');x.strokeStyle='rgba(250,204,21,.8)';x.lineWidth=1.5;x.beginPath();x.moveTo(EX,py);x.lineTo(fov[0],fov[1]);x.moveTo(dx,py);var hit=[EX+Math.sin(ang*Math.PI/180)*24,EY+24*Math.cos(ang*Math.PI/180)];x.lineTo(hit[0],hit[1]);x.stroke();ell(x,fov[0],fov[1],3,3,'#facc15');ell(x,bs[0],bs[1],4,4,'#fef9c3');T(x,'অন্ধবিন্দু',bs[0]+8,bs[1]+10,'#fef9c3',9);T(x,'পীতবিন্দু',fov[0]-8,fov[1]+12,'#facc15',9,'right');T(x,'ওপর থেকে দেখা ডান চোখ',EX,272,DIM,9,'center');
+    T(x,'কোণ ≈ '+fx(ang,1)+'°',360,40,AMB,13,'left','800');
+    $('o16').innerHTML=(gone?'🎉 <b>বিন্দুটি উধাও!</b> এই দূরত্বে (~'+bn(d)+' সেমি) বিন্দুর প্রতিবিম্ব রেটিনার <b>অন্ধবিন্দুতে</b> পড়ছে, যেখানে অপটিক স্নায়ু বের হয় এবং কোনো রড বা কোন কোষ নেই।':'বিন্দুটি দেখা যাচ্ছে; প্রতিবিম্ব রেটিনার আলোকসংবেদী অংশে পড়ছে। কাগজ আস্তে আস্তে কাছে-দূরে সরাও।')+'<br>💡 অন্ধবিন্দু পীতবিন্দু থেকে নাকের দিকে ~১৫° দূরে, তাই ক্রস থেকে ৮ সেমি দূরের বিন্দু প্রায় ২৫–৩৩ সেমি দূরত্বে অদৃশ্য হয়। দৈনন্দিন জীবনে টের পাই না কারণ দুই চোখের অন্ধবিন্দু ভিন্ন জায়গায়, আর মস্তিষ্ক আশপাশের নকশা দিয়ে ফাঁক ভরিয়ে দেয়। নিজে কাগজে এঁকে পরীক্ষা করে দেখো!';});
+})();
+
+/* ---------- ল্যাব ১৭: কান ---------- */
+(function(){
+  var I={pin:['কর্ণছত্র (পিনা)','বহিঃকর্ণ','স্থিতিস্থাপক তরুণাস্থির ভাঁজকরা অংশ; শব্দতরঙ্গ সংগ্রহ করে কর্ণকুহরে পাঠায়, শব্দের দিক বুঝতে সাহায্য করে।'],can:['কর্ণকুহর','বহিঃকর্ণ','~২.৫ সেমি বাঁকা নালি; সূক্ষ্ম লোম ও সেরুমেন (কানের খোল) ধুলা ও জীবাণু আটকায়।'],tym:['কর্ণপটহ (টিমপ্যানিক পর্দা)','বহিঃ ও মধ্যকর্ণের সীমানা','পাতলা টানটান পর্দা; শব্দতরঙ্গে কাঁপে। বেশি জোরে শব্দে বা খোঁচায় ফেটে যেতে পারে।'],mal:['ম্যালিয়াস (হাতুড়ি)','মধ্যকর্ণ','কর্ণপটহে লাগানো প্রথম অস্থিকা।'],inc:['ইনকাস (নেহাই)','মধ্যকর্ণ','ম্যালিয়াস ও স্টেপিসের মাঝের অস্থিকা।'],sta:['স্টেপিস (রেকাব)','মধ্যকর্ণ','দেহের ক্ষুদ্রতম অস্থি; পাদতল ডিম্বাকার জানালায় বসানো। তিন অস্থিকা মিলে কম্পন ~২০ গুণ বাড়ায়।'],eus:['ইউস্টেশিয়ান নালি','মধ্যকর্ণ','মধ্যকর্ণকে গলবিলের সাথে যুক্ত করে; কর্ণপটহের দুপাশে বায়ুচাপ সমান রাখে। ঠান্ডা লাগলে বন্ধ হয়ে কানে ব্যথা।'],ov:['ডিম্বাকার ও গোল জানালা','মধ্য ও অন্তঃকর্ণের সীমানা','ডিম্বাকার জানালা দিয়ে কম্পন অন্তঃকর্ণে ঢোকে; গোল জানালা দিয়ে তরলের চাপ মুক্ত হয়।'],coc:['ককলিয়া','অন্তঃকর্ণ','শামুকের মতো ~২.৭৫ পাক; ভেতরে অর্গান অব কর্টি শব্দকে স্নায়ু সংকেতে বদলায়।'],sem:['অর্ধবৃত্তাকার নালি (৩টি)','অন্তঃকর্ণ','তিনটি পরস্পর লম্ব তলে; গোড়ার অ্যাম্পুলায় ক্রিস্টা মাথার ঘূর্ণন টের পায় (গতিশীল ভারসাম্য)।'],ves:['ভেস্টিবিউল (ইউট্রিকল ও স্যাকিউল)','অন্তঃকর্ণ','অটোলিথযুক্ত ম্যাকুলা মাথার অবস্থান ও সরলরৈখিক গতি টের পায় (স্থির ভারসাম্য)।'],ner:['অডিটরি (ভেস্টিবুলোকক্লিয়ার) স্নায়ু','অন্তঃকর্ণ থেকে মস্তিষ্কে','অষ্টম করোটিক স্নায়ু; শ্রবণ সংকেত টেম্পোরাল লোবে, ভারসাম্যের সংকেত সেরিবেলামে নেয়।']};
+  var Z=[['pin',60,140,42],['can',150,150,105,150,8],['tym',212,150,9],['mal',232,138,7],['inc',252,132,7],['sta',272,142,7],['eus',260,220,7],['ov',292,150,7],['coc',345,190,26],['sem',345,95,30],['ves',318,148,12],['ner',420,160,14]];
+  var cv=$('c17'),x=cv.getContext('2d'),sel='coc';
+  function info(){var d=I[sel];$('o17').innerHTML='<b>'+d[0]+'</b> ['+d[1]+']: '+d[2];}
+  cv.onclick=function(e){var k=pick8(cv,e,Z);if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);var v=Math.sin(t*12)*1.5;x.fillStyle='rgba(148,163,184,.15)';x.fillRect(200,60,320,200);
+    x.fillStyle=H8(sel,'pin',t,'#fcd9b6');x.beginPath();x.moveTo(100,80);x.bezierCurveTo(20,40,0,200,80,230);x.bezierCurveTo(110,235,110,190,100,170);x.lineTo(100,130);x.fill();x.strokeStyle='#c2876b';x.lineWidth=3;x.beginPath();x.moveTo(80,90);x.bezierCurveTo(40,80,40,180,80,200);x.stroke();
+    x.fillStyle=H8(sel,'can',t,'#7c2d12');x.fillRect(100,140,110,20);x.strokeStyle=H8(sel,'tym',t,'#e2e8f0');x.lineWidth=4;x.beginPath();x.moveTo(212+v,124);x.quadraticCurveTo(218+v,150,212+v,176);x.stroke();
+    ln8(x,[[214+v,150],[232,138]],H8(sel,'mal',t,'#e8dcc0'),6);ln8(x,[[232,138],[252,130]],H8(sel,'inc',t,'#e8dcc0'),6);ln8(x,[[252,130],[272,142],[290,150]],H8(sel,'sta',t,'#e8dcc0'),5);
+    x.fillStyle=H8(sel,'eus',t,'#94a3b8');x.beginPath();x.moveTo(240,175);x.lineTo(256,175);x.lineTo(290,262);x.lineTo(270,262);x.fill();ell(x,292,150,5,9,H8(sel,'ov',t,'#a5f3fc'));ell(x,300,180,5,6,H8(sel,'ov',t,'#a5f3fc'));
+    ell(x,318,148,16,14,H8(sel,'ves',t,'#c4b5fd'));x.strokeStyle=H8(sel,'sem',t,'#a78bfa');x.lineWidth=7;x.beginPath();x.arc(330,100,26,Math.PI*0.6,Math.PI*2.2);x.stroke();x.beginPath();x.ellipse(360,104,14,30,0.5,0,7);x.stroke();x.beginPath();x.ellipse(335,110,32,12,-0.2,0,7);x.stroke();
+    x.strokeStyle=H8(sel,'coc',t,'#38bdf8');x.lineWidth=8;x.beginPath();for(var a=0;a<Math.PI*5.5;a+=0.1){var r=28-a*1.4,X=345+Math.cos(a)*r,Y=190+Math.sin(a)*r;a?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+    ln8(x,[[330,150],[380,160],[460,160]],H8(sel,'ner',t,'#fde68a'),6);T(x,'→ মস্তিষ্ক',462,164,'#fde68a',10);
+    T(x,'বহিঃকর্ণ',70,30,DIM,11,'center');T(x,'মধ্যকর্ণ',250,52,DIM,11,'center');T(x,'অন্তঃকর্ণ',370,52,DIM,11,'center');T(x,I[sel][0],530,285,AMB,13,'right','800');});
+})();
+
+/* ---------- ল্যাব ১৮: শ্রবণ ---------- */
+(function(){
+  var ST=[['পিনা শব্দ সংগ্রহ করে','শব্দতরঙ্গ (বাতাসের চাপের ঢেউ) কর্ণছত্রে ধাক্কা খেয়ে কর্ণকুহরে ঢোকে।'],['কর্ণপটহ কাঁপে','তরঙ্গ কর্ণপটহকে একই কম্পাঙ্কে কাঁপায়।'],['অস্থিকা কম্পন বাড়ায়','ম্যালিয়াস → ইনকাস → স্টেপিস লিভারের মতো কাজ করে; কর্ণপটহের চেয়ে ডিম্বাকার জানালা অনেক ছোট বলে চাপ ~২০ গুণ বাড়ে।'],['ককলিয়ার তরলে ঢেউ','স্টেপিস ডিম্বাকার জানালা ঠেলে পেরিলিম্ফে চাপের ঢেউ তোলে; ঢেউ এন্ডোলিম্ফ ও বেসিলার পর্দায় যায়; গোল জানালা ফুলে চাপ মুক্ত হয়।'],['বেসিলার পর্দার নির্দিষ্ট জায়গা কাঁপে','উঁচু কম্পাঙ্কে গোড়ার দিকের সরু-শক্ত অংশ, নিচু কম্পাঙ্কে আগার দিকের চওড়া-নরম অংশ সবচেয়ে বেশি কাঁপে।'],['রোম-কোষে স্নায়ু উদ্দীপনা','অর্গান অব কর্টির রোম-কোষের রোম টেক্টোরিয়াল পর্দায় ঘষা খেয়ে বেঁকে যায়; আয়ন চ্যানেল খুলে স্নায়ু উদ্দীপনা তৈরি হয়।'],['মস্তিষ্কে শব্দের অনুভূতি','অডিটরি স্নায়ু সংকেত টেম্পোরাল লোবের শ্রবণকেন্দ্রে নেয়; কোন জায়গার রোম-কোষ উদ্দীপিত তা থেকে মস্তিষ্ক সুরের উচ্চতা বোঝে।']];
+  var S=stepper('18',ST.length,3),cv=$('c18'),x=cv.getContext('2d');
+  loop(cv,function(t,dt){S.tick(dt);var s=S.s,fq=num('fq18',40),hz=Math.round(20*Math.pow(1000,fq/100));$('fq18v').textContent=bn(hz);$('o18').innerHTML='<b>ধাপ '+bn(s+1)+'/'+bn(ST.length)+': '+ST[s][0]+'</b><br>'+ST[s][1]+'<br>🎵 '+bn(hz)+' Hz: বেসিলার পর্দার '+(fq>66?'গোড়ার দিকে (উঁচু সুর)':fq<33?'আগার দিকে (নিচু সুর)':'মাঝামাঝি')+' সাড়া। মানুষ শোনে ২০–২০,০০০ Hz; বয়সে উঁচু কম্পাঙ্ক শোনার ক্ষমতা আগে কমে।';bg(x,cv);
+    var w=Math.min(20,2+fq/6),hl=function(i,c){return s===i?hl8(true,t)||c:c;};
+    for(var i=0;i<5;i++){x.strokeStyle='rgba(148,163,184,'+(s===0?0.8:0.3)+')';x.lineWidth=2;x.beginPath();x.arc(10,110,20+((t*60+i*25)%120),-0.5,0.5);x.stroke();}
+    x.fillStyle=hl(0,'#fcd9b6');x.beginPath();x.ellipse(60,110,18,50,0,0,7);x.fill();x.fillStyle='#7c2d12';x.fillRect(75,100,60,20);var vb=s>=1?Math.sin(t*w)*3:0;x.strokeStyle=hl(1,'#e2e8f0');x.lineWidth=4;x.beginPath();x.moveTo(138+vb,85);x.lineTo(138+vb,135);x.stroke();
+    var vo=s>=2?Math.sin(t*w)*3:0;ln8(x,[[140+vo,110],[160,95+vo],[180,100],[195+vo*1.5,110]],hl(2,'#e8dcc0'),6);ell(x,200,110,5,12,'#a5f3fc');ell(x,200,150,5,8,s>=3?(Math.sin(t*w)>0?'#67e8f9':'#a5f3fc'):'#a5f3fc');
+    x.fillStyle='rgba(56,189,248,.2)';x.fillRect(205,90,320,70);x.strokeStyle=hl(4,'#f472b6');x.lineWidth=3;var peak=lerp(500,220,fq/100);x.beginPath();for(var X=210;X<=520;X+=4){var amp=s>=3?Math.exp(-Math.pow((X-peak)/40,2))*16*(s>=4?1:0.4)*Math.sin(t*w-X/20):0;X===210?x.moveTo(X,125+amp):x.lineTo(X,125+amp);}x.stroke();T(x,'গোড়া (উঁচু সুর)',210,182,DIM,9);T(x,'আগা (নিচু সুর)',520,182,DIM,9,'right');T(x,'বেসিলার পর্দা (ককলিয়া খোলা অবস্থায়)',365,82,DIM,10,'center');
+    if(s>=5){for(var h=0;h<6;h++){var hx=peak-25+h*10;ln8(x,[[hx,125],[hx+Math.sin(t*w)*4,112]],'#fde68a',2);}}
+    if(s>=5){var f=(t*0.6)%1;dot(x,lerp(peak,peak,f),lerp(125,240,f),'#facc15',5);}if(s>=6){T(x,'🧠 টেম্পোরাল লোব: "শুনছি!"',peak,262,'#c4b5fd',12,'center','800');}});
+})();
+
+/* ---------- ল্যাব ১৯: ভারসাম্য ---------- */
+(function(){
+  var cv=$('c19'),x=cv.getContext('2d'),spin=false,w=0,fl=0,ang=0;$('sp19').onclick=function(){spin=!spin;};
+  loop(cv,function(t,dt){var tl=num('tl19',0);$('tl19v').textContent=bn(tl);var tg=spin?3:0;w+=(tg-w)*Math.min(1,dt*1.5);ang+=w*dt;fl+=((spin?w*0.15:0)-fl)*Math.min(1,dt*(spin?0.6:0.35));var lag=w-fl*6;bg(x,cv);
+    x.save();x.translate(110,140);x.rotate(tl*Math.PI/180+(spin?Math.sin(ang)*0.05:0));ell(x,0,0,55,65,'#fcd9b6');ell(x,-18,-10,6,7,'#0b1424');ell(x,18,-10,6,7,'#0b1424');x.strokeStyle='#7c2d12';x.lineWidth=2;x.beginPath();x.arc(0,18,12,0.2,Math.PI-0.2);x.stroke();if(spin){x.strokeStyle='rgba(250,204,21,.7)';x.lineWidth=3;x.beginPath();x.arc(0,0,80,ang,ang+1.5);x.stroke();}x.restore();T(x,'মাথা',110,250,DIM,10,'center');
+    x.save();x.translate(320,90);x.rotate(tl*Math.PI/180);x.fillStyle='#1e293b';x.fillRect(-70,-20,140,50);x.fillStyle='#c4b5fd';x.fillRect(-70,20,140,10);var sh=Math.sin(tl*Math.PI/180)*30;for(var i=0;i<9;i++){var hx=-60+i*15;ln8(x,[[hx,20],[hx+sh*0.5,-2]],'#fde68a',2);}x.fillStyle='rgba(148,163,184,.8)';x.fillRect(-66+sh*0.6,-14,132,14);for(var o=0;o<14;o++)dot(x,-60+o*9+sh*0.6,-17,'#f8fafc',3);x.restore();T(x,'ইউট্রিকল: অটোলিথ পর্দা',320,30,'#c4b5fd',11,'center','700');T(x,Math.abs(tl)>8?'অটোলিথ অভিকর্ষে সরে রোম বাঁকাল':'রোম সোজা',320,160,Math.abs(tl)>8?'#86efac':DIM,10,'center');
+    x.strokeStyle='#a78bfa';x.lineWidth=12;x.beginPath();x.arc(460,200,45,0,7);x.stroke();x.strokeStyle='#38bdf8';x.lineWidth=4;for(var k=0;k<10;k++){var a=k*0.63-fl*3*t*0;var pa=k*0.63+(spin?-lag*0.3:0)+t*(fl*2);x.beginPath();x.arc(460,200,45,pa,pa+0.15);x.stroke();}ell(x,505,200,10,14,'#7c3aed');var cup=Math.max(-1,Math.min(1,(w-fl*6)/3));ln8(x,[[505,212],[505+cup*10,188]],'#fde68a',4);T(x,'অর্ধবৃত্তাকার নালি ও অ্যাম্পুলা',460,140,'#c4b5fd',11,'center','700');
+    $('o19').innerHTML=(Math.abs(tl)>8?'মাথা '+bn(Math.abs(tl))+'° হেলেছে: ইউট্রিকল-স্যাকিউলের <b>অটোলিথ</b> (CaCO₃ দানা) জেলির পর্দাসহ অভিকর্ষে নিচে সরে রোম-কোষ বাঁকায় → মাথার অবস্থান বোঝা যায় (<b>স্থির ভারসাম্য</b>)। ':'')+(spin?'🌀 ঘুরছ: শুরুতে অর্ধবৃত্তাকার নালির এন্ডোলিম্ফ জাড্যের কারণে পিছিয়ে থাকে, অ্যাম্পুলার কিউপুলা বেঁকে ঘূর্ণন টের পাওয়া যায় (<b>গতিশীল ভারসাম্য</b>)। একটানা ঘুরলে তরলও সমান বেগে ঘোরে, তখন কিউপুলা সোজা হয়ে যায়।':Math.abs(fl)>0.03?'🥴 থেমে গেলেও তরল কিছুক্ষণ ঘুরতে থাকে, কিউপুলা উল্টো দিকে বাঁকে: তাই মাথা ঘোরে!':'"ঘোরাও" চেপে দেখো বা মাথা হেলাও।')+'<br>💡 সংকেত ভেস্টিবুলার স্নায়ু হয়ে সেরিবেলামে যায়, যা পেশিকে নির্দেশ দিয়ে দেহ সোজা রাখে। তিনটি নালি তিন তলে থাকায় যেকোনো দিকের ঘূর্ণন বোঝা যায়।';});
+})();
+
+/* ---------- ল্যাব ২০: অন্তঃক্ষরা গ্রন্থি ---------- */
+(function(){
+  var I={hyp:['হাইপোথ্যালামাস','মস্তিষ্কের তলায়','রিলিজিং ও ইনহিবিটিং হরমোন (পিটুইটারি নিয়ন্ত্রণ); ADH ও অক্সিটোসিন তৈরি করে।'],pit:['পিটুইটারি','হাইপোথ্যালামাসের নিচে, স্ফেনয়েড অস্থির খাঁজে','অগ্র: GH (বৃদ্ধি), TSH, ACTH, FSH, LH, প্রোল্যাকটিন; পশ্চাৎ: ADH (পানি ধরে রাখা), অক্সিটোসিন (জরায়ু সংকোচন, দুধ নিঃসরণ)। অন্য গ্রন্থিকে নিয়ন্ত্রণ করে বলে "প্রভু গ্রন্থি"।'],pin:['পিনিয়াল','মস্তিষ্কের মাঝে, পেছনে','মেলাটোনিন: অন্ধকারে বাড়ে, ঘুম-জাগরণের দৈনিক ছন্দ ঠিক রাখে।'],thy:['থাইরয়েড','গলায়, শ্বাসনালির সামনে-দুপাশে','থাইরক্সিন (T₄) ও T₃: বিপাকের হার, দেহতাপ, বৃদ্ধি ও মস্তিষ্কের বিকাশ (আয়োডিন লাগে); ক্যালসিটোনিন: রক্তে Ca²⁺ কমায়।'],par:['প্যারাথাইরয়েড (৪টি)','থাইরয়েডের পেছনে','প্যারাথরমোন: হাড় থেকে Ca²⁺ ছাড়িয়ে ও অন্ত্রে শোষণ বাড়িয়ে রক্তে Ca²⁺ বাড়ায়।'],thm:['থাইমাস','বুকের ওপরে স্টার্নামের পেছনে','থাইমোসিন: T-লিম্ফোসাইট পরিপক্ব করে (রোগপ্রতিরোধ); শিশুকালে বড়, বয়সে ছোট হয়।'],adr:['অ্যাড্রেনাল (২টি)','প্রতিটি বৃক্কের মাথায়','কর্টেক্স: কর্টিসল (গ্লুকোজ ও পীড়ন), অ্যালডোস্টেরন (Na⁺ ও পানি ধরে রাখা), যৌন হরমোন; মেডালা: অ্যাড্রেনালিন ও নরঅ্যাড্রেনালিন (লড়াই বা পালাও)।'],pan:['অগ্ন্যাশয় (আইলেটস অব ল্যাঙ্গারহ্যানস)','পাকস্থলীর নিচে-পেছনে','β-কোষ: ইনসুলিন (রক্তে গ্লুকোজ কমায়); α-কোষ: গ্লুকাগন (বাড়ায়); δ-কোষ: সোমাটোস্ট্যাটিন। মিশ্র গ্রন্থি।'],ova:['ডিম্বাশয় (নারী)','শ্রোণিগহ্বরে জরায়ুর দুপাশে','ইস্ট্রোজেন: নারীর গৌণ যৌন বৈশিষ্ট্য ও ঋতুচক্র; প্রোজেস্টেরন: জরায়ুর প্রাচীর তৈরি ও গর্ভাবস্থা রক্ষা।'],tes:['শুক্রাশয় (পুরুষ)','শ্রোণির বাইরে অণ্ডথলিতে','টেস্টোস্টেরন: শুক্রাণু তৈরি ও পুরুষের গৌণ যৌন বৈশিষ্ট্য (দাড়ি-গোঁফ, ভারী কণ্ঠ, পেশি)।'],gi:['পৌষ্টিকনালির হরমোন','পাকস্থলী ও ডিওডেনামের প্রাচীরে','গ্যাস্ট্রিন (পাকরস ক্ষরণ), সিক্রেটিন ও কোলেসিস্টোকাইনিন (অগ্ন্যাশয় রস ও পিত্ত)।']};
+  var Z=[['pit',270,62,7],['hyp',270,48,7],['pin',282,34,6],['par',262,104,5],['par',278,104,5],['thy',270,100,12],['thm',270,140,12],['adr',245,218,9],['adr',295,218,9],['pan',282,240,14],['gi',250,250,10],['ova',240,300,9],['ova',300,300,9],['tes',270,368,10]];
+  var cv=$('c20'),x=cv.getContext('2d'),sel='pit';
+  function info(){var d=I[sel];$('o20').innerHTML='<b>'+d[0]+'</b> (📍 '+d[1]+'): '+d[2]+'<br>💡 অন্তঃক্ষরা গ্রন্থির নালি নেই; হরমোন সরাসরি রক্তে মেশে।';}
+  cv.onclick=function(e){var k=pick8(cv,e,Z);if(k){sel=k;info();}};info();
+  loop(cv,function(t){bg(x,cv);x.fillStyle='#334155';ell(x,270,45,34,38,'#334155');x.fillRect(255,80,30,22);x.beginPath();x.moveTo(205,100);x.lineTo(335,100);x.lineTo(320,290);x.lineTo(310,350);x.lineTo(230,350);x.lineTo(220,290);x.closePath();x.fill();
+    ell(x,270,48,24,16,'rgba(253,164,175,.35)');ell(x,270,62,7,6,H8(sel,'pit',t,'#a855f7'));ell(x,270,48,7,5,H8(sel,'hyp',t,'#f472b6'));ell(x,282,34,5,5,H8(sel,'pin',t,'#facc15'));
+    x.fillStyle=H8(sel,'thy',t,'#ef4444');x.beginPath();x.ellipse(260,100,9,12,0.3,0,7);x.ellipse(280,100,9,12,-0.3,0,7);x.fill();ell(x,262,105,3,3,H8(sel,'par',t,'#fde68a'));ell(x,278,105,3,3,H8(sel,'par',t,'#fde68a'));
+    ell(x,270,140,14,12,H8(sel,'thm',t,'#fb923c'));ell(x,248,228,11,16,'#7f1d1d');ell(x,292,228,11,16,'#7f1d1d');x.fillStyle=H8(sel,'adr',t,'#fbbf24');x.beginPath();x.moveTo(238,218);x.lineTo(252,210);x.lineTo(256,220);x.fill();x.beginPath();x.moveTo(302,218);x.lineTo(288,210);x.lineTo(284,220);x.fill();
+    x.fillStyle=H8(sel,'pan',t,'#f9a8d4');x.beginPath();x.ellipse(282,240,26,8,-0.2,0,7);x.fill();ell(x,248,250,12,10,H8(sel,'gi',t,'#86efac'));ell(x,240,300,7,5,H8(sel,'ova',t,'#f0abfc'));ell(x,300,300,7,5,H8(sel,'ova',t,'#f0abfc'));ell(x,262,368,7,9,H8(sel,'tes',t,'#93c5fd'));ell(x,278,368,7,9,H8(sel,'tes',t,'#93c5fd'));
+    var f=(t*0.5)%1;ln8(x,[[270,68],[270,100+f*200]],'rgba(250,204,21,.25)',2);dot(x,270,68+f*230,'#facc15',3);T(x,'রক্তে হরমোন',290,68+f*230,'#fde68a',9);T(x,I[sel][0],530,28,AMB,13,'right','800');T(x,'(নারী ও পুরুষ দুই জনের গ্রন্থি একসাথে দেখানো)',270,378,DIM,9,'center');});
+})();
+
+/* ---------- ল্যাব ২১: হরমোন কম-বেশি ---------- */
+(function(){
+  var H=[['GH (শিশুকালে)','📏','বামনত্ব: দেহ খুব ছোট কিন্তু অনুপাত ও বুদ্ধি স্বাভাবিক।','স্বাভাবিক বৃদ্ধি।','অতিকায়ত্ব: অস্বাভাবিক লম্বা। প্রাপ্তবয়সে বেশি হলে অ্যাক্রোমেগালি (হাত-পা-চোয়াল মোটা)।'],['থাইরক্সিন','🦋','শিশুর ক্রেটিনিজম (খর্বতা ও মানসিক প্রতিবন্ধিতা); বড়দের মিক্সিডিমা (অলসতা, ওজন বাড়া, শীত বেশি লাগা); আয়োডিনের অভাবে গলগণ্ড।','স্বাভাবিক বিপাক ও দেহতাপ।','হাইপারথাইরয়েডিজম/গ্রেভস রোগ: বুক ধড়ফড়, ঘাম, ওজন কমা, অস্থিরতা, চোখ ঠেলে বের হওয়া।'],['ইনসুলিন','🍬','ডায়াবেটিস মেলাইটাস: রক্তে গ্লুকোজ বেশি, মূত্রে গ্লুকোজ, ঘনঘন প্রস্রাব, তৃষ্ণা, ক্ষুধা, ওজন কমা।','রক্তে গ্লুকোজ ৭০–১১০ mg/dL।','হাইপোগ্লাইসেমিয়া: কাঁপুনি, ঘাম, বিভ্রান্তি, অজ্ঞান (ইনসুলিন ইনজেকশনের মাত্রা বেশি হলে)। চিনি বা মিষ্টি খাওয়াতে হয়।'],['প্যারাথরমোন','🦴','রক্তে Ca²⁺ কমে পেশিতে খিঁচুনি (টিটানি)।','রক্তে Ca²⁺ স্বাভাবিক।','হাড় থেকে বেশি Ca²⁺ বেরিয়ে হাড় দুর্বল, বৃক্কে পাথর।'],['ADH','💧','ডায়াবেটিস ইনসিপিডাস: প্রচুর পাতলা মূত্র (দিনে ১০–২০ লিটার) ও প্রচণ্ড তৃষ্ণা।','পানির ভারসাম্য স্বাভাবিক।','দেহে পানি জমে রক্তে Na⁺ কমে যায়: মাথাব্যথা, বমিভাব, বিভ্রান্তি।'],['অ্যাড্রেনালিন','⚡','পীড়ন বা বিপদে দ্রুত সাড়া দিতে পারে না।','বিপদে "লড়াই বা পালাও" সাড়া ঠিকমতো।','টিউমারে সবসময় বেশি: উচ্চ রক্তচাপ, বুক ধড়ফড়, দুশ্চিন্তা।'],['⚠️ অনিয়ন্ত্রিত ব্যবহার','💊','','','']],k=0,cv=$('c21'),x=cv.getContext('2d');
+  var MIS='<b>অনিয়ন্ত্রিত হরমোন ব্যবহারের ফল</b> (স্লাইডার = মাত্রা ও সময়কাল):<br>• শরীরচর্চায় অ্যানাবলিক স্টেরয়েড: যকৃতের ক্ষতি, হৃদরোগ, উচ্চ রক্তচাপ, বন্ধ্যত্ব, ব্রণ, খিটখিটে মেজাজ; কিশোরদের বৃদ্ধি থেমে যায়।<br>• ত্বক ফর্সা করার ক্রিম বা ব্যথানাশকে কর্টিকোস্টেরয়েড: ত্বক পাতলা, হাড় ক্ষয়, ডায়াবেটিস, মুখ ফোলা, রোগপ্রতিরোধ কমে।<br>• পরামর্শ ছাড়া জন্মনিয়ন্ত্রণ বড়ি: রক্ত জমাট, উচ্চ রক্তচাপ, মাথাব্যথা।<br>• ওজন কমাতে থাইরক্সিন: বুক ধড়ফড়, হাড় ক্ষয়।<br>• গবাদি পশু মোটাতাজা করতে স্টেরয়েড: মাংসে অবশিষ্টাংশ, মানুষের স্বাস্থ্যঝুঁকি (দেশে নিষিদ্ধ)।<br>💡 হরমোন খুব অল্প মাত্রায় কাজ করে এবং ফিডব্যাকে নিয়ন্ত্রিত; বাইরে থেকে বেশি দিলে দেহের নিজস্ব গ্রন্থি কাজ কমিয়ে দেয়। তাই হরমোন শুধু চিকিৎসকের পরামর্শে।';
+  btnGroup('m21',H.map(function(h){return h[0];}),function(i){k=i;},0);
+  loop(cv,function(t){var lv=num('lv21',50),h=H[k],st=lv<30?0:lv>70?2:1;$('lv21v').textContent=k===6?(lv<30?'অল্প':lv>70?'অনেক বেশি, দীর্ঘদিন':'মাঝারি'):(st===0?'কম':st===2?'বেশি':'স্বাভাবিক');bg(x,cv);
+    x.fillStyle='#334155';x.fillRect(40,200,460,16);var g=x.createLinearGradient(40,0,500,0);g.addColorStop(0,'#60a5fa');g.addColorStop(0.3,'#60a5fa');g.addColorStop(0.31,'#34d399');g.addColorStop(0.7,'#34d399');g.addColorStop(0.71,'#f87171');g.addColorStop(1,'#f87171');x.fillStyle=g;x.globalAlpha=0.5;x.fillRect(40,200,460,16);x.globalAlpha=1;dot(x,40+lv*4.6,208,'#facc15',9);T(x,'কম',40,236,'#93c5fd',10);T(x,'স্বাভাবিক',270,236,'#86efac',10,'center');T(x,'বেশি',500,236,'#fca5a5',10,'right');
+    if(k===0){var hh=st===0?70:st===2?175:125;x.fillStyle='#fcd9b6';ell(x,270,180-hh,hh*0.12,hh*0.12,'#fcd9b6');x.fillRect(270-hh*0.08,180-hh*0.88,hh*0.16,hh*0.88);T(x,'🧒',140,170,'#fff',40,'center');}
+    else if(k===6){var organs=[['🫀 হৃদযন্ত্র',lv>40],['🟤 যকৃৎ',lv>30],['🦴 হাড়',lv>55],['🧠 মেজাজ',lv>45],['👶 প্রজনন',lv>60]];organs.forEach(function(o,i){T(x,o[0],60+i*95,110,o[1]?'#fca5a5':DIM,14,'center',o[1]?'800':'400');if(o[1])T(x,'⚠️',60+i*95,80+Math.sin(t*4+i)*3,'#fff',18,'center');});}
+    else{T(x,h[1],270,120,'#fff',70,'center');T(x,st===0?'😟':st===2?'😵':'🙂',400,120,'#fff',40,'center');}
+    T(x,h[0],20,28,AMB,15,'left','800');$('o21').innerHTML=k===6?MIS:'<b>'+h[0]+'</b> '+(st===0?'কম':st===2?'বেশি':'স্বাভাবিক')+': '+h[2+st];});
+})();
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['স্নায়ুতন্ত্রের গঠনগত ও কার্যগত একক কোনটি?','নিউরন',['নেফ্রন','অ্যালভিওলাস','সারকোমিয়ার'],'বিভাজিত হয় না।'],
+ ['উদ্দীপনাকে কোষদেহের দিকে আনে কোনটি?','ডেনড্রাইট',['অ্যাক্সন','মায়েলিন','টার্মিনাল বাটন'],'অ্যাক্সন দূরে নেয়।'],
+ ['নিসল দানা কোথায় থাকে না?','অ্যাক্সন হিলকে',['কোষদেহে','ডেনড্রাইটের গোড়ায়','সাইটোপ্লাজমে'],'প্রোটিন তৈরি করে।'],
+ ['মায়েলিন আবরণ তৈরি করে কোন কোষ (প্রান্তীয় স্নায়ুতন্ত্রে)?','শোয়ান কোষ',['অ্যাস্ট্রোসাইট','মাইক্রোগ্লিয়া','এপেনডাইমা'],'CNS-এ অলিগোডেনড্রোসাইট।'],
+ ['দুই মায়েলিন খণ্ডের ফাঁককে কী বলে?','র‍্যানভিয়ারের পর্ব',['সিন্যাপস','অ্যাক্সন হিলক','নিসল দানা'],'সল্টেটরি পরিবহন।'],
+ ['রেটিনায় কোন ধরনের নিউরন থাকে?','বাইপোলার',['ইউনিপোলার','অ্যাপোলার','সিউডো-ইউনিপোলার'],'দুই প্রবর্ধন।'],
+ ['CNS থেকে পেশিতে নির্দেশ নেয় কোন নিউরন?','চেষ্টীয় (মোটর)',['সংবেদী','সংযোজক','বাইপোলার'],'বহির্মুখী।'],
+ ['নিউরনের বিশ্রাম বিভব প্রায় কত?','−৭০ mV',['+৩০ mV','০ mV','−৫৫ mV'],'পোলারাইজড অবস্থা।'],
+ ['ডিপোলারাইজেশনে কোন আয়ন ভেতরে ঢোকে?','Na⁺',['K⁺','Cl⁻','Ca²⁺'],'Na⁺ চ্যানেল খোলে।'],
+ ['Na⁺-K⁺ পাম্প প্রতিবারে কয়টি Na⁺ বাইরে পাঠায়?','৩টি',['২টি','১টি','৪টি'],'২টি K⁺ ভেতরে।'],
+ ['মায়েলিনযুক্ত তন্তুতে উদ্দীপনার পরিবহনকে কী বলে?','সল্টেটরি পরিবহন',['ব্যাপন','অভিস্রবণ','ফ্যাগোসাইটোসিস'],'লাফিয়ে চলা।'],
+ ['সিন্যাপসে ট্রান্সমিটার মুক্তির জন্য কোন আয়ন প্রয়োজন?','Ca²⁺',['Na⁺','K⁺','Fe²⁺'],'ভেসিকল মিশে যায়।'],
+ ['অ্যাসিটাইলকোলিন ভাঙে কোন এনজাইম?','অ্যাসিটাইলকোলিনেস্টারেজ',['অ্যামাইলেজ','লাইপেজ','ক্যাটালেজ'],'সংকেত থামে।'],
+ ['সিন্যাপটিক ক্লেফটের প্রস্থ প্রায় কত?','২০ nm',['২০ mm','২ cm','২০০ µm'],'খুব সরু।'],
+ ['সিন্যাপসে পরিবহন কেমন?','একমুখী',['দ্বিমুখী','এলোমেলো','বৃত্তাকার'],'ট্রান্সমিটার একদিকে।'],
+ ['মস্তিষ্কের দুই গোলার্ধ জোড়ে কোনটি?','কর্পাস ক্যালোসাম',['পনস','থ্যালামাস','মেডালা'],'সাদা তন্তুর পাত।'],
+ ['দর্শনকেন্দ্র কোন লোবে?','অক্সিপিটাল',['ফ্রন্টাল','টেম্পোরাল','প্যারাইটাল'],'পেছনের লোব।'],
+ ['শ্রবণকেন্দ্র কোন লোবে?','টেম্পোরাল',['অক্সিপিটাল','ফ্রন্টাল','প্যারাইটাল'],'কানের কাছে।'],
+ ['দেহের ভারসাম্য রক্ষা করে মস্তিষ্কের কোন অংশ?','সেরিবেলাম',['সেরিব্রাম','মেডালা','থ্যালামাস'],'লঘুমস্তিষ্ক।'],
+ ['হৃৎস্পন্দন ও শ্বসনের কেন্দ্র কোথায়?','মেডালা অবলংগাটা',['সেরিবেলাম','হাইপোথ্যালামাস','কর্পাস ক্যালোসাম'],'প্রাণকেন্দ্র।'],
+ ['দেহতাপ, ক্ষুধা ও তৃষ্ণা নিয়ন্ত্রণ করে কোনটি?','হাইপোথ্যালামাস',['থ্যালামাস','পনস','সেরিবেলাম'],'পিটুইটারিও নিয়ন্ত্রণ।'],
+ ['ঘ্রাণ ছাড়া সব সংবেদনের রিলে কেন্দ্র কোনটি?','থ্যালামাস',['হাইপোথ্যালামাস','মেডালা','পনস'],'বাছাই ও প্রেরণ।'],
+ ['মেনিনজেসের সবচেয়ে বাইরের স্তর কোনটি?','ডুরা ম্যাটার',['পায়া ম্যাটার','অ্যারাকনয়েড','কোরয়েড'],'পুরু শক্ত।'],
+ ['সেরিব্রোস্পাইনাল তরল কোথায় থাকে?','সাবঅ্যারাকনয়েড স্থান ও ভেন্ট্রিকলে',['ডুরা ও করোটির মাঝে','রক্তনালিতে','পায়ার ভেতরে কোষে'],'ধাক্কা শোষণ।'],
+ ['করোটিক স্নায়ু কত জোড়া?','১২',['৩১','১০','৮'],'সুষুম্না স্নায়ু ৩১ জোড়া।'],
+ ['অপটিক স্নায়ু কোন নম্বর করোটিক স্নায়ু?','II',['I','III','VIII'],'সংবেদী।'],
+ ['কোন করোটিক স্নায়ু মিশ্র প্রকৃতির?','ভেগাস',['অপটিক','অলফ্যাক্টরি','হাইপোগ্লসাল'],'X নম্বর।'],
+ ['জিভ নাড়ায় কোন করোটিক স্নায়ু?','হাইপোগ্লসাল',['ফেসিয়াল','ট্রকলিয়ার','অ্যাবডুসেন্স'],'XII।'],
+ ['সবচেয়ে বড় করোটিক স্নায়ু কোনটি?','ট্রাইজেমিনাল',['ভেগাস','অপটিক','ফেসিয়াল'],'V।'],
+ ['প্রতিবর্ত ক্রিয়ার পথকে কী বলে?','প্রতিবর্ত চাপ',['সিন্যাপস','নিউরাল ক্যানাল','র‍্যানভিয়ার পর্ব'],'রিসেপ্টর থেকে ইফেক্টর।'],
+ ['হাঁটু-ঝাঁকুনি প্রতিবর্তে কোনটি থাকে না?','সংযোজক নিউরন',['সংবেদী নিউরন','চেষ্টীয় নিউরন','ইফেক্টর'],'একসিন্যাপসীয়।'],
+ ['চোখের সবচেয়ে বাইরের সাদা স্তর কোনটি?','স্ক্লেরা',['কোরয়েড','রেটিনা','আইরিস'],'সামনে কর্নিয়া।'],
+ ['চোখের রং কোন অংশের জন্য?','আইরিস',['কর্নিয়া','লেন্স','রেটিনা'],'রঞ্জকযুক্ত।'],
+ ['অক্ষিগোলকের আকৃতি রাখে কোনটি?','ভিট্রিয়াস হিউমার',['অ্যাকুয়াস হিউমার','কর্নিয়া','আইরিস'],'জেলির মতো।'],
+ ['শুধু কোন কোষ থাকে পীতবিন্দুতে?','কোন কোষ',['রড কোষ','স্নায়ুকোষ মাত্র','কোনো কোষ নেই'],'সবচেয়ে স্পষ্ট দেখা।'],
+ ['অন্ধবিন্দুতে কী থাকে না?','রড ও কোন কোষ',['অপটিক স্নায়ু','রক্তনালি','স্নায়ুতন্তু'],'অপটিক স্নায়ুর গোড়া।'],
+ ['রোডপসিন তৈরিতে কোন ভিটামিন লাগে?','ভিটামিন A',['ভিটামিন C','ভিটামিন D','ভিটামিন K'],'অভাবে রাতকানা।'],
+ ['রঙিন দেখায় সাহায্য করে কোন কোষ?','কোন',['রড','শোয়ান','অস্টিওসাইট'],'তিন ধরনের।'],
+ ['কাছের বস্তু দেখার সময় লেন্স কেমন হয়?','মোটা',['পাতলা','অপরিবর্তিত','অস্বচ্ছ'],'সিলিয়ারি পেশি সংকুচিত।'],
+ ['রেটিনায় প্রতিবিম্ব কেমন?','বাস্তব, উল্টো ও ছোট',['অবাস্তব ও সোজা','বাস্তব ও সোজা','বড় ও উল্টো'],'মস্তিষ্ক সোজা করে।'],
+ ['মায়োপিয়া প্রতিকারে কোন লেন্স?','অবতল',['উত্তল','সিলিন্ড্রিক্যাল','বাইফোকাল'],'দূরের জিনিস ঝাপসা।'],
+ ['হাইপারমেট্রোপিয়ায় প্রতিবিম্ব পড়ে কোথায়?','রেটিনার পেছনে',['রেটিনার সামনে','রেটিনায়','লেন্সে'],'উত্তল লেন্স।'],
+ ['অশ্রুতে জীবাণুনাশক কোন এনজাইম থাকে?','লাইসোজাইম',['পেপসিন','ট্রিপসিন','অ্যামাইলেজ'],'অশ্রুগ্রন্থি।'],
+ ['উজ্জ্বল আলোয় পিউপিল ছোট হয় কোন পেশির সংকোচনে?','বৃত্তাকার পেশি',['অরীয় পেশি','সিলিয়ারি পেশি','রেক্টাস পেশি'],'প্রতিবর্ত।'],
+ ['কর্ণপটহের দুপাশে বায়ুচাপ সমান রাখে কোনটি?','ইউস্টেশিয়ান নালি',['ককলিয়া','অর্ধবৃত্তাকার নালি','কর্ণকুহর'],'গলবিলে যুক্ত।'],
+ ['মধ্যকর্ণের অস্থিকার সঠিক ক্রম কোনটি?','ম্যালিয়াস → ইনকাস → স্টেপিস',['স্টেপিস → ইনকাস → ম্যালিয়াস','ইনকাস → ম্যালিয়াস → স্টেপিস','ম্যালিয়াস → স্টেপিস → ইনকাস'],'কর্ণপটহ থেকে।'],
+ ['শ্রবণের রিসেপ্টর কোনটি?','অর্গান অব কর্টি',['অটোলিথ','ক্রিস্টা','ম্যাকুলা'],'ককলিয়ায়।'],
+ ['মাথার ঘূর্ণন টের পায় কোনটি?','অর্ধবৃত্তাকার নালি',['ককলিয়া','কর্ণপটহ','ইউস্টেশিয়ান নালি'],'গতিশীল ভারসাম্য।'],
+ ['অটোলিথ থাকে কোথায়?','ইউট্রিকল ও স্যাকিউলে',['ককলিয়ায়','মধ্যকর্ণে','কর্ণছত্রে'],'স্থির ভারসাম্য।'],
+ ['মানুষের শ্রবণসীমা কত?','২০–২০,০০০ Hz',['২–২০০ Hz','২০,০০০–২,০০,০০০ Hz','১–১০ Hz'],'বয়সে কমে।'],
+ ['প্রভু গ্রন্থি বলা হয় কোনটিকে?','পিটুইটারি',['থাইরয়েড','অ্যাড্রেনাল','অগ্ন্যাশয়'],'অন্য গ্রন্থি নিয়ন্ত্রণ।'],
+ ['ADH ও অক্সিটোসিন তৈরি হয় কোথায়?','হাইপোথ্যালামাসে',['অগ্র পিটুইটারিতে','থাইরয়েডে','অ্যাড্রেনালে'],'পশ্চাৎ পিটুইটারিতে জমা।'],
+ ['থাইরক্সিন তৈরিতে কোন মৌল লাগে?','আয়োডিন',['আয়রন','ক্যালসিয়াম','সোডিয়াম'],'অভাবে গলগণ্ড।'],
+ ['শিশুর থাইরক্সিনের অভাবে কোন রোগ হয়?','ক্রেটিনিজম',['মিক্সিডিমা','গ্রেভস','অ্যাক্রোমেগালি'],'খর্বতা ও প্রতিবন্ধিতা।'],
+ ['রক্তে Ca²⁺ বাড়ায় কোন হরমোন?','প্যারাথরমোন',['ক্যালসিটোনিন','ইনসুলিন','অক্সিটোসিন'],'প্যারাথাইরয়েড।'],
+ ['"লড়াই বা পালাও" হরমোন কোনটি?','অ্যাড্রেনালিন',['ইনসুলিন','মেলাটোনিন','প্রোল্যাকটিন'],'অ্যাড্রেনাল মেডালা।'],
+ ['ইনসুলিন ক্ষরণ করে কোন কোষ?','আইলেটস অব ল্যাঙ্গারহ্যানসের β-কোষ',['α-কোষ','δ-কোষ','যকৃৎ কোষ'],'গ্লুকোজ কমায়।'],
+ ['ঘুম-জাগরণের ছন্দ নিয়ন্ত্রণ করে কোন হরমোন?','মেলাটোনিন',['থাইমোসিন','গ্লুকাগন','কর্টিসল'],'পিনিয়াল গ্রন্থি।'],
+ ['প্রাপ্তবয়সে GH বেশি হলে কী হয়?','অ্যাক্রোমেগালি',['বামনত্ব','ক্রেটিনিজম','টিটানি'],'হাত-পা-চোয়াল মোটা।'],
+ ['হরমোনের ক্ষেত্রে কোনটি সঠিক?','রক্তের মাধ্যমে দূরে কাজ করে',['সবসময় প্রোটিন','বিক্রিয়ায় অপরিবর্তিত থাকে','নালি দিয়ে বের হয়'],'এনজাইমের সাথে পার্থক্য।'],
+ ['অ্যানাবলিক স্টেরয়েডের অনিয়ন্ত্রিত ব্যবহারে কোনটি হতে পারে?','যকৃতের ক্ষতি ও বন্ধ্যত্ব',['উচ্চতা বাড়া','দৃষ্টিশক্তি বাড়া','রোগপ্রতিরোধ বাড়া'],'চিকিৎসকের পরামর্শ ছাড়া নয়।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['সমন্বয় কী? দেহে কয়টি সমন্বয়তন্ত্র আছে?','বিভিন্ন অঙ্গতন্ত্রের পারস্পরিক সহযোগিতায় দেহের সব কাজ সুষ্ঠুভাবে সম্পন্ন হওয়ার প্রক্রিয়াকে সমন্বয় বলে। দেহে দুটি সমন্বয়তন্ত্র: স্নায়ুতন্ত্রের মাধ্যমে দ্রুত, বৈদ্যুতিক-রাসায়নিক ভৌত সমন্বয় এবং অন্তঃক্ষরাতন্ত্রের হরমোনের মাধ্যমে ধীর কিন্তু দীর্ঘস্থায়ী রাসায়নিক সমন্বয়।'],
+ ['একটি আদর্শ নিউরনের গঠন বর্ণনা করো।','নিউরনের তিনটি অংশ: কোষদেহ (নিউক্লিয়াস, নিসল দানা ও নিউরোফাইব্রিলযুক্ত সাইটোপ্লাজম), ডেনড্রাইট (কোষদেহ থেকে বের হওয়া ছোট শাখা, উদ্দীপনা কোষদেহে আনে) এবং অ্যাক্সন (একটি লম্বা তন্তু; গোড়ায় অ্যাক্সন হিলক, ওপরে শোয়ান কোষের মায়েলিন আবরণ ও নিউরিলেমা, মাঝে মাঝে র‍্যানভিয়ারের পর্ব, শেষে শাখায় টার্মিনাল বাটন), যা উদ্দীপনা কোষদেহ থেকে দূরে নেয়।'],
+ ['স্নায়ু উদ্দীপনা কীভাবে পরিবাহিত হয়?','বিশ্রাম অবস্থায় Na⁺-K⁺ পাম্পের কারণে পর্দার বাইরে Na⁺ বেশি ও ভেতর ঋণাত্মক (−৭০ mV)। উদ্দীপনা থ্রেশহোল্ড ছাড়ালে Na⁺ চ্যানেল খুলে Na⁺ ঢোকে, ভেতর ধনাত্মক হয় (ডিপোলারাইজেশন, +৩০ mV); পরে K⁺ বেরিয়ে আবার ঋণাত্মক হয় (রিপোলারাইজেশন)। এক জায়গার ডিপোলারাইজেশন পাশের অংশকে উদ্দীপিত করে, এভাবে ঢেউয়ের মতো উদ্দীপনা এগোয়। মায়েলিনযুক্ত তন্তুতে এটি এক র‍্যানভিয়ার পর্ব থেকে আরেক পর্বে লাফিয়ে চলে (সল্টেটরি পরিবহন), তাই অনেক দ্রুত।'],
+ ['সিন্যাপসে উদ্দীপনা কীভাবে পার হয়?','উদ্দীপনা প্রিসিন্যাপটিক প্রান্তে পৌঁছালে Ca²⁺ চ্যানেল খুলে Ca²⁺ ঢোকে; এর প্রভাবে সিন্যাপটিক ভেসিকল পর্দার সাথে মিশে নিউরোট্রান্সমিটার (যেমন অ্যাসিটাইলকোলিন) সিন্যাপটিক ক্লেফটে মুক্ত করে। ট্রান্সমিটার ব্যাপনে ক্লেফট পার হয়ে পোস্টসিন্যাপটিক পর্দার রিসেপ্টরে যুক্ত হয়, Na⁺ চ্যানেল খুলে পরের নিউরনে নতুন ক্রিয়া বিভব তৈরি করে। এরপর অ্যাসিটাইলকোলিনেস্টারেজ ট্রান্সমিটার ভেঙে দেয়।'],
+ ['মস্তিষ্কের প্রধান অংশগুলোর কাজ লেখো।','সেরিব্রাম: বুদ্ধি, চিন্তা, স্মৃতি, ঐচ্ছিক চলন, ভাষা ও সব সংবেদনের অনুভূতি। থ্যালামাস: সংবেদী সংকেতের রিলে কেন্দ্র। হাইপোথ্যালামাস: দেহতাপ, ক্ষুধা, তৃষ্ণা, ঘুম, আবেগ ও পিটুইটারি নিয়ন্ত্রণ। মধ্যমস্তিষ্ক: দর্শন ও শ্রবণ প্রতিবর্ত। সেরিবেলাম: দেহের ভারসাম্য ও পেশির সমন্বয়। পনস: শ্বসনের ছন্দ ও সংযোগ সেতু। মেডালা অবলংগাটা: হৃৎস্পন্দন, শ্বসন, রক্তচাপ এবং গলাধঃকরণ, হাঁচি, কাশি, বমির প্রতিবর্ত।'],
+ ['করোটিক স্নায়ুর নাম ও প্রকৃতি লেখো।','I অলফ্যাক্টরি (সংবেদী), II অপটিক (সংবেদী), III অকুলোমোটর (চেষ্টীয়), IV ট্রকলিয়ার (চেষ্টীয়), V ট্রাইজেমিনাল (মিশ্র), VI অ্যাবডুসেন্স (চেষ্টীয়), VII ফেসিয়াল (মিশ্র), VIII ভেস্টিবুলোকক্লিয়ার বা অডিটরি (সংবেদী), IX গ্লসোফ্যারিঞ্জিয়াল (মিশ্র), X ভেগাস (মিশ্র), XI স্পাইনাল অ্যাক্সেসরি (চেষ্টীয়), XII হাইপোগ্লসাল (চেষ্টীয়)। সংবেদী ৩টি, চেষ্টীয় ৫টি, মিশ্র ৪টি।'],
+ ['প্রতিবর্ত ক্রিয়া কী? একটি উদাহরণে প্রতিবর্ত চাপ ব্যাখ্যা করো।','উদ্দীপনায় মস্তিষ্কের ইচ্ছা ছাড়া স্বয়ংক্রিয়, দ্রুত সাড়াকে প্রতিবর্ত ক্রিয়া বলে। গরম জিনিসে হাত লাগলে ত্বকের তাপ-রিসেপ্টর উদ্দীপিত হয় → সংবেদী নিউরন সংকেত সুষুম্নাকাণ্ডের পৃষ্ঠশৃঙ্গে নেয় → সংযোজক নিউরন → অঙ্কশৃঙ্গের চেষ্টীয় নিউরন → বাহুর পেশি (ইফেক্টর) সংকুচিত হয়ে হাত সরে যায়। একই সময়ে সংকেত মস্তিষ্কে গিয়ে পরে ব্যথার অনুভূতি জাগায়।'],
+ ['মানুষের চোখের গঠন বর্ণনা করো।','অক্ষিগোলকের প্রাচীরে তিন স্তর: বাইরে সাদা শক্ত স্ক্লেরা (সামনে স্বচ্ছ কর্নিয়া), মাঝে রক্তনালিময় কালো কোরয়েড (সামনে সিলিয়ারি বডি ও রঙিন আইরিস, আইরিসের মাঝে পিউপিল), ভেতরে আলোকসংবেদী রেটিনা (রড ও কোন কোষ, পীতবিন্দু ও অন্ধবিন্দু)। সাসপেনসরি লিগামেন্টে ঝোলানো দ্বি-উত্তল লেন্স অক্ষিগোলককে সামনের অ্যাকুয়াস হিউমারপূর্ণ ও পেছনের ভিট্রিয়াস হিউমারপূর্ণ প্রকোষ্ঠে ভাগ করে। পেছন থেকে অপটিক স্নায়ু বের হয়।'],
+ ['পীতবিন্দু ও অন্ধবিন্দুর পার্থক্য লেখো।','পীতবিন্দু রেটিনার কেন্দ্রে লেন্সের ঠিক বিপরীতে হলুদ খাঁজ; এখানে শুধু ঘন কোন কোষ থাকে, তাই সবচেয়ে স্পষ্ট ও রঙিন প্রতিবিম্ব হয়। অন্ধবিন্দু পীতবিন্দুর কাছে নাকের দিকে, যেখান দিয়ে অপটিক স্নায়ু ও রক্তনালি বের হয়; এখানে কোনো রড বা কোন কোষ নেই, তাই এখানে প্রতিবিম্ব পড়লে দেখা যায় না।'],
+ ['উপযোজন কী? কাছের ও দূরের বস্তু দেখার কৌশল লেখো।','বিভিন্ন দূরত্বের বস্তুর প্রতিবিম্ব রেটিনায় ফেলতে লেন্সের বক্রতা বদলানোর ক্ষমতাকে উপযোজন বলে। কাছের বস্তুতে সিলিয়ারি পেশি সংকুচিত হয়, সাসপেনসরি লিগামেন্ট ঢিলা হয়, স্থিতিস্থাপক লেন্স মোটা ও বেশি উত্তল হয়ে ফোকাস দূরত্ব কমায়। দূরের বস্তুতে সিলিয়ারি পেশি শিথিল হয়, লিগামেন্ট টানটান হয়ে লেন্সকে পাতলা করে।'],
+ ['মানুষের কানের গঠন বর্ণনা করো।','বহিঃকর্ণ: কর্ণছত্র ও কর্ণকুহর, শেষে কর্ণপটহ। মধ্যকর্ণ: বায়ুপূর্ণ গহ্বরে ম্যালিয়াস, ইনকাস, স্টেপিস অস্থিকা; ইউস্টেশিয়ান নালি গলবিলের সাথে যুক্ত; ডিম্বাকার ও গোল জানালা। অন্তঃকর্ণ: পেরিলিম্ফে ভাসমান এন্ডোলিম্ফপূর্ণ পর্দাময় গোলকধাঁধা; শ্রবণের জন্য ককলিয়া (অর্গান অব কর্টি) এবং ভারসাম্যের জন্য ভেস্টিবিউল (ইউট্রিকল, স্যাকিউল, অটোলিথ) ও তিনটি অর্ধবৃত্তাকার নালি (অ্যাম্পুলা)।'],
+ ['আমরা কীভাবে শুনি?','শব্দতরঙ্গ কর্ণছত্রে সংগৃহীত হয়ে কর্ণকুহর দিয়ে কর্ণপটহকে কাঁপায়; কম্পন ম্যালিয়াস, ইনকাস ও স্টেপিসে বিবর্ধিত হয়ে ডিম্বাকার জানালায় পৌঁছায় এবং ককলিয়ার পেরিলিম্ফ ও এন্ডোলিম্ফে তরঙ্গ তোলে। বেসিলার পর্দা কাঁপলে অর্গান অব কর্টির রোম-কোষ টেক্টোরিয়াল পর্দায় বেঁকে স্নায়ু উদ্দীপনা তৈরি করে, যা অডিটরি স্নায়ু দিয়ে টেম্পোরাল লোবের শ্রবণকেন্দ্রে গিয়ে শব্দের অনুভূতি জাগায়।'],
+ ['হরমোন ও এনজাইমের পার্থক্য লেখো।','হরমোন নালিহীন গ্রন্থিতে তৈরি হয়, রক্তে মিশে দূরের লক্ষ্য কোষে কাজ করে, রাসায়নিকভাবে প্রোটিন, অ্যামাইনো এসিডজাত বা স্টেরয়েড, কাজের পর ভেঙে যায় এবং তুলনামূলক ধীরে কাজ করে। এনজাইম কোষে বা নালিযুক্ত গ্রন্থিতে তৈরি হয়, উৎপত্তিস্থলে বা নালি দিয়ে কাছেই কাজ করে, সবসময় প্রোটিন, বিক্রিয়া শেষে অপরিবর্তিত থেকে বারবার কাজ করে এবং দ্রুত কাজ করে।'],
+ ['পিটুইটারি গ্রন্থিকে প্রভু গ্রন্থি বলা হয় কেন?','পিটুইটারির অগ্র অংশ TSH দিয়ে থাইরয়েড, ACTH দিয়ে অ্যাড্রেনাল কর্টেক্স এবং FSH ও LH দিয়ে জননগ্রন্থিকে নিয়ন্ত্রণ করে; GH দিয়ে দেহের বৃদ্ধি এবং প্রোল্যাকটিন দিয়ে দুধ তৈরি নিয়ন্ত্রণ করে; পশ্চাৎ অংশ ADH ও অক্সিটোসিন ক্ষরণ করে। অন্যান্য অন্তঃক্ষরা গ্রন্থির কাজ নিয়ন্ত্রণ করে বলে একে প্রভু গ্রন্থি বলে, যদিও নিজে হাইপোথ্যালামাসের নিয়ন্ত্রণে থাকে।'],
+ ['হরমোনের অনিয়ন্ত্রিত ব্যবহারের ফলাফল লেখো।','শরীরচর্চায় অ্যানাবলিক স্টেরয়েডে যকৃতের ক্ষতি, হৃদরোগ, উচ্চ রক্তচাপ, বন্ধ্যত্ব, ব্রণ ও আক্রমণাত্মক মেজাজ; কর্টিকোস্টেরয়েডযুক্ত ক্রিম বা ওষুধে ত্বক পাতলা, হাড় ক্ষয়, ডায়াবেটিস ও রোগপ্রতিরোধ কমে যাওয়া; পরামর্শ ছাড়া জন্মনিয়ন্ত্রণ বড়িতে রক্ত জমাট ও উচ্চ রক্তচাপ; বেশি ইনসুলিনে হাইপোগ্লাইসেমিয়া; ওজন কমাতে থাইরক্সিনে বুক ধড়ফড় ও হাড় ক্ষয়; গবাদি পশু মোটাতাজাকরণে স্টেরয়েডের অবশিষ্টাংশ মানুষের স্বাস্থ্যঝুঁকি তৈরি করে। বাইরের হরমোনে দেহের নিজস্ব গ্রন্থির কাজও কমে যায়।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
