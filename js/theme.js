@@ -92,7 +92,7 @@
   try{
    var base=(thisScript&&thisScript.src?thisScript.src.replace(/js\/theme\.js.*$/,''):'../');
    var lk=d.createElement('link');lk.rel='stylesheet';lk.href=base+'css/stage.css?v=4';d.head.appendChild(lk);
-   var ls=d.createElement('script');ls.src=base+'js/lab-stage.js?v=8';d.head.appendChild(ls);
+   var ls=d.createElement('script');ls.src=base+'js/lab-stage.js?v=9';d.head.appendChild(ls);
   }catch(e){}
   /* মহাকাশ থিম: প্রতিটি পেজের নিজস্ব হালকা বাক্স গাঢ় করা (রঙের আভা রেখে), আর গাঢ় লেখা উজ্জ্বল করা।
      ল্যাবের ক্যানভাস/SVG ছোঁয়া হয় না। হালকা রাখতে: একবারে সব মাপা হয় (একটাই reflow), ব্রাউজার ফাঁকা থাকলে চলে,

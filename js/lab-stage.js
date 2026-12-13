@@ -1,5 +1,7 @@
 /* ShikboLab ভার্চুয়াল ল্যাব স্টেজ (js/lab-stage.js): সব অধ্যায়ের প্রতিটি ল্যাবে কাজ করে */
 (function(){
+ /* বইয়ের পৃষ্ঠার ব্যাজ (.bref) বাদ দিয়ে শিরোনাম */
+ function h2txt(h){var c=h.cloneNode(true);[].forEach.call(c.querySelectorAll('.bref'),function(b){b.remove();});return c.textContent.trim();}
  'use strict';
  if(window.__lbs)return;window.__lbs=1;
  var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
@@ -68,7 +70,7 @@
    if(cv.closest('.lbs')||cv.classList.contains('lbo'))return;
    var st=d.createElement('div');st.className='lbs';
    st.innerHTML='<div class="lbh"><i></i><i class="l2"></i><i class="l3"></i><span class="lbt">ভার্চুয়াল ল্যাব</span><span class="lbx"><button type="button" data-a="p" title="থামাও / চালাও">⏸</button><button type="button" data-a="s" title="ছবি তোলো">📷</button><button type="button" data-a="f" title="বড় পর্দায় দেখো">⛶</button></span></div><div class="lbv"><div class="lbg"></div><div class="lbn"></div></div><div class="lbf"><span class="lbi">'+BENCH.map(function(e){return '<span>'+e+'</span>';}).join('')+'</span><span class="lbpips"><u></u><u></u><u></u><u></u><u></u></span><span class="lbxp">⭐ <b>'+bn(xp)+'</b> XP</span></div>';
-   var tt=p.querySelector('h2');if(tt)st.querySelector('.lbt').textContent='ভার্চুয়াল ল্যাব · '+tt.textContent.replace(/^\S+\s*/,'').replace(/^ল্যাব\s*[০-৯0-9]+\s*[:：]\s*/,'').slice(0,34);
+   var tt=p.querySelector('h2');if(tt)st.querySelector('.lbt').textContent='ভার্চুয়াল ল্যাব · '+h2txt(tt).replace(/^\S+\s*/,'').replace(/^ল্যাব\s*[০-৯0-9]+\s*[:：]\s*/,'').slice(0,34);
    cv.parentNode.insertBefore(st,cv);
    var v=st.querySelector('.lbv'),oc=d.createElement('canvas'),ox=oc.getContext('2d');
    oc.className='lbo';v.insertBefore(cv,v.firstChild);v.insertBefore(oc,v.querySelector('.lbg'));
@@ -109,7 +111,7 @@
    var w=S.cv.width||380,hh=S.cv.height||300,c=d.createElement('canvas'),k=2;c.width=w*k;c.height=(hh+34)*k;
    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(S.cv,0,0,w*k,hh*k);
    x.fillStyle='#1f3a5f';x.fillRect(0,hh*k,c.width,34*k);x.fillStyle='#fff';x.font=(15*k)+'px "Hind Siliguri",sans-serif';x.textBaseline='middle';
-   x.fillText('ShikboLab · '+(S.p.querySelector('h2')?S.p.querySelector('h2').textContent.slice(0,40):'ল্যাব'),12*k,(hh+17)*k);
+   x.fillText('ShikboLab · '+(S.p.querySelector('h2')?h2txt(S.p.querySelector('h2')).slice(0,40):'ল্যাব'),12*k,(hh+17)*k);
    var a=d.createElement('a');a.download='shikbolab-'+S.p.id+'.png';a.href=c.toDataURL('image/png');d.body.appendChild(a);a.click();a.remove();
    burst(S,10,'#3f6fd1');
   }catch(e){}
