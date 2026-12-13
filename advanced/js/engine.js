@@ -10,10 +10,21 @@
  /* ---------- তালা: প্ল্যান ছাড়া শুধু FREE_IDS খোলা (ব্রাউজারের তালা; প্ল্যান সার্ভারে যাচাই হয় লগইনের সময়) ---------- */
  var FREE_IDS=['onion-cell'];
  function planOn(){try{if(+localStorage.getItem('sl_admin_until')>Date.now())return true;var x=JSON.parse(localStorage.getItem('sl_demo_v1')||'null'),a=x&&x.ses&&x.acc&&x.acc[x.ses];if(!a||a.suspended)return false;var n=Date.now();return (a.paidUntil||0)>n||(a.compUntil||0)>n;}catch(e){return false;}}
- function locked(id){return FREE_IDS.indexOf(id)<0&&!planOn();}
+ /* ক্লাস অনুযায়ী তালা: একাদশ-দ্বাদশের (১ম/২য় পত্র) ল্যাব শুধু ১১–১২-এর প্ল্যানে, নবম-দশমের বইয়ের ব্যবহারিক শুধু ৯–১০-এর প্ল্যানে।
+    সাধারণ ইন্টারেক্টিভ টুল (পর্যায় সারণি, গ্রাফ, আঁকা স্টুডিও ইত্যাদি) যেকোনো চালু প্ল্যানে খোলে। ডেমো/ফুল/অ্যাডমিন অ্যাকাউন্টে সব খোলা। */
+ var C910_IDS=['cheek-cell','stomata-count','root-mitosis','potato-osmosis','food-tests','flame-test','salt-analysis','vernier-screw','glass-slab','hookes-law'];
+ var BAND_NAME={c6:'৬ষ্ঠ শ্রেণি',c7:'৭ম শ্রেণি',c8:'৮ম শ্রেণি',c910:'৯–১০ শ্রেণি',c1112:'১১–১২ শ্রেণি'};
+ function me(){try{var x=JSON.parse(localStorage.getItem('sl_demo_v1')||'null');return x&&x.ses&&x.acc&&x.acc[x.ses]||null;}catch(e){return null;}}
+ function labBand(id){if(C910_IDS.indexOf(id)>-1)return 'c910';for(var i=0;i<REG.length;i++)if(REG[i].id===id)return /পত্র/.test(REG[i].grp||'')?'c1112':'';return '';}
+ function myBands(a){return a&&a.bands&&a.bands.length?a.bands:['c910'];}
+ function locked(id){if(FREE_IDS.indexOf(id)>-1)return false;if(!planOn())return true;
+  try{if(+localStorage.getItem('sl_admin_until')>Date.now())return false;}catch(e){}
+  var a=me(),n=Date.now();if(!a)return true;if((a.compUntil||0)>n&&!((a.paidUntil||0)>n))return false;
+  var b=labBand(id);return !!b&&myBands(a).indexOf(b)<0;}
+ function lockWhy(id){var a=me(),b=labBand(id);if(planOn()&&a&&b&&myBands(a).indexOf(b)<0)return 'এই ল্যাবটি <b>'+BAND_NAME[b]+'</b>-এর। তোমার প্ল্যানে আছে '+myBands(a).map(function(x){return BAND_NAME[x]||x;}).join(', ')+'। এই ক্লাসের ল্যাব খুলতে প্ল্যানে ক্লাসটা যোগ করো।';return 'এই হাতে-কলমে ল্যাবটি প্ল্যানের অন্তর্ভুক্ত। প্ল্যান নিলে তোমার ক্লাসের সব অ্যাডভান্সড ল্যাব খুলে যাবে।';}
  function lockView(host,e){var loggedIn=false;try{var x=JSON.parse(localStorage.getItem('sl_demo_v1')||'null');loggedIn=!!(x&&x.ses);}catch(_){}
   host.innerHTML='<div class="adv-card" style="text-align:center;padding:28px 18px"><div style="font-size:46px">🔒</div><h2 style="margin:6px 0">'+e.title.replace(/<[^>]+>/g,'')+'</h2>'+(e.en?'<p class="fm" style="margin:0 0 10px">'+esc(e.en)+'</p>':'')
-  +'<p>এই হাতে-কলমে ল্যাবটি প্ল্যানের অন্তর্ভুক্ত। প্ল্যান নিলে সব অ্যাডভান্সড ল্যাব খুলে যাবে।</p>'
+  +'<p>'+lockWhy(e.id)+'</p>'
   +((e.obj||[]).length?'<div style="text-align:left;max-width:520px;margin:12px auto"><b>এই ল্যাবে যা শিখবে:</b><ul>'+e.obj.map(function(o){return '<li>'+o+'</li>';}).join('')+'</ul></div>':'')
   +'<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px"><a class="adv-btn" href="../plans.html" style="background:#ffd166;color:#1f2937;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">প্ল্যান দেখো</a>'
   +(loggedIn?'<a class="adv-btn" href="../account.html#pay" style="background:#2a9d8f;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">প্ল্যান নাও</a>':'<a class="adv-btn" href="../account.html#login" style="background:#2a9d8f;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">লগইন করো</a>')+'</p>'
