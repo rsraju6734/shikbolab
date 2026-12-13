@@ -42,6 +42,25 @@
   }
  };
  var CLOUD=CFG.CLOUD_URL||'';CFG.INSTANT=false;
+ /* ====== ক্লাসভিত্তিক প্ল্যান ======
+    প্রতিটি ক্লাসের (c6, c7, c8, c910, c1112) নিজের প্ল্যানের তালিকা: {id, name, days, price, disc, label, desc, hot, active}।
+    অ্যাডমিন প্যানেল থেকে বদলায় (content.js / সার্ভারের classPlans)। না থাকলে নিচের ডিফল্ট: সাপ্তাহিক, মাসিক, ৩ মাস, বার্ষিক। */
+ var CPL={};
+ function r9(v){return Math.max(9,Math.round(v/10)*10-1);}
+ function cpDef(c){var m=c.price.month,w=c.price.week;return [
+  {id:'week',name:'সাপ্তাহিক',days:7,price:w,disc:0,label:'',desc:'অল্প সময়ের জন্য চেখে দেখো',hot:false,active:true},
+  {id:'month',name:'মাসিক',days:30,price:m,disc:0,label:'',desc:'সবচেয়ে জনপ্রিয়',hot:true,active:true},
+  {id:'q3',name:'৩ মাস',days:90,price:r9(m*2.7),disc:0,label:'',desc:'এক টার্মের পুরো পড়া',hot:false,active:true},
+  {id:'y1',name:'বার্ষিক',days:365,price:r9(m*9),disc:0,label:'',desc:'পুরো বছর, সবচেয়ে সাশ্রয়ী',hot:false,active:true}];}
+ function cpClean(o){if(!o||!/^[a-z0-9_]{1,24}$/.test(String(o.id||'')))return null;var n=String(o.name||'').trim().slice(0,40),dy=Math.round(+o.days),pr=Math.round(+o.price);if(!n||!(dy>=1&&dy<=1000)||!(pr>=0&&pr<=1e6))return null;
+  return {id:String(o.id),name:n,days:dy,price:pr,disc:Math.min(90,Math.max(0,Math.round(+o.disc||0))),label:String(o.label||'').slice(0,40),desc:String(o.desc||'').slice(0,120),hot:!!o.hot,active:o.active!==false};}
+ function cpAll(band){var c=cls(band);if(!c)return [];return CPL[band]||cpDef(c);}
+ function cpList(band){return cpAll(band).filter(function(x){return x.active;});}
+ function cpId(per){return String(per||'').replace(/^cp:/,'');}
+ function cpPer(id){return id==='week'||id==='month'?id:'cp:'+id;}
+ function cpGet(band,per){var id=cpId(per),L=cpAll(band);for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null;}
+ function cpQuote(cp){var b=cp.price;if(cp.disc>0)return {base:b,eff:Math.round(b*(1-cp.disc/100)),disc:cp.disc,label:cp.label||'',until:0};return disc(CFG.PLANS.student,b);}
+ function perName(per,bands){if(per==='week')return 'সাপ্তাহিক';if(per==='month'||!per)return 'মাসিক';if(per==='manual')return 'ম্যানুয়াল (অ্যাডমিন)';var cp=cpGet(sortBands(bands||[])[0],per);return cp?cp.name+' ('+bn(cp.days)+' দিন)':'ক্লাস প্ল্যান';}
  function applyPrices(src){if(src&&src.classes)CFG.CLASSES.forEach(function(c){var o=src.classes[c.id];if(o){if(o.month>=0)c.price.month=+o.month;if(o.week>=0)c.price.week=+o.week;}});if(src&&src.familyExtra){if(src.familyExtra.month>=0)CFG.FAMILY_EXTRA.month=+src.familyExtra.month;if(src.familyExtra.week>=0)CFG.FAMILY_EXTRA.week=+src.familyExtra.week;}if(!src||!src.plans)return;Object.keys(src.plans).forEach(function(k){var p=CFG.PLANS[k],o=src.plans[k];if(!p||!o)return;if(o.month>=0)p.price.month=+o.month;if(o.week>=0)p.price.week=+o.week;p.disc=Math.min(90,Math.max(0,+o.disc||0));p.dlabel=o.label||'';p.duntil=+o.until||0;});}
  applyPrices(window.SL_PRICES);
  function applyContent(){var c=window.SL_CONTENT;if(!c)return;CFG.TRIAL_CH=Array.isArray(c.trialChapters)?c.trialChapters.map(String):[];if(+c.trialDays>0)CFG.TRIAL_DAYS=Math.min(90,+c.trialDays);if(Array.isArray(c.freeChapters)&&c.freeChapters.length)CFG.FREE=c.freeChapters.map(String);
@@ -53,6 +72,8 @@
   /* অ্যাডমিনের "প্ল্যান" ট্যাব থেকে প্রকাশ করা ক্লাসভিত্তিক স্টুডেন্ট দাম ও ফ্যামিলির বাড়তি ক্লাসের দাম */
   if(c.classPrices&&typeof c.classPrices==='object')CFG.CLASSES.forEach(function(k){var o=c.classPrices[k.id];if(!o)return;if(o.month!=null&&+o.month>=0)k.price.month=+o.month;if(o.week!=null&&+o.week>=0)k.price.week=+o.week;});
   if(c.familyExtra&&typeof c.familyExtra==='object'){if(c.familyExtra.month!=null&&+c.familyExtra.month>=0)CFG.FAMILY_EXTRA.month=+c.familyExtra.month;if(c.familyExtra.week!=null&&+c.familyExtra.week>=0)CFG.FAMILY_EXTRA.week=+c.familyExtra.week;}
+  /* অ্যাডমিনের "ক্লাসের প্ল্যান" ট্যাব: প্রতিটি ক্লাসের নিজের প্ল্যান (নাম, দিন, দাম)। week/month আইডির দাম ক্লাসের সাধারণ দামও ঠিক করে */
+  if(c.classPlans&&typeof c.classPlans==='object')CFG.CLASSES.forEach(function(k){var L=c.classPlans[k.id];if(!Array.isArray(L))return;var out=[],seen={};L.forEach(function(o){var q=cpClean(o);if(q&&!seen[q.id]){seen[q.id]=1;out.push(q);}});CPL[k.id]=out;out.forEach(function(q){if(q.id==='month'||q.id==='week')k.price[q.id]=q.price;});});
   if(Array.isArray(c.plans)&&c.plans.length){var have={};c.plans.forEach(function(o){if(o&&o.key)have[o.key]=1;});Object.keys(CFG.PLANS).forEach(function(k){if(!have[k])CFG.PLANS[k].off=true;});}}
  applyContent();
  if(!window.SL_CONTENT)d.addEventListener('DOMContentLoaded',applyContent);
@@ -78,14 +99,14 @@
  var RANGES=[['6-10','৬–১০ শ্রেণি',['c6','c7','c8','c910']],['6-12','৬–১২ শ্রেণি',['c6','c7','c8','c910','c1112']],['11-12','১১–১২ শ্রেণি',['c1112']]];
  function rangeOf(b){var s=sortBands(b).join(',');for(var i=0;i<RANGES.length;i++)if(RANGES[i][2].join(',')===s)return RANGES[i][0];return '';}
  /* quote: প্ল্যান + ক্লাস (+ কাস্টমে জন/বিষয়) দিয়ে মোট দাম। ডিসকাউন্টসহ */
- function quote(k,per,o){o=o||{};var p=CFG.PLANS[k],w=per==='week'?'week':'month',bs=sortBands(o.bands),b;
-  if(k==='student'){var c=cls(bs[0]);b=c?c.price[w]:minClass(w);}
+ function quote(k,per,o){o=o||{};if(k!=='student'&&/^cp:/.test(String(per)))per='month';var p=CFG.PLANS[k],w=per==='week'?'week':'month',bs=sortBands(o.bands),b;
+  if(k==='student'){var c=cls(bs[0]),cp=c&&cpGet(c.id,per);if(cp)return cpQuote(cp);b=c?c.price[w]:minClass(w);}
   else if(k==='family'){b=p.price[w]+(Math.max(1,bs.length)-1)*CFG.FAMILY_EXTRA[w];}
   else if(p.isSchool){var rk=rangeOf(bs),rp=rk&&p.ranges&&p.ranges[rk];if(rp&&rp[w]>=0)b=+rp[w];else{var u=bs.reduce(function(t,x){return t+cls(x).units;},0)||CFG.SCHOOL_BASE_UNITS;b=Math.round(p.price[w]*u/CFG.SCHOOL_BASE_UNITS);}}
   else if(k==='custom'){b=p.price[w]*(Math.min(CFG.CUSTOM_MAX,Math.max(1,+o.seats||1)))*Math.max(1,(o.subs||[]).length);}
   else b=p.price[w];
   return disc(p,b);}
- function days(k,per){var p=CFG.PLANS[k],d=(p&&p.days)||{};return per==='week'?(+d.week||7):(+d.month||30);}
+ function days(k,per,bands){if(k==='student'){var cp=cpGet(sortBands(bands||[])[0],per);if(cp)return cp.days;}var p=CFG.PLANS[k],d=(p&&p.days)||{};return per==='week'?(+d.week||7):(+d.month||30);}
  function maxDisc(){var m=0;Object.keys(CFG.PLANS).forEach(function(k){m=Math.max(m,price(k,'month').disc);});return m;}
  var K='sl_demo_v1',DAY=864e5;
  var NOCRYPTO={ok:false,err:'এই ব্রাউজারে নিরাপদ সংযোগ (HTTPS) পাওয়া যায়নি, তাই পাসওয়ার্ড পাঠানো হলো না। https:// দিয়ে সাইট খোলো।'};
@@ -200,7 +221,7 @@ function devId(){var v='';try{v=localStorage.getItem('sl_dev')||'';if(!/^[A-Za-z
   if(!a)a=x.acc[o.e]={email:o.e,hash:o.h,name:o.n,kind:o.k,school:o.s||'',logo:'',created:o.c||Date.now(),trialEnd:o.te,paidUntil:o.pu,compUntil:o.cu||0,suspended:false,members:[],active:'owner',pays:[]};
   a.hash=o.h;a.name=o.n;a.kind=CFG.PLANS[o.k]?o.k:a.kind;a.school=o.s||'';a.trialEnd=o.te;a.paidUntil=o.pu;a.compUntil=o.cu||0;a.suspended=!!o.su;if(o.b&&o.b.length)a.bands=o.b;if(useMem&&o.m)a.members=o.m;
   put(x);return {ok:true,isNew:nw,acc:a};}
- var SL={freeSibling:freeSibling,autoFree:autoFree,okLogo:okLogo,days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
+ var SL={freeSibling:freeSibling,autoFree:autoFree,okLogo:okLogo,days:days,price:price,maxDisc:maxDisc,applyPrices:applyPrices,isAdmin:isAdmin,pack:pack,unpack:unpack,mergeIn:mergeIn,cfg:CFG,bn:bn,en:en,esc:esc,get:get,put:put,acc:acc,status:status,hasAccess:hasAccess,isFree:isFree,limits:limits,profiles:profiles,counts:counts,ROLE:ROLE,hash:hash,pwWeak:pwWeak,normId:normId,disp:disp,isPhoneId:isPhoneId,B:B,quote:quote,CLASSES:CFG.CLASSES,bandsLabel:bandsLabel,sortBands:sortBands,cpList:cpList,cpAll:cpAll,cpGet:cpGet,cpPer:cpPer,cpId:cpId,cpDef:function(b){var c=cls(b);return c?cpDef(c):[];},cpClean:cpClean,perName:perName,bandOf:bandOf,myBands:myBands,checkBands:checkBands,devId:devId,
   signupCheck:function(o,noPass){
    var em=normId(o.email);
    if(!noPass&&!em)return 'সঠিক ইমেইল অথবা মোবাইল নম্বর লেখো (যেমন 01712345678)।';
@@ -284,7 +305,11 @@ SL.api=function(b){return api(b);};
  SL.noPay=function(){return /X/i.test(CFG.PAY.bkash||'')&&/X/i.test(CFG.PAY.nagad||'');};
  SL.cloud=!!CLOUD;SL.CLOUD_URL=CLOUD;SL.cloudSync=cloudSync;
  SL.subOf=subOf;SL.SUBJ=CFG.SUBJECTS;
- SL.payReq=function(plan,period,trx,method,from,seats,subs,bands){var x=get(),a=x.ses&&x.acc[x.ses];if(!a)return Promise.resolve({ok:false,err:'আগে লগইন করো।'});return api(Object.assign({a:'pay',dev:dev(),email:a.email},cred(a),{plan:plan,period:period,price:quote(plan,period,{bands:bands,seats:seats,subs:subs}).eff,trx:trx,method:method,from:from,seats:seats,subs:subs,bands:sortBands(bands)})).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});};
+ SL.payReq=function(plan,period,trx,method,from,seats,subs,bands){var x=get(),a=x.ses&&x.acc[x.ses];if(!a)return Promise.resolve({ok:false,err:'আগে লগইন করো।'});
+  /* ৩ মাস/বার্ষিকের মতো ক্লাস প্ল্যান সার্ভারের নতুন Code.gs ছাড়া মাসিক হয়ে যেত, তাই আগে দেখে নিই সার্ভার এটা চেনে কিনা */
+  if(/^cp:/.test(String(period)))return api({a:'cfg'}).then(function(c){if(!(c&&c.ok&&c.cp))return {ok:false,err:'এই মেয়াদের প্ল্যান এই মুহূর্তে অনলাইনে নেওয়া যাচ্ছে না (সার্ভার আপডেট হচ্ছে)। মাসিক বা সাপ্তাহিক বেছে নাও, অথবা WhatsApp-এ জানাও।'};return sendPay();});
+  return sendPay();
+  function sendPay(){return api(Object.assign({a:'pay',dev:dev(),email:a.email},cred(a),{plan:plan,period:period,price:quote(plan,period,{bands:bands,seats:seats,subs:subs}).eff,trx:trx,method:method,from:from,seats:seats,subs:subs,bands:sortBands(bands)})).then(function(r){if(r.ok)applyServer(r.acc,null);return r;});}};
  ['addMember','removeMember'].forEach(function(k){var f=SL[k];SL[k]=function(){var r=f.apply(SL,arguments);if(r&&r.ok)schedSync(300);return r;};});
  /* CSS লোড */
  var lk=d.createElement('link');lk.rel='stylesheet';lk.href=B+'css/saas.css';d.head.appendChild(lk);

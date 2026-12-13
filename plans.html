@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lQUVuU7BS/89SFEP/hy0xR9FRe4NROZzvP723cnz3JE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V0kblzXiZtk1/sTUY18HRDbv2oNOffm0NWLCdYLVd6M='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="js/frame-guard.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,8 +22,24 @@
 <script src="js/prices.js"></script>
 <script src="js/content.js"></script>
 <script src="js/live-content.js"></script>
-<script src="js/demo-saas.js?v=13"></script>
+<script src="js/demo-saas.js?v=14"></script>
 <link rel="stylesheet" href="css/sl-themes.css?v=3">
+<style>
+.cp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.cp-tabs button{font:inherit;font-weight:700;padding:8px 18px;border-radius:999px;border:2px solid #1f3a5f;background:#fff;color:#1f3a5f;cursor:pointer}
+.cp-tabs button.on{background:#1f3a5f;color:#fff}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cp-card{position:relative;border:2px solid #dfe6ec;border-radius:16px;padding:16px;background:#fff;color:#1d2b36;display:flex;flex-direction:column;gap:4px}
+.cp-card.hot{border-color:#e76f51;box-shadow:0 6px 18px rgba(231,111,81,.18)}
+.cp-card .tag{position:absolute;top:-11px;right:12px;background:#e76f51;color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.cp-grid .cp-card h3{margin:0;color:#1f3a5f!important;font-size:19px;background:none!important;-webkit-text-fill-color:#1f3a5f}
+.cp-card .dy{color:#5b6b78;font-size:14.5px}
+.cp-card .pr{font-size:27px;font-weight:700;color:#1f3a5f;margin:4px 0}
+.cp-card .pr small{font-size:14px;font-weight:500;color:#5b6b78}
+.cp-card .pd{font-size:13.5px;color:#0f766e;font-weight:600}
+.cp-grid .cp-card p{margin:2px 0 8px;font-size:14.5px;color:#5b6b78!important}
+.cp-card .slb{margin-top:auto;text-align:center}
+</style>
 <script src="js/sl-themes.js?v=2"></script>
 </head>
 <body class="sl-page sl-space">
@@ -35,6 +51,12 @@
   <p>একা পড়ো, পরিবারের সবাই মিলে পড়ো, বা পুরো স্কুলকে ShikboLab দাও। <b>তোমার ক্লাস বেছে নাও, দাম ক্লাস অনুযায়ী।</b></p>
   <div class="sl-tog" id="tog"><button data-p="month" class="on">মাসিক</button><button data-p="week">সাপ্তাহিক</button></div>
  </div>
+ <section class="sl-box" id="cplans"><h2>🎓 তোমার ক্লাসের প্ল্যান</h2>
+  <p style="color:#5b6b78;margin-top:0">প্রতিটি ক্লাসের প্ল্যান আর দাম আলাদা। নিজের ক্লাস বেছে নাও, তারপর কত দিনের জন্য নেবে সেটা ঠিক করো। এক শিক্ষার্থী, ঐ ক্লাসের সব বিষয়, সব অধ্যায় ও ল্যাব।</p>
+  <div class="cp-tabs" id="cptabs" role="tablist" aria-label="ক্লাস বেছে নাও"></div>
+  <div class="cp-grid" id="cpgrid"></div>
+ </section>
+ <h2 style="text-align:center;color:#1f3a5f;margin:26px 0 4px">সব ধরনের প্ল্যান</h2>
  <div class="sl-grid" id="grid"></div>
  <section class="sl-box"><h2>🎓 ক্লাস অনুযায়ী দাম</h2>
   <p style="color:#5b6b78;margin-top:0">৯ ও ১০ একসাথে, ১১ ও ১২ একসাথে। ৬, ৭, ৮ আলাদা আলাদা ক্লাস।</p>
@@ -100,6 +122,24 @@
   var RG=SL.RANGES.map(function(R){return [R[1].replace(' শ্রেণি',''),R[2]];}),ks=Object.keys(C.PLANS).filter(function(k){return C.PLANS[k].isSchool&&!C.PLANS[k].off;});
   document.getElementById('stab').innerHTML='<tr><th>ক্লাসের সীমা</th>'+ks.map(function(k){return '<th>'+bn(C.PLANS[k].students)+' জন</th>';}).join('')+'</tr>'+RG.map(function(r){return '<tr><td><b>'+r[0]+' শ্রেণি</b></td>'+ks.map(function(k){var q=SL.quote(k,per,{bands:r[1]});return '<td>৳'+bn(q.eff)+' <small>/'+(per==='month'?'মাস':'সপ্তাহ')+'</small></td>';}).join('')+'</tr>';}).join('');
  }
+ /* ক্লাসভিত্তিক প্ল্যান: অ্যাডমিন প্যানেলের "🎓 ক্লাসের প্ল্যান" থেকে আসে */
+ var CN={c6:'৬ষ্ঠ শ্রেণি',c7:'৭ম শ্রেণি',c8:'৮ম শ্রেণি',c910:'৯ম–১০ম শ্রেণি',c1112:'১১শ–১২শ শ্রেণি'},qcls=new URLSearchParams(location.search).get('cls'),cur=MC||(SL.CLASSES.some(function(c){return c.id===qcls;})?qcls:'c910');
+ function cpDraw(){
+  var t=document.getElementById('cptabs'),gr=document.getElementById('cpgrid'),esc=SL.esc;
+  t.innerHTML=SL.CLASSES.map(function(c){return '<button type="button" role="tab" aria-selected="'+(c.id===cur)+'" data-c="'+c.id+'" class="'+(c.id===cur?'on':'')+'">'+(CN[c.id]||SL.bandsLabel([c.id]))+'</button>';}).join('');
+  var L=SL.cpList(cur),mon=SL.cpGet(cur,'month'),mo=mon&&mon.active?SL.quote('student','month',{bands:[cur]}).eff:0;
+  gr.innerHTML=L.length?L.map(function(cp){var per=SL.cpPer(cp.id),r=SL.quote('student',per,{bands:[cur]}),pd=cp.days>1?Math.round(r.eff/cp.days*10)/10:0,save=mo&&cp.days>30?Math.round((1-r.eff/(mo*cp.days/30))*100):0,
+    href=ME&&MC===cur?'account.html?cp='+encodeURIComponent(cp.id)+'#pay':ME?'account.html#pay':'account.html?plan=student&cls='+cur+'&cp='+encodeURIComponent(cp.id)+'#signup';
+   return '<div class="cp-card'+(cp.hot?' hot':'')+'">'+(cp.hot?'<span class="tag">জনপ্রিয়</span>':'')+'<h3>'+esc(cp.name)+'</h3><span class="dy">'+bn(cp.days)+' দিন · '+(CN[cur]||'')+'</span>'
+    +(r.disc?'<span class="sl-off" style="animation:none">🔥 '+bn(r.disc)+'% ছাড়'+(r.label?' · '+esc(r.label):'')+'</span>':'')
+    +'<div class="pr">'+(r.disc?'<span class="sl-old">৳'+bn(r.base)+'</span>':'')+'৳'+bn(r.eff)+' <small>/ '+bn(cp.days)+' দিন</small></div>'
+    +(pd?'<span class="pd">দিনে মাত্র ৳'+bn(pd)+(save>0?' · মাসিকের চেয়ে '+bn(save)+'% সাশ্রয়':'')+'</span>':'')
+    +(cp.desc?'<p>'+esc(cp.desc)+'</p>':'<p></p>')
+    +'<a class="slb '+(cp.hot?'o':'p')+'" href="'+href+'">'+(ME?'এই প্ল্যান নাও':'অ্যাকাউন্ট খুলে নাও')+'</a></div>';}).join(''):'<p style="color:#5b6b78">এই ক্লাসের প্ল্যান শিগগির আসছে।</p>';
+  if(ME&&MC&&MC!==cur)gr.insertAdjacentHTML('beforeend','<p style="grid-column:1/-1;color:#c0392b;margin:0">তোমার অ্যাকাউন্টের ক্লাস '+SL.bandsLabel([MC])+'। অন্য ক্লাসের প্ল্যান নিতে অ্যাডমিনের সাথে যোগাযোগ করো, বা ফ্যামিলি প্ল্যান দেখো।</p>');
+ }
+ document.getElementById('cptabs').onclick=function(e){var b=e.target.closest('button[data-c]');if(!b)return;cur=b.dataset.c;cpDraw();};
+ cpDraw();
  document.getElementById('tog').onclick=function(e){var b=e.target.closest('button');if(!b)return;per=b.dataset.p;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();tables();};
  draw();tables();
  var rows=[['সর্বোচ্চ শিক্ষার্থী',function(p){return p.custom?'১–৩০ (নিজে বেছে)':bn(p.students)+' জন';}],['শিক্ষক অ্যাকাউন্ট',function(p){return p.teachers?bn(p.teachers)+' জন':'—';}],['ক্লাস',function(p){return p.isSchool?'পরপর সীমা (যেমন ৬–১০)':p.key==='family'?'১–'+bn(C.FAMILY_MAX_CLASSES)+'টি':'১টি';}],['সর্বোচ্চ ডিভাইস (একসাথে লগইন)',function(p){return bn(p.devices)+'টি';}],['মাসিক',function(p){if(p.key==='student'&&!MC)return 'ক্লাস অনুযায়ী';var r=p.key==='student'?SL.quote('student','month',{bands:[MC]}):SL.price(p.key,'month');return (r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'৳'+bn(r.eff);}],['সাপ্তাহিক',function(p){if(p.key==='student'&&!MC)return 'ক্লাস অনুযায়ী';var r=p.key==='student'?SL.quote('student','week',{bands:[MC]}):SL.price(p.key,'week');return (r.disc?'<s style="color:#98a4ae">৳'+bn(r.base)+'</s> ':'')+'৳'+bn(r.eff);}],['স্কুলের লোগো ও নাম',function(p){return p.isSchool?'✅':'—';}],['অগ্রগতি রিপোর্ট',function(p){return p===C.PLANS.student?'নিজের':'সবার';}]];

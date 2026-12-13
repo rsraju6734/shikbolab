@@ -571,7 +571,7 @@ function cleanNum(x) { return String(x || '').replace(/[^0-9+]/g, '').slice(0, 1
 function getCfg() {
   var s = sh('cfg'), v = readAll(s), pay = { bkash:'', nagad:'', wa:'' };
   for (var i = 0; i < v.length; i++) if (v[i][0] === 'pay') { try { pay = JSON.parse(v[i][1]); } catch (e) {} }
-  return { ok:true, pay:pay };
+  return { ok:true, pay:pay, cp:1 };   /* cp:1 = এই সার্ভার ক্লাসভিত্তিক প্ল্যান (৩ মাস, বার্ষিক ইত্যাদি) চেনে */
 }
 function setCfg(b) {
   var p = b.pay || {}, pay = { bkash:cleanNum(p.bkash), nagad:cleanNum(p.nagad), wa:cleanNum(p.wa) };
@@ -682,7 +682,9 @@ function payReq(b) {
   if (pending >= 5) return { ok:false, err:'আগের অনুরোধগুলো যাচাই হওয়া পর্যন্ত অপেক্ষা করো' };
   /* দাম গ্রাহক লেখে, তাই এটা শুধু "গ্রাহকের দাবি"। অ্যাডমিন প্যানেল অনুমোদনের আগে আসল দাম আবার হিসাব করে মেলায়। */
   var price = Math.max(0, Math.min(1e6, Math.round(Number(b.price) || 0)));
-  o.reqs.unshift({ id:'r' + Date.now() + Math.floor(Math.random() * 100000), t:Date.now(), plan:b.plan, period:b.period === 'week' ? 'week' : 'month',
+  /* মেয়াদ: week, month, অথবা স্টুডেন্ট প্ল্যানে ক্লাসের নিজের প্ল্যান (cp:<id>, যেমন cp:q3)। দাম ও দিন অ্যাডমিন অনুমোদনের সময় ক্লাসের প্ল্যান থেকে হিসাব করেন */
+  var per = b.period === 'week' ? 'week' : (b.plan === 'student' && /^cp:[a-z0-9_]{1,24}$/.test(String(b.period || ''))) ? String(b.period) : 'month';
+  o.reqs.unshift({ id:'r' + Date.now() + Math.floor(Math.random() * 100000), t:Date.now(), plan:b.plan, period:per,
                    price:price, trx:trx, method:method, from:from, seats:seats, subs:subs, bands:bands, status:'pending' });
   o.reqs = o.reqs.slice(0, 30);
   putAcc(o, r.a.row, r.a.s);
