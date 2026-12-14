@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HKPrJT9l5/TkQ95myh4kGhmLVTLMdPoccZEmYgAhd7Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গতিবিদ্যা - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🚀 একাদশ-দ্বাদশ শ্রেণি পদার্থবিজ্ঞান ১ম পত্র অধ্যায় ৩ (গতিবিদ্যা) — জড় ও অজড় প্রসঙ্গ কাঠামো, আপেক্ষিক গতি, অবস্থান-সময় ও বেগ-সময় লেখচিত্র, গতির সমীকরণ, থামার দূরত্ব, পড়ন্ত বস্তু, প্রক্ষেপক, বৃত্তাকার গতি ও কেন্দ্রমুখী ত্বরণের বাংলা নোট, সূত্রাবলি, ২১টি ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css?v=2">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js?v=2" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=13"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+<link rel="stylesheet" href="../css/sl-themes.css?v=3">
+<script src="../js/sl-themes.js?v=2"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#physics">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚛️ পদার্থবিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৩</div>
+  <h1 class="title">🚀 গতিবিদ্যা</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> প্রসঙ্গ কাঠামো (জড় ও অজড়); পরম ও আপেক্ষিক গতি; অবস্থান, সরণ, দূরত্ব, দ্রুতি, বেগ, ত্বরণ; অবস্থান-সময় ও বেগ-সময় লেখচিত্র; ক্যালকুলাসে গতির সমীকরণ প্রতিপাদন; পড়ন্ত বস্তু; প্রক্ষেপক গতি; বৃত্তাকার গতি ও কেন্দ্রমুখী ত্বরণ।</div>
+    <p>কোনো বস্তুর অবস্থান সময়ের সাথে বদলালে বস্তুটি গতিশীল। গতিবিদ্যা (kinematics) গতির কারণ (বল) নিয়ে মাথা ঘামায় না; শুধু বস্তু কোথায় আছে, কত দ্রুত চলছে, বেগ কত দ্রুত বদলাচ্ছে তা গাণিতিকভাবে বর্ণনা করে। কারণ নিয়ে আলোচনা হবে পরের অধ্যায়ে (বলবিদ্যা)।</p>
+
+    <h3>৩.১–৩.৪ প্রসঙ্গ কাঠামো, পরম ও আপেক্ষিক গতি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>প্রসঙ্গ কাঠামো:</b> যে বস্তু বা স্থানাঙ্ক ব্যবস্থার সাপেক্ষে অন্য বস্তুর অবস্থান ও গতি মাপা হয়। সাধারণত একটি মূলবিন্দু ও x, y, z অক্ষ, সাথে একটি ঘড়ি।</li>
+      <li><b>জড় প্রসঙ্গ কাঠামো:</b> যে কাঠামো স্থির বা সুষম বেগে চলে (ত্বরণ নেই); এতে নিউটনের গতিসূত্র সরাসরি খাটে। <b>অজড় কাঠামো:</b> ত্বরণশীল বা ঘূর্ণায়মান কাঠামো (হঠাৎ ব্রেক করা বাস, ঘূর্ণায়মান নাগরদোলা); এখানে গতিসূত্র খাটাতে কাল্পনিক (ছদ্ম) বল ধরতে হয়, যেমন বাস হঠাৎ থামলে যাত্রী সামনে ঝুঁকে পড়ে।</li>
+      <li><b>পরম স্থিতি ও পরম গতি:</b> মহাবিশ্বে এমন কোনো সর্বজনীন স্থির বিন্দু পাওয়া যায়নি যার সাপেক্ষে সব গতি মাপা যায়; তাই পরম স্থিতি বা পরম গতি বলে কিছু নেই। সব স্থিতি ও গতি আপেক্ষিক: ট্রেনের যাত্রী ট্রেনের সাপেক্ষে স্থির, কিন্তু প্ল্যাটফর্মের সাপেক্ষে গতিশীল।</li>
+      <li><b>আপেক্ষিক বেগ:</b> B-এর সাপেক্ষে A-এর বেগ v<sub>AB</sub> = v<sub>A</sub> − v<sub>B</sub>। একই দিকে চললে আপেক্ষিক বেগ = v<sub>A</sub> − v<sub>B</sub>, বিপরীত দিকে চললে v<sub>A</sub> + v<sub>B</sub> (মানে)।</li>
+    </ul>
+
+    <h3>৩.৫ গতিবিষয়ক রাশি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>অবস্থান ভেক্টর</b> r⃗ = xî + yĵ + zk̂; <b>সরণ</b> Δr⃗ = r⃗₂ − r⃗₁ (ভেক্টর, পথের ওপর নির্ভর করে না); <b>দূরত্ব</b> = প্রকৃত পথের দৈর্ঘ্য (স্কেলার, সবসময় ≥ |সরণ|)।</li>
+      <li><b>গড় দ্রুতি</b> = মোট দূরত্ব ÷ মোট সময়; <b>গড় বেগ</b> = মোট সরণ ÷ মোট সময়। বৃত্তপথে একবার ঘুরে এলে গড় বেগ শূন্য, কিন্তু গড় দ্রুতি শূন্য নয়।</li>
+      <li><b>তাৎক্ষণিক বেগ:</b> v⃗ = lim(Δt→০) Δr⃗/Δt = dr⃗/dt; অবস্থান-সময় লেখচিত্রের কোনো বিন্দুতে স্পর্শকের ঢাল।</li>
+      <li><b>ত্বরণ:</b> a⃗ = dv⃗/dt = d²r⃗/dt²; একক m s⁻²। বেগ কমলে ঋণাত্মক ত্বরণ বা <b>মন্দন</b>। বেগের মান না বদলে শুধু দিক বদলালেও ত্বরণ হয় (বৃত্তাকার গতি)।</li>
+      <li><b>সুষম বেগ:</b> সমান সময়ে সমান সরণ (মান ও দিক একই)। <b>সুষম ত্বরণ:</b> সমান সময়ে বেগের সমান পরিবর্তন।</li>
+    </ul>
+
+    <h3>৩.৬–৩.৭ অবস্থান-সময় ও বেগ-সময় লেখচিত্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>x-t লেখচিত্র:</b> অনুভূমিক রেখা = স্থির বস্তু; সরলরেখা (ঢালু) = সুষম বেগ, ঢাল = বেগ; বক্ররেখা (ঢাল বাড়ছে) = ত্বরণ; ঢাল কমছে = মন্দন; ঢাল ঋণাত্মক = উল্টো দিকে চলা।</li>
+      <li><b>v-t লেখচিত্র:</b> ঢাল = ত্বরণ; লেখচিত্র ও সময়-অক্ষের মাঝের <b>ক্ষেত্রফল = সরণ</b> (অক্ষের নিচের ক্ষেত্রফল ঋণাত্মক সরণ)। সময়-অক্ষের সমান্তরাল রেখা = সুষম বেগ; ঢালু সরলরেখা = সুষম ত্বরণ।</li>
+      <li>সুষম ত্বরণে v-t লেখচিত্র একটি ট্রাপিজিয়াম তৈরি করে, যার ক্ষেত্রফল ½(u + v)t = সরণ।</li>
+    </ul>
+
+    <h3>৩.৮ ক্যালকুলাসে গতির সমীকরণ ⭐⭐⭐</h3>
+    <ul>
+      <li>a = dv/dt ধ্রুব ধরে ∫dv = a∫dt ⇒ <b>v = u + at</b>।</li>
+      <li>v = dx/dt = u + at ⇒ ∫dx = ∫(u + at)dt ⇒ <b>s = ut + ½at²</b>।</li>
+      <li>a = dv/dt = v dv/dx ⇒ ∫v dv = a∫dx ⇒ <b>v² = u² + 2as</b>।</li>
+      <li>গড় বেগ ব্যবহার করে <b>s = ½(u + v)t</b>; t-তম সেকেন্ডে অতিক্রান্ত দূরত্ব <b>s<sub>t</sub> = u + ½a(2t − 1)</b>।</li>
+      <li>স্থির অবস্থা থেকে সুষম ত্বরণে প্রথম, দ্বিতীয়, তৃতীয়… সেকেন্ডে দূরত্ব ১ : ৩ : ৫ : ৭… অনুপাতে, আর মোট দূরত্ব ১ : ৪ : ৯ : ১৬ (t²-এর অনুপাতে)।</li>
+      <li><b>থামার দূরত্ব</b> = প্রতিক্রিয়া দূরত্ব (u × প্রতিক্রিয়া সময়) + ব্রেকিং দূরত্ব (u²/2a)। বেগ দ্বিগুণ হলে ব্রেকিং দূরত্ব চারগুণ।</li>
+    </ul>
+
+    <h3>৩.৯ পড়ন্ত বস্তু ⭐⭐⭐</h3>
+    <ul>
+      <li>বায়ুর বাধা উপেক্ষা করলে সব বস্তু একই ত্বরণ g (≈ ৯.৮ m s⁻²) নিয়ে পড়ে, ভর যাই হোক (গ্যালিলিওর পড়ন্ত বস্তুর সূত্র)।</li>
+      <li><b>গ্যালিলিওর তিন সূত্র:</b> (১) স্থির অবস্থা থেকে একই উচ্চতা থেকে ছেড়ে দেওয়া সব বস্তু সমান সময়ে সমান পথ অতিক্রম করে; (২) নির্দিষ্ট সময়ে প্রাপ্ত বেগ সময়ের সমানুপাতিক (v ∝ t); (৩) অতিক্রান্ত দূরত্ব সময়ের বর্গের সমানুপাতিক (h ∝ t²)।</li>
+      <li>স্থির অবস্থা থেকে: v = gt, h = ½gt², v² = 2gh; h উচ্চতা থেকে পড়তে সময় t = √(2h/g), মাটিতে বেগ √(2gh)।</li>
+      <li><b>খাড়া ওপরে u বেগে নিক্ষেপ:</b> সর্বোচ্চ উচ্চতা H = u²/2g, সেখানে পৌঁছাতে সময় u/g, মোট উড্ডয়ন কাল 2u/g; যে বেগে ছোড়া হয় সেই বেগেই ফিরে আসে। সর্বোচ্চ বিন্দুতে বেগ শূন্য কিন্তু ত্বরণ g (নিচের দিকে)।</li>
+    </ul>
+
+    <h3>৩.১০ প্রক্ষেপক বা প্রাসের গতি ⭐⭐⭐</h3>
+    <ul>
+      <li>অনুভূমিকের সাথে θ কোণে u বেগে নিক্ষিপ্ত বস্তু। অনুভূমিক বেগ u cos θ <b>সারাক্ষণ ধ্রুব</b> (অনুভূমিক ত্বরণ নেই); খাড়া গতি পড়ন্ত বস্তুর মতো (ত্বরণ −g)।</li>
+      <li>x = (u cos θ)t, y = (u sin θ)t − ½gt²; গতিপথ <b>y = x tan θ − gx²/(2u²cos²θ)</b>, একটি পরাবৃত্ত (প্যারাবোলা)।</li>
+      <li>সর্বোচ্চ উচ্চতা <b>H = u²sin²θ/2g</b>; উড্ডয়ন কাল <b>T = 2u sin θ/g</b>; অনুভূমিক পাল্লা <b>R = u²sin 2θ/g</b>।</li>
+      <li>θ = ৪৫°-এ পাল্লা সর্বোচ্চ R<sub>max</sub> = u²/g। পূরক কোণ (θ ও ৯০° − θ, যেমন ৩০° ও ৬০°) একই পাল্লা দেয়, তবে উচ্চতা ও সময় আলাদা।</li>
+      <li>সর্বোচ্চ বিন্দুতে বেগ = u cos θ (শুধু অনুভূমিক), ত্বরণ তখনও g নিচের দিকে।</li>
+      <li><b>আনুভূমিকভাবে নিক্ষেপ</b> (h উচ্চতা থেকে u বেগে): মাটিতে পড়তে সময় t = √(2h/g), অনুভূমিক দূরত্ব x = u√(2h/g)। চলন্ত বিমান থেকে ফেলা ত্রাণের প্যাকেট বিমানের ঠিক নিচেই থাকে, তাই লক্ষ্যের আগে ফেলতে হয়।</li>
+    </ul>
+
+    <h3>৩.১১ বৃত্তাকার গতি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>কৌণিক সরণ</b> θ (রেডিয়ান) = বৃত্তচাপ/ব্যাসার্ধ = s/r; ১ পূর্ণ আবর্তন = 2π rad = ৩৬০°।</li>
+      <li><b>কৌণিক বেগ</b> ω = dθ/dt (rad s⁻¹); সুষম হলে ω = 2π/T = 2πf = 2πN/60 (N = প্রতি মিনিটে আবর্তন)। <b>রৈখিক বেগ</b> v = ωr, দিক সবসময় স্পর্শক বরাবর।</li>
+      <li><b>কৌণিক ত্বরণ</b> α = dω/dt; স্পর্শকীয় ত্বরণ a<sub>t</sub> = αr। কৌণিক গতির সমীকরণ: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ।</li>
+      <li>ঘড়ির কাঁটা: সেকেন্ডের কাঁটা ω = 2π/৬০ rad s⁻¹, মিনিটের কাঁটা 2π/৩৬০০, ঘণ্টার কাঁটা 2π/৪৩২০০ rad s⁻¹।</li>
+    </ul>
+
+    <h3>৩.১২ সুষম বৃত্তাকার গতিতে কেন্দ্রমুখী ত্বরণ ⭐⭐⭐</h3>
+    <ul>
+      <li>দ্রুতি সমান থাকলেও বেগের দিক প্রতি মুহূর্তে বদলায়, তাই ত্বরণ আছে। এর দিক সবসময় কেন্দ্রের দিকে: <b>a = v²/r = ω²r = vω</b>।</li>
+      <li>কাছাকাছি দুটি বিন্দুতে বেগ ভেক্টর বিয়োগ করলে Δv⃗ কেন্দ্রের দিকে মুখ করে থাকে; Δt → ০ করলে ঠিক কেন্দ্রমুখী।</li>
+      <li>অসুষম বৃত্তাকার গতিতে (দ্রুতি বাড়ছে বা কমছে) দুটি ত্বরণ: স্পর্শকীয় a<sub>t</sub> ও কেন্দ্রমুখী a<sub>c</sub>; লব্ধি √(a<sub>t</sub>² + a<sub>c</sub>²)।</li>
+      <li>উদাহরণ: চাঁদ পৃথিবীকে প্রায় বৃত্তপথে ঘোরে; এর কেন্দ্রমুখী ত্বরণ ≈ ০.০০২৭ m s⁻², যা নিউটন মহাকর্ষের পরীক্ষায় ব্যবহার করেছিলেন।</li>
+    </ul>
+        <h3>📐 গুরুত্বপূর্ণ সূত্রাবলি (এক নজরে)</h3>
+    <div class="key">
+      <b>১.</b> গড় দ্রুতি = মোট দূরত্ব/মোট সময়; গড় বেগ = মোট সরণ/মোট সময়; v = dx/dt, a = dv/dt = d²x/dt²<br>
+      <b>২.</b> আপেক্ষিক বেগ: v<sub>AB</sub> = v<sub>A</sub> − v<sub>B</sub>; মিলনের সময় = প্রাথমিক দূরত্ব/আপেক্ষিক বেগ<br>
+      <b>৩.</b> সুষম ত্বরণ: v = u + at; s = ut + ½at²; v² = u² + 2as; s = ½(u + v)t; s<sub>n</sub> = u + ½a(2n − 1)<br>
+      <b>৪.</b> থামার দূরত্ব = u·t<sub>প্রতিক্রিয়া</sub> + u²/2a<br>
+      <b>৫.</b> পড়ন্ত বস্তু (u = 0): v = gt, h = ½gt², v² = 2gh, t = √(2h/g)<br>
+      <b>৬.</b> খাড়া ওপরে নিক্ষেপ: H = u²/2g, সর্বোচ্চ উচ্চতায় সময় = u/g, উড্ডয়ন কাল = 2u/g<br>
+      <b>৭.</b> একটি ফেলা ও একটি নিচ থেকে u বেগে ছোড়া হলে মিলনের সময় t = h/u<br>
+      <b>৮.</b> প্রক্ষেপক: x = (u cos θ)t, y = (u sin θ)t − ½gt²; y = x tan θ − gx²/(2u²cos²θ); H = u²sin²θ/2g; T = 2u sin θ/g; R = u²sin 2θ/g; R<sub>max</sub> = u²/g (θ = 45°)<br>
+      <b>৯.</b> আনুভূমিক নিক্ষেপ: t = √(2h/g), x = u√(2h/g), মাটিতে বেগ = √(u² + 2gh)<br>
+      <b>১০.</b> কৌণিক: θ = s/r; ω = dθ/dt = 2π/T = 2πf = 2πN/60; v = ωr; α = dω/dt; a<sub>t</sub> = αr; ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ<br>
+      <b>১১.</b> কেন্দ্রমুখী ত্বরণ: a<sub>c</sub> = v²/r = ω²r = vω; মোট ত্বরণ = √(a<sub>t</sub>² + a<sub>c</sub>²)<br>
+      <b>১২.</b> ঘড়ির কাঁটা: ω<sub>সেকেন্ড</sub> = π/30, ω<sub>মিনিট</sub> = π/1800, ω<sub>ঘণ্টা</sub> = π/21600 rad s⁻¹; ঘণ্টা-মিনিটের কাঁটা মেলে প্রতি 12/11 ঘণ্টা ≈ ১ ঘণ্টা ৫ মিনিট ২৭ সেকেন্ড পরপর
+    </div>
+
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🚆 ল্যাব ১: কে দেখছে তার ওপর নির্ভর করে: প্রসঙ্গ কাঠামো</h2>
+    <p>চলন্ত ট্রেনের ভেতরে একজন বল খাড়া ওপরে ছুড়ে আবার ধরছে। কাঠামো বদলে দেখো: ট্রেনের যাত্রী ও প্ল্যাটফর্মের দর্শক বলের পথ কেমন দেখে।</p>
+    <div class="pr sm" id="m1"></div>
+    <div class="ctl2"><label>ট্রেনের বেগ: <span id="v1v"></span> m/s<br><input type="range" id="v1" min="0" max="20" value="8"></label></div>
+    <canvas class="cv" id="c1" width="540" height="260"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🚌 ল্যাব ২: জড় ও অজড় কাঠামো: বাসের হাতল</h2>
+    <p>বাসের ত্বরণ বদলাও: ঝোলানো হাতল কোন দিকে হেলে? বাসের ভেতরের মানুষ (অজড় কাঠামো) একটি ছদ্ম বল অনুভব করে।</p>
+    <div class="ctl2"><label>বাসের ত্বরণ: <span id="a2v"></span> m/s²<br><input type="range" id="a2" min="-6" max="6" step="0.5" value="0"></label></div>
+    <canvas class="cv" id="c2" width="540" height="240"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🚗 ল্যাব ৩: আপেক্ষিক বেগ ও দুই গাড়ির মিলন</h2>
+    <p>দুটি গাড়ির বেগ ও দিক বেছে "চালাও" চাপো: একে অপরের সাপেক্ষে বেগ কত, আর কখন মিলবে বা পাশ কাটাবে?</p>
+    <div class="ctl2"><label>A-এর বেগ: <span id="va3v"></span> m/s<br><input type="range" id="va3" min="5" max="30" value="20"></label><label>B-এর বেগ: <span id="vb3v"></span> m/s<br><input type="range" id="vb3" min="5" max="30" value="12"></label><label>প্রাথমিক দূরত্ব: <span id="d3v"></span> m<br><input type="range" id="d3" min="100" max="800" value="400"></label></div>
+    <div class="pr sm" id="m3"></div>
+    <div class="pr"><button class="btn" id="g3">▶ চালাও</button></div>
+    <canvas class="cv" id="c3" width="540" height="200"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🏃 ল্যাব ৪: দূরত্ব বনাম সরণ, দ্রুতি বনাম বেগ</h2>
+    <p>৪০০ m বৃত্তাকার ট্র্যাকে একজন দৌড়বিদ সুষম দ্রুতিতে দৌড়াচ্ছে। দৌড়ের অংশ বদলাও: দূরত্ব, সরণ, গড় দ্রুতি ও গড় বেগ তুলনা করো।</p>
+    <div class="ctl2"><label>অতিক্রান্ত অংশ: <span id="f4v"></span> পাক<br><input type="range" id="f4" min="0" max="200" value="50"></label></div>
+    <canvas class="cv" id="c4" width="540" height="260"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>📉 ল্যাব ৫: অবস্থান-সময় লেখচিত্র</h2>
+    <p>একটি গতির ধরন বেছে নাও: গাড়ি চলার সাথে সাথে x-t লেখচিত্র আঁকা হয়। ঢাল দেখে গতি চেনো।</p>
+    <div class="pr sm" id="m5"></div>
+    <canvas class="cv" id="c5" width="540" height="280"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>📊 ল্যাব ৬: বেগ-সময় লেখচিত্র: ঢাল ও ক্ষেত্রফল</h2>
+    <p>আদিবেগ ও ত্বরণ বদলাও: লেখচিত্রের ঢাল = ত্বরণ আর নিচের ক্ষেত্রফল = সরণ; অক্ষের নিচের অংশ উল্টো দিকের সরণ।</p>
+    <div class="ctl2"><label>আদিবেগ u: <span id="u6v"></span> m/s<br><input type="range" id="u6" min="-10" max="20" value="4"></label><label>ত্বরণ a: <span id="a6v"></span> m/s²<br><input type="range" id="a6" min="-5" max="5" step="0.5" value="2"></label><label>সময় t: <span id="t6v"></span> s<br><input type="range" id="t6" min="1" max="10" value="6"></label></div>
+    <canvas class="cv" id="c6" width="540" height="270"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🔍 ল্যাব ৭: গড় বেগ থেকে তাৎক্ষণিক বেগ</h2>
+    <p>x = t² গতিতে t = ২ s মুহূর্তের বেগ কত? Δt ছোট করতে থাকো: ছেদক (গড় বেগ) ঘুরে স্পর্শক (তাৎক্ষণিক বেগ) হয়ে যায়।</p>
+    <div class="ctl2"><label>Δt: <span id="d7v"></span> s<br><input type="range" id="d7" min="1" max="200" value="200"></label></div>
+    <canvas class="cv" id="c7" width="540" height="260"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🧮 ল্যাব ৮: গতির সমীকরণ ক্যালকুলেটর</h2>
+    <p>u, a ও t দাও: তিনটি সমীকরণে v ও s ধাপে ধাপে বের হয়, আর একটি রকেট-গাড়ি সেভাবে চলে।</p>
+    <div class="ctl2"><label>u: <span id="u8v"></span> m/s<br><input type="range" id="u8" min="0" max="30" value="5"></label><label>a: <span id="a8v"></span> m/s²<br><input type="range" id="a8" min="-5" max="10" step="0.5" value="2"></label><label>t: <span id="t8v"></span> s<br><input type="range" id="t8" min="1" max="12" value="5"></label></div>
+    <div class="pr"><button class="btn" id="g8">▶ চালাও</button></div>
+    <canvas class="cv" id="c8" width="540" height="200"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🛑 ল্যাব ৯: রাস্তায় শিশু! থামার দূরত্ব</h2>
+    <p>চালক হঠাৎ সামনে শিশু দেখল। বেগ, চালকের প্রতিক্রিয়া সময় ও ব্রেকের মন্দন বদলে "ব্রেক!" চাপো: গাড়ি কি সময়মতো থামবে?</p>
+    <div class="ctl2"><label>বেগ: <span id="v9v"></span> km/h<br><input type="range" id="v9" min="20" max="120" value="60"></label><label>প্রতিক্রিয়া সময়: <span id="r9v"></span> s<br><input type="range" id="r9" min="2" max="25" value="7"></label><label>মন্দন: <span id="b9v"></span> m/s²<br><input type="range" id="b9" min="2" max="9" step="0.5" value="6"></label></div>
+    <div class="pr"><button class="btn" id="g9">🛑 ব্রেক!</button></div>
+    <canvas class="cv" id="c9" width="540" height="200"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🔢 ল্যাব ১০: n-তম সেকেন্ডে অতিক্রান্ত দূরত্ব</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#galileo-incline" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>স্থির অবস্থা থেকে সুষম ত্বরণে চলা বস্তুর প্রতি সেকেন্ডের দূরত্ব রঙিন খণ্ডে দেখো: অনুপাত ১ : ৩ : ৫ : ৭… কেন?</p>
+    <div class="ctl2"><label>আদিবেগ u: <span id="u10v"></span> m/s<br><input type="range" id="u10" min="0" max="10" value="0"></label><label>ত্বরণ a: <span id="a10v"></span> m/s²<br><input type="range" id="a10" min="1" max="10" value="4"></label></div>
+    <canvas class="cv" id="c10" width="540" height="240"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🪂 ল্যাব ১১: মুক্তভাবে পড়ন্ত বস্তু ও স্ট্রোবোস্কোপ</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#free-fall-g" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>উঁচু টাওয়ার থেকে একটি পাথর ও একটি পালক ছাড়ো। বায়ু রাখো বা সরাও: প্রতি ০.২ s পরপর ঝলকানো আলোয় অবস্থান দেখো।</p>
+    <div class="ctl2"><label>উচ্চতা h: <span id="h11v"></span> m<br><input type="range" id="h11" min="5" max="100" value="45"></label></div>
+    <div class="pr sm" id="m11"></div>
+    <div class="pr"><button class="btn" id="g11">🪨 ছাড়ো</button></div>
+    <canvas class="cv" id="c11" width="540" height="300"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>⬆️ ল্যাব ১২: খাড়া ওপরে নিক্ষেপ</h2>
+    <p>বল ওপরে ছোড়ো: সর্বোচ্চ বিন্দুতে বেগ শূন্য, কিন্তু ত্বরণ কি শূন্য? পাশের v-t লেখচিত্রও দেখো।</p>
+    <div class="ctl2"><label>নিক্ষেপ বেগ u: <span id="u12v"></span> m/s<br><input type="range" id="u12" min="5" max="40" value="20"></label></div>
+    <div class="pr"><button class="btn" id="g12">⬆️ ছোড়ো</button></div>
+    <canvas class="cv" id="c12" width="540" height="290"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🤝 ল্যাব ১৩: একজন ফেলে, একজন ছোড়ে: কোথায় দেখা?</h2>
+    <p>h উচ্চতা থেকে একটি বল ছেড়ে দেওয়া হলো, একই মুহূর্তে নিচ থেকে আরেকটি u বেগে ওপরে ছোড়া হলো। কখন ও কোথায় মিলবে?</p>
+    <div class="ctl2"><label>উচ্চতা h: <span id="h13v"></span> m<br><input type="range" id="h13" min="20" max="120" value="80"></label><label>নিচের বলের বেগ u: <span id="u13v"></span> m/s<br><input type="range" id="u13" min="10" max="60" value="40"></label></div>
+    <div class="pr"><button class="btn" id="g13">▶ শুরু</button></div>
+    <canvas class="cv" id="c13" width="540" height="290"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🏹 ল্যাব ১৪: প্রক্ষেপক গতি</h2>
+    <p>বেগ ও কোণ ঠিক করে ছোড়ো: অনুভূমিক বেগ ধ্রুব থাকে (নীল তীর), খাড়া বেগ বদলায় (সবুজ তীর)। H, T, R মিলিয়ে দেখো।</p>
+    <div class="ctl2"><label>বেগ u: <span id="u14v"></span> m/s<br><input type="range" id="u14" min="5" max="40" value="25"></label><label>কোণ θ: <span id="t14v"></span>°<br><input type="range" id="t14" min="5" max="85" value="40"></label></div>
+    <div class="pr"><button class="btn" id="g14">🏹 ছোড়ো</button></div>
+    <canvas class="cv" id="c14" width="540" height="290"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🎯 ল্যাব ১৫: সর্বোচ্চ পাল্লা ও পূরক কোণ</h2>
+    <p>একই বেগে θ ও (৯০° − θ) কোণে দুটি বল ছোড়া হয়। দুটির পাল্লা কি সমান? নিচের লেখচিত্রে R বনাম θ দেখো।</p>
+    <div class="ctl2"><label>কোণ θ: <span id="t15v"></span>°<br><input type="range" id="t15" min="5" max="85" value="30"></label><label>বেগ u: <span id="u15v"></span> m/s<br><input type="range" id="u15" min="10" max="30" value="20"></label></div>
+    <canvas class="cv" id="c15" width="540" height="300"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>✈️ ল্যাব ১৬: বিমান থেকে ত্রাণ ফেলা (খেলা)</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#table-projectile" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>বিমান h উচ্চতায় অনুভূমিকভাবে চলছে। ঠিক সময়ে "ফেলো" চাপো যাতে ত্রাণের প্যাকেট নৌকায় পড়ে। হিসাব করে ফেলার দূরত্ব বের করতে পারবে?</p>
+    <div class="ctl2"><label>উচ্চতা h: <span id="h16v"></span> m<br><input type="range" id="h16" min="100" max="500" value="245"></label><label>বিমানের বেগ: <span id="v16v"></span> m/s<br><input type="range" id="v16" min="20" max="80" value="50"></label></div>
+    <div class="pr"><button class="btn" id="go16">📦 ফেলো</button><button class="btn alt" id="r16">🔄 আবার উড়াও</button></div>
+    <canvas class="cv" id="c16" width="540" height="280"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>🐒 ল্যাব ১৭: বানর ও শিকারি (কল্পনার পরীক্ষা)</h2>
+    <p>শিকারি সরাসরি গাছের ডালে ঝোলা বানরের দিকে তাক করে গুলি ছোড়ে। গুলি ছোড়ার মুহূর্তে বানর ভয়ে ডাল ছেড়ে দেয়। বেগ যাই হোক, গুলি কি বানরকে লাগবে?</p>
+    <div class="ctl2"><label>গুলির বেগ: <span id="u17v"></span> m/s<br><input type="range" id="u17" min="15" max="60" value="30"></label><label>বানরের উচ্চতা: <span id="h17v"></span> m<br><input type="range" id="h17" min="10" max="40" value="25"></label></div>
+    <div class="pr"><button class="btn" id="g17">💥 ছোড়ো</button></div>
+    <canvas class="cv" id="c17" width="540" height="280"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🎡 ল্যাব ১৮: কৌণিক বেগ ও রৈখিক বেগ</h2>
+    <p>নাগরদোলার আবর্তন সংখ্যা ও আসনের দূরত্ব বদলাও: সবার কৌণিক বেগ এক, কিন্তু কিনারার আসনের রৈখিক বেগ বেশি।</p>
+    <div class="ctl2"><label>আবর্তন: <span id="n18v"></span> rpm<br><input type="range" id="n18" min="1" max="30" value="6"></label><label>ব্যাসার্ধ r: <span id="r18v"></span> m<br><input type="range" id="r18" min="1" max="10" value="6"></label></div>
+    <canvas class="cv" id="c18" width="540" height="270"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🕰️ ল্যাব ১৯: ঘড়ির কাঁটার কৌণিক বেগ</h2>
+    <p>ঘড়ি দ্রুত চালাও: তিনটি কাঁটার কৌণিক বেগ তুলনা করো। ঘণ্টা ও মিনিটের কাঁটা কতক্ষণ পরপর মিলে যায়?</p>
+    <div class="ctl2"><label>সময়ের গতি: × <span id="s19v"></span><br><input type="range" id="s19" min="1" max="3600" value="600"></label></div>
+    <canvas class="cv" id="c19" width="540" height="260"></canvas>
+    <div class="pcard" id="o19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>🎯 ল্যাব ২০: কেন্দ্রমুখী ত্বরণ: Δv⃗ কোন দিকে?</h2>
+    <p>বৃত্তপথে দুটি বিন্দুর বেগ ভেক্টর নিয়ে বিয়োগ করো। Δθ ছোট করলে Δv⃗ ঠিক কেন্দ্রের দিকে মুখ করে, আর a = v²/r।</p>
+    <div class="ctl2"><label>দ্রুতি v: <span id="v20v"></span> m/s<br><input type="range" id="v20" min="2" max="20" value="10"></label><label>ব্যাসার্ধ r: <span id="r20v"></span> m<br><input type="range" id="r20" min="2" max="20" value="8"></label><label>Δθ: <span id="d20v"></span>°<br><input type="range" id="d20" min="2" max="90" value="60"></label></div>
+    <canvas class="cv" id="c20" width="540" height="270"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>🏎️ ল্যাব ২১: বাঁকে গতি বাড়ানো গাড়ি: অসুষম বৃত্তাকার গতি</h2>
+    <p>রেসিং গাড়ি বৃত্তাকার ট্র্যাকে চলছে। গ্যাস দিলে স্পর্শকীয় ত্বরণ যোগ হয়: মোট ত্বরণ কোন দিকে আর কত?</p>
+    <div class="ctl2"><label>স্পর্শকীয় ত্বরণ a<sub>t</sub>: <span id="a21v"></span> m/s²<br><input type="range" id="a21" min="-4" max="4" step="0.5" value="1.5"></label><label>ট্র্যাকের ব্যাসার্ধ: <span id="r21v"></span> m<br><input type="range" id="r21" min="20" max="100" value="50"></label></div>
+    <div class="pr"><button class="btn alt" id="x21">🔄 শুরু থেকে</button></div>
+    <canvas class="cv" id="c21" width="540" height="270"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; গতিবিদ্যা (পদার্থবিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৩)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+function lnB(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function arw(x,X0,Y0,X1,Y1,col,w){lnB(x,[[X0,Y0],[X1,Y1]],col,w||2);var a=Math.atan2(Y1-Y0,X1-X0);x.fillStyle=col;x.beginPath();x.moveTo(X1,Y1);x.lineTo(X1-9*Math.cos(a-0.4),Y1-9*Math.sin(a-0.4));x.lineTo(X1-9*Math.cos(a+0.4),Y1-9*Math.sin(a+0.4));x.closePath();x.fill();}
+/* মাত্রার ঘাত লেখা: [M,L,T] → "[MLT⁻²]" */
+function dimS(d){var s='',n=['M','L','T','I','θ'];d.forEach(function(v,i){if(v)s+=n[i]+(v===1?'':sup(v));});return '['+(s||'১ (মাত্রাহীন)')+']';}
+function sci(v,d){if(v===0)return '০';var e=Math.floor(Math.log10(Math.abs(v))+1e-9),m=v/Math.pow(10,e);if(Math.abs(m)>=9.9995){m/=10;e++;}return fx(m,d===undefined?2:d)+' × ১০'+sup(e);}
+/* ---------- অধ্যায় ২ সহায়ক ---------- */
+var D2R=Math.PI/180;
+/* ক্যানভাসের ফন্টে ভেক্টর-তীর (U+20D7) নেই, তাই ক্যানভাস লেখা থেকে বাদ */
+var T0=T;T=function(x,s,X,Y,c,z,a,w){return T0(x,String(s).replace(/⃗/g,''),X,Y,c,z,a,w);};
+function vArw(x,X,Y,dx,dy,col,lab,w){arw(x,X,Y,X+dx,Y+dy,col,w||3);if(lab){var L=Math.hypot(dx,dy)||1;T(x,lab,X+dx/2-dy/L*14,Y+dy/2+dx/L*14+4,col,13,'center','800');}}
+function grid(x,cv,s,ox,oy){x.strokeStyle='rgba(51,65,85,.55)';x.lineWidth=1;for(var X=ox%s;X<cv.width;X+=s){x.beginPath();x.moveTo(X,0);x.lineTo(X,cv.height);x.stroke();}for(var Y=oy%s;Y<cv.height;Y+=s){x.beginPath();x.moveTo(0,Y);x.lineTo(cv.width,Y);x.stroke();}
+  x.strokeStyle='#64748b';x.lineWidth=1.5;x.beginPath();x.moveTo(0,oy);x.lineTo(cv.width,oy);x.moveTo(ox,0);x.lineTo(ox,cv.height);x.stroke();}
+function drag(cv,onDown,onMove,onUp){var on=false;cv.style.touchAction='none';cv.addEventListener('pointerdown',function(e){var p=cxy(cv,e);if(onDown(p)!==false){on=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}}});cv.addEventListener('pointermove',function(e){if(on)onMove(cxy(cv,e));});['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){if(on){on=false;if(onUp)onUp();}});});}
+function f1(v){return fx(v,Math.abs(v-Math.round(v))<1e-9?0:2);}
+function vS(a){return f1(a[0])+'î '+(a[1]<0?'− ':'+ ')+f1(Math.abs(a[1]))+'ĵ '+(a[2]<0?'− ':'+ ')+f1(Math.abs(a[2]))+'k̂';}
+function ang(v){return (Math.atan2(v,1));}
+
+function P3(cx,cy,s,yaw,pit){return function(p){var X=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),Yd=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);return [cx+s*X,cy-s*(p[2]*Math.cos(pit)-Yd*Math.sin(pit))];};}
+function axes3(x,pr,L){[[[L,0,0],'x','#f87171'],[[0,L,0],'y','#34d399'],[[0,0,L],'z','#60a5fa']].forEach(function(a){var o=pr([0,0,0]),e=pr(a[0]),n=pr([-a[0][0]*0.6,-a[0][1]*0.6,-a[0][2]*0.6]);x.strokeStyle='rgba(148,163,184,.3)';x.lineWidth=1;x.beginPath();x.moveTo(n[0],n[1]);x.lineTo(o[0],o[1]);x.stroke();arw(x,o[0],o[1],e[0],e[1],a[2],1.5);T(x,a[1],e[0]+8,e[1]+4,a[2],13,'left','800');});}
+
+
+/* ---------- অধ্যায় ৩ সহায়ক ---------- */
+var g0=9.8;
+function car(x,X,Y,col,flip){x.save();x.translate(X,Y);if(flip)x.scale(-1,1);x.fillStyle=col;x.beginPath();x.moveTo(-26,0);x.lineTo(-26,-14);x.lineTo(-12,-14);x.lineTo(-4,-24);x.lineTo(14,-24);x.lineTo(22,-14);x.lineTo(28,-12);x.lineTo(28,0);x.closePath();x.fill();x.fillStyle='rgba(186,230,253,.8)';x.fillRect(-2,-21,13,7);x.fillStyle='#111827';x.beginPath();x.arc(-14,0,6,0,7);x.arc(16,0,6,0,7);x.fill();x.restore();}
+function road(x,Y,off){x.fillStyle='#334155';x.fillRect(0,Y,540,26);x.fillStyle='#e2e8f0';for(var i=-1;i<14;i++)x.fillRect(((i*44-(off||0))%572+572)%572-30,Y+12,22,3);}
+function btnRun(id,fn){$(id).onclick=fn;}
+
+/* ---------- ল্যাব ১: প্রসঙ্গ কাঠামো ---------- */
+(function(){
+  var cv=$('c1'),x=cv.getContext('2d'),fr=0,v=8,tr=[],tt=0,t0=0;
+  btnGroup('m1',['🧑 ট্রেনের যাত্রীর চোখে','🧍 প্ল্যাটফর্মের দর্শকের চোখে'],function(i){fr=i;tr=[];t0=tt;upd();});
+  $('v1').oninput=function(){v=+this.value;$('v1v').textContent=bn(v);tr=[];t0=tt;upd();};
+  function upd(){$('v1v').textContent=bn(v);$('o1').innerHTML=fr===0?'যাত্রীর কাছে বলটি শুধু সোজা ওপরে উঠে আবার নিচে নামে (সরলরেখা); তার কাঠামোয় বলের অনুভূমিক বেগ শূন্য।':'দর্শকের কাছে বলের ট্রেনের সমান অনুভূমিক বেগ '+bn(v)+' m/s আছে, তাই পথটি একটি <b>পরাবৃত্ত</b>। তবু বল আবার যাত্রীর হাতেই ফেরে, কারণ দুজনেরই অনুভূমিক বেগ সমান।<br>একই ঘটনা ভিন্ন কাঠামোয় ভিন্ন দেখায়: গতি আপেক্ষিক।';}
+  loop(cv,function(t,dt){tt=t;bg(x,cv);var ph=((t-t0)%2)/2,uy=9.8,hy=uy*ph*2-0.5*9.8*(ph*2)*(ph*2),trainX=fr===0?200:((t-t0)*v*12)%640-100,bx=trainX+30,by=190-hy*14;
+    if(fr===1){x.fillStyle='#475569';x.fillRect(0,232,540,8);for(var i=0;i<12;i++)x.fillRect(i*50,240,6,20);}else{for(var i=0;i<12;i++){var px=((i*60-(t-t0)*v*12)%600+600)%600-30;x.fillStyle='#475569';x.fillRect(px,232,40,8);}T(x,'🌳',((300-(t-t0)*v*12)%640+640)%640-50,120,INK,40,'center');}
+    x.fillStyle='#1d4ed8';x.fillRect(trainX-90,120,240,108);x.fillStyle='rgba(186,230,253,.25)';x.fillRect(trainX-80,130,220,70);x.fillStyle='#111827';[-60,0,60,120].forEach(function(o){x.beginPath();x.arc(trainX+o,230,9,0,7);x.fill();});
+    T(x,'🧑',bx,220,INK,30,'center');tr.push([fr===0?bx:bx,by]);if(tr.length>90||ph<0.02)tr=[[bx,by]];x.strokeStyle='rgba(255,209,102,.8)';x.setLineDash([4,4]);x.lineWidth=2;x.beginPath();tr.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.stroke();x.setLineDash([]);dot(x,bx,by,'#f97316',7);
+    T(x,fr===0?'যাত্রীর কাঠামো: ট্রেন স্থির, বাইরের দুনিয়া পেছনে সরছে':'দর্শকের কাঠামো: ট্রেন '+bn(v)+' m/s বেগে ডানে',270,24,AMB,13,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ২: জড়-অজড় কাঠামো ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),a=0,th=0,w=0,off=0;
+  $('a2').oninput=function(){a=+this.value;upd();};
+  function upd(){$('a2v').textContent=fx(a,1);var ang=Math.atan(a/9.8)/D2R;$('o2').innerHTML='হাতল উল্লম্বের সাথে tan θ = a/g ⇒ θ = <b>'+fx(Math.abs(ang),1)+'°</b> '+(a>0?'<b>পেছনে</b> হেলে।':a<0?'<b>সামনে</b> হেলে (ব্রেক কষলে যাত্রী সামনে ঝোঁকে)।':'সোজা ঝোলে।')+'<br>'+(a===0?'বাস স্থির বা সুষম বেগে: এটি জড় কাঠামো; কোনো ছদ্ম বল নেই।':'বাস ত্বরণশীল: বাসের ভেতরের কাঠামো <b>অজড়</b>। ভেতরের মানুষ মনে করে একটি বল ma (= '+fx(Math.abs(a),1)+' N প্রতি kg) ত্বরণের বিপরীতে টানছে: এটিই ছদ্ম বল। রাস্তা থেকে দেখলে হাতল বাসের সাথে ত্বরিত হতে সুতার টানের অনুভূমিক উপাংশ লাগে, কোনো ছদ্ম বল নেই।');}
+  loop(cv,function(t,dt){var tg=Math.atan(a/9.8);w+=((tg-th)*30-w*4)*dt;th+=w*dt;off+=dt*(5+a*2)*20;bg(x,cv);road(x,205,off);
+    x.fillStyle='#b45309';x.fillRect(80,60,380,140);x.fillStyle='rgba(186,230,253,.25)';for(var i=0;i<4;i++)x.fillRect(100+i*88,75,70,50);x.fillStyle='#111827';x.beginPath();x.arc(140,205,16,0,7);x.arc(400,205,16,0,7);x.fill();
+    x.fillStyle='#78350f';x.fillRect(90,58,360,6);[180,270,360].forEach(function(X){var L=55,ex=X-Math.sin(th)*L,ey=64+Math.cos(th)*L;lnB(x,[[X,64],[ex,ey]],'#e5e7eb',2);x.strokeStyle='#e5e7eb';x.lineWidth=3;x.beginPath();x.arc(ex,ey+8,8,0,7);x.stroke();});
+    if(a!==0){vArw(x,270,160,(a>0?1:-1)*60,0,'#34d399','a',3);vArw(x,270,180,(a>0?-1:1)*50,0,'#f472b6','ছদ্ম বল',2);}T(x,a>0?'গতি বাড়ছে →':a<0?'ব্রেক!':'সুষম বেগ',270,40,AMB,15,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৩: আপেক্ষিক বেগ ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),va=20,vb=12,d=400,dir=0,run=false,tr=0;
+  btnGroup('m3',['মুখোমুখি (বিপরীত দিকে)','একই দিকে (A পেছনে)'],function(i){dir=i;run=false;tr=0;upd();});
+  function rd(){va=+$('va3').value;vb=+$('vb3').value;d=+$('d3').value;$('va3v').textContent=bn(va);$('vb3v').textContent=bn(vb);$('d3v').textContent=bn(d);run=false;tr=0;upd();}
+  ['va3','vb3','d3'].forEach(function(i){$(i).oninput=rd;});$('g3').onclick=function(){run=true;tr=0;};
+  function upd(){var vr=dir===0?va+vb:va-vb;$('o3').innerHTML='B-এর সাপেক্ষে A-এর বেগ = '+(dir===0?bn(va)+' − (−'+bn(vb)+') = ':bn(va)+' − '+bn(vb)+' = ')+'<b>'+fx(vr,0)+' m/s</b><br>'+(vr>0?'মিলনের সময় = '+bn(d)+' ÷ '+fx(vr,0)+' = <b>'+fx(d/vr,2)+' s</b>; ততক্ষণে A যায় '+fx(va*d/vr,1)+' m।':'A কখনো B-কে ধরতে পারবে না (আপেক্ষিক বেগ শূন্য বা ঋণাত্মক)।')+'<br>B-এর চালক নিজেকে স্থির ভাবলে A-কে '+fx(Math.abs(vr),0)+' m/s বেগে কাছে আসতে দেখে।';}
+  loop(cv,function(t,dt){bg(x,cv);if(run)tr+=dt;var vr=dir===0?va+vb:va-vb,sc=440/d,met=vr>0&&tr>=d/vr;if(met)run=false;var tt=Math.min(tr,vr>0?d/vr:tr);
+    var xa=50+va*tt*sc,xb=50+d*sc+(dir===0?-vb:vb)*tt*sc;road(x,140,0);car(x,xa,150,'#60a5fa');car(x,xb,150,'#f472b6',dir===0);T(x,'A',xa,120,'#93c5fd',13,'center','800');T(x,'B',xb,120,'#f9a8d4',13,'center','800');
+    if(met)T(x,'💥 মিলন! t = '+fx(d/vr,2)+' s',270,40,AMB,16,'center','800');else T(x,'t = '+fx(tr,1)+' s, ফাঁক = '+fx(Math.abs(xb-xa)/sc,0)+' m',270,40,INK,14,'center','700');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৪: দূরত্ব বনাম সরণ ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),f=0.5,vf=0.5,v=8;
+  $('f4').oninput=function(){f=this.value/100;upd();};
+  function upd(){var r=400/(2*Math.PI),dist=400*f,ang=2*Math.PI*f,disp=2*r*Math.abs(Math.sin(ang/2)),tm=dist/v;$('f4v').textContent=fx(f,2);
+    $('o4').innerHTML='ট্র্যাকের ব্যাসার্ধ r = ৪০০/2π = '+fx(r,1)+' m; দৌড়বিদের দ্রুতি ৮ m/s<br>দূরত্ব = <b>'+fx(dist,1)+' m</b>, সরণ = 2r sin(θ/২) = <b>'+fx(disp,1)+' m</b>, সময় = '+fx(tm,1)+' s<br>গড় দ্রুতি = '+(tm?fx(dist/tm,2):'০')+' m/s, গড় বেগ = <b>'+(tm?fx(disp/tm,2):'০')+' m/s</b>'+(Math.abs(f-1)<0.005||Math.abs(f-2)<0.005?' ⇒ পুরো পাক শেষে সরণ ও গড় বেগ শূন্য!':Math.abs(f-0.5)<0.005||Math.abs(f-1.5)<0.005?' ⇒ অর্ধেক পাকে সরণ সর্বোচ্চ = ব্যাস।':'');}
+  loop(cv,function(t,dt){vf+=(f-vf)*Math.min(1,dt*5);bg(x,cv);var cx=170,cy=135,R=100,ang=2*Math.PI*vf;
+    x.strokeStyle='#b45309';x.lineWidth=16;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=1;x.setLineDash([6,6]);x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.setLineDash([]);
+    var sx=cx+R,sy=cy;x.strokeStyle=AMB;x.lineWidth=5;x.beginPath();x.arc(cx,cy,R,0,-Math.min(ang,2*Math.PI*1.999),true);x.stroke();if(vf>1){x.strokeStyle='#f97316';x.beginPath();x.arc(cx,cy,R-6,0,-(ang-2*Math.PI),true);x.stroke();}
+    var px=cx+R*Math.cos(-ang),py=cy+R*Math.sin(-ang);if(Math.hypot(px-sx,py-sy)>3)vArw(x,sx,sy,px-sx,py-sy,'#60a5fa','সরণ',3);dot(x,sx,sy,'#34d399',6);T(x,'শুরু',sx+12,sy+4,'#86efac',11);T(x,'🏃',px,py+8,INK,22,'center');
+    var r=400/(2*Math.PI);T(x,'দূরত্ব: '+fx(400*vf,0)+' m',410,90,AMB,16,'center','800');T(x,'সরণ: '+fx(2*r*Math.abs(Math.sin(ang/2)),0)+' m',410,125,'#93c5fd',16,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৫: x-t লেখচিত্র ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),m=0,t0=0,tt=0;
+  var M=[['🅿️ স্থির',function(){return 2;},'অনুভূমিক রেখা: অবস্থান বদলায় না, বেগ শূন্য।'],['➡️ সুষম বেগ',function(t){return 0.8*t;},'সরলরেখা: ঢাল ধ্রুব = বেগ ধ্রুব।'],['🚀 ত্বরণ',function(t){return 0.08*t*t;},'বক্ররেখা, ঢাল বাড়ছে: বেগ বাড়ছে (ত্বরণ)।'],['🛑 মন্দন',function(t){return 1.6*t-0.08*t*t;},'বক্ররেখা, ঢাল কমছে: বেগ কমছে; t = ১০ s-এ ঢাল শূন্য, গাড়ি থামে।'],['↩️ যাওয়া-আসা',function(t){return t<5?1.6*t:8-1.6*(t-5);},'ঢাল ধনাত্মক তারপর ঋণাত্মক: গাড়ি ফিরে আসছে; শেষে সরণ শূন্য।'],['⏸️ চলো-থামো-চলো',function(t){return t<3?t:t<6?3:3+1.2*(t-6);},'ঢালু-অনুভূমিক-ঢালু: চলা, থামা, আবার দ্রুত চলা।']];
+  btnGroup('m5',M.map(function(q){return q[0];}),function(i){m=i;t0=tt;$('o5').innerHTML=M[i][2];});$('o5').innerHTML=M[0][2];
+  loop(cv,function(t){tt=t;bg(x,cv);var f=M[m][1],te=Math.min(10,(t-t0)*2),o=G(x,{L:50,R:520,T:20,B:180,x0:0,x1:10,y0:0,y1:10,xt:[0,2,4,6,8,10],yt:[0,5,10],xl:'t (s)',yl:'x (m)'});
+    curve(x,o,f,0,te,AMB,3);dot(x,o.X(te),o.Y(f(te)),'#f472b6',5);var dv=(f(te+0.01)-f(Math.max(0,te-0.01)))/(te>0.01?0.02:0.01);T(x,'ঢাল (বেগ) = '+fx(dv,2)+' m/s',400,40,'#f9a8d4',13,'center','800');
+    road(x,235,0);car(x,50+f(te)*45,248,'#60a5fa');});
+})();
+
+/* ---------- ল্যাব ৬: v-t লেখচিত্র ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d'),u=4,a=2,tf=6;
+  function rd(){u=+$('u6').value;a=+$('a6').value;tf=+$('t6').value;$('u6v').textContent=fx(u,0);$('a6v').textContent=fx(a,1);$('t6v').textContent=bn(tf);var v=u+a*tf,s=u*tf+0.5*a*tf*tf,ts=a!==0?-u/a:-1,dist;
+    if(ts>0&&ts<tf){dist=Math.abs(u*ts+0.5*a*ts*ts)+Math.abs(s-(u*ts+0.5*a*ts*ts));}else dist=Math.abs(s);
+    $('o6').innerHTML='ঢাল = ত্বরণ = <b>'+fx(a,1)+' m/s²</b>; শেষ বেগ v = u + at = <b>'+fx(v,1)+' m/s</b><br>ক্ষেত্রফল (চিহ্নসহ) = সরণ = ut + ½at² = <b>'+fx(s,1)+' m</b>; মোট দূরত্ব = '+fx(dist,1)+' m'+(ts>0&&ts<tf?'<br>t = '+fx(ts,2)+' s-এ বেগ শূন্য হয়ে দিক উল্টেছে: এর পরের ক্ষেত্রফল অক্ষের অন্য পাশে (বিপরীত সরণ)।':'');}
+  ['u6','a6','t6'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:50,R:520,T:20,B:250,x0:0,x1:10,y0:-30,y1:30,xt:[0,2,4,6,8,10],yt:[-30,-15,0,15,30],xl:'t (s)',yl:'v (m/s)'});x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(o.L,o.Y(0));x.lineTo(o.R,o.Y(0));x.stroke();
+    var k=Math.min(1,(t%4)/2.5);for(var i=0;i<80;i++){var t1=tf*k*i/80,t2=tf*k*(i+1)/80,v1=u+a*t1,v2=u+a*t2;x.fillStyle=(v1+v2)>=0?'rgba(52,211,153,.3)':'rgba(248,113,113,.3)';x.beginPath();x.moveTo(o.X(t1),o.Y(0));x.lineTo(o.X(t1),o.Y(Math.max(-30,Math.min(30,v1))));x.lineTo(o.X(t2),o.Y(Math.max(-30,Math.min(30,v2))));x.lineTo(o.X(t2),o.Y(0));x.fill();}
+    curve(x,o,function(s){return u+a*s;},0,tf,AMB,3);T(x,'সবুজ = সামনে সরণ, লাল = পেছনে সরণ',300,40,DIM,11,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৭: তাৎক্ষণিক বেগ ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),dt=2;
+  $('d7').oninput=function(){dt=Math.pow(this.value/200,2)*2+0.001;upd();};
+  function upd(){$('d7v').textContent=fx(dt,3);var av=((2+dt)*(2+dt)-4)/dt;$('o7').innerHTML='গড় বেগ = Δx/Δt = [(২ + Δt)² − ২²]/Δt = ৪ + Δt = <b>'+fx(av,3)+' m/s</b><br>Δt → ০ হলে গড় বেগ → <b>৪ m/s</b> = তাৎক্ষণিক বেগ = dx/dt = 2t (t = ২)। ছেদকটি স্পর্শকে পরিণত হয়।';}
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:50,R:520,T:20,B:230,x0:0,x1:4.5,y0:0,y1:20,xt:[0,1,2,3,4],yt:[0,5,10,15,20],xl:'t (s)',yl:'x (m)'});curve(x,o,function(s){return s*s;},0,4.5,'#60a5fa',3);
+    var t1=2,t2=2+dt,s=(t2*t2-4)/dt;x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();x.moveTo(o.X(0.5),o.Y(4+s*(0.5-2)));x.lineTo(o.X(4.4),o.Y(4+s*(4.4-2)));x.stroke();
+    x.strokeStyle='rgba(244,114,182,.6)';x.setLineDash([5,4]);x.beginPath();x.moveTo(o.X(0.8),o.Y(4+4*(0.8-2)));x.lineTo(o.X(4),o.Y(4+4*2));x.stroke();x.setLineDash([]);
+    dot(x,o.X(t1),o.Y(4),'#f472b6',6);dot(x,o.X(t2),o.Y(t2*t2),AMB,6);T(x,'হলুদ = ছেদক (গড় বেগ), গোলাপি = স্পর্শক',300,40,DIM,11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৮: সমীকরণ ক্যালকুলেটর ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),u=5,a=2,tf=5,tr=0,run=false;
+  function rd(){u=+$('u8').value;a=+$('a8').value;tf=+$('t8').value;$('u8v').textContent=bn(u);$('a8v').textContent=fx(a,1);$('t8v').textContent=bn(tf);tr=0;run=false;var v=u+a*tf,s=u*tf+0.5*a*tf*tf;
+    $('o8').innerHTML='v = u + at = '+bn(u)+' + ('+fx(a,1)+') × '+bn(tf)+' = <b>'+fx(v,1)+' m/s</b><br>s = ut + ½at² = '+bn(u)+' × '+bn(tf)+' + ½ × '+fx(a,1)+' × '+bn(tf*tf)+' = <b>'+fx(s,1)+' m</b><br>যাচাই: v² = u² + 2as ⇒ '+fx(v*v,1)+' = '+fx(u*u+2*a*s,1)+' ✓; s = ½(u + v)t = '+fx(0.5*(u+v)*tf,1)+' ✓'+(v<0?'<br>⚠️ v ঋণাত্মক: বস্তুটি থেমে উল্টো দিকে চলা শুরু করেছে।':'');}
+  ['u8','a8','t8'].forEach(function(i){$(i).oninput=rd;});$('g8').onclick=function(){tr=0;run=true;};
+  loop(cv,function(t,dt){if(run){tr+=dt;if(tr>=tf){tr=tf;run=false;}}bg(x,cv);var s=u*tr+0.5*a*tr*tr,smax=Math.max(10,Math.abs(u*tf+0.5*a*tf*tf),u*u/(2*Math.abs(a)||1)),sc=420/smax;road(x,140,0);
+    var X=60+s*sc;car(x,X,150,'#f59e0b');if(a>0&&run)H0(x,X-30,140);T(x,'t = '+fx(tr,1)+' s   v = '+fx(u+a*tr,1)+' m/s   s = '+fx(s,1)+' m',270,40,AMB,14,'center','800');
+    function H0(x,X,Y){x.fillStyle='rgba(249,115,22,.8)';x.beginPath();x.moveTo(X,Y-6);x.lineTo(X-14-Math.random()*10,Y);x.lineTo(X,Y+6);x.fill();}});
+  rd();
+})();
+
+/* ---------- ল্যাব ৯: থামার দূরত্ব ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),v=60,rt=0.7,b=6,tr=-1,KID=60;
+  function rd(){v=+$('v9').value;rt=$('r9').value/10;b=+$('b9').value;$('v9v').textContent=bn(v);$('r9v').textContent=fx(rt,1);$('b9v').textContent=fx(b,1);tr=-1;upd();}
+  ['v9','r9','b9'].forEach(function(i){$(i).oninput=rd;});$('g9').onclick=function(){tr=0;};
+  function upd(){var u=v/3.6,d1=u*rt,d2=u*u/(2*b),D=d1+d2;$('o9').innerHTML='u = '+bn(v)+' km/h = '+fx(u,2)+' m/s<br>প্রতিক্রিয়া দূরত্ব = u × t = '+fx(d1,1)+' m; ব্রেকিং দূরত্ব = u²/2a = '+fx(d2,1)+' m; <b>মোট থামার দূরত্ব = '+fx(D,1)+' m</b><br>শিশু '+bn(KID)+' m দূরে ⇒ '+(D<KID?'✅ গাড়ি '+fx(KID-D,1)+' m আগেই থামবে।':'❌ বিপদ! গাড়ি থামার আগেই শিশু পর্যন্ত পৌঁছে যাবে।')+' বেগ দ্বিগুণ করলে ব্রেকিং দূরত্ব চারগুণ হয়।';}
+  loop(cv,function(t,dt){bg(x,cv);var u=v/3.6,d1=u*rt,d2=u*u/(2*b),sc=440/Math.max(80,d1+d2+10),s=0;if(tr>=0){tr+=dt*0.6;s=tr<rt?u*tr:Math.min(d1+d2,d1+u*(tr-rt)-0.5*b*(tr-rt)*(tr-rt));if(tr>rt&&u-b*(tr-rt)<=0)s=d1+d2;}
+    road(x,120,0);x.fillStyle='rgba(250,204,21,.25)';x.fillRect(40,120,d1*sc,26);x.fillStyle='rgba(248,113,113,.25)';x.fillRect(40+d1*sc,120,d2*sc,26);T(x,'প্রতিক্রিয়া',40+d1*sc/2,112,AMB,10,'center');T(x,'ব্রেকিং',40+d1*sc+d2*sc/2,112,'#fca5a5',10,'center');
+    var kx=40+KID*sc;T(x,'🧒',kx,150,INK,26,'center');x.fillStyle='#e2e8f0';x.fillRect(kx-2,146,4,0);car(x,40+s*sc-28,140,'#60a5fa');T(x,tr<0?'"ব্রেক!" চাপো':tr<rt?'👀 চালক দেখছে…':'🛑 ব্রেক চলছে',270,40,AMB,15,'center','800');
+    if(tr>rt&&u-b*(tr-rt)<=0)T(x,(d1+d2)<KID?'✅ নিরাপদে থেমেছে':'💥 থামতে পারেনি!',270,70,(d1+d2)<KID?GR:'#f87171',16,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১০: n-তম সেকেন্ড ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d'),u=0,a=4;
+  function rd(){u=+$('u10').value;a=+$('a10').value;$('u10v').textContent=bn(u);$('a10v').textContent=bn(a);var L=[1,2,3,4,5].map(function(n){return u+a*(2*n-1)/2;});
+    $('o10').innerHTML='s<sub>n</sub> = u + ½a(2n − 1): '+L.map(function(v,i){return bn(i+1)+'ম সেকেন্ডে '+fx(v,1)+' m';}).join(', ')+'<br>'+(u===0?'u = ০ হলে অনুপাত ১ : ৩ : ৫ : ৭ : ৯ (বিজোড় সংখ্যা), আর মোট দূরত্ব ১ : ৪ : ৯ : ১৬ : ২৫ = n²।':'u ≠ ০ হলে প্রতি সেকেন্ডে দূরত্ব a = '+bn(a)+' m করে বাড়ে।');}
+  $('u10').oninput=rd;$('a10').oninput=rd;
+  loop(cv,function(t){bg(x,cv);var C=['#60a5fa','#34d399','#f472b6','#a78bfa','#fb923c'],tot=u*5+0.5*a*25,sc=480/Math.max(1,tot),X=30,te=(t%7);
+    for(var n=1;n<=5;n++){var d=u+a*(2*n-1)/2;if(te>n-1){var k=Math.min(1,te-(n-1));x.fillStyle=C[n-1];x.fillRect(X,100,d*sc*k,40);if(k>=1)T(x,fx(d,1),X+d*sc/2,126,'#0b1424',11,'center','800');T(x,bn(n)+'ম s',X+d*sc/2,160,C[n-1],10,'center','700');}X+=d*sc;}
+    var tc=Math.min(5,te),s=u*tc+0.5*a*tc*tc;T(x,'🏎️',30+s*sc,90,INK,24,'center');T(x,'t = '+fx(tc,1)+' s, মোট s = '+fx(s,1)+' m',270,40,AMB,14,'center','800');});
+  rd();
+})();
+
+
+/* ---------- ল্যাব ১১: পড়ন্ত বস্তু ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),h=45,air=1,tr=-1,fz=[];
+  btnGroup('m11',['🌬️ বায়ু আছে','🫙 বায়ুশূন্য'],function(i){air=i===0?1:0;tr=-1;upd();});
+  $('h11').oninput=function(){h=+this.value;tr=-1;upd();};$('g11').onclick=function(){tr=0;};
+  function upd(){$('h11v').textContent=bn(h);var T_=Math.sqrt(2*h/g0);$('o11').innerHTML='পড়তে সময় t = √(2h/g) = √(২ × '+bn(h)+' ÷ ৯.৮) = <b>'+fx(T_,2)+' s</b>; মাটিতে বেগ v = √(2gh) = <b>'+fx(Math.sqrt(2*g0*h),2)+' m/s</b><br>'+(air?'বায়ুর বাধায় পালক ধীরে পড়ে (প্রান্তিক বেগে পৌঁছে যায়), পাথর প্রায় g ত্বরণে।':'বায়ুশূন্যে পালক ও পাথর একসাথে পড়ে: পতনের ত্বরণ ভরের ওপর নির্ভর করে না।')+'<br>স্ট্রোব বিন্দুগুলোর ফাঁক ক্রমশ বাড়ে: সমান সময়ে দূরত্ব ১ : ৩ : ৫ … অনুপাতে।';}
+  function feather(tt){if(!air)return 0.5*g0*tt*tt;var vt=1.2,k=g0/vt;return vt*tt-vt/k*(1-Math.exp(-k*tt));}
+  loop(cv,function(t,dt){bg(x,cv);var top=40,bot=270,sc=(bot-top)/h,T_=Math.sqrt(2*h/g0);if(tr>=0)tr=Math.min(tr+dt*0.7,T_+1.5);var tc=Math.max(0,tr);
+    x.fillStyle='#475569';x.fillRect(60,top-10,60,bot-top+10);x.fillStyle='#14532d';x.fillRect(0,bot,540,30);T(x,bn(h)+' m',90,top+20,INK,12,'center','700');
+    var ys=Math.min(h,0.5*g0*tc*tc),yf=Math.min(h,feather(tc));
+    if(tr>=0)for(var k=0.2;k<=Math.min(tc,T_);k+=0.2){dot(x,220,top+0.5*g0*k*k*sc,'rgba(148,163,184,.5)',6);dot(x,330,top+Math.min(h,feather(k))*sc,'rgba(148,163,184,.4)',4);}
+    T(x,'🪨',220,top+ys*sc+8,INK,22,'center');T(x,'🪶',330,top+yf*sc+8,INK,22,'center');if(!air){x.strokeStyle='rgba(147,197,253,.4)';x.strokeRect(180,top-14,200,bot-top+14);T(x,'বায়ুশূন্য নল',280,top-20,'#93c5fd',11,'center');}
+    T(x,'t = '+fx(Math.min(tc,T_+1.5),2)+' s',460,60,AMB,16,'center','800');T(x,'v(পাথর) = '+fx(g0*Math.min(tc,T_),1)+' m/s',460,90,INK,12,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১২: খাড়া ওপরে নিক্ষেপ ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),u=20,tr=-1;
+  $('u12').oninput=function(){u=+this.value;tr=-1;upd();};$('g12').onclick=function(){tr=0;};
+  function upd(){$('u12v').textContent=bn(u);$('o12').innerHTML='সর্বোচ্চ উচ্চতা H = u²/2g = <b>'+fx(u*u/(2*g0),2)+' m</b>; সেখানে পৌঁছাতে t = u/g = '+fx(u/g0,2)+' s; উড্ডয়ন কাল 2u/g = <b>'+fx(2*u/g0,2)+' s</b><br>সর্বোচ্চ বিন্দুতে বেগ শূন্য, কিন্তু ত্বরণ তখনও g = ৯.৮ m/s² নিচের দিকে। ফেরার সময় একই '+bn(u)+' m/s বেগে হাতে আসে (দিক উল্টো)।';}
+  loop(cv,function(t,dt){bg(x,cv);var T_=2*u/g0;if(tr>=0)tr=Math.min(tr+dt*0.8,T_);var tc=Math.max(0,tr),y=u*tc-0.5*g0*tc*tc,v=u-g0*tc,H=u*u/(2*g0),sc=220/Math.max(H,20),X=120,B=270;
+    x.fillStyle='#14532d';x.fillRect(0,B,260,20);x.strokeStyle='rgba(148,163,184,.4)';x.setLineDash([4,4]);x.beginPath();x.moveTo(60,B-H*sc);x.lineTo(200,B-H*sc);x.stroke();x.setLineDash([]);T(x,'H = '+fx(H,1)+' m',200,B-H*sc-6,DIM,11,'right');
+    dot(x,X,B-y*sc-8,'#f97316',9);if(Math.abs(v)>0.3)vArw(x,X+24,B-y*sc-8,0,-v*2.5,'#34d399','v',2.5);vArw(x,X-24,B-y*sc-8,0,30,'#f87171','g',2);
+    var o=G(x,{L:300,R:520,T:30,B:250,x0:0,x1:8.2,y0:-40,y1:40,xt:[0,2,4,6,8],yt:[-40,-20,0,20,40],xl:'t (s)',yl:'v (m/s)'});x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(o.L,o.Y(0));x.lineTo(o.R,o.Y(0));x.stroke();curve(x,o,function(s){return u-g0*s;},0,T_,'rgba(255,209,102,.35)',2);curve(x,o,function(s){return u-g0*s;},0,tc,AMB,3);dot(x,o.X(tc),o.Y(v),'#f472b6',5);T(x,'ঢাল = −g',410,46,DIM,11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৩: দুই বলের মিলন ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),h=80,u=40,tr=-1;
+  function rd(){h=+$('h13').value;u=+$('u13').value;$('h13v').textContent=bn(h);$('u13v').textContent=bn(u);tr=-1;var tm=h/u,y=u*tm-0.5*g0*tm*tm;
+    $('o13').innerHTML='আপেক্ষিক বেগ সবসময় u (দুটিরই ত্বরণ g, তাই কাটাকাটি) ⇒ মিলনের সময় t = h/u = <b>'+fx(tm,2)+' s</b><br>মিলনের উচ্চতা (মাটি থেকে) = ut − ½gt² = <b>'+fx(y,2)+' m</b>'+(y<0?' ⇒ ঋণাত্মক! নিচের বল মাটিতে পড়ার আগে দেখা হবে না; u বাড়াও।':'')+'<br>ওপরের বল পড়েছে ½gt² = '+fx(0.5*g0*tm*tm,2)+' m।';}
+  $('h13').oninput=rd;$('u13').oninput=rd;$('g13').onclick=function(){tr=0;};
+  loop(cv,function(t,dt){bg(x,cv);var tm=h/u;if(tr>=0)tr=Math.min(tr+dt*0.6,tm);var tc=Math.max(0,tr),B=270,sc=240/h,y1=h-0.5*g0*tc*tc,y2=Math.max(0,u*tc-0.5*g0*tc*tc);
+    x.fillStyle='#14532d';x.fillRect(0,B,540,20);x.fillStyle='#475569';x.fillRect(240,B-h*sc-10,40,10);T(x,bn(h)+' m',300,B-h*sc,DIM,11);
+    dot(x,260,B-y1*sc,'#60a5fa',9);dot(x,260,B-y2*sc,'#f97316',9);if(tr>=tm-1e-6&&tm>0)T(x,'💥 দেখা হলো! t = '+fx(tm,2)+' s',400,80,AMB,15,'center','800');T(x,'t = '+fx(tc,2)+' s',400,50,INK,13,'center','700');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৪: প্রক্ষেপক ---------- */
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d'),u=25,th=40,tr=-1;
+  function rd(){u=+$('u14').value;th=+$('t14').value;$('u14v').textContent=bn(u);$('t14v').textContent=bn(th);tr=-1;var s=Math.sin(th*D2R),c=Math.cos(th*D2R);
+    $('o14').innerHTML='u<sub>x</sub> = u cos θ = '+fx(u*c,2)+' m/s (ধ্রুব), u<sub>y</sub> = u sin θ = '+fx(u*s,2)+' m/s<br>H = u²sin²θ/2g = <b>'+fx(u*u*s*s/(2*g0),2)+' m</b>; T = 2u sin θ/g = <b>'+fx(2*u*s/g0,2)+' s</b>; R = u²sin 2θ/g = <b>'+fx(u*u*Math.sin(2*th*D2R)/g0,2)+' m</b><br>গতিপথ: y = x tan θ − gx²/(2u²cos²θ) = '+fx(Math.tan(th*D2R),3)+'x − '+fx(g0/(2*u*u*c*c),4)+'x² (পরাবৃত্ত)';}
+  $('u14').oninput=rd;$('t14').oninput=rd;$('g14').onclick=function(){tr=0;};
+  loop(cv,function(t,dt){bg(x,cv);var s=Math.sin(th*D2R),c=Math.cos(th*D2R),T_=2*u*s/g0,R=u*u*Math.sin(2*th*D2R)/g0,sc=Math.min(460/(1600/g0/1),6);sc=440/(40*40/g0);var X0=40,B=260;
+    x.fillStyle='#14532d';x.fillRect(0,B,540,30);x.strokeStyle='rgba(255,209,102,.3)';x.setLineDash([4,4]);x.beginPath();for(var i=0;i<=60;i++){var tt=T_*i/60;var px=X0+u*c*tt*sc,py=B-(u*s*tt-0.5*g0*tt*tt)*sc;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();x.setLineDash([]);
+    if(tr>=0)tr=Math.min(tr+dt*0.8,T_);var tc=Math.max(0,tr),bx=X0+u*c*tc*sc,by=B-(u*s*tc-0.5*g0*tc*tc)*sc,vy=u*s-g0*tc;
+    for(var k=0.5;k<tc;k+=0.5)dot(x,X0+u*c*k*sc,B-(u*s*k-0.5*g0*k*k)*sc,'rgba(148,163,184,.45)',4);
+    dot(x,bx,by,'#f97316',8);vArw(x,bx,by,u*c*2,0,'#60a5fa','',2.5);if(Math.abs(vy)>0.3)vArw(x,bx,by,0,-vy*2,'#34d399','',2.5);
+    T(x,'R = '+fx(R,1)+' m',X0+R*sc,B+20,AMB,12,'center','800');T(x,'H = '+fx(u*u*s*s/(2*g0),1)+' m',460,40,INK,13,'center','700');T(x,'t = '+fx(tc,2)+' s',460,62,INK,13,'center','700');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৫: পূরক কোণ ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),th=30,u=20;
+  function rd(){th=+$('t15').value;u=+$('u15').value;$('t15v').textContent=bn(th);$('u15v').textContent=bn(u);var R=u*u*Math.sin(2*th*D2R)/g0,H1=Math.pow(u*Math.sin(th*D2R),2)/(2*g0),H2=Math.pow(u*Math.cos(th*D2R),2)/(2*g0);
+    $('o15').innerHTML='θ = '+bn(th)+'° ও '+bn(90-th)+'°: দুটিরই R = u²sin 2θ/g = <b>'+fx(R,2)+' m</b> (কারণ sin 2θ = sin(১৮০° − 2θ))<br>উচ্চতা: '+fx(H1,2)+' m বনাম '+fx(H2,2)+' m; সময়: '+fx(2*u*Math.sin(th*D2R)/g0,2)+' s বনাম '+fx(2*u*Math.cos(th*D2R)/g0,2)+' s<br>সর্বোচ্চ পাল্লা θ = ৪৫°-এ: R<sub>max</sub> = u²/g = <b>'+fx(u*u/g0,2)+' m</b>।';}
+  $('t15').oninput=rd;$('u15').oninput=rd;
+  loop(cv,function(t){bg(x,cv);var B=170,X0=30,sc=480/(30*30/g0);x.fillStyle='#14532d';x.fillRect(0,B,540,6);var k=(t%3)/3;
+    [[th,'#f97316'],[90-th,'#60a5fa'],[45,'rgba(255,209,102,.5)']].forEach(function(q,j){var a=q[0]*D2R,T_=2*u*Math.sin(a)/g0;x.strokeStyle=q[1];x.lineWidth=j===2?1.5:2.5;if(j===2)x.setLineDash([4,4]);x.beginPath();for(var i=0;i<=60;i++){var tt=T_*i/60,px=X0+u*Math.cos(a)*tt*sc,py=B-(u*Math.sin(a)*tt-0.5*g0*tt*tt)*sc;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();x.setLineDash([]);if(j<2){var tt=T_*k;dot(x,X0+u*Math.cos(a)*tt*sc,B-(u*Math.sin(a)*tt-0.5*g0*tt*tt)*sc,q[1],6);}});
+    var o=G(x,{L:50,R:520,T:200,B:285,x0:0,x1:90,y0:0,y1:1,xt:[0,15,30,45,60,75,90],yt:[],xl:'θ (°)'});curve(x,o,function(a){return Math.sin(2*a*D2R);},0,90,AMB,2.5);dot(x,o.X(th),o.Y(Math.sin(2*th*D2R)),'#f97316',5);dot(x,o.X(90-th),o.Y(Math.sin(2*th*D2R)),'#60a5fa',5);T(x,'R ∝ sin 2θ',60,214,DIM,10);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৬: বিমান থেকে ত্রাণ ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),h=245,v=50,px=0,drop=null,res='',BX=0;
+  function reset(){px=-40;drop=null;res='';BX=300+Math.random()*180;upd();}
+  function rd(){h=+$('h16').value;v=+$('v16').value;$('h16v').textContent=bn(h);$('v16v').textContent=bn(v);reset();}
+  $('h16').oninput=rd;$('v16').oninput=rd;$('r16').onclick=reset;
+  $('go16').onclick=function(){if(!drop)drop={x:px,t:0};};
+  function upd(){var tt=Math.sqrt(2*h/g0);$('o16').innerHTML='পড়তে সময় t = √(2h/g) = '+fx(tt,2)+' s ⇒ প্যাকেট অনুভূমিকভাবে এগোয় v × t = <b>'+fx(v*tt,1)+' m</b>। তাই নৌকার ঠিক এতটা আগে ফেলতে হবে।'+(res?'<br>'+res:'');}
+  loop(cv,function(t,dt){bg(x,cv);var B=250,W=1000,sc=540/W,hs=(B-40)/500;x.fillStyle='#1e3a5f';x.fillRect(0,B,540,30);
+    var bxp=BX;T(x,'🚤',bxp,B+6,INK,26,'center');if(!drop||drop.t>=0)px+=v*dt*sc*2.2;if(px>600)px=-40;
+    var Y=B-h*hs;T(x,'✈️',px,Y+8,INK,28,'center');
+    if(drop){drop.t+=dt*2.2*sc*W/540;var tt=Math.sqrt(2*h/g0),tc=Math.min(drop.t,tt),dx=drop.x+v*tc*sc,dy=Y+0.5*g0*tc*tc*hs;x.strokeStyle='rgba(255,209,102,.5)';x.setLineDash([3,4]);x.beginPath();x.moveTo(drop.x,Y);for(var i=0;i<=20;i++){var k=tc*i/20;x.lineTo(drop.x+v*k*sc,Y+0.5*g0*k*k*hs);}x.stroke();x.setLineDash([]);T(x,'📦',dx,dy+6,INK,18,'center');
+      if(drop.t>=tt&&!res){var miss=(dx-bxp)/sc;res=Math.abs(miss)<25?'🎉 লক্ষ্যভেদ! প্যাকেট নৌকায় পড়েছে।':'❌ '+fx(Math.abs(miss),0)+' m '+(miss>0?'পেরিয়ে':'আগে')+' পড়েছে। আবার চেষ্টা করো।';upd();}}
+    T(x,'h = '+bn(h)+' m',30,30,DIM,11);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৭: বানর ও শিকারি ---------- */
+(function(){
+  var cv=$('c17'),x=cv.getContext('2d'),u=30,mh=25,tr=-1,D=40;
+  function rd(){u=+$('u17').value;mh=+$('h17').value;$('u17v').textContent=bn(u);$('h17v').textContent=bn(mh);tr=-1;var a=Math.atan2(mh,D),tt=Math.hypot(D,mh)/u,drop=0.5*g0*tt*tt;
+    $('o17').innerHTML='বানরের দিকে কোণ tan θ = '+bn(mh)+'/'+bn(D)+' ⇒ θ = '+fx(a/D2R,1)+'°; বানরের কাছে পৌঁছাতে সময় t = '+fx(tt,2)+' s<br>এই সময়ে গুলি সরলরেখা থেকে ½gt² = '+fx(drop,2)+' m নিচে নামে, বানরও ঠিক ½gt² = '+fx(drop,2)+' m নামে ⇒ <b>গুলি লাগবেই</b>'+(drop>mh?' (তবে বেগ এত কম যে দুজনই মাটিতে পড়ার আগে দেখা হয় না!)':'')+'। দুজনের ত্বরণই g, তাই আপেক্ষিক গতি সরলরেখা।';}
+  $('u17').oninput=rd;$('h17').oninput=rd;$('g17').onclick=function(){tr=0;};
+  loop(cv,function(t,dt){bg(x,cv);var B=260,sc=440/D,X0=50,a=Math.atan2(mh,D),tt=Math.hypot(D,mh)/u;if(tr>=0)tr=Math.min(tr+dt*0.5,tt);var tc=Math.max(0,tr),fall=0.5*g0*tc*tc;
+    x.fillStyle='#14532d';x.fillRect(0,B,540,30);x.fillStyle='#78350f';x.fillRect(X0+D*sc+20,40,14,B-40);x.fillRect(X0+D*sc-30,B-mh*sc-6,60,6);
+    x.strokeStyle='rgba(248,113,113,.4)';x.setLineDash([5,5]);x.beginPath();x.moveTo(X0,B-10);x.lineTo(X0+D*sc,B-mh*sc);x.stroke();x.setLineDash([]);T(x,'🧍',X0-14,B-2,INK,28,'center');
+    var my=Math.max(0,mh-fall);T(x,'🐒',X0+D*sc,B-my*sc+14,INK,28,'center');if(tr>=0){var bx=X0+u*Math.cos(a)*tc*sc,by=B-10-(u*Math.sin(a)*tc-fall)*sc;dot(x,bx,by,AMB,4);}
+    if(tr>=tt-1e-6)T(x,'🎯 লাগল!',270,40,AMB,16,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৮: কৌণিক ও রৈখিক বেগ ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),n=6,r=6,ang=0;
+  function rd(){n=+$('n18').value;r=+$('r18').value;$('n18v').textContent=bn(n);$('r18v').textContent=bn(r);var w=2*Math.PI*n/60;
+    $('o18').innerHTML='ω = 2πN/60 = 2π × '+bn(n)+'/৬০ = <b>'+fx(w,3)+' rad/s</b>; পর্যায়কাল T = '+fx(60/n,2)+' s, কম্পাঙ্ক f = '+fx(n/60,3)+' Hz<br>কিনারার আসনে v = ωr = <b>'+fx(w*r,2)+' m/s</b>; অর্ধেক দূরত্বে v = '+fx(w*r/2,2)+' m/s। কৌণিক বেগ সবার সমান, রৈখিক বেগ ব্যাসার্ধের সমানুপাতিক।';}
+  $('n18').oninput=rd;$('r18').oninput=rd;
+  loop(cv,function(t,dt){var w=2*Math.PI*n/60;ang+=w*dt;bg(x,cv);var cx=200,cy=140,R=r*11;
+    x.strokeStyle='#475569';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();for(var i=0;i<8;i++){var a=ang+i*Math.PI/4;lnB(x,[[cx,cy],[cx+Math.cos(a)*R,cy-Math.sin(a)*R]],'#64748b',2);dot(x,cx+Math.cos(a)*R,cy-Math.sin(a)*R,i===0?'#f472b6':'#94a3b8',7);}
+    var a0=ang,X1=cx+Math.cos(a0)*R,Y1=cy-Math.sin(a0)*R,X2=cx+Math.cos(a0)*R/2,Y2=cy-Math.sin(a0)*R/2;vArw(x,X1,Y1,-Math.sin(a0)*w*r*6,-Math.cos(a0)*w*r*6,AMB,'v',3);vArw(x,X2,Y2,-Math.sin(a0)*w*r*3,-Math.cos(a0)*w*r*3,'#34d399','',2.5);dot(x,X2,Y2,'#34d399',5);
+    x.strokeStyle='rgba(244,114,182,.7)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,24,0,-(ang%(2*Math.PI)),true);x.stroke();T(x,'θ',cx+28,cy-8,'#f9a8d4',12);
+    T(x,'ω = '+fx(w,2)+' rad/s',440,60,AMB,16,'center','800');T(x,'v(কিনারা) = '+fx(w*r,2)+' m/s',440,90,INK,13,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৯: ঘড়ির কাঁটা ---------- */
+(function(){
+  var cv=$('c19'),x=cv.getContext('2d'),sp=600,sim=3*3600+0;
+  $('s19').oninput=function(){sp=+this.value;$('s19v').textContent=bn(sp);};
+  $('o19').innerHTML='ω<sub>সেকেন্ড</sub> = 2π/৬০ = <b>০.১০৫ rad/s</b>; ω<sub>মিনিট</sub> = 2π/৩৬০০ = <b>১.৭৫ × ১০⁻³ rad/s</b>; ω<sub>ঘণ্টা</sub> = 2π/৪৩২০০ = <b>১.৪৫ × ১০⁻⁴ rad/s</b><br>মিনিটের কাঁটা ঘণ্টার কাঁটার চেয়ে (ω<sub>m</sub> − ω<sub>h</sub>) বেশি দ্রুত, তাই আবার মিলতে লাগে 2π/(ω<sub>m</sub> − ω<sub>h</sub>) = ১২/১১ ঘণ্টা ≈ <b>১ ঘণ্টা ৫ মিনিট ২৭ সেকেন্ড</b>; ১২ ঘণ্টায় ১১ বার মেলে।';
+  loop(cv,function(t,dt){sim+=dt*sp;bg(x,cv);var cx=150,cy=130,R=105;H(x);
+    function H(x){x.fillStyle='#f8fafc';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle='#334155';x.lineWidth=4;x.stroke();for(var i=0;i<60;i++){var a=i*Math.PI/30;x.fillStyle='#0b1424';x.fillRect(cx+Math.cos(a)*(R-(i%5?6:12))-1,cy+Math.sin(a)*(R-(i%5?6:12))-1,2,2);if(i%5===0)T(x,bn(i/5||12),cx+Math.sin(i*Math.PI/30)*(R-24),cy-Math.cos(i*Math.PI/30)*(R-24)+5,'#0b1424',12,'center','800');}}
+    var s=sim%60,m=(sim/60)%60,h=(sim/3600)%12;[[h/12,R*0.5,6,'#0b1424'],[m/60,R*0.75,4,'#1d4ed8'],[s/60,R*0.9,2,'#dc2626']].forEach(function(q){var a=q[0]*2*Math.PI;lnB(x,[[cx,cy],[cx+Math.sin(a)*q[1],cy-Math.cos(a)*q[1]]],q[3],q[2]);});dot(x,cx,cy,'#0b1424',5);
+    var hh=Math.floor(sim/3600)%12||12,mm=Math.floor(sim/60)%60;T(x,bn(hh)+':'+(mm<10?'০':'')+bn(mm),380,60,AMB,26,'center','800');var diff=((m/60-h/12)%1+1)%1;T(x,diff<0.01||diff>0.99?'🔔 কাঁটা দুটি মিলেছে!':'ঘণ্টা-মিনিটের কাঁটার কোণ: '+fx(diff*360,1)+'°',380,100,diff<0.01||diff>0.99?GR:INK,13,'center','700');});
+  $('s19v').textContent=bn(sp);
+})();
+
+/* ---------- ল্যাব ২০: কেন্দ্রমুখী ত্বরণ ---------- */
+(function(){
+  var cv=$('c20'),x=cv.getContext('2d'),v=10,r=8,d=60;
+  function rd(){v=+$('v20').value;r=+$('r20').value;d=+$('d20').value;$('v20v').textContent=bn(v);$('r20v').textContent=bn(r);$('d20v').textContent=bn(d);var dv=2*v*Math.sin(d*D2R/2),dt=r*d*D2R/v;
+    $('o20').innerHTML='|Δv⃗| = 2v sin(Δθ/২) = '+fx(dv,3)+' m/s, সময় Δt = rΔθ/v = '+fx(dt,3)+' s ⇒ গড় ত্বরণ = '+fx(dv/dt,3)+' m/s²<br>Δθ → ০ হলে a = v²/r = '+bn(v*v)+'/'+bn(r)+' = <b>'+fx(v*v/r,3)+' m/s²</b>, দিক কেন্দ্রের দিকে। (ω = v/r = '+fx(v/r,3)+' rad/s, ω²r = '+fx(v*v/r,3)+')';}
+  ['v20','r20','d20'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t){bg(x,cv);var cx=170,cy=140,R=100,a0=Math.PI/2+d*D2R/2,a1=Math.PI/2-d*D2R/2,s=6;
+    x.strokeStyle='#475569';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();dot(x,cx,cy,INK,4);
+    var P1=[cx+Math.cos(a0)*R,cy-Math.sin(a0)*R],P2=[cx+Math.cos(a1)*R,cy-Math.sin(a1)*R],v1=[Math.sin(a0)*v*s,Math.cos(a0)*v*s],v2=[Math.sin(a1)*v*s,Math.cos(a1)*v*s];
+    vArw(x,P1[0],P1[1],v1[0],v1[1],'#60a5fa','v₁',2.5);vArw(x,P2[0],P2[1],v2[0],v2[1],'#34d399','v₂',2.5);
+    var O=[420,110];vArw(x,O[0],O[1],v1[0],v1[1],'#60a5fa','v₁',2.5);vArw(x,O[0],O[1],v2[0],v2[1],'#34d399','v₂',2.5);vArw(x,O[0]+v1[0],O[1]+v1[1],v2[0]-v1[0],v2[1]-v1[1],'#f472b6','Δv',3);
+    var mid=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2],dd=[v2[0]-v1[0],v2[1]-v1[1]],k=(Math.sin(t*3)*0.5+0.5);vArw(x,mid[0],mid[1],dd[0]*0.8,dd[1]*0.8,'#f472b6','Δv (কেন্দ্রমুখী)',2.5);
+    T(x,'বেগ ত্রিভুজ',420,250,DIM,11,'center');T(x,'a = v²/r = '+fx(v*v/r,2)+' m/s²',420,40,AMB,15,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ২১: অসুষম বৃত্তাকার গতি ---------- */
+(function(){
+  var cv=$('c21'),x=cv.getContext('2d'),at=1.5,R=50,v=10,th=0,lastU=-1;
+  function rd(){at=+$('a21').value;R=+$('r21').value;$('a21v').textContent=fx(at,1);$('r21v').textContent=bn(R);}
+  $('a21').oninput=rd;$('r21').oninput=rd;$('x21').onclick=function(){v=10;th=0;};
+  loop(cv,function(t,dt){v=Math.max(0,Math.min(40,v+at*dt));th+=v/R*dt;bg(x,cv);var cx=180,cy=140,Rp=105,ac=v*v/R,X=cx+Math.cos(th)*Rp,Y=cy-Math.sin(th)*Rp;
+    x.strokeStyle='#334155';x.lineWidth=26;x.beginPath();x.arc(cx,cy,Rp,0,7);x.stroke();x.strokeStyle='#e2e8f0';x.lineWidth=1;x.setLineDash([8,8]);x.beginPath();x.arc(cx,cy,Rp,0,7);x.stroke();x.setLineDash([]);
+    x.save();x.translate(X,Y);x.rotate(-th-Math.PI/2);x.fillStyle='#ef4444';x.fillRect(-10,-6,20,12);x.restore();
+    var tg=[-Math.sin(th),-Math.cos(th)],rc=[cx-X,cy-Y],L=Math.hypot(rc[0],rc[1]),k=6;rc=[rc[0]/L,rc[1]/L];
+    vArw(x,X,Y,tg[0]*at*k*2,tg[1]*at*k*2,'#34d399','a_t',2.5);vArw(x,X,Y,rc[0]*ac*k,rc[1]*ac*k,'#60a5fa','a_c',2.5);vArw(x,X,Y,tg[0]*at*k*2+rc[0]*ac*k,tg[1]*at*k*2+rc[1]*ac*k,AMB,'a',3);
+    var a=Math.hypot(at,ac),phi=Math.atan2(Math.abs(at),ac)/D2R;T(x,'v = '+fx(v,1)+' m/s',430,50,INK,14,'center','800');T(x,'a_c = v²/r = '+fx(ac,2),430,80,'#93c5fd',13,'center','700');T(x,'a_t = '+fx(at,1),430,104,'#86efac',13,'center','700');T(x,'মোট a = '+fx(a,2)+' m/s²',430,134,AMB,15,'center','800');T(x,'ব্যাসার্ধের সাথে কোণ '+fx(phi,1)+'°',430,158,DIM,11,'center');
+    if((t*4|0)!==lastU){lastU=t*4|0;$('o21').innerHTML='এখন v = '+fx(v,1)+' m/s: কেন্দ্রমুখী ত্বরণ a<sub>c</sub> = v²/r = '+fx(ac,2)+' m/s², স্পর্শকীয় ত্বরণ a<sub>t</sub> = '+fx(at,1)+' m/s²<br>মোট ত্বরণ a = √(a<sub>t</sub>² + a<sub>c</sub>²) = <b>'+fx(a,2)+' m/s²</b>; কেন্দ্রের দিক থেকে tan⁻¹(a<sub>t</sub>/a<sub>c</sub>) = '+fx(phi,1)+'° হেলে। '+(at===0?'a<sub>t</sub> = ০ হলে সুষম বৃত্তাকার গতি: মোট ত্বরণ ঠিক কেন্দ্রমুখী।':at>0?'গতি বাড়ছে বলে কেন্দ্রমুখী অংশও দ্রুত বাড়ছে: বাঁকে বেশি জোরে চালানো বিপজ্জনক।':'ব্রেক করায় গতি কমছে।');}});
+  rd();
+})();
+
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['যে প্রসঙ্গ কাঠামোয় নিউটনের গতিসূত্র সরাসরি খাটে তাকে কী বলে?','জড় প্রসঙ্গ কাঠামো',['অজড় প্রসঙ্গ কাঠামো','ঘূর্ণায়মান কাঠামো','ত্বরিত কাঠামো'],'স্থির বা সুষম বেগে চলা কাঠামো।'],
+ ['হঠাৎ ব্রেক করা বাসের যাত্রী সামনে ঝুঁকে পড়ে। বাসের কাঠামোয় এর ব্যাখ্যায় কোন বল কল্পনা করতে হয়?','ছদ্ম বল',['মহাকর্ষ বল','তড়িৎ বল','স্থিতিস্থাপক বল'],'অজড় কাঠামো।'],
+ ['পরম গতি সম্পর্কে কোনটি সঠিক?','মহাবিশ্বে পরম স্থিতি বা পরম গতি পাওয়া যায় না',['পৃথিবী পরম স্থির','সূর্য পরম স্থির','আলো পরম স্থির'],'সব গতি আপেক্ষিক।'],
+ ['২০ m/s ও ১৫ m/s বেগে দুটি গাড়ি বিপরীত দিকে চলছে। আপেক্ষিক বেগ কত?','৩৫ m/s',['৫ m/s','৩০০ m/s','২০ m/s'],'বিপরীত দিকে যোগ।'],
+ ['৪০০ m বৃত্তাকার ট্র্যাকে একবার ঘুরে এলে সরণ কত?','০ m',['৪০০ m','২০০ m','১২৭ m'],'শুরু = শেষ।'],
+ ['দূরত্ব ও সরণের সম্পর্ক কোনটি সবসময় সত্য?','দূরত্ব ≥ |সরণ|',['দূরত্ব < সরণ','দূরত্ব = সরণ','সরণ সবসময় শূন্য'],'সরলরেখায় একমুখী হলে সমান।'],
+ ['অবস্থান-সময় লেখচিত্রের ঢাল কী নির্দেশ করে?','বেগ',['ত্বরণ','সরণ','বল'],'dx/dt।'],
+ ['বেগ-সময় লেখচিত্রের নিচের ক্ষেত্রফল কী?','সরণ',['ত্বরণ','বেগ','জার্ক'],'∫v dt।'],
+ ['বেগ-সময় লেখচিত্রের ঢাল কী?','ত্বরণ',['সরণ','দ্রুতি','ভরবেগ'],'dv/dt।'],
+ ['অবস্থান-সময় লেখচিত্র সময়-অক্ষের সমান্তরাল হলে বস্তুটি—','স্থির',['সুষম বেগে চলছে','ত্বরিত','মন্দিত'],'অবস্থান বদলায় না।'],
+ ['x = 3t² হলে t = 2 s-এ বেগ কত?','১২ m/s',['৬ m/s','৩ m/s','২৪ m/s'],'dx/dt = 6t।'],
+ ['x = 3t² হলে ত্বরণ কত?','৬ m/s²',['৩ m/s²','১২ m/s²','০'],'d²x/dt² = 6।'],
+ ['স্থির অবস্থা থেকে ২ m/s² ত্বরণে ৫ s-এ বেগ কত?','১০ m/s',['৫ m/s','২৫ m/s','২.৫ m/s'],'v = at।'],
+ ['স্থির অবস্থা থেকে ২ m/s² ত্বরণে ৫ s-এ অতিক্রান্ত দূরত্ব কত?','২৫ m',['১০ m','৫০ m','১২.৫ m'],'½ × ২ × ২৫।'],
+ ['স্থির অবস্থা থেকে সুষম ত্বরণে প্রথম, দ্বিতীয়, তৃতীয় সেকেন্ডে দূরত্বের অনুপাত কত?','১ : ৩ : ৫',['১ : ২ : ৩','১ : ৪ : ৯','১ : ১ : ১'],'s_n ∝ (2n − 1)।'],
+ ['n-তম সেকেন্ডে দূরত্বের সূত্র কোনটি?','s_n = u + ½a(2n − 1)',['s_n = un + ½an²','s_n = u + an','s_n = ½an'],'s(n) − s(n − 1)।'],
+ ['গাড়ির বেগ দ্বিগুণ হলে ব্রেকিং দূরত্ব কত গুণ হয়?','৪ গুণ',['২ গুণ','অর্ধেক','একই'],'s = u²/2a।'],
+ ['৭২ km/h বেগের গাড়ি ৫ m/s² মন্দনে থামলে ব্রেকিং দূরত্ব কত?','৪০ m',['২০ m','৮০ m','১৪.৪ m'],'২০²/(২ × ৫)।'],
+ ['v² = u² + 2as সমীকরণ কোথা থেকে পাওয়া যায়?','a = v dv/dx সমাকলন করে',['a = dv/dt সরাসরি','F = ma থেকে','কাজ-শক্তি উপপাদ্য ছাড়া কোথাও না'],'∫v dv = a∫dx।'],
+ ['বায়ুশূন্যে পালক ও পাথর একসাথে ছাড়লে—','একসাথে মাটিতে পড়ে',['পাথর আগে পড়ে','পালক আগে পড়ে','পালক ভাসতে থাকে'],'g ভরের ওপর নির্ভর করে না।'],
+ ['৪৯ m উঁচু থেকে একটি বল ছাড়লে মাটিতে পৌঁছাতে কত সময় লাগে? (g = ৯.৮)','৩.১৬ s',['৫ s','১০ s','২ s'],'√(2 × ৪৯/৯.৮) = √১০।'],
+ ['মুক্তভাবে পড়ন্ত বস্তুর ক্ষেত্রে কোনটি সঠিক?','h ∝ t²',['h ∝ t','v ∝ t²','v ∝ h'],'গ্যালিলিওর তৃতীয় সূত্র।'],
+ ['খাড়া ওপরে ছোড়া বলের সর্বোচ্চ বিন্দুতে—','বেগ শূন্য, ত্বরণ g নিচের দিকে',['বেগ ও ত্বরণ দুটোই শূন্য','ত্বরণ শূন্য, বেগ সর্বোচ্চ','ত্বরণ ওপরের দিকে'],'g সবসময় কাজ করে।'],
+ ['২০ m/s বেগে খাড়া ওপরে ছুড়লে সর্বোচ্চ উচ্চতা কত? (g = ১০)','২০ m',['৪০ m','১০ m','২ m'],'u²/2g।'],
+ ['২০ m/s বেগে খাড়া ওপরে ছুড়লে উড্ডয়ন কাল কত? (g = ১০)','৪ s',['২ s','২০ s','১ s'],'2u/g।'],
+ ['h উচ্চতা থেকে একটি বল ছাড়া ও নিচ থেকে u বেগে আরেকটি একই সময়ে ছোড়া হলে মিলনের সময়—','h/u',['u/h','√(2h/g)','2u/g'],'আপেক্ষিক ত্বরণ শূন্য।'],
+ ['প্রক্ষেপক গতিতে কোন রাশি ধ্রুব থাকে?','বেগের অনুভূমিক উপাংশ',['বেগের উল্লম্ব উপাংশ','দ্রুতি','বেগের দিক'],'অনুভূমিক ত্বরণ নেই।'],
+ ['প্রক্ষেপকের গতিপথ কোন আকৃতির?','পরাবৃত্ত',['বৃত্ত','উপবৃত্ত','সরলরেখা'],'y = ax − bx²।'],
+ ['প্রক্ষেপকের অনুভূমিক পাল্লার সূত্র কোনটি?','R = u²sin 2θ/g',['R = u²sin²θ/2g','R = 2u sin θ/g','R = u²/2g'],'বাকি দুটি H ও T।'],
+ ['প্রক্ষেপকের সর্বোচ্চ পাল্লা কোন কোণে?','৪৫°',['৯০°','৩০°','৬০°'],'sin ৯০° = ১।'],
+ ['৩০° ও ৬০° কোণে একই বেগে ছোড়া দুটি বস্তুর—','পাল্লা সমান',['উচ্চতা সমান','উড্ডয়ন কাল সমান','কিছুই সমান নয়'],'পূরক কোণ।'],
+ ['প্রক্ষেপকের সর্বোচ্চ বিন্দুতে বেগ কত?','u cos θ',['শূন্য','u','u sin θ'],'শুধু অনুভূমিক উপাংশ।'],
+ ['প্রক্ষেপকের সর্বোচ্চ বিন্দুতে ত্বরণ কত?','g, নিচের দিকে',['শূন্য','g cos θ','g sin θ'],'সবসময় g।'],
+ ['২০ m/s বেগে ৩০° কোণে ছোড়া প্রক্ষেপকের পাল্লা কত? (g = ১০)','৩৪.৬ m',['৪০ m','২০ m','১০ m'],'৪০০ × sin ৬০°/১০।'],
+ ['আনুভূমিকভাবে ছোড়া ও একই উচ্চতা থেকে ছেড়ে দেওয়া বল—','একই সময়ে মাটিতে পড়ে',['ছোড়া বল আগে পড়ে','ছেড়ে দেওয়া বল আগে পড়ে','নির্ভর করে বেগের ওপর'],'উল্লম্ব গতি একই।'],
+ ['বিমান থেকে ফেলা প্যাকেট (বায়ু উপেক্ষা) পড়ার সময় বিমানের সাপেক্ষে কোথায় থাকে?','ঠিক নিচে',['পেছনে পড়ে থাকে','সামনে এগিয়ে যায়','পাশে সরে'],'অনুভূমিক বেগ সমান।'],
+ ['বানর-শিকারি পরীক্ষায় গুলি বানরকে লাগে কারণ—','গুলি ও বানর দুটোই একই g ত্বরণে নামে',['গুলির বেগ অনেক বেশি','বানর পড়ে না','বায়ুর বাধা'],'আপেক্ষিক ত্বরণ শূন্য।'],
+ ['১ রেডিয়ান কত ডিগ্রি?','৫৭.৩°',['৯০°','১৮০°','৩.১৪°'],'১৮০/π।'],
+ ['১২০ rpm-এ ঘোরা চাকার কৌণিক বেগ কত?','4π rad/s',['2π rad/s','120 rad/s','π rad/s'],'2π × ১২০/৬০।'],
+ ['রৈখিক বেগ ও কৌণিক বেগের সম্পর্ক কোনটি?','v = ωr',['v = ω/r','v = ω²r','v = r/ω'],'স্পর্শক বরাবর।'],
+ ['ঘড়ির মিনিটের কাঁটার কৌণিক বেগ কত?','π/1800 rad/s',['π/30 rad/s','π/21600 rad/s','2π rad/s'],'2π/৩৬০০।'],
+ ['ঘণ্টা ও মিনিটের কাঁটা কতক্ষণ পরপর মিলে যায়?','১২/১১ ঘণ্টা',['১ ঘণ্টা','১২ ঘণ্টা','১১/১২ ঘণ্টা'],'আপেক্ষিক কৌণিক বেগ।'],
+ ['সুষম বৃত্তাকার গতিতে কোন রাশি ধ্রুব?','দ্রুতি',['বেগ','ত্বরণের দিক','ভরবেগ'],'বেগের দিক বদলায়।'],
+ ['সুষম বৃত্তাকার গতিতে ত্বরণের দিক কোন দিকে?','কেন্দ্রের দিকে',['স্পর্শক বরাবর','কেন্দ্রের বিপরীতে','ত্বরণ নেই'],'কেন্দ্রমুখী।'],
+ ['কেন্দ্রমুখী ত্বরণের সূত্র কোনটি?','v²/r',['v/r','vr','v²r'],'= ω²r।'],
+ ['১০ m ব্যাসার্ধের বৃত্তে ১০ m/s দ্রুতিতে চললে কেন্দ্রমুখী ত্বরণ কত?','১০ m/s²',['১ m/s²','১০০ m/s²','০'],'১০০/১০।'],
+ ['ব্যাসার্ধ অপরিবর্তিত রেখে দ্রুতি দ্বিগুণ করলে কেন্দ্রমুখী ত্বরণ—','৪ গুণ হয়',['২ গুণ হয়','অর্ধেক হয়','একই থাকে'],'v²।'],
+ ['অসুষম বৃত্তাকার গতিতে মোট ত্বরণ কত?','√(a_t² + a_c²)',['a_t + a_c','a_c − a_t','শুধু a_c'],'পরস্পর লম্ব।'],
+ ['কৌণিক ত্বরণ α ও স্পর্শকীয় ত্বরণের সম্পর্ক কী?','a_t = αr',['a_t = α/r','a_t = α²r','a_t = αr²'],'v = ωr থেকে।'],
+ ['কৌণিক গতির সমীকরণ কোনটি?','ω² = ω₀² + 2αθ',['ω = ω₀ + θt','θ = ω₀ + αt','ω² = ω₀² + αθ'],'রৈখিক সমীকরণের অনুরূপ।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['জড় ও অজড় প্রসঙ্গ কাঠামোর পার্থক্য লেখো।','যে কাঠামো স্থির বা সুষম বেগে চলে (ত্বরণ নেই) তা জড় কাঠামো; এতে নিউটনের গতিসূত্র সরাসরি খাটে। যে কাঠামো ত্বরিত বা ঘূর্ণায়মান তা অজড় কাঠামো; এতে গতিসূত্র খাটাতে ত্বরণের বিপরীতে একটি ছদ্ম বল (−ma) কল্পনা করতে হয়, যেমন ব্রেক করা বাসে যাত্রীর সামনে ঝুঁকে পড়া।'],
+ ['পরম গতি বলে কিছু নেই কেন?','গতি মাপতে একটি প্রসঙ্গ বস্তু লাগে। পৃথিবী সূর্যকে, সূর্য ছায়াপথের কেন্দ্রকে, ছায়াপথ আবার অন্য ছায়াপথের সাপেক্ষে চলছে; মহাবিশ্বে এমন কোনো সর্বজনীন স্থির বিন্দু পাওয়া যায়নি। তাই প্রত্যেক গতি ও স্থিতি কোনো না কোনো কাঠামোর সাপেক্ষে, অর্থাৎ আপেক্ষিক।'],
+ ['গড় দ্রুতি ও গড় বেগের পার্থক্য উদাহরণসহ লেখো।','গড় দ্রুতি = মোট দূরত্ব/মোট সময় (স্কেলার), গড় বেগ = মোট সরণ/মোট সময় (ভেক্টর)। ৪০০ m ট্র্যাকে ৫০ s-এ একবার দৌড়ালে গড় দ্রুতি ৮ m/s, কিন্তু সরণ শূন্য বলে গড় বেগ শূন্য।'],
+ ['বেগ-সময় লেখচিত্র থেকে কী কী জানা যায়?','লেখচিত্রের ঢাল ত্বরণ দেয়; লেখচিত্র ও সময়-অক্ষের মাঝের ক্ষেত্রফল সরণ দেয় (অক্ষের নিচের অংশ ঋণাত্মক সরণ); কোনো মুহূর্তের বেগ সরাসরি পড়া যায়; লেখচিত্র সময়-অক্ষ ছেদ করলে সেই মুহূর্তে বস্তু থেমে দিক বদলায়।'],
+ ['ক্যালকুলাস ব্যবহার করে v = u + at ও s = ut + ½at² প্রতিপাদন করো।','সুষম ত্বরণে a = dv/dt ⇒ dv = a dt। t = ০-তে v = u থেকে t-তে v পর্যন্ত সমাকলন: v − u = at ⇒ v = u + at। আবার v = dx/dt = u + at ⇒ dx = (u + at)dt; ০ থেকে t পর্যন্ত সমাকলন করে s = ut + ½at²।'],
+ ['থামার দূরত্ব কী কী বিষয়ের ওপর নির্ভর করে?','থামার দূরত্ব = প্রতিক্রিয়া দূরত্ব + ব্রেকিং দূরত্ব = u·t<sub>প্রতি</sub> + u²/2a। এটি গাড়ির বেগ (বর্গে), চালকের প্রতিক্রিয়া সময় (ক্লান্তি, মোবাইল ব্যবহার, নেশা বাড়ায়) এবং ব্রেকের মন্দনের ওপর (ভেজা রাস্তা, ক্ষয়ে যাওয়া টায়ার কমায়) নির্ভর করে।'],
+ ['গ্যালিলিওর পড়ন্ত বস্তুর সূত্রগুলো লেখো।','বায়ুর বাধা না থাকলে: (১) একই উচ্চতা থেকে স্থির অবস্থায় ছাড়া সব বস্তু সমান সময়ে সমান পথ অতিক্রম করে; (২) নির্দিষ্ট সময়ে প্রাপ্ত বেগ সময়ের সমানুপাতিক (v ∝ t); (৩) নির্দিষ্ট সময়ে অতিক্রান্ত দূরত্ব সময়ের বর্গের সমানুপাতিক (h ∝ t²)।'],
+ ['খাড়া ওপরে u বেগে নিক্ষিপ্ত বস্তুর সর্বোচ্চ উচ্চতা ও উড্ডয়ন কাল বের করো।','সর্বোচ্চ বিন্দুতে v = ০; v² = u² − 2gH ⇒ H = u²/2g। ওঠার সময় v = u − gt ⇒ t = u/g; নামতেও সমান সময়, তাই উড্ডয়ন কাল T = 2u/g।'],
+ ['প্রমাণ করো প্রক্ষেপকের গতিপথ পরাবৃত্ত।','x = (u cos θ)t ⇒ t = x/(u cos θ)। y = (u sin θ)t − ½gt²-এ বসিয়ে y = x tan θ − gx²/(2u²cos²θ)। এটি y = ax − bx² আকারের, যেখানে a, b ধ্রুবক; তাই গতিপথ একটি পরাবৃত্ত।'],
+ ['প্রক্ষেপকের পাল্লা সর্বোচ্চ কখন এবং পূরক কোণে পাল্লা সমান কেন?','R = u²sin 2θ/g; sin 2θ-এর সর্বোচ্চ মান ১ যখন 2θ = ৯০° বা θ = ৪৫°, তাই R<sub>max</sub> = u²/g। θ ও (৯০° − θ) হলে sin 2(৯০° − θ) = sin(১৮০° − 2θ) = sin 2θ, তাই পাল্লা সমান; কিন্তু উচ্চতা ও উড্ডয়ন কাল আলাদা।'],
+ ['চলন্ত বিমান থেকে ত্রাণের প্যাকেট লক্ষ্যের ঠিক ওপর থেকে ফেললে কেন লক্ষ্যে পড়ে না?','ফেলার মুহূর্তে প্যাকেটের বিমানের সমান অনুভূমিক বেগ থাকে। পড়তে t = √(2h/g) সময় লাগে, এ সময়ে প্যাকেট আরও vt দূরত্ব সামনে এগিয়ে যায়। তাই লক্ষ্য থেকে v√(2h/g) দূরত্ব আগে ফেলতে হয়।'],
+ ['কৌণিক বেগ ও রৈখিক বেগের সম্পর্ক প্রতিপাদন করো।','বৃত্তচাপ s = rθ। সময়ের সাপেক্ষে অন্তরীকরণ করলে ds/dt = r dθ/dt ⇒ v = ωr (r ধ্রুব)। তাই একই ঘূর্ণায়মান বস্তুর সব বিন্দুর ω সমান হলেও কেন্দ্র থেকে দূরের বিন্দুর রৈখিক বেগ বেশি।'],
+ ['সুষম বৃত্তাকার গতিতে দ্রুতি ধ্রুব হলেও ত্বরণ থাকে কেন?','ত্বরণ হলো বেগের পরিবর্তনের হার, আর বেগ একটি ভেক্টর। বৃত্তপথে দ্রুতি সমান থাকলেও বেগের দিক প্রতি মুহূর্তে বদলায়, তাই বেগ বদলায় এবং ত্বরণ থাকে। এর দিক কেন্দ্রের দিকে, মান v²/r।'],
+ ['কেন্দ্রমুখী ত্বরণের রাশিমালা প্রতিপাদন করো।','বৃত্তের দুটি কাছাকাছি বিন্দুতে বেগ v₁ ও v₂ (মান v), মধ্যবর্তী কোণ Δθ। বেগ ত্রিভুজ থেকে |Δv| ≈ vΔθ, আর Δt = rΔθ/v। তাই a = |Δv|/Δt = v²/r। Δθ → ০ হলে Δv-এর দিক ঠিক কেন্দ্রের দিকে। v = ωr বসালে a = ω²r।'],
+ ['ঘড়ির ঘণ্টা ও মিনিটের কাঁটা কতক্ষণ পরপর মেলে?','ω<sub>m</sub> = 2π/১ ঘণ্টা, ω<sub>h</sub> = 2π/১২ ঘণ্টা। মিনিটের কাঁটাকে ঘণ্টার কাঁটার চেয়ে এক পাক (2π) বেশি ঘুরতে হবে: (ω<sub>m</sub> − ω<sub>h</sub>)t = 2π ⇒ t = ১/(১ − ১/১২) = ১২/১১ ঘণ্টা ≈ ১ ঘণ্টা ৫ মিনিট ২৭ সেকেন্ড।'],
+ ['অসুষম বৃত্তাকার গতিতে ত্বরণের উপাংশগুলো ব্যাখ্যা করো।','দ্রুতি বদলালে স্পর্শক বরাবর ত্বরণ a<sub>t</sub> = dv/dt = αr থাকে, আর দিক বদলানোর জন্য কেন্দ্রমুখী ত্বরণ a<sub>c</sub> = v²/r। এরা পরস্পর লম্ব, তাই মোট ত্বরণ a = √(a<sub>t</sub>² + a<sub>c</sub>²), যা কেন্দ্রমুখী দিক থেকে tan⁻¹(a<sub>t</sub>/a<sub>c</sub>) কোণে হেলে থাকে।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
