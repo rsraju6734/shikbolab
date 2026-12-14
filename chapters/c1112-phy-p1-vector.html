@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vGhZLo+hBX7Ie0D+Sj+0RXP1mRr89l5sP88dYjshBjE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভেক্টর - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="➡️ একাদশ-দ্বাদশ শ্রেণি পদার্থবিজ্ঞান ১ম পত্র অধ্যায় ২ (ভেক্টর) — স্কেলার ও ভেক্টর, ভেক্টরের প্রকারভেদ, ত্রিভুজ-সামান্তরিক-বহুভুজ সূত্র, বিভাজন, আপেক্ষিক বেগ (বৃষ্টি-ছাতা, নদী পার), ডট ও ক্রস গুণন, অন্তরীকরণ-যোগজীকরণ, গ্রেডিয়েন্ট, ডাইভারজেন্স ও কার্লের বাংলা নোট, ২১টি ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css?v=2">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js?v=2" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=13"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+<link rel="stylesheet" href="../css/sl-themes.css?v=3">
+<script src="../js/sl-themes.js?v=2"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#physics">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚛️ পদার্থবিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ২</div>
+  <h1 class="title">➡️ ভেক্টর</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> স্কেলার ও ভেক্টর রাশি; ভেক্টরের বিশেষ উদাহরণ ও প্রকাশ; বিভিন্ন প্রকার ভেক্টর; ত্রিভুজ, সামান্তরিক ও বহুভুজ সূত্রে যোগ ও বিয়োগ; লব্ধির মান ও দিক; ভেক্টরের বিভাজন ও আয়ত উপাংশ; ত্রিমাত্রিক উপাংশ ও একক ভেক্টর i, j, k; ডট ও ক্রস গুণন এবং এদের প্রয়োগ; আপেক্ষিক বেগ (বৃষ্টি-ছাতা, নদী পার); অন্তরীকরণ ও যোগজীকরণ; গ্রেডিয়েন্ট, ডাইভারজেন্স ও কার্ল।</div>
+    <p>দৈনন্দিন জীবনে "৫ কিলোমিটার হাঁটলাম" বললে শুধু পরিমাণ বোঝায়, কিন্তু "উত্তর দিকে ৫ কিলোমিটার হাঁটলাম" বললে কোথায় পৌঁছালে তাও বোঝা যায়। যে রাশিতে দিক জরুরি সেগুলো যোগ-বিয়োগ করতে সাধারণ পাটিগণিত খাটে না; এর জন্য আলাদা গণিত, <b>ভেক্টর বীজগণিত</b>, দরকার। বল, বেগ, ত্বরণ, তড়িৎক্ষেত্র, চৌম্বকক্ষেত্র সবই ভেক্টর, তাই পুরো পদার্থবিজ্ঞানের ভাষা এই অধ্যায়।</p>
+
+    <h3>২.১–২.২ স্কেলার ও ভেক্টর রাশি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>স্কেলার রাশি:</b> শুধু মান (সংখ্যা ও একক) দিলেই সম্পূর্ণ বোঝা যায়, দিকের দরকার নেই। যেমন দৈর্ঘ্য, ভর, সময়, দ্রুতি, কাজ, শক্তি, তাপমাত্রা, চাপ, আয়তন, তড়িৎ বিভব।</li>
+      <li><b>ভেক্টর রাশি:</b> সম্পূর্ণ প্রকাশে মান ও দিক দুটোই লাগে এবং যোগ হয় ভেক্টর নিয়মে। যেমন সরণ, বেগ, ত্বরণ, বল, ওজন, ভরবেগ, টর্ক, তড়িৎক্ষেত্র।</li>
+      <li>শুধু দিক থাকলেই ভেক্টর হয় না: তড়িৎপ্রবাহের দিক আছে, কিন্তু দুটি তারের প্রবাহ সাধারণ যোগে মেলে, ভেক্টর নিয়মে নয়; তাই প্রবাহ স্কেলার।</li>
+      <li><b>ভেক্টরের বৈশিষ্ট্য:</b> মান বা দিক যেকোনো একটি বদলালেই ভেক্টর বদলায়; দুটি অশূন্য ভেক্টরের গুণফল শূন্য হতে পারে (যেমন লম্ব ভেক্টরের ডট গুণফল); গুণফল কখনো স্কেলার (ডট), কখনো ভেক্টর (ক্রস)।</li>
+      <li><b>বিশেষ উদাহরণ:</b> ক্ষেত্রফলও ভেক্টর হিসেবে ধরা যায়, যার দিক তলের লম্ব বরাবর (তড়িৎ ফ্লাক্স হিসাবে লাগে)। কেন্দ্রমুখী বলের দিক সবসময় বৃত্তের কেন্দ্রের দিকে। টর্কের দিক বল ও ব্যাসার্ধ যে তলে থাকে তার লম্ব বরাবর।</li>
+    </ul>
+
+    <h3>২.৩–২.৪ ভেক্টরের প্রকাশ ও প্রকারভেদ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>জ্যামিতিক প্রকাশ:</b> একটি তীরচিহ্নিত সরলরেখা; রেখার দৈর্ঘ্য (নির্দিষ্ট স্কেলে) মান, তীরের মুখ দিক। শুরুর বিন্দু <b>পাদবিন্দু</b>, শেষের বিন্দু <b>শীর্ষবিন্দু</b>। ছাপায় মোটা অক্ষর <b>A</b> বা অক্ষরের ওপর তীর A⃗ দিয়ে লেখা হয়, মান |A| বা A।</li>
+      <li><b>একক ভেক্টর:</b> মান ১, শুধু দিক বোঝায়: Â = A⃗/|A⃗|। x, y, z অক্ষের দিকে একক ভেক্টর î, ĵ, k̂।</li>
+      <li><b>শূন্য ভেক্টর:</b> মান শূন্য, দিক অনির্দিষ্ট; যেমন একই বিন্দুতে ফিরে এলে মোট সরণ। A⃗ + (−A⃗) = 0⃗।</li>
+      <li><b>সমান ভেক্টর:</b> মান ও দিক উভয়ই এক (অবস্থান ভিন্ন হতে পারে)। <b>বিপরীত ভেক্টর:</b> মান সমান, দিক বিপরীত।</li>
+      <li><b>সমরেখ ভেক্টর:</b> একই রেখায় বা সমান্তরাল রেখায় ক্রিয়াশীল। <b>সমতলীয় ভেক্টর:</b> একই তলে অবস্থিত।</li>
+      <li><b>অবস্থান ভেক্টর:</b> মূলবিন্দু থেকে কোনো বিন্দুর দিকে আঁকা ভেক্টর: r⃗ = xî + yĵ + zk̂। <b>সরণ ভেক্টর</b> = শেষ অবস্থান ভেক্টর − আদি অবস্থান ভেক্টর।</li>
+      <li><b>মুক্ত ভেক্টর:</b> পাদবিন্দু ইচ্ছামতো সরানো যায় (যেমন বেগ)। <b>সীমাবদ্ধ (আবদ্ধ) ভেক্টর:</b> পাদবিন্দু নির্দিষ্ট (যেমন কোনো বিন্দুর অবস্থান ভেক্টর, দরজায় প্রয়োগ বিন্দুর বল)।</li>
+      <li><b>পোলার ভেক্টর:</b> দিক রৈখিক গতির সাথে সম্পর্কিত (সরণ, বল)। <b>অক্ষীয় ভেক্টর:</b> দিক ঘূর্ণন অক্ষ বরাবর (কৌণিক বেগ, টর্ক, কৌণিক ভরবেগ)।</li>
+      <li><b>সদৃশ ও বিসদৃশ ভেক্টর:</b> একই জাতের রাশি (বল ও বল) সদৃশ, ভিন্ন জাতের (বল ও বেগ) বিসদৃশ। শুধু সদৃশ ভেক্টর যোগ-বিয়োগ করা যায়।</li>
+    </ul>
+
+    <h3>২.৫ ভেক্টরের যোগ ও বিয়োগ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ত্রিভুজ সূত্র:</b> দুটি ভেক্টরকে মান ও দিক ঠিক রেখে একটির শীর্ষে অন্যটির পাদবিন্দু বসালে, প্রথমটির পাদবিন্দু থেকে দ্বিতীয়টির শীর্ষ পর্যন্ত রেখাই লব্ধি।</li>
+      <li><b>সামান্তরিক সূত্র:</b> একই বিন্দুতে ক্রিয়াশীল দুটি ভেক্টরকে সামান্তরিকের দুটি সন্নিহিত বাহু ধরলে ওই বিন্দু থেকে আঁকা কর্ণটি লব্ধি। P ও Q-এর মধ্যবর্তী কোণ α হলে
+        <br><b>R = √(P² + Q² + 2PQ cos α)</b>, এবং P-এর সাথে লব্ধির কোণ θ: <b>tan θ = Q sin α ÷ (P + Q cos α)</b>।</li>
+      <li>α = ০° হলে R<sub>সর্বোচ্চ</sub> = P + Q; α = ১৮০° হলে R<sub>সর্বনিম্ন</sub> = |P − Q|; α = ৯০° হলে R = √(P² + Q²)। তাই দুটি ভেক্টরের লব্ধি সবসময় |P − Q| ≤ R ≤ P + Q।</li>
+      <li>সমান মানের দুটি ভেক্টর (P) α কোণে থাকলে R = 2P cos(α/২); α = ১২০° হলে লব্ধির মানও P।</li>
+      <li><b>বহুভুজ সূত্র:</b> অনেকগুলো ভেক্টর পরপর শীর্ষে-পাদে বসালে প্রথমটির পাদবিন্দু থেকে শেষটির শীর্ষ পর্যন্ত রেখা লব্ধি। বহুভুজ বন্ধ হলে লব্ধি শূন্য (বস্তু সাম্যাবস্থায়)।</li>
+      <li><b>যোগের ধর্ম:</b> বিনিময় (A⃗ + B⃗ = B⃗ + A⃗), সংযোজন ((A⃗ + B⃗) + C⃗ = A⃗ + (B⃗ + C⃗)), বণ্টন (m(A⃗ + B⃗) = mA⃗ + mB⃗)।</li>
+      <li><b>বিয়োগ:</b> A⃗ − B⃗ = A⃗ + (−B⃗)। মান: |A⃗ − B⃗| = √(A² + B² − 2AB cos α)। বিয়োগ বিনিময় মানে না: A⃗ − B⃗ = −(B⃗ − A⃗)।</li>
+      <li><b>আপেক্ষিক বেগ:</b> B-এর সাপেক্ষে A-এর বেগ v⃗<sub>AB</sub> = v⃗<sub>A</sub> − v⃗<sub>B</sub>। বৃষ্টি খাড়া v<sub>r</sub> বেগে পড়ছে আর মানুষ v<sub>m</sub> বেগে হাঁটছে: মানুষের কাছে বৃষ্টি তির্যকভাবে আসে, তাই ছাতা সামনের দিকে tan θ = v<sub>m</sub>/v<sub>r</sub> কোণে হেলাতে হয়।</li>
+      <li><b>নদী পার:</b> নদীর প্রস্থ d, স্রোতের বেগ u, নৌকার (স্থির পানিতে) বেগ v। <b>সবচেয়ে কম সময়ে</b> পার হতে নৌকার মুখ সোজা অপর পাড়ের দিকে: t = d/v, ভাটিতে সরে যায় x = ud/v। <b>সবচেয়ে কম পথে</b> (ঠিক বিপরীত বিন্দুতে) পৌঁছাতে উজানে কোণ রাখতে হয় যাতে sin θ = u/v (স্রোতের লম্বের সাথে); তখন t = d/√(v² − u²)। v ≤ u হলে ঠিক বিপরীত বিন্দুতে পৌঁছানো সম্ভব নয়।</li>
+    </ul>
+
+    <h3>২.৬–২.৭ ভেক্টরের বিভাজন ও ত্রিমাত্রিক উপাংশ ⭐⭐⭐</h3>
+    <ul>
+      <li>একটি ভেক্টরকে দুই বা ততোধিক ভেক্টরে ভাগ করা যায় যাদের লব্ধি মূল ভেক্টর; এদের বলে <b>উপাংশ</b>। পরস্পর লম্ব উপাংশকে <b>আয়ত উপাংশ</b> বলে।</li>
+      <li>x-অক্ষের সাথে θ কোণে R ভেক্টরের আয়ত উপাংশ: <b>R<sub>x</sub> = R cos θ</b>, <b>R<sub>y</sub> = R sin θ</b>; বিপরীতে R = √(R<sub>x</sub>² + R<sub>y</sub>²), tan θ = R<sub>y</sub>/R<sub>x</sub>।</li>
+      <li>উদাহরণ: আনত তলে (কোণ θ) রাখা বস্তুর ওজন mg ভাগ হয় তল বরাবর mg sin θ (নিচে নামায়) ও তলের লম্বে mg cos θ (তলকে চাপ দেয়)। লন রোলার <b>টানলে</b> বলের খাড়া উপাংশ ওপরের দিকে, ফলে কার্যকর ওজন কমে; <b>ঠেললে</b> খাড়া উপাংশ নিচে, ওজন বেড়ে যায়, তাই টানা সহজ।</li>
+      <li><b>ত্রিমাত্রিক উপাংশ:</b> A⃗ = A<sub>x</sub>î + A<sub>y</sub>ĵ + A<sub>z</sub>k̂, মান |A| = √(A<sub>x</sub>² + A<sub>y</sub>² + A<sub>z</sub>²)। অক্ষগুলোর সাথে কোণ α, β, γ হলে <b>দিক কোসাইন</b> cos α = A<sub>x</sub>/A, cos β = A<sub>y</sub>/A, cos γ = A<sub>z</sub>/A, এবং cos²α + cos²β + cos²γ = ১।</li>
+      <li>দুটি বিন্দু (x₁, y₁, z₁) ও (x₂, y₂, z₂) হলে সরণ ভেক্টর = (x₂ − x₁)î + (y₂ − y₁)ĵ + (z₂ − z₁)k̂। ভেক্টর যোগ মানে উপাংশগুলো আলাদা আলাদা যোগ।</li>
+    </ul>
+
+    <h3>২.৮–২.৯ স্কেলার গুণন বা ডট গুণন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>A⃗ · B⃗ = AB cos θ</b> (θ = মধ্যবর্তী কোণ), ফল একটি স্কেলার। জ্যামিতিকভাবে: একটি ভেক্টরের মান × তার দিকে অন্যটির অভিক্ষেপ।</li>
+      <li>উপাংশে: A⃗ · B⃗ = A<sub>x</sub>B<sub>x</sub> + A<sub>y</sub>B<sub>y</sub> + A<sub>z</sub>B<sub>z</sub>; কারণ î·î = ĵ·ĵ = k̂·k̂ = ১ এবং î·ĵ = ĵ·k̂ = k̂·î = ০।</li>
+      <li>ধর্ম: বিনিময় মানে (A⃗·B⃗ = B⃗·A⃗), বণ্টন মানে। A⃗ ⊥ B⃗ হলে A⃗·B⃗ = ০ (লম্ব হওয়ার শর্ত)। A⃗·A⃗ = A²।</li>
+      <li>দুটি ভেক্টরের মধ্যবর্তী কোণ: <b>cos θ = A⃗·B⃗ ÷ (AB)</b>। B-এর দিকে A-এর অভিক্ষেপ = A⃗·B̂ = A⃗·B⃗/B।</li>
+      <li>প্রয়োগ: কাজ W = F⃗ · s⃗ = Fs cos θ, ক্ষমতা P = F⃗ · v⃗, তড়িৎ ফ্লাক্স φ = E⃗ · A⃗।</li>
+    </ul>
+
+    <h3>২.১০ ভেক্টর গুণন বা ক্রস গুণন ⭐⭐⭐</h3>
+    <ul>
+      <li><b>A⃗ × B⃗ = AB sin θ n̂</b>, যেখানে n̂ হলো A⃗ ও B⃗-এর তলের লম্ব একক ভেক্টর; দিক <b>ডানহাতি স্ক্রু নিয়মে</b>: A⃗ থেকে B⃗-এর দিকে ছোট কোণে ঘোরালে স্ক্রু যেদিকে এগোয়।</li>
+      <li>মান = A⃗ ও B⃗ দিয়ে গঠিত সামান্তরিকের ক্ষেত্রফল; ত্রিভুজের ক্ষেত্রফল = ½|A⃗ × B⃗|।</li>
+      <li>বিনিময় মানে না: <b>A⃗ × B⃗ = −B⃗ × A⃗</b>; তবে বণ্টন মানে। A⃗ ∥ B⃗ হলে A⃗ × B⃗ = ০ (সমান্তরাল হওয়ার শর্ত), তাই A⃗ × A⃗ = ০।</li>
+      <li>î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ (চক্রাকারে ঘড়ির কাঁটার বিপরীতে); উল্টো ক্রমে ঋণাত্মক; î × î = ĵ × ĵ = k̂ × k̂ = ০।</li>
+      <li>উপাংশে: A⃗ × B⃗ = (A<sub>y</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>y</sub>)î + (A<sub>z</sub>B<sub>x</sub> − A<sub>x</sub>B<sub>z</sub>)ĵ + (A<sub>x</sub>B<sub>y</sub> − A<sub>y</sub>B<sub>x</sub>)k̂ (নির্ণায়ক আকারে মনে রাখা সহজ)।</li>
+      <li>প্রয়োগ: টর্ক τ⃗ = r⃗ × F⃗, কৌণিক ভরবেগ L⃗ = r⃗ × p⃗, রৈখিক বেগ v⃗ = ω⃗ × r⃗, চলমান আধানে চৌম্বক বল F⃗ = q(v⃗ × B⃗)।</li>
+      <li>তিন ভেক্টরের স্কেলার ত্রিগুণন A⃗ · (B⃗ × C⃗) = তিনটি ভেক্টর দিয়ে গঠিত সামান্তরিক ঘনবস্তুর আয়তন; শূন্য হলে তিনটি ভেক্টর সমতলীয়।</li>
+    </ul>
+
+    <h3>২.১১ ক্যালকুলাস: অন্তরীকরণ ও যোগজীকরণ ⭐⭐</h3>
+    <ul>
+      <li><b>অন্তরীকরণ:</b> কোনো রাশি আরেকটির সাপেক্ষে কত দ্রুত বদলায় তার মাপ। লেখচিত্রে কোনো বিন্দুতে স্পর্শকের ঢাল = dy/dx। গতিতে v = dx/dt, a = dv/dt।</li>
+      <li>দরকারি সূত্র: d(xⁿ)/dx = n xⁿ⁻¹; d(sin x)/dx = cos x; d(cos x)/dx = −sin x; d(eˣ)/dx = eˣ; d(ln x)/dx = 1/x; ধ্রুবকের অন্তরজ শূন্য।</li>
+      <li><b>যোগজীকরণ:</b> অন্তরীকরণের বিপরীত, অর্থাৎ ছোট ছোট অংশ যোগ করা। লেখচিত্রের নিচের ক্ষেত্রফল = ∫y dx। বেগ-সময় লেখচিত্রের নিচের ক্ষেত্রফল = সরণ, বল-সরণ লেখচিত্রের নিচের ক্ষেত্রফল = কাজ। ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C (n ≠ −১)।</li>
+      <li>ভেক্টরের অন্তরীকরণ উপাংশে আলাদা আলাদা: r⃗ = xî + yĵ + zk̂ হলে v⃗ = dr⃗/dt = (dx/dt)î + (dy/dt)ĵ + (dz/dt)k̂।</li>
+    </ul>
+
+    <h3>২.১২ ভেক্টর ক্যালকুলাস: গ্রেডিয়েন্ট, ডাইভারজেন্স, কার্ল ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ডেল অপারেটর:</b> ∇ = î ∂/∂x + ĵ ∂/∂y + k̂ ∂/∂z; এটি নিজে কোনো রাশি নয়, একটি "ভেক্টর অপারেটর"।</li>
+      <li><b>গ্রেডিয়েন্ট (স্কেলার ক্ষেত্রে):</b> ∇φ = (∂φ/∂x)î + (∂φ/∂y)ĵ + (∂φ/∂z)k̂, একটি ভেক্টর। এর দিক হলো যেদিকে φ সবচেয়ে দ্রুত বাড়ে, মান সেই সর্বোচ্চ বৃদ্ধির হার। তড়িৎক্ষেত্র E⃗ = −∇V (বিভবের ঢালের বিপরীতে)।</li>
+      <li><b>ডাইভারজেন্স (ভেক্টর ক্ষেত্রে):</b> ∇·V⃗ = ∂V<sub>x</sub>/∂x + ∂V<sub>y</sub>/∂y + ∂V<sub>z</sub>/∂z, একটি স্কেলার। কোনো বিন্দু থেকে ক্ষেত্র কতটা "বেরিয়ে আসছে" তার মাপ: ধনাত্মক হলে উৎস, ঋণাত্মক হলে নিমজ্জক (সিঙ্ক), শূন্য হলে <b>সলিনয়ডাল</b> ক্ষেত্র (যেমন চৌম্বকক্ষেত্র, ∇·B⃗ = ০)।</li>
+      <li><b>কার্ল:</b> ∇ × V⃗, একটি ভেক্টর; ক্ষেত্রের ঘূর্ণনের প্রবণতা। স্রোতে ছোট চাকা রাখলে ঘুরলে কার্ল অশূন্য। কার্ল শূন্য হলে ক্ষেত্রটি <b>অঘূর্ণনশীল বা সংরক্ষণশীল</b> (যেমন স্থির তড়িৎক্ষেত্র, মহাকর্ষ ক্ষেত্র)।</li>
+      <li>অভেদ: ∇ × (∇φ) = ০ (গ্রেডিয়েন্টের কার্ল শূন্য), ∇ · (∇ × V⃗) = ০ (কার্লের ডাইভারজেন্স শূন্য)।</li>
+    </ul>
+    <div class="key">📌 <b>মনে রাখো:</b> ডট গুণফল স্কেলার, বিনিময়যোগ্য, cos θ; ক্রস গুণফল ভেক্টর, অবিনিময়যোগ্য, sin θ। গ্রেডিয়েন্ট: স্কেলার → ভেক্টর; ডাইভারজেন্স: ভেক্টর → স্কেলার; কার্ল: ভেক্টর → ভেক্টর।</div>
+    <h3>📐 গুরুত্বপূর্ণ সূত্রাবলি (এক নজরে)</h3>
+    <div class="key">
+      <b>১.</b> লব্ধি: R = √(P² + Q² + 2PQ cos α); tan θ = Q sin α/(P + Q cos α); R<sub>max</sub> = P + Q, R<sub>min</sub> = |P − Q|; P = Q হলে R = 2P cos(α/2)<br>
+      <b>২.</b> বিয়োগ: |A − B| = √(A² + B² − 2AB cos α)<br>
+      <b>৩.</b> উপাংশ: Rx = R cos θ, Ry = R sin θ; R = √(Rx² + Ry²), tan θ = Ry/Rx<br>
+      <b>৪.</b> ত্রিমাত্রা: A = Axî + Ayĵ + Azk̂, |A| = √(Ax² + Ay² + Az²); cos α = Ax/A, cos β = Ay/A, cos γ = Az/A; cos²α + cos²β + cos²γ = 1; একক ভেক্টর Â = A/|A|<br>
+      <b>৫.</b> ডট গুণন: A·B = AB cos θ = AxBx + AyBy + AzBz; cos θ = A·B/(AB); B-এর দিকে A-এর অভিক্ষেপ = A·B/B; লম্ব হলে A·B = 0<br>
+      <b>৬.</b> ক্রস গুণন: |A × B| = AB sin θ; A × B = (AyBz − AzBy)î + (AzBx − AxBz)ĵ + (AxBy − AyBx)k̂; সামান্তরিকের ক্ষেত্রফল = |A × B|, ত্রিভুজ = ½|A × B|; সমান্তরাল হলে A × B = 0<br>
+      <b>৭.</b> î·î = ĵ·ĵ = k̂·k̂ = 1, î·ĵ = 0; î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ, î × î = 0<br>
+      <b>৮.</b> প্রয়োগ: W = F·s, P = F·v, τ = r × F, L = r × p, v = ω × r, F = q(v × B)<br>
+      <b>৯.</b> আপেক্ষিক বেগ: v<sub>AB</sub> = v<sub>A</sub> − v<sub>B</sub>; বৃষ্টি-ছাতা: tan θ = v<sub>মানুষ</sub>/v<sub>বৃষ্টি</sub><br>
+      <b>১০.</b> নদী পার: কম সময়ে t = d/v, ভাটিতে সরণ = ud/v; কম পথে sin θ = u/v, t = d/√(v² − u²)<br>
+      <b>১১.</b> ক্যালকুলাস: d(xⁿ)/dx = nxⁿ⁻¹, ∫xⁿdx = xⁿ⁺¹/(n + 1) + C; v = dr/dt, a = dv/dt<br>
+      <b>১২.</b> ∇ = î∂/∂x + ĵ∂/∂y + k̂∂/∂z; grad φ = ∇φ; div V = ∇·V = ∂Vx/∂x + ∂Vy/∂y + ∂Vz/∂z; curl V = ∇ × V; ∇ × ∇φ = 0, ∇·(∇ × V) = 0; E = −∇V
+    </div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🧭 ল্যাব ১: স্কেলার নাকি ভেক্টর?</h2>
+    <p>ওপরে দেখো: একই ৫ km হাঁটা কিন্তু দিক আলাদা হলে শেষ অবস্থান আলাদা। তারপর প্রতিটি রাশি বাছাই করো।</p>
+    <canvas class="cv" id="c1" width="540" height="190"></canvas>
+    <div id="s1"></div><div class="pr"><button class="btn alt" id="r1">🔄 নতুন সেট</button></div><div class="score" id="sc1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🎨 ল্যাব ২: ভেক্টরের প্রকারভেদ</h2>
+    <p>একটি প্রকার বেছে নাও: অ্যানিমেশনে দেখো সেটি দেখতে কেমন ও কেন এমন নাম।</p>
+    <div class="pr sm" id="m2"></div>
+    <canvas class="cv" id="c2" width="540" height="230"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>✋ ল্যাব ৩: তীর টেনে ভেক্টর বানাও</h2>
+    <p>ছকের ওপর তীরের মাথা (হলুদ বিন্দু) টেনে সরাও: মান, দিক, আয়ত উপাংশ ও একক ভেক্টর সাথে সাথে বদলায়।</p>
+    <canvas class="cv" id="c3" width="540" height="300"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🔺 ল্যাব ৪: ত্রিভুজ সূত্রে যোগ</h2>
+    <p>দুটি ভেক্টরের মান ও দিক ঠিক করো, তারপর "যোগ করো" চাপো: B তার দিক না বদলে A-এর মাথায় গিয়ে বসবে।</p>
+    <div class="ctl2"><label>A-এর মান: <span id="a4v"></span><br><input type="range" id="a4m" min="20" max="140" value="110"></label><label>A-এর দিক: <span id="a4d"></span>°<br><input type="range" id="a4a" min="0" max="360" value="20"></label><label>B-এর মান: <span id="b4v"></span><br><input type="range" id="b4m" min="20" max="140" value="80"></label><label>B-এর দিক: <span id="b4d"></span>°<br><input type="range" id="b4a" min="0" max="360" value="100"></label></div>
+    <div class="pr"><button class="btn" id="g4">➕ যোগ করো</button><button class="btn alt" id="w4">🔄 B⃗ + A⃗ ক্রমে দেখো</button></div>
+    <canvas class="cv" id="c4" width="540" height="280"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>▱ ল্যাব ৫: সামান্তরিক সূত্র ও লব্ধির সূত্র</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#parallelogram-law" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>একই বিন্দুতে দুটি বল P ও Q, মধ্যবর্তী কোণ α। লব্ধি R ও তার দিক θ সূত্রে হিসাব করে মিলিয়ে দেখো।</p>
+    <div class="ctl2"><label>P: <span id="p5v"></span> N<br><input type="range" id="p5" min="1" max="20" value="8"></label><label>Q: <span id="q5v"></span> N<br><input type="range" id="q5" min="1" max="20" value="6"></label><label>α: <span id="al5v"></span>°<br><input type="range" id="al5" min="0" max="180" value="60"></label></div>
+    <canvas class="cv" id="c5" width="540" height="260"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>📈 ল্যাব ৬: কোণের সাথে লব্ধির পরিবর্তন</h2>
+    <p>P ও Q ঠিক রেখে কোণ α ০° থেকে ১৮০° ঘুরছে। লেখচিত্রে দেখো R কখন সর্বোচ্চ, কখন সর্বনিম্ন।</p>
+    <div class="ctl2"><label>P: <span id="p6v"></span><br><input type="range" id="p6" min="1" max="10" value="5"></label><label>Q: <span id="q6v"></span><br><input type="range" id="q6" min="1" max="10" value="5"></label></div>
+    <canvas class="cv" id="c6" width="540" height="240"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🔷 ল্যাব ৭: বহুভুজ সূত্র ও সাম্যাবস্থা</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#force-table" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>এলোমেলো কয়েকটি বল নাও: এরা শীর্ষে-পাদে সাজিয়ে লব্ধি দেখায়। "সাম্য বল যোগ করো" চাপলে বহুভুজ বন্ধ হয়ে লব্ধি শূন্য হবে।</p>
+    <div class="pr"><button class="btn" id="g7">🎲 নতুন বলের সেট</button><button class="btn alt" id="e7">⚖️ সাম্য বল যোগ করো</button></div>
+    <canvas class="cv" id="c7" width="540" height="270"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>➖ ল্যাব ৮: ভেক্টর বিয়োগ</h2>
+    <p>A⃗ − B⃗ পেতে B⃗-কে উল্টে (−B⃗) A⃗-এর সাথে যোগ করা হয়। কোণ বদলে দেখো A⃗ + B⃗ ও A⃗ − B⃗ কেমন বদলায়।</p>
+    <div class="ctl2"><label>A: <span id="a8v"></span><br><input type="range" id="a8" min="2" max="10" value="7"></label><label>B: <span id="b8v"></span><br><input type="range" id="b8" min="2" max="10" value="5"></label><label>মধ্যবর্তী কোণ: <span id="t8v"></span>°<br><input type="range" id="t8" min="0" max="180" value="60"></label></div>
+    <canvas class="cv" id="c8" width="540" height="260"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>📐 ল্যাব ৯: আয়ত উপাংশে বিভাজন</h2>
+    <p>ভেক্টরের মান ও কোণ বদলাও: x ও y উপাংশের ছায়া কীভাবে বদলায় দেখো (আলো ওপর ও পাশ থেকে পড়ছে)।</p>
+    <div class="ctl2"><label>মান R: <span id="r9v"></span><br><input type="range" id="r9" min="1" max="10" value="8"></label><label>কোণ θ: <span id="t9v"></span>°<br><input type="range" id="t9" min="0" max="360" value="35"></label></div>
+    <canvas class="cv" id="c9" width="540" height="280"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🛝 ল্যাব ১০: আনত তলে ওজনের উপাংশ</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#incline-components" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>ঢালের কোণ বাড়াও: ওজনের কোন অংশ বস্তুকে নিচে নামায় আর কোন অংশ তলকে চাপ দেয়? ঘর্ষণ পার হলে বাক্স পিছলে পড়ে।</p>
+    <div class="ctl2"><label>ঢালের কোণ θ: <span id="t10v"></span>°<br><input type="range" id="t10" min="0" max="70" value="25"></label><label>ভর m: <span id="m10v"></span> kg<br><input type="range" id="m10" min="1" max="20" value="5"></label></div>
+    <canvas class="cv" id="c10" width="540" height="260"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🧹 ল্যাব ১১: লন রোলার: টানা সহজ নাকি ঠেলা?</h2>
+    <p>একই বল একই কোণে একবার টানো, একবার ঠেলো। বলের খাড়া উপাংশ কার্যকর ওজন কীভাবে বদলায় দেখো।</p>
+    <div class="ctl2"><label>প্রযুক্ত বল F: <span id="f11v"></span> N<br><input type="range" id="f11" min="0" max="300" value="150"></label><label>হাতলের কোণ θ: <span id="t11v"></span>°<br><input type="range" id="t11" min="0" max="80" value="40"></label></div>
+    <div class="pr sm" id="m11"></div>
+    <canvas class="cv" id="c11" width="540" height="240"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>☔ ল্যাব ১২: বৃষ্টিতে ছাতা কোন দিকে হেলাবে?</h2>
+    <p>বৃষ্টি খাড়া পড়ছে। হাঁটার বেগ বাড়াও: তোমার সাপেক্ষে বৃষ্টির আপেক্ষিক বেগ কেমন হয়, আর ছাতা কোন কোণে ধরলে ভিজবে না?</p>
+    <div class="ctl2"><label>বৃষ্টির বেগ: <span id="r12v"></span> m/s<br><input type="range" id="r12" min="2" max="12" value="6"></label><label>হাঁটার বেগ: <span id="w12v"></span> m/s<br><input type="range" id="w12" min="0" max="10" value="3"></label><label>বাতাস (অনুভূমিক বৃষ্টি বেগ): <span id="h12v"></span> m/s<br><input type="range" id="h12" min="-6" max="6" value="0"></label></div>
+    <canvas class="cv" id="c12" width="540" height="260"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🚤 ল্যাব ১৩: নৌকায় নদী পার</h2>
+    <p>নৌকার মুখের কোণ ঠিক করে "চালাও" চাপো। কম সময়ে পার হওয়া আর সোজা অপর পাড়ে পৌঁছানো, দুটোর জন্য কোণ কত লাগে খুঁজে বের করো।</p>
+    <div class="ctl2"><label>নদীর প্রস্থ: <span id="d13v"></span> m<br><input type="range" id="d13" min="100" max="600" value="300"></label><label>স্রোতের বেগ u: <span id="u13v"></span> m/s<br><input type="range" id="u13" min="0" max="5" step="0.5" value="2"></label><label>নৌকার বেগ v: <span id="v13v"></span> m/s<br><input type="range" id="v13" min="1" max="8" step="0.5" value="4"></label><label>উজানের দিকে কোণ (লম্বের সাথে): <span id="a13v"></span>°<br><input type="range" id="a13" min="-60" max="80" value="0"></label></div>
+    <div class="pr"><button class="btn" id="g13">🚤 চালাও</button><button class="btn alt" id="s13">🎯 সবচেয়ে কম পথের কোণ বসাও</button></div>
+    <canvas class="cv" id="c13" width="540" height="280"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🧊 ল্যাব ১৪: ত্রিমাত্রিক ভেক্টর ও দিক কোসাইন</h2>
+    <p>A<sub>x</sub>, A<sub>y</sub>, A<sub>z</sub> বদলাও: ত্রিমাত্রিক বাক্সের কর্ণ হলো ভেক্টরটি। ক্যানভাস টেনে বাক্স ঘোরাও।</p>
+    <div class="ctl2"><label>A<sub>x</sub>: <span id="x14v"></span><br><input type="range" id="x14" min="-5" max="5" value="3"></label><label>A<sub>y</sub>: <span id="y14v"></span><br><input type="range" id="y14" min="-5" max="5" value="4"></label><label>A<sub>z</sub>: <span id="z14v"></span><br><input type="range" id="z14" min="-5" max="5" value="2"></label></div>
+    <canvas class="cv" id="c14" width="540" height="290"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>🔦 ল্যাব ১৫: ডট গুণন: অভিক্ষেপ ও কাজ</h2>
+    <p>একটি বাক্সকে দড়ি দিয়ে টানা হচ্ছে। কোণ বাড়ালে বলের যে অংশ সরণের দিকে (অভিক্ষেপ) তা কমে, তাই কাজ W = F⃗ · s⃗ = Fs cos θ কমে।</p>
+    <div class="ctl2"><label>বল F: <span id="f15v"></span> N<br><input type="range" id="f15" min="0" max="100" value="60"></label><label>কোণ θ: <span id="t15v"></span>°<br><input type="range" id="t15" min="0" max="180" value="30"></label><label>সরণ s: <span id="s15v"></span> m<br><input type="range" id="s15" min="1" max="10" value="5"></label></div>
+    <canvas class="cv" id="c15" width="540" height="250"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>✖️ ল্যাব ১৬: ক্রস গুণন ও ডানহাতি নিয়ম</h2>
+    <p>A⃗ ও B⃗-এর মধ্যবর্তী কোণ বদলাও: সামান্তরিকের ক্ষেত্রফল = |A⃗ × B⃗|, আর লব্ধ ভেক্টর তলের লম্ব। "ক্রম উল্টাও" চাপলে দিক উল্টে যায়।</p>
+    <div class="ctl2"><label>A: <span id="a16v"></span><br><input type="range" id="a16" min="1" max="6" value="4"></label><label>B: <span id="b16v"></span><br><input type="range" id="b16" min="1" max="6" value="3"></label><label>কোণ θ: <span id="t16v"></span>°<br><input type="range" id="t16" min="0" max="180" value="70"></label></div>
+    <div class="pr"><button class="btn alt" id="f16">🔄 ক্রম উল্টাও (B⃗ × A⃗)</button></div>
+    <canvas class="cv" id="c16" width="540" height="270"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>🧮 ল্যাব ১৭: î, ĵ, k̂ ক্যালকুলেটর</h2>
+    <p>দুটি ভেক্টরের উপাংশ বসাও: যোগ, ডট ও ক্রস গুণফল, মধ্যবর্তী কোণ, অভিক্ষেপ, একক ভেক্টর ও লম্ব/সমান্তরাল কিনা ধাপে ধাপে দেখো।</p>
+    <div class="ctl2"><label>A = <span id="A17"></span><br>x <input type="range" id="ax17" min="-6" max="6" value="2"> y <input type="range" id="ay17" min="-6" max="6" value="3"> z <input type="range" id="az17" min="-6" max="6" value="-1"></label><label>B = <span id="B17"></span><br>x <input type="range" id="bx17" min="-6" max="6" value="1"> y <input type="range" id="by17" min="-6" max="6" value="-2"> z <input type="range" id="bz17" min="-6" max="6" value="4"></label></div>
+    <canvas class="cv" id="c17" width="540" height="200"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🔧 ল্যাব ১৮: টর্ক τ⃗ = r⃗ × F⃗</h2>
+    <p>রেঞ্চ দিয়ে নাট ঘোরাও: বলের মান, হাতলের দৈর্ঘ্য ও কোণ বদলে দেখো টর্ক কখন সর্বোচ্চ আর কখন শূন্য।</p>
+    <div class="ctl2"><label>বল F: <span id="f18v"></span> N<br><input type="range" id="f18" min="0" max="100" value="50"></label><label>হাতলের দৈর্ঘ্য r: <span id="r18v"></span> m<br><input type="range" id="r18" min="5" max="40" value="25"></label><label>r ও F-এর কোণ: <span id="t18v"></span>°<br><input type="range" id="t18" min="0" max="180" value="90"></label></div>
+    <canvas class="cv" id="c18" width="540" height="250"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>∫ ল্যাব ১৯: অন্তরীকরণ ঢাল, যোগজীকরণ ক্ষেত্রফল</h2>
+    <p>একটি ফাংশন বেছে নাও ও বিন্দু সরাও: স্পর্শকের ঢাল = অন্তরজ, আর বাঁ থেকে ছায়া করা ক্ষেত্রফল = যোগজ।</p>
+    <div class="pr sm" id="m19"></div>
+    <div class="ctl2"><label>বিন্দু x: <span id="x19v"></span><br><input type="range" id="x19" min="0" max="400" value="200"></label></div>
+    <canvas class="cv" id="c19" width="540" height="260"></canvas>
+    <div class="pcard" id="o19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>⛰️ ল্যাব ২০: গ্রেডিয়েন্ট: সবচেয়ে খাড়া চড়াই</h2>
+    <p>একটি স্কেলার ক্ষেত্র φ(x, y) (যেমন পাহাড়ের উচ্চতা বা তাপমাত্রা) বেছে নাও। ক্যানভাসে যেকোনো জায়গায় ক্লিক করো: ∇φ তীর দেখাবে কোন দিকে φ সবচেয়ে দ্রুত বাড়ে; একটি বল ঢাল বেয়ে −∇φ দিকে গড়াবে।</p>
+    <div class="pr sm" id="m20"></div>
+    <canvas class="cv" id="c20" width="540" height="280"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>🌀 ল্যাব ২১: ডাইভারজেন্স ও কার্ল: উৎস আর ঘূর্ণি</h2>
+    <p>একটি ভেক্টর ক্ষেত্র বেছে নাও: ভাসমান কণাগুলো ছড়িয়ে পড়ে (ডাইভারজেন্স) নাকি ঘুরপাক খায় (কার্ল)? ক্যানভাসে ক্লিক করে ছোট চাকা বসাও; ঘুরলে সেখানে কার্ল অশূন্য।</p>
+    <div class="pr sm" id="m21"></div>
+    <canvas class="cv" id="c21" width="540" height="280"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; ভেক্টর (পদার্থবিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ২)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+function lnB(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function arw(x,X0,Y0,X1,Y1,col,w){lnB(x,[[X0,Y0],[X1,Y1]],col,w||2);var a=Math.atan2(Y1-Y0,X1-X0);x.fillStyle=col;x.beginPath();x.moveTo(X1,Y1);x.lineTo(X1-9*Math.cos(a-0.4),Y1-9*Math.sin(a-0.4));x.lineTo(X1-9*Math.cos(a+0.4),Y1-9*Math.sin(a+0.4));x.closePath();x.fill();}
+/* মাত্রার ঘাত লেখা: [M,L,T] → "[MLT⁻²]" */
+function dimS(d){var s='',n=['M','L','T','I','θ'];d.forEach(function(v,i){if(v)s+=n[i]+(v===1?'':sup(v));});return '['+(s||'১ (মাত্রাহীন)')+']';}
+function sci(v,d){if(v===0)return '০';var e=Math.floor(Math.log10(Math.abs(v))+1e-9),m=v/Math.pow(10,e);if(Math.abs(m)>=9.9995){m/=10;e++;}return fx(m,d===undefined?2:d)+' × ১০'+sup(e);}
+
+/* ---------- অধ্যায় ২ সহায়ক ---------- */
+var D2R=Math.PI/180;
+/* ক্যানভাসের ফন্টে ভেক্টর-তীর (U+20D7) নেই, তাই ক্যানভাস লেখা থেকে বাদ */
+var T0=T;T=function(x,s,X,Y,c,z,a,w){return T0(x,String(s).replace(/⃗/g,''),X,Y,c,z,a,w);};
+function vArw(x,X,Y,dx,dy,col,lab,w){arw(x,X,Y,X+dx,Y+dy,col,w||3);if(lab){var L=Math.hypot(dx,dy)||1;T(x,lab,X+dx/2-dy/L*14,Y+dy/2+dx/L*14+4,col,13,'center','800');}}
+function grid(x,cv,s,ox,oy){x.strokeStyle='rgba(51,65,85,.55)';x.lineWidth=1;for(var X=ox%s;X<cv.width;X+=s){x.beginPath();x.moveTo(X,0);x.lineTo(X,cv.height);x.stroke();}for(var Y=oy%s;Y<cv.height;Y+=s){x.beginPath();x.moveTo(0,Y);x.lineTo(cv.width,Y);x.stroke();}
+  x.strokeStyle='#64748b';x.lineWidth=1.5;x.beginPath();x.moveTo(0,oy);x.lineTo(cv.width,oy);x.moveTo(ox,0);x.lineTo(ox,cv.height);x.stroke();}
+function drag(cv,onDown,onMove,onUp){var on=false;cv.style.touchAction='none';cv.addEventListener('pointerdown',function(e){var p=cxy(cv,e);if(onDown(p)!==false){on=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}}});cv.addEventListener('pointermove',function(e){if(on)onMove(cxy(cv,e));});['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){if(on){on=false;if(onUp)onUp();}});});}
+function f1(v){return fx(v,Math.abs(v-Math.round(v))<1e-9?0:2);}
+function vS(a){return f1(a[0])+'î '+(a[1]<0?'− ':'+ ')+f1(Math.abs(a[1]))+'ĵ '+(a[2]<0?'− ':'+ ')+f1(Math.abs(a[2]))+'k̂';}
+function ang(v){return (Math.atan2(v,1));}
+
+/* ---------- ল্যাব ১: স্কেলার না ভেক্টর ---------- */
+(function(){
+  var cv=$('c1'),x=cv.getContext('2d');
+  var D=[[0,'পূর্বে','#60a5fa'],[90,'উত্তরে','#34d399'],[225,'দক্ষিণ-পশ্চিমে','#f472b6']];
+  loop(cv,function(t){bg(x,cv);var cx=150,cy=100;T(x,'🏠',cx,cy+8,INK,20,'center');
+    D.forEach(function(d,i){var k=Math.min(1,((t+i*0.6)%4)/2.5),a=-d[0]*D2R,L=90*k,X=cx+Math.cos(a)*L,Y=cy+Math.sin(a)*L;x.strokeStyle=d[2];x.setLineDash([4,4]);x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(X,Y);x.stroke();x.setLineDash([]);T(x,'🚶',X,Y+6,INK,16,'center');if(k>=1)T(x,'৫ km '+d[1],cx+Math.cos(a)*112,cy+Math.sin(a)*112+4,d[2],11,'center','700');});
+    T(x,'পথের দৈর্ঘ্য সবারই ৫ km (স্কেলার)',390,60,INK,13,'center','700');T(x,'কিন্তু শেষ অবস্থান আলাদা!',390,86,AMB,13,'center','800');T(x,'সরণ = মান + দিক (ভেক্টর)',390,112,GR,13,'center','700');T(x,'ভেক্টর → তীর দিয়ে আঁকা হয়',390,150,DIM,11,'center');});
+  var L={s:'স্কেলার',v:'ভেক্টর'};
+  var go=sortGame('s1','sc1',[['ভর','s'],['ওজন','v','ওজন = mg, পৃথিবীর কেন্দ্রের দিকে'],['দ্রুতি','s'],['বেগ','v'],['কাজ','s','F⃗·s⃗ দুটি ভেক্টরের ডট গুণফল'],['ক্ষমতা','s'],['সরণ','v'],['দূরত্ব','s'],['ত্বরণ','v'],['ভরবেগ','v'],['তাপমাত্রা','s'],['তড়িৎপ্রবাহ','s','দিক থাকলেও ভেক্টর নিয়মে যোগ হয় না'],['তড়িৎক্ষেত্র','v'],['চাপ','s'],['টর্ক','v'],['শক্তি','s'],['কৌণিক বেগ','v','অক্ষীয় ভেক্টর'],['আয়তন','s']],L,8);
+  $('r1').onclick=go;
+})();
+
+/* ---------- ল্যাব ২: ভেক্টরের প্রকারভেদ ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),m=0,t0=0,tt=0;
+  var K=[['একক','মান ১, শুধু দিক বোঝায়: Â = A⃗/|A⃗|। î, ĵ, k̂ হলো x, y, z অক্ষের একক ভেক্টর।'],['শূন্য','মান শূন্য, দিক অনির্দিষ্ট। পুরো চক্কর দিয়ে একই জায়গায় ফিরলে মোট সরণ শূন্য ভেক্টর।'],['সমান','মান ও দিক এক, অবস্থান ভিন্ন হলেও সমান। একটিকে নিজের সমান্তরালে সরালে অন্যটির ওপর পড়ে।'],['বিপরীত','মান সমান, দিক উল্টো: A⃗ ও −A⃗। যোগফল শূন্য ভেক্টর।'],['সমরেখ','একই রেখায় বা সমান্তরাল রেখায়, একই বা বিপরীত দিকে।'],['সমতলীয়','সব ভেক্টর একই তলে। তিনটি ভেক্টর সমতলীয় হলে A⃗·(B⃗ × C⃗) = ০।'],['অবস্থান','মূলবিন্দু O থেকে কোনো বিন্দু P পর্যন্ত: r⃗ = xî + yĵ। বিন্দু সরলে ভেক্টর বদলায়।'],['মুক্ত বনাম আবদ্ধ','বেগের মতো মুক্ত ভেক্টর যেকোনো জায়গায় আঁকা যায়; দরজার কব্জা থেকে নির্দিষ্ট বিন্দুতে প্রয়োগ করা বল আবদ্ধ, সরালে ফল বদলায়।'],['অক্ষীয়','ঘূর্ণনের অক্ষ বরাবর দিক: চাকা ঘড়ির কাঁটার বিপরীতে ঘুরলে কৌণিক বেগ ভেক্টর ওপরের দিকে (ডানহাতি নিয়ম)।']];
+  btnGroup('m2',K.map(function(k){return k[0];}),function(i){m=i;t0=tt;$('o2').innerHTML='<b>'+K[i][0]+' ভেক্টর:</b> '+K[i][1];});
+  $('o2').innerHTML='<b>'+K[0][0]+' ভেক্টর:</b> '+K[0][1];
+  loop(cv,function(t){tt=t;bg(x,cv);var u=Math.min(1,(t-t0)/1),cx=270,cy=125;
+    if(m===0){var a=t*0.6;vArw(x,cx,cy,Math.cos(a)*150*u,-Math.sin(a)*150*u,'#60a5fa','A⃗');vArw(x,cx,cy,Math.cos(a)*50,-Math.sin(a)*50,AMB,'Â');x.strokeStyle='rgba(255,209,102,.3)';x.beginPath();x.arc(cx,cy,50,0,7);x.stroke();T(x,'একক বৃত্ত (ব্যাসার্ধ ১)',cx,cy+72,DIM,11,'center');}
+    else if(m===1){var P=[[0,0],[120,0],[120,-70],[-30,-40],[0,0]],k=((t-t0)/4)%1,n=Math.floor(k*4),f=k*4-n;for(var i=0;i<4;i++){if(i<n)vArw(x,cx-60+P[i][0],cy+40+P[i][1],P[i+1][0]-P[i][0],P[i+1][1]-P[i][1],'#60a5fa');else if(i===n)vArw(x,cx-60+P[i][0],cy+40+P[i][1],(P[i+1][0]-P[i][0])*f,(P[i+1][1]-P[i][1])*f,'#60a5fa');}dot(x,cx-60,cy+40,AMB,6);T(x,'শুরু = শেষ ⇒ মোট সরণ = 0⃗',cx,40,AMB,14,'center','800');}
+    else if(m===2){vArw(x,120,170,120,-80,'#60a5fa','A⃗');var s=Math.sin(t*1.5)*0.5+0.5;vArw(x,300+s*20,190-s*60,120,-80,'#34d399','B⃗');T(x,'A⃗ = B⃗',270,40,AMB,16,'center','800');}
+    else if(m===3){vArw(x,cx,cy,140*u,-40*u,'#60a5fa','A⃗');vArw(x,cx,cy,-140*u,40*u,'#f87171','−A⃗');}
+    else if(m===4){x.strokeStyle='rgba(148,163,184,.4)';x.setLineDash([5,5]);x.beginPath();x.moveTo(40,200);x.lineTo(500,60);x.stroke();x.setLineDash([]);var dx=460/5,dy=-140/5;vArw(x,60,194,dx*1.3,dy*1.3,'#60a5fa','A⃗');vArw(x,250+Math.sin(t)*20,136-Math.sin(t)*6,dx,dy,'#34d399','B⃗');vArw(x,470,72,-dx,-dy,'#f472b6','C⃗');}
+    else if(m===5){x.fillStyle='rgba(96,165,250,.12)';x.beginPath();x.moveTo(80,200);x.lineTo(380,200);x.lineTo(460,60);x.lineTo(160,60);x.closePath();x.fill();x.strokeStyle='rgba(96,165,250,.5)';x.stroke();vArw(x,140,170,120,-20,'#60a5fa','A⃗');vArw(x,280,170,80,-70,'#34d399','B⃗');vArw(x,300,120,-90,-30,'#f472b6','C⃗');T(x,'সব একই তলে',420,190,DIM,11,'center');}
+    else if(m===6){grid(x,cv,30,90,200);var px=90+Math.cos(t*0.7)*0+150+Math.sin(t*0.8)*90,py=200-90-Math.cos(t*0.8)*50;vArw(x,90,200,px-90,py-200,AMB,'r⃗');dot(x,px,py,'#f472b6',6);T(x,'P('+fx((px-90)/30,1)+', '+fx((200-py)/30,1)+')',px+10,py-10,'#f9a8d4',12,'left','700');T(x,'O',80,214,DIM,12);}
+    else if(m===7){x.fillStyle='#78350f';x.fillRect(60,50,12,150);x.fillStyle='rgba(180,83,9,.35)';var op=Math.min(0.9,(t-t0)*0.15);x.save();x.translate(66,125);x.scale(Math.cos(op),1);x.fillRect(0,-70,160,140);x.restore();vArw(x,66+150*Math.cos(op),125,0,-60,'#f87171','F⃗');T(x,'কব্জা',66,216,DIM,11,'center');T(x,'প্রয়োগ বিন্দু নির্দিষ্ট (আবদ্ধ)',150,40,'#fca5a5',11,'center');for(var j=0;j<3;j++)vArw(x,330+j*50,180-j*40,60,-25,'#60a5fa',j===1?'v⃗':'');T(x,'মুক্ত: যেখানে খুশি আঁকা যায়',420,40,'#93c5fd',11,'center');}
+    else{var a2=t*2;x.strokeStyle='#94a3b8';x.lineWidth=3;x.beginPath();x.ellipse(cx,165,110,32,0,0,7);x.stroke();for(var j=0;j<6;j++){var b=a2+j*Math.PI/3;H(x,cx+Math.cos(b)*110,165+Math.sin(b)*32);}vArw(x,cx,165,0,-130,AMB,'ω⃗');T(x,'↺ ঘূর্ণন',cx+130,170,DIM,12);}
+    function H(x,X,Y){dot(x,X,Y,'#60a5fa',5);}});
+})();
+
+/* ---------- ল্যাব ৩: তীর টেনে ভেক্টর ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),s=30,ox=270,oy=150,tip=[4,3];
+  drag(cv,function(p){if(Math.hypot(p[0]-(ox+tip[0]*s),p[1]-(oy-tip[1]*s))>40){tip=[Math.round((p[0]-ox)/s*2)/2,Math.round((oy-p[1])/s*2)/2];}upd();},function(p){tip=[Math.max(-8,Math.min(8,Math.round((p[0]-ox)/s*2)/2)),Math.max(-4.5,Math.min(4.5,Math.round((oy-p[1])/s*2)/2))];upd();});
+  function upd(){var R=Math.hypot(tip[0],tip[1]),th=Math.atan2(tip[1],tip[0])/D2R;if(th<0)th+=360;
+    $('o3').innerHTML='A⃗ = '+f1(tip[0])+'î '+(tip[1]<0?'− ':'+ ')+f1(Math.abs(tip[1]))+'ĵ<br>মান |A| = √('+f1(tip[0])+'² + '+f1(tip[1])+'²) = <b>'+fx(R,2)+'</b>; x-অক্ষের সাথে কোণ θ = tan⁻¹(A<sub>y</sub>/A<sub>x</sub>) = <b>'+fx(th,1)+'°</b><br>'+(R>0?'একক ভেক্টর Â = A⃗/|A| = '+fx(tip[0]/R,3)+'î '+(tip[1]<0?'− ':'+ ')+fx(Math.abs(tip[1])/R,3)+'ĵ (মান ১)':'এটি শূন্য ভেক্টর: দিক অনির্দিষ্ট, একক ভেক্টর হয় না।');}
+  loop(cv,function(t){bg(x,cv);grid(x,cv,s,ox,oy);var X=ox+tip[0]*s,Y=oy-tip[1]*s;
+    x.setLineDash([5,4]);x.strokeStyle='rgba(96,165,250,.7)';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,oy);x.stroke();x.strokeStyle='rgba(52,211,153,.7)';x.beginPath();x.moveTo(X,Y);x.lineTo(ox,Y);x.stroke();x.setLineDash([]);
+    if(tip[0])vArw(x,ox,oy,tip[0]*s,0,'#60a5fa');if(tip[1])vArw(x,ox,oy,0,-tip[1]*s,'#34d399');T(x,'A',X/2+ox/2,oy+18,'#93c5fd',12,'center','800');
+    var R=Math.hypot(tip[0],tip[1]);if(R>0){vArw(x,ox,oy,tip[0]*s,-tip[1]*s,AMB,'A⃗',3.5);vArw(x,ox,oy,tip[0]/R*s,-tip[1]/R*s,'#f472b6');var th=Math.atan2(tip[1],tip[0]);x.strokeStyle='rgba(255,209,102,.6)';x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,22,0,-th,th>0);x.stroke();}
+    dot(x,X,Y,AMB,7+Math.sin(t*5)*1.5);T(x,'✋ হলুদ বিন্দু টানো',10,20,DIM,11);T(x,'গোলাপি = একক ভেক্টর',10,290,'#f9a8d4',11);});
+  upd();
+})();
+
+/* ---------- ল্যাব ৪: ত্রিভুজ সূত্র ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),A=[110,20],B=[80,100],t0=-9,rev=false,tt=0;
+  function rd(){A=[+$('a4m').value,+$('a4a').value];B=[+$('b4m').value,+$('b4a').value];$('a4v').textContent=bn(A[0]);$('a4d').textContent=bn(A[1]);$('b4v').textContent=bn(B[0]);$('b4d').textContent=bn(B[1]);t0=-9;upd();}
+  ['a4m','a4a','b4m','b4a'].forEach(function(i){$(i).oninput=rd;});
+  $('g4').onclick=function(){rev=false;t0=tt;};$('w4').onclick=function(){rev=true;t0=tt;};
+  function cmp(v){return [v[0]*Math.cos(v[1]*D2R),-v[0]*Math.sin(v[1]*D2R)];}
+  function upd(){var a=cmp(A),b=cmp(B),r=[a[0]+b[0],a[1]+b[1]],R=Math.hypot(r[0],r[1]),th=Math.atan2(-r[1],r[0])/D2R;if(th<0)th+=360;var al=Math.abs(A[1]-B[1])%360;if(al>180)al=360-al;
+    $('o4').innerHTML='A = '+bn(A[0])+', B = '+bn(B[0])+', মধ্যবর্তী কোণ α = '+bn(al)+'°<br>লব্ধি R = √(A² + B² + 2AB cos α) = <b>'+fx(R,1)+'</b>, দিক <b>'+fx(th,1)+'°</b> (x-অক্ষ থেকে)।<br>💡 B⃗ + A⃗ ক্রমেও একই লব্ধি পাওয়া যায় (বিনিময় ধর্ম), দুই ক্রম মিলে একটি সামান্তরিক তৈরি হয়।';}
+  loop(cv,function(t){tt=t;bg(x,cv);var a=cmp(A),b=cmp(B),O=[160,170],u=Math.max(0,Math.min(1,(t-t0)/1.5)),e=u*u*(3-2*u);
+    var P=rev?b:a,Q=rev?a:b,cP=rev?'#34d399':'#60a5fa',cQ=rev?'#60a5fa':'#34d399',lP=rev?'B⃗':'A⃗',lQ=rev?'A⃗':'B⃗';
+    vArw(x,O[0],O[1],P[0],P[1],cP,lP);var S=[O[0]+P[0]*e,O[1]+P[1]*e];vArw(x,S[0],S[1],Q[0],Q[1],cQ,lQ);
+    if(u>=1){var k=Math.min(1,(t-t0-1.5)/0.8);vArw(x,O[0],O[1],(a[0]+b[0])*k,(a[1]+b[1])*k,AMB,'R⃗',3.5);x.strokeStyle='rgba(148,163,184,.35)';x.setLineDash([4,4]);x.beginPath();x.moveTo(O[0]+Q[0],O[1]+Q[1]);x.lineTo(O[0]+Q[0]+P[0],O[1]+Q[1]+P[1]);x.moveTo(O[0],O[1]);x.lineTo(O[0]+Q[0],O[1]+Q[1]);x.stroke();x.setLineDash([]);}
+    dot(x,O[0],O[1],INK,4);T(x,t0<0?'"যোগ করো" চাপো':rev?'B⃗ + A⃗':'A⃗ + B⃗',20,24,AMB,13,'left','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৫: সামান্তরিক সূত্র ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),P=8,Q=6,al=60,va=60;
+  function rd(){P=+$('p5').value;Q=+$('q5').value;al=+$('al5').value;$('p5v').textContent=bn(P);$('q5v').textContent=bn(Q);$('al5v').textContent=bn(al);upd();}
+  ['p5','q5','al5'].forEach(function(i){$(i).oninput=rd;});
+  function upd(){var c=Math.cos(al*D2R),s=Math.sin(al*D2R),R=Math.sqrt(P*P+Q*Q+2*P*Q*c),th=Math.atan2(Q*s,P+Q*c)/D2R;
+    $('o5').innerHTML='R = √(P² + Q² + 2PQ cos α) = √('+bn(P*P)+' + '+bn(Q*Q)+' + ২ × '+bn(P)+' × '+bn(Q)+' × '+fx(c,3)+') = <b>'+fx(R,2)+' N</b><br>tan θ = Q sin α ÷ (P + Q cos α) = '+fx(Q*s,3)+' ÷ '+fx(P+Q*c,3)+' ⇒ θ = <b>'+fx(th,1)+'°</b> (P-এর সাথে)<br>'+(al===0?'α = ০°: লব্ধি সর্বোচ্চ = P + Q।':al===180?'α = ১৮০°: লব্ধি সর্বনিম্ন = |P − Q|।':al===90?'α = ৯০°: R = √(P² + Q²)।':'সীমা: |P − Q| = '+bn(Math.abs(P-Q))+' ≤ R ≤ P + Q = '+bn(P+Q));}
+  loop(cv,function(t,dt){va+=(al-va)*Math.min(1,dt*6);bg(x,cv);var s=11,O=[150,200],p=[P*s,0],q=[Q*s*Math.cos(va*D2R),-Q*s*Math.sin(va*D2R)];
+    x.fillStyle='rgba(255,209,102,.07)';x.beginPath();x.moveTo(O[0],O[1]);x.lineTo(O[0]+p[0],O[1]);x.lineTo(O[0]+p[0]+q[0],O[1]+q[1]);x.lineTo(O[0]+q[0],O[1]+q[1]);x.closePath();x.fill();
+    x.strokeStyle='rgba(148,163,184,.45)';x.setLineDash([5,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(O[0]+p[0],O[1]);x.lineTo(O[0]+p[0]+q[0],O[1]+q[1]);x.lineTo(O[0]+q[0],O[1]+q[1]);x.stroke();x.setLineDash([]);
+    vArw(x,O[0],O[1],p[0],p[1],'#60a5fa','P⃗');vArw(x,O[0],O[1],q[0],q[1],'#34d399','Q⃗');var pl=1+0.04*Math.sin(t*4);vArw(x,O[0],O[1],(p[0]+q[0])*pl,(p[1]+q[1])*pl,AMB,'R⃗',3.5);
+    x.strokeStyle='rgba(52,211,153,.7)';x.lineWidth=1.5;x.beginPath();x.arc(O[0],O[1],26,0,-va*D2R,true);x.stroke();T(x,'α',O[0]+32,O[1]-8,GR,12,'left','800');
+    var R=Math.sqrt(P*P+Q*Q+2*P*Q*Math.cos(va*D2R));T(x,'R = '+fx(R,2)+' N',460,40,AMB,17,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৬: R বনাম α ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d'),P=5,Q=5;
+  function rd(){P=+$('p6').value;Q=+$('q6').value;$('p6v').textContent=bn(P);$('q6v').textContent=bn(Q);$('o6').innerHTML='R<sub>সর্বোচ্চ</sub> = P + Q = <b>'+bn(P+Q)+'</b> (α = ০°), R<sub>সর্বনিম্ন</sub> = |P − Q| = <b>'+bn(Math.abs(P-Q))+'</b> (α = ১৮০°), α = ৯০° হলে R = √(P² + Q²) = <b>'+fx(Math.hypot(P,Q),2)+'</b>।'+(P===Q?' P = Q হলে R = 2P cos(α/২); α = ১২০°-এ R = P = '+bn(P)+' (সমবাহু ত্রিভুজ!)।':'');}
+  $('p6').oninput=rd;$('q6').oninput=rd;
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:50,R:330,T:30,B:200,x0:0,x1:180,y0:0,y1:20,xt:[0,30,60,90,120,150,180],yt:[0,5,10,15,20],xl:'α (°)',yl:'R'});
+    curve(x,o,function(a){return Math.sqrt(P*P+Q*Q+2*P*Q*Math.cos(a*D2R));},0,180,AMB,3);var a=(Math.sin(t*0.6)*0.5+0.5)*180,R=Math.sqrt(P*P+Q*Q+2*P*Q*Math.cos(a*D2R));dot(x,o.X(a),o.Y(R),'#f472b6',6);
+    var s=7,O=[420,180],p=[P*s,0],q=[Q*s*Math.cos(a*D2R),-Q*s*Math.sin(a*D2R)];vArw(x,O[0]-40,O[1],p[0],p[1],'#60a5fa');vArw(x,O[0]-40,O[1],q[0],q[1],'#34d399');vArw(x,O[0]-40,O[1],p[0]+q[0],p[1]+q[1],AMB,'',3);
+    T(x,'α = '+fx(a,0)+'°, R = '+fx(R,2),430,40,INK,13,'center','700');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৭: বহুভুজ সূত্র ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),F=[],eq=false,t0=0,tt=0,C=['#60a5fa','#34d399','#f472b6','#a78bfa','#fb923c'];
+  function gen(){var n=3+Math.floor(Math.random()*3);F=[];for(var i=0;i<n;i++){var m=2+Math.round(Math.random()*6),a=Math.round(Math.random()*36)*10;F.push([m,a]);}eq=false;t0=tt;upd();}
+  $('g7').onclick=gen;$('e7').onclick=function(){eq=true;t0=tt;upd();};
+  function sum(){var s=[0,0];F.forEach(function(f){s[0]+=f[0]*Math.cos(f[1]*D2R);s[1]+=f[0]*Math.sin(f[1]*D2R);});return s;}
+  function upd(){var s=sum(),R=Math.hypot(s[0],s[1]),th=Math.atan2(s[1],s[0])/D2R;if(th<0)th+=360;
+    $('o7').innerHTML='বলগুলো: '+F.map(function(f,i){return 'F<sub>'+bn(i+1)+'</sub> = '+bn(f[0])+' N, '+bn(f[1])+'°';}).join('; ')+'<br>ΣF<sub>x</sub> = '+fx(s[0],2)+' N, ΣF<sub>y</sub> = '+fx(s[1],2)+' N ⇒ লব্ধি <b>'+fx(R,2)+' N</b>, দিক '+fx(th,1)+'°'+(eq?'<br>⚖️ সাম্য বল = '+fx(R,2)+' N, দিক '+fx((th+180)%360,1)+'° (লব্ধির বিপরীতে)। এখন বহুভুজ বন্ধ, মোট লব্ধি শূন্য: বস্তু সাম্যাবস্থায়।':'');}
+  loop(cv,function(t){tt=t;bg(x,cv);var s=14,O=[150,170],P=[O[0],O[1]],u=(t-t0)*1.5;
+    // একই বিন্দুতে বল
+    T(x,'একই বিন্দুতে বলগুলো',80,24,DIM,11,'center');F.forEach(function(f,i){vArw(x,80,140,f[0]*8*Math.cos(f[1]*D2R),-f[0]*8*Math.sin(f[1]*D2R),C[i%5],'',2);});
+    // বহুভুজ
+    var ox=330,oy=150;P=[ox,oy];F.forEach(function(f,i){var k=Math.max(0,Math.min(1,u-i));if(k<=0)return;var d=[f[0]*s*Math.cos(f[1]*D2R)*k,-f[0]*s*Math.sin(f[1]*D2R)*k];vArw(x,P[0],P[1],d[0],d[1],C[i%5],'F'+bn(i+1));P=[P[0]+d[0],P[1]+d[1]];});
+    if(u>F.length){var k2=Math.min(1,u-F.length);if(eq)vArw(x,P[0],P[1],(ox-P[0])*k2,(oy-P[1])*k2,'#f87171','সাম্য',3);else vArw(x,ox,oy,(P[0]-ox)*k2,(P[1]-oy)*k2,AMB,'R⃗',3.5);}
+    dot(x,ox,oy,INK,4);T(x,'শীর্ষে-পাদে সাজানো (বহুভুজ)',ox,24,DIM,11,'center');if(eq&&u>F.length+1)T(x,'বহুভুজ বন্ধ ⇒ R = ০',ox,262,GR,14,'center','800');});
+  gen();
+})();
+
+/* ---------- ল্যাব ৮: বিয়োগ ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),A=7,B=5,th=60;
+  function rd(){A=+$('a8').value;B=+$('b8').value;th=+$('t8').value;$('a8v').textContent=bn(A);$('b8v').textContent=bn(B);$('t8v').textContent=bn(th);var c=Math.cos(th*D2R);
+    $('o8').innerHTML='|A⃗ + B⃗| = √(A² + B² + 2AB cos θ) = <b>'+fx(Math.sqrt(A*A+B*B+2*A*B*c),2)+'</b><br>|A⃗ − B⃗| = √(A² + B² − 2AB cos θ) = <b>'+fx(Math.sqrt(Math.max(0,A*A+B*B-2*A*B*c)),2)+'</b><br>'+(th===90?'θ = ৯০° হলে দুটোর মান সমান।':th<90?'θ < ৯০°: যোগফল বড়, বিয়োগফল ছোট।':'θ > ৯০°: বিয়োগফলই বড়!')+' সামান্তরিকের একটি কর্ণ যোগফল, অন্য কর্ণ বিয়োগফল।';}
+  ['a8','b8','t8'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t){bg(x,cv);var s=13,O=[200,170],a=[A*s,0],b=[B*s*Math.cos(th*D2R),-B*s*Math.sin(th*D2R)],k=(Math.sin(t*1.2)*0.5+0.5);
+    vArw(x,O[0],O[1],a[0],a[1],'#60a5fa','A⃗');vArw(x,O[0],O[1],b[0],b[1],'#34d399','B⃗');
+    var nb=[-b[0],-b[1]];vArw(x,O[0]+a[0],O[1]+a[1],nb[0]*k,nb[1]*k,'#f87171',k>0.6?'−B⃗':'');
+    if(k>0.9)vArw(x,O[0],O[1],a[0]-b[0],a[1]-b[1],'#f472b6','A⃗−B⃗',3);vArw(x,O[0],O[1],a[0]+b[0],a[1]+b[1],AMB,'A⃗+B⃗',2.5);
+    x.strokeStyle='rgba(148,163,184,.35)';x.setLineDash([4,4]);x.beginPath();x.moveTo(O[0]+b[0],O[1]+b[1]);x.lineTo(O[0]+a[0],O[1]+a[1]);x.stroke();x.setLineDash([]);T(x,'(এই কর্ণটিও A⃗ − B⃗-এর সমান)',O[0]+(a[0]+b[0])/2,O[1]+(a[1]+b[1])/2-8,DIM,9,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৯: আয়ত উপাংশ ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),R=8,th=35,vt=35;
+  function rd(){R=+$('r9').value;th=+$('t9').value;$('r9v').textContent=bn(R);$('t9v').textContent=bn(th);var c=Math.cos(th*D2R),s=Math.sin(th*D2R);
+    $('o9').innerHTML='R<sub>x</sub> = R cos θ = '+bn(R)+' × '+fx(c,3)+' = <b>'+fx(R*c,2)+'</b>; R<sub>y</sub> = R sin θ = '+bn(R)+' × '+fx(s,3)+' = <b>'+fx(R*s,2)+'</b><br>যাচাই: √(R<sub>x</sub>² + R<sub>y</sub>²) = '+fx(Math.hypot(R*c,R*s),2)+' = R ✓। চতুর্থাংশ অনুযায়ী উপাংশ ধনাত্মক বা ঋণাত্মক হয়: '+(c>=0?'R<sub>x</sub> ধনাত্মক':'R<sub>x</sub> ঋণাত্মক')+', '+(s>=0?'R<sub>y</sub> ধনাত্মক':'R<sub>y</sub> ঋণাত্মক')+'।';}
+  $('r9').oninput=rd;$('t9').oninput=rd;
+  loop(cv,function(t,dt){var d=th-vt;if(d>180)d-=360;if(d<-180)d+=360;vt+=d*Math.min(1,dt*6);bg(x,cv);var s=15,ox=270,oy=150;grid(x,cv,s*2,ox,oy);
+    var X=R*s*Math.cos(vt*D2R),Y=-R*s*Math.sin(vt*D2R);
+    // আলোর রেখা
+    x.fillStyle='rgba(250,204,21,.06)';x.fillRect(ox+Math.min(0,X),0,Math.abs(X),oy);x.fillRect(0,oy+Math.min(0,Y),ox,Math.abs(Y));T(x,'☀️',ox+X/2,16,INK,14,'center');T(x,'🔦',12,oy+Y/2+5,INK,14,'center');
+    x.strokeStyle='rgba(148,163,184,.6)';x.setLineDash([4,4]);x.beginPath();x.moveTo(ox+X,oy+Y);x.lineTo(ox+X,oy);x.moveTo(ox+X,oy+Y);x.lineTo(ox,oy+Y);x.stroke();x.setLineDash([]);
+    vArw(x,ox,oy,X,0,'#60a5fa','Rx',4);vArw(x,ox,oy,0,Y,'#34d399','Ry',4);vArw(x,ox,oy,X,Y,AMB,'R⃗',3.5);x.strokeStyle='rgba(255,209,102,.6)';x.lineWidth=1.5;x.beginPath();x.arc(ox,oy,24,0,-vt*D2R,true);x.stroke();T(x,'θ',ox+30,oy-6,AMB,12);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১০: আনত তল ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d'),th=25,m=5,mu=0.5,pos=0,vel=0;
+  function rd(){th=+$('t10').value;m=+$('m10').value;$('t10v').textContent=bn(th);$('m10v').textContent=bn(m);pos=0;vel=0;var W=m*9.8,s=Math.sin(th*D2R),c=Math.cos(th*D2R);
+    $('o10').innerHTML='ওজন W = mg = '+fx(W,1)+' N<br>তল বরাবর উপাংশ W sin θ = <b>'+fx(W*s,1)+' N</b> (নিচে টানে); তলের লম্বে W cos θ = <b>'+fx(W*c,1)+' N</b> (তলে চাপ দেয়, অভিলম্ব বল এর সমান)।<br>সর্বোচ্চ স্থির ঘর্ষণ μN = '+fx(mu*W*c,1)+' N (μ = ০.৫)। '+(W*s>mu*W*c?'⚠️ W sin θ বেশি, তাই বাক্স পিছলে নামছে (tan θ > μ)।':'বাক্স স্থির থাকে। tan θ = μ হলে অর্থাৎ θ ≈ ২৬.৬° পার হলে পিছলাবে।');}
+  $('t10').oninput=rd;$('m10').oninput=rd;
+  loop(cv,function(t,dt){bg(x,cv);var a=th*D2R,L=400,X0=70,Y0=225,Xr=X0+L*Math.cos(a),Yt=Y0-L*Math.sin(a);
+    var g=9.8,acc=Math.sin(a)>mu*Math.cos(a)?g*(Math.sin(a)-mu*Math.cos(a)):0;vel+=acc*dt*0.6;pos+=vel*dt*40;if(pos>300){pos=0;vel=0;}
+    x.fillStyle='#334155';x.beginPath();x.moveTo(X0,Y0);x.lineTo(Xr,Y0);x.lineTo(Xr,Yt);x.closePath();x.fill();x.strokeStyle='rgba(255,209,102,.6)';x.lineWidth=1.5;x.beginPath();x.arc(X0,Y0,46,-a,0);x.stroke();T(x,'θ',X0+54,Y0-6,AMB,12);
+    var d=340-pos,Q=[X0+d*Math.cos(a),Y0-d*Math.sin(a)];
+    x.save();x.translate(Q[0],Q[1]);x.rotate(-a);x.fillStyle='#f59e0b';x.fillRect(-22,-36,44,36);T(x,bn(m)+' kg',0,-14,'#0b1424',11,'center','800');x.restore();
+    var s=Math.sin(a),c=Math.cos(a),cx=Q[0]-18*s,cy=Q[1]-18*c,W=m*4+20;
+    vArw(x,cx,cy,0,W,'#f87171','W');vArw(x,cx,cy,-W*s*c,W*s*s,'#60a5fa','',2.5);vArw(x,cx,cy,W*c*s,W*c*c,'#34d399','',2.5);T(x,'W sin θ',cx-W*s*c-30,cy+W*s*s+4,'#93c5fd',11,'center','700');T(x,'W cos θ',cx+W*c*s+34,cy+W*c*c,'#86efac',11,'center','700');
+    T(x,acc>0?'পিছলাচ্ছে!':'স্থির',470,30,acc>0?'#fca5a5':GR,15,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১১: লন রোলার ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),F=150,th=40,mode=0,W=400,rx=200;
+  btnGroup('m11',['🫸 টানো','🫷 ঠেলো'],function(i){mode=i;upd();});
+  function rd(){F=+$('f11').value;th=+$('t11').value;$('f11v').textContent=bn(F);$('t11v').textContent=bn(th);upd();}
+  $('f11').oninput=rd;$('t11').oninput=rd;
+  function upd(){var Fy=F*Math.sin(th*D2R),Fx=F*Math.cos(th*D2R),N=mode===0?W-Fy:W+Fy;
+    $('o11').innerHTML='রোলারের ওজন W = '+bn(W)+' N। অনুভূমিক উপাংশ F cos θ = <b>'+fx(Fx,1)+' N</b> (সামনে নেয়), খাড়া উপাংশ F sin θ = <b>'+fx(Fy,1)+' N</b><br>'+(mode===0?'টানলে খাড়া উপাংশ ওপরের দিকে ⇒ কার্যকর ওজন = W − F sin θ = <b>'+fx(N,1)+' N</b> (কমে গেল)':'ঠেললে খাড়া উপাংশ নিচের দিকে ⇒ কার্যকর ওজন = W + F sin θ = <b>'+fx(N,1)+' N</b> (বেড়ে গেল)')+'<br>ঘর্ষণ কার্যকর ওজনের সমানুপাতিক, তাই <b>টানা সহজ</b>।';}
+  loop(cv,function(t,dt){bg(x,cv);var Fy=F*Math.sin(th*D2R),N=mode===0?W-Fy:W+Fy;rx+=dt*(F*Math.cos(th*D2R)/N)*60;if(rx>460)rx=120;
+    x.fillStyle='#14532d';x.fillRect(0,200,540,40);for(var i=0;i<30;i++){x.fillStyle='#22c55e';x.fillRect((i*19+rx*0.3)%540,196,2,6);}
+    var cy=170,r=30;x.fillStyle='#64748b';x.beginPath();x.arc(rx,cy,r,0,7);x.fill();x.strokeStyle='#94a3b8';x.lineWidth=3;x.beginPath();x.moveTo(rx,cy);x.lineTo(rx+Math.cos(-rx/r)*r,cy+Math.sin(-rx/r)*r);x.stroke();
+    var a=th*D2R,hx,hy,dir=mode===0?1:-1;hx=rx-dir*Math.cos(a)*-1*0;var L=120;var ex=mode===0?rx+L*Math.cos(a):rx-L*Math.cos(a),ey=cy-L*Math.sin(a);lnB(x,[[rx,cy],[ex,ey]],'#a16207',5);T(x,mode===0?'🧍':'🧍',ex+(mode===0?14:-14),ey+6,INK,30,'center');
+    var fx_=mode===0?1:1,FX=F*Math.cos(a)*0.4,FY=F*Math.sin(a)*0.4;if(mode===0){vArw(x,rx,cy,FX,-FY,AMB,'F⃗');vArw(x,rx,cy,0,-FY,'#34d399','',2);}else{vArw(x,rx-FX,cy-FY,FX,FY,AMB,'F⃗');vArw(x,rx,cy,0,FY,'#f87171','',2);}
+    vArw(x,rx,cy,0,W*0.12,'#94a3b8','W',2);T(x,'কার্যকর ওজন: '+fx(N,0)+' N',270,30,mode===0?GR:'#fca5a5',15,'center','800');var bw=N/700*200;x.fillStyle='#1e293b';x.fillRect(170,42,200,10);x.fillStyle=mode===0?GR:'#f87171';x.fillRect(170,42,bw,10);});
+  rd();
+})();
+
+
+/* ---------- ল্যাব ১২: বৃষ্টি ও ছাতা ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),vr=6,w=3,h=0,va=0,R=[];for(var i=0;i<90;i++)R.push([Math.random()*540,Math.random()*260]);
+  function rd(){vr=+$('r12').value;w=+$('w12').value;h=+$('h12').value;$('r12v').textContent=bn(vr);$('w12v').textContent=bn(w);$('h12v').textContent=fx(h,0);
+    var rx=h-w,th=Math.atan2(-rx,vr)/D2R,V=Math.hypot(rx,vr);
+    $('o12').innerHTML='মাটির সাপেক্ষে বৃষ্টি: '+fx(h,0)+'î − '+bn(vr)+'ĵ m/s; তোমার বেগ '+bn(w)+'î m/s<br>তোমার সাপেক্ষে বৃষ্টির বেগ v⃗<sub>বৃষ্টি,তুমি</sub> = v⃗<sub>বৃষ্টি</sub> − v⃗<sub>তুমি</sub> = '+fx(rx,0)+'î − '+bn(vr)+'ĵ, মান <b>'+fx(V,2)+' m/s</b><br>ছাতা খাড়া থেকে <b>'+fx(Math.abs(th),1)+'°</b> '+(Math.abs(th)<0.5?'(সোজা ধরো)':th>0?'<b>সামনের দিকে</b> হেলাও':'<b>পেছনের দিকে</b> হেলাও')+'; tan θ = |v<sub>আপেক্ষিক,x</sub>| ÷ v<sub>বৃষ্টি</sub> = '+fx(Math.abs(rx)/vr,3)+'।';}
+  ['r12','w12','h12'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t,dt){bg(x,cv);var rx=h-w,th=Math.atan2(-rx,vr);va+=(th-va)*Math.min(1,dt*5);
+    R.forEach(function(p){p[0]+=rx*dt*25;p[1]+=vr*dt*25;if(p[1]>230){p[1]-=230;p[0]=Math.random()*540;}if(p[0]<0)p[0]+=540;if(p[0]>540)p[0]-=540;x.strokeStyle='rgba(147,197,253,.65)';x.lineWidth=1.5;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]-rx*2.2,p[1]-vr*2.2);x.stroke();});
+    x.fillStyle='#1e293b';x.fillRect(0,230,540,30);for(var i=0;i<12;i++){var gx=((i*60-t*w*25)%540+540)%540;x.fillStyle='#334155';x.fillRect(gx,236,30,4);}
+    var px=200,py=175;T(x,'🚶',px,py+42,INK,46,'center');x.save();x.translate(px+4,py-28);x.rotate(va);lnB(x,[[0,0],[0,-50]],'#a16207',3);x.fillStyle='#ef4444';x.beginPath();x.moveTo(-48,-44);x.quadraticCurveTo(0,-92,48,-44);x.closePath();x.fill();x.restore();
+    vArw(x,420,60,0,vr*10,'#93c5fd','',2);vArw(x,420,60,-w*10,0,'#f472b6','',2);vArw(x,420,60,rx*10,vr*10,AMB,'',3);T(x,'আপেক্ষিক বেগ',440,140,AMB,11,'left','700');T(x,'তোমার কাছে বৃষ্টি যেমন আসে',270,22,DIM,11,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৩: নদী পার ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),d=300,u=2,v=4,a=0,run=-1,tr=0,tt=0,path=[];
+  function rd(){d=+$('d13').value;u=+$('u13').value;v=+$('v13').value;a=+$('a13').value;$('d13v').textContent=bn(d);$('u13v').textContent=fx(u,1);$('v13v').textContent=fx(v,1);$('a13v').textContent=fx(a,0).replace('-','−');run=-1;path=[];upd();}
+  ['d13','u13','v13','a13'].forEach(function(i){$(i).oninput=rd;});
+  $('g13').onclick=function(){run=1;tr=0;path=[];};
+  $('s13').onclick=function(){if(u>=v){$('o13').innerHTML+='<br>⚠️ u ≥ v: স্রোত নৌকার চেয়ে দ্রুত, ঠিক বিপরীত বিন্দুতে পৌঁছানো অসম্ভব!';return;}a=Math.round(Math.asin(u/v)/D2R);$('a13').value=a;rd();run=1;tr=0;};
+  function upd(){var c=Math.cos(a*D2R),s=Math.sin(a*D2R);if(c<=0.01){$('o13').innerHTML='নৌকা পাড়ের সমান্তরালে চলছে, কখনো পার হবে না।';return;}var vy=v*c,dr=u-v*s,T_=d/vy,X=dr*T_;
+    $('o13').innerHTML='আড়াআড়ি বেগ = v cos θ = <b>'+fx(vy,2)+' m/s</b>; পাড় বরাবর লব্ধ বেগ = u − v sin θ = '+fx(dr,2)+' m/s<br>পার হওয়ার সময় t = d ÷ (v cos θ) = <b>'+fx(T_,1)+' s</b>; ভাটিতে সরণ = <b>'+fx(X,1)+' m</b>; মাটির সাপেক্ষে বেগ '+fx(Math.hypot(vy,dr),2)+' m/s<br>'+(a===0?'🕒 মুখ সোজা অপর পাড়ে: এটিই <b>সবচেয়ে কম সময়</b> (t = d/v)।':Math.abs(dr)<0.05?'🎯 ঠিক বিপরীত বিন্দুতে পৌঁছাল: <b>সবচেয়ে কম পথ</b> (sin θ = u/v)।':'')+' সবচেয়ে কম সময় = '+fx(d/v,1)+' s'+(u<v?', সবচেয়ে কম পথের সময় = d/√(v² − u²) = '+fx(d/Math.sqrt(v*v-u*u),1)+' s':'');}
+  loop(cv,function(t,dt){tt=t;bg(x,cv);var top=50,bot=230,W=bot-top,sc=W/d,c=Math.cos(a*D2R),s=Math.sin(a*D2R),X0=200;
+    x.fillStyle='#14532d';x.fillRect(0,0,540,top);x.fillRect(0,bot,540,50);x.fillStyle='#1e3a5f';x.fillRect(0,top,540,W);
+    for(var i=0;i<26;i++){var fx_=((i*47+t*u*30)%560)-10,fy=top+10+(i*37)%(W-20);x.strokeStyle='rgba(147,197,253,.35)';x.beginPath();x.moveTo(fx_,fy);x.lineTo(fx_+14,fy);x.stroke();}
+    T(x,'স্রোত → u = '+fx(u,1)+' m/s',440,top+18,'#93c5fd',11,'center','700');dot(x,X0,top,'#f87171',5);T(x,'ঠিক বিপরীত বিন্দু',X0,top-8,'#fca5a5',10,'center');
+    var bx=X0,by=bot;if(run>0&&c>0.01){tr+=dt*Math.max(1,d/v/6);var vy=v*c,dr=u-v*s,yy=Math.min(d,vy*tr);bx=X0+dr*(yy/vy)*sc;by=bot-yy*sc;path.push([bx,by]);if(yy>=d)run=0;}
+    else if(path.length){var l=path[path.length-1];bx=l[0];by=l[1];}
+    x.strokeStyle='rgba(255,209,102,.7)';x.setLineDash([4,4]);x.lineWidth=2;x.beginPath();path.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.stroke();x.setLineDash([]);
+    x.save();x.translate(bx,by);x.rotate(-a*D2R);x.fillStyle='#f59e0b';x.beginPath();x.moveTo(0,-16);x.lineTo(8,8);x.lineTo(-8,8);x.closePath();x.fill();x.restore();
+    vArw(x,bx,by,-v*s*10,-v*c*10,'#f472b6','',2);vArw(x,bx,by,u*10,0,'#93c5fd','',2);vArw(x,bx,by,(u-v*s)*10,-v*c*10,AMB,'',2.5);
+    T(x,'গোলাপি = পানির সাপেক্ষে নৌকা, নীল = স্রোত, হলুদ = লব্ধি',270,272,DIM,10,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৪: ত্রিমাত্রিক ভেক্টর ---------- */
+function P3(cx,cy,s,yaw,pit){return function(p){var X=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),Yd=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);return [cx+s*X,cy-s*(p[2]*Math.cos(pit)-Yd*Math.sin(pit))];};}
+function axes3(x,pr,L){[[[L,0,0],'x','#f87171'],[[0,L,0],'y','#34d399'],[[0,0,L],'z','#60a5fa']].forEach(function(a){var o=pr([0,0,0]),e=pr(a[0]),n=pr([-a[0][0]*0.6,-a[0][1]*0.6,-a[0][2]*0.6]);x.strokeStyle='rgba(148,163,184,.3)';x.lineWidth=1;x.beginPath();x.moveTo(n[0],n[1]);x.lineTo(o[0],o[1]);x.stroke();arw(x,o[0],o[1],e[0],e[1],a[2],1.5);T(x,a[1],e[0]+8,e[1]+4,a[2],13,'left','800');});}
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d'),A=[3,4,2],yaw=-0.6,pit=0.45,auto=true,lx=0;
+  drag(cv,function(p){lx=p[0];auto=false;},function(p){yaw+=(p[0]-lx)*0.01;lx=p[0];});
+  function rd(){A=[+$('x14').value,+$('y14').value,+$('z14').value];['x','y','z'].forEach(function(k,i){$(k+'14v').textContent=fx(A[i],0).replace('-','−');});var M=Math.hypot(A[0],A[1],A[2]);
+    $('o14').innerHTML='A⃗ = '+vS(A)+'; |A| = √('+A.map(function(v){return fx(v*v,0);}).join(' + ')+') = <b>'+fx(M,3)+'</b><br>'+(M>0?'দিক কোসাইন: cos α = '+fx(A[0]/M,3)+' (α = '+fx(Math.acos(A[0]/M)/D2R,1)+'°), cos β = '+fx(A[1]/M,3)+' (β = '+fx(Math.acos(A[1]/M)/D2R,1)+'°), cos γ = '+fx(A[2]/M,3)+' (γ = '+fx(Math.acos(A[2]/M)/D2R,1)+'°)<br>যাচাই: cos²α + cos²β + cos²γ = '+fx((A[0]*A[0]+A[1]*A[1]+A[2]*A[2])/(M*M),3)+' ✓':'শূন্য ভেক্টর।');}
+  ['x14','y14','z14'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t,dt){if(auto)yaw+=dt*0.25;bg(x,cv);var pr=P3(270,170,22,yaw,pit);axes3(x,pr,6);
+    var B=[[0,0,0],[A[0],0,0],[A[0],A[1],0],[0,A[1],0],[0,0,A[2]],[A[0],0,A[2]],[A[0],A[1],A[2]],[0,A[1],A[2]]],E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    x.strokeStyle='rgba(148,163,184,.35)';x.setLineDash([4,4]);x.lineWidth=1;E.forEach(function(e){var a=pr(B[e[0]]),b=pr(B[e[1]]);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();});x.setLineDash([]);
+    var o=pr([0,0,0]),px=pr([A[0],0,0]),pxy=pr([A[0],A[1],0]),tip=pr(A);arw(x,o[0],o[1],px[0],px[1],'#f87171',2.5);arw(x,px[0],px[1],pxy[0],pxy[1],'#34d399',2.5);arw(x,pxy[0],pxy[1],tip[0],tip[1],'#60a5fa',2.5);arw(x,o[0],o[1],tip[0],tip[1],AMB,3.5);T(x,'A⃗',tip[0]+8,tip[1]-6,AMB,15,'left','800');
+    T(x,auto?'↔ টেনে ঘোরাও':'',20,22,DIM,11);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৫: ডট গুণন ও কাজ ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),F=60,th=30,s=5,bx=60;
+  function rd(){F=+$('f15').value;th=+$('t15').value;s=+$('s15').value;$('f15v').textContent=bn(F);$('t15v').textContent=bn(th);$('s15v').textContent=bn(s);var c=Math.cos(th*D2R),W=F*s*c;
+    $('o15').innerHTML='সরণের দিকে বলের অভিক্ষেপ = F cos θ = '+fx(F*c,2)+' N<br>কাজ W = F⃗ · s⃗ = Fs cos θ = '+bn(F)+' × '+bn(s)+' × '+fx(c,3)+' = <b>'+fx(W,1)+' J</b><br>'+(th===90?'θ = ৯০°: বল সরণের লম্ব, কাজ শূন্য (যেমন বৃত্তপথে কেন্দ্রমুখী বল)।':th>90?'θ > ৯০°: কাজ ঋণাত্মক, বল গতির বিরোধিতা করছে (যেমন ঘর্ষণ)।':'θ < ৯০°: ধনাত্মক কাজ।')+' উপাংশে: F⃗·s⃗ = F<sub>x</sub>s<sub>x</sub> + F<sub>y</sub>s<sub>y</sub> = '+fx(F*c,2)+' × '+bn(s)+' + '+fx(F*Math.sin(th*D2R),2)+' × ০।';}
+  ['f15','t15','s15'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t,dt){bg(x,cv);var c=Math.cos(th*D2R),sn=Math.sin(th*D2R);bx+=dt*c*F*0.03*(1);if(bx>420)bx=60;if(bx<60)bx=420;
+    x.fillStyle='#334155';x.fillRect(0,190,540,10);x.fillStyle='#f59e0b';x.fillRect(bx-30,150,60,40);
+    var L=F*1.4,ox=bx+30,oy=160;lnB(x,[[ox,oy],[ox+L*c,oy-L*sn]],'#a16207',2);vArw(x,ox,oy,L*c,-L*sn,'#f87171','F⃗');
+    x.fillStyle='rgba(255,209,102,.18)';x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+L*c,oy-L*sn);x.lineTo(ox+L*c,oy);x.closePath();x.fill();vArw(x,ox,oy+40,L*c,0,AMB,'F cos θ',3);
+    vArw(x,60,225,s*40,0,'#60a5fa','s⃗ = '+bn(s)+' m',2.5);var W=F*s*c;T(x,'W = '+fx(W,0)+' J',460,40,W>=0?GR:'#fca5a5',18,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৬: ক্রস গুণন ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),A=4,B=3,th=70,flip=false,vc=0,yaw=-0.5;
+  function rd(){A=+$('a16').value;B=+$('b16').value;th=+$('t16').value;$('a16v').textContent=bn(A);$('b16v').textContent=bn(B);$('t16v').textContent=bn(th);upd();}
+  ['a16','b16','t16'].forEach(function(i){$(i).oninput=rd;});
+  $('f16').onclick=function(){flip=!flip;$('f16').textContent=flip?'🔄 ক্রম উল্টাও (A⃗ × B⃗)':'🔄 ক্রম উল্টাও (B⃗ × A⃗)';upd();};
+  function upd(){var C=A*B*Math.sin(th*D2R);$('o16').innerHTML=(flip?'B⃗ × A⃗':'A⃗ × B⃗')+' = AB sin θ n̂: মান = '+bn(A)+' × '+bn(B)+' × '+fx(Math.sin(th*D2R),3)+' = <b>'+fx(C,2)+'</b> (= সামান্তরিকের ক্ষেত্রফল; ত্রিভুজের ক্ষেত্রফল '+fx(C/2,2)+')<br>দিক: '+(flip?'নিচের দিকে (−z)':'ওপরের দিকে (+z)')+'। ডান হাতের আঙুল প্রথম ভেক্টর থেকে দ্বিতীয়টির দিকে মোড়াও, বুড়ো আঙুল গুণফলের দিক দেখায়। তাই A⃗ × B⃗ = −B⃗ × A⃗।'+(th===0||th===180?' θ = ০° বা ১৮০°: সমান্তরাল ভেক্টরের ক্রস গুণফল শূন্য।':'');}
+  loop(cv,function(t,dt){yaw=-0.5+Math.sin(t*0.4)*0.25;var C=A*B*Math.sin(th*D2R)*(flip?-1:1);vc+=(C-vc)*Math.min(1,dt*5);bg(x,cv);var pr=P3(270,185,24,yaw,0.5);axes3(x,pr,6.5);
+    var a=[A,0,0],b=[B*Math.cos(th*D2R),B*Math.sin(th*D2R),0],o=pr([0,0,0]),pa=pr(a),pb=pr(b),pab=pr([a[0]+b[0],a[1]+b[1],0]);
+    x.fillStyle='rgba(255,209,102,.16)';x.beginPath();x.moveTo(o[0],o[1]);x.lineTo(pa[0],pa[1]);x.lineTo(pab[0],pab[1]);x.lineTo(pb[0],pb[1]);x.closePath();x.fill();x.strokeStyle='rgba(255,209,102,.4)';x.stroke();
+    arw(x,o[0],o[1],pa[0],pa[1],'#f87171',3);T(x,'A⃗',pa[0]+6,pa[1]+14,'#fca5a5',14,'left','800');arw(x,o[0],o[1],pb[0],pb[1],'#34d399',3);T(x,'B⃗',pb[0]+6,pb[1]-4,'#86efac',14,'left','800');
+    var pc=pr([0,0,vc*0.35]);arw(x,o[0],o[1],pc[0],pc[1],'#c084fc',4);T(x,flip?'B⃗×A⃗':'A⃗×B⃗',pc[0]+8,pc[1]+(vc<0?14:-4),'#d8b4fe',14,'left','800');
+    var k=(t*0.8)%1,ang0=flip?th*D2R:0,ang1=flip?0:th*D2R,am=ang0+(ang1-ang0)*k,q=pr([1.6*Math.cos(am),1.6*Math.sin(am),0]);dot(x,q[0],q[1],'#f472b6',5);T(x,'আঙুল মোড়ানোর দিক',q[0]+8,q[1]+4,'#f9a8d4',10);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৭: î ĵ k̂ ক্যালকুলেটর ---------- */
+(function(){
+  var cv=$('c17'),x=cv.getContext('2d'),A=[2,3,-1],B=[1,-2,4];
+  var ids=['ax17','ay17','az17','bx17','by17','bz17'];
+  function rd(){var v=ids.map(function(i){return +$(i).value;});A=v.slice(0,3);B=v.slice(3);$('A17').textContent=vS(A);$('B17').textContent=vS(B);
+    var Am=Math.hypot(A[0],A[1],A[2]),Bm=Math.hypot(B[0],B[1],B[2]),d=A[0]*B[0]+A[1]*B[1]+A[2]*B[2],C=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]],Cm=Math.hypot(C[0],C[1],C[2]),S=[A[0]+B[0],A[1]+B[1],A[2]+B[2]];
+    var h='A⃗ + B⃗ = <b>'+vS(S)+'</b>; A⃗ − B⃗ = '+vS([A[0]-B[0],A[1]-B[1],A[2]-B[2]])+'<br>|A| = '+fx(Am,3)+', |B| = '+fx(Bm,3)+'<br>A⃗ · B⃗ = ('+f1(A[0])+')('+f1(B[0])+') + ('+f1(A[1])+')('+f1(B[1])+') + ('+f1(A[2])+')('+f1(B[2])+') = <b>'+f1(d)+'</b><br>A⃗ × B⃗ = (A<sub>y</sub>B<sub>z</sub> − A<sub>z</sub>B<sub>y</sub>)î + (A<sub>z</sub>B<sub>x</sub> − A<sub>x</sub>B<sub>z</sub>)ĵ + (A<sub>x</sub>B<sub>y</sub> − A<sub>y</sub>B<sub>x</sub>)k̂ = <b>'+vS(C)+'</b>, মান '+fx(Cm,3)+'<br>';
+    if(Am&&Bm){var c=d/(Am*Bm);h+='মধ্যবর্তী কোণ: cos θ = A⃗·B⃗ ÷ AB = '+fx(c,4)+' ⇒ θ = <b>'+fx(Math.acos(Math.max(-1,Math.min(1,c)))/D2R,2)+'°</b><br>B⃗-এর দিকে A⃗-এর অভিক্ষেপ = A⃗·B⃗/B = '+fx(d/Bm,3)+'; একক ভেক্টর Â = '+fx(A[0]/Am,3)+'î + '+fx(A[1]/Am,3)+'ĵ + '+fx(A[2]/Am,3)+'k̂<br>সামান্তরিকের ক্ষেত্রফল = |A⃗ × B⃗| = '+fx(Cm,3)+', ত্রিভুজ = '+fx(Cm/2,3)+'<br>'+(d===0?'✅ A⃗·B⃗ = ০ ⇒ ভেক্টর দুটি পরস্পর লম্ব।':Cm<1e-9?'✅ A⃗ × B⃗ = ০ ⇒ ভেক্টর দুটি সমান্তরাল।':'ভেক্টর দুটি লম্বও নয়, সমান্তরালও নয়।');}
+    $('o17').innerHTML=h;}
+  ids.forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t){bg(x,cv);var pr=P3(270,120,11,-0.6+t*0.3,0.45);axes3(x,pr,7);var o=pr([0,0,0]),a=pr(A),b=pr(B),C=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]],cm=Math.hypot(C[0],C[1],C[2])||1,c=pr([C[0]/cm*5,C[1]/cm*5,C[2]/cm*5]);
+    arw(x,o[0],o[1],a[0],a[1],'#f472b6',3);T(x,'A⃗',a[0]+6,a[1],'#f9a8d4',13,'left','800');arw(x,o[0],o[1],b[0],b[1],AMB,3);T(x,'B⃗',b[0]+6,b[1],AMB,13,'left','800');if(cm>1e-6&&Math.hypot(C[0],C[1],C[2])>0){arw(x,o[0],o[1],c[0],c[1],'#c084fc',2);T(x,'A⃗×B⃗ দিক',c[0]+6,c[1],'#d8b4fe',10);}});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৮: টর্ক ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),F=50,r=25,th=90,ang=0;
+  function rd(){F=+$('f18').value;r=+$('r18').value;th=+$('t18').value;$('f18v').textContent=bn(F);$('r18v').textContent=fx(r/100,2);$('t18v').textContent=bn(th);var tq=r/100*F*Math.sin(th*D2R);
+    $('o18').innerHTML='τ = rF sin θ = '+fx(r/100,2)+' × '+bn(F)+' × '+fx(Math.sin(th*D2R),3)+' = <b>'+fx(tq,2)+' N m</b>; দিক: '+(tq>0.001?'কাগজের তল থেকে বাইরের দিকে ⊙ (ঘড়ির কাঁটার বিপরীতে ঘোরায়)':'শূন্য')+'<br>'+(th===90?'θ = ৯০°: টর্ক সর্বোচ্চ, তাই হাতলের লম্বভাবে বল দিতে হয়।':th===0||th===180?'বল হাতল বরাবর: টর্ক শূন্য, নাট ঘোরে না।':'')+' লম্বা হাতলে একই বলে বেশি টর্ক, তাই শক্ত নাট খুলতে লম্বা রেঞ্চ সুবিধা দেয়।';}
+  ['f18','r18','t18'].forEach(function(i){$(i).oninput=rd;});
+  loop(cv,function(t,dt){var tq=r/100*F*Math.sin(th*D2R);ang+=tq*dt*0.08;bg(x,cv);var cx=170,cy=140,L=r*7,hx=cx+L*Math.cos(-ang),hy=cy+L*Math.sin(-ang);
+    x.save();x.translate(cx,cy);x.rotate(-ang);x.fillStyle='#94a3b8';x.fillRect(0,-9,L,18);x.beginPath();x.arc(0,0,24,0,7);x.fill();x.fillStyle='#0b1424';x.beginPath();for(var i=0;i<6;i++){var a=i*Math.PI/3;x.lineTo(Math.cos(a)*12,Math.sin(a)*12);}x.closePath();x.fill();x.restore();
+    var fa=-ang-th*D2R*-1;var fd=[Math.cos(-ang+(-th*D2R)),Math.sin(-ang+(-th*D2R))];vArw(x,hx,hy,fd[0]*F*1.2,fd[1]*F*1.2,'#f87171','F⃗');vArw(x,cx,cy,hx-cx,hy-cy,'#60a5fa','',1.5);T(x,'r⃗',(cx+hx)/2,(cy+hy)/2-14,'#93c5fd',13,'center','800');
+    T(x,tq>0.001?'⊙':'·',cx,cy+50,'#c084fc',22,'center','800');T(x,'τ = '+fx(tq,2)+' N m',430,50,AMB,18,'center','800');var bw=tq/40*180;x.fillStyle='#1e293b';x.fillRect(340,64,180,10);x.fillStyle=AMB;x.fillRect(340,64,bw,10);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৯: অন্তরীকরণ ও যোগজীকরণ ---------- */
+(function(){
+  var cv=$('c19'),x=cv.getContext('2d'),m=0,px=2;
+  var Fn=[['y = x²',function(v){return v*v;},function(v){return 2*v;},function(v){return v*v*v/3;},'dy/dx = 2x','∫₀ˣ x² dx = x³/৩'],['y = sin x',Math.sin,Math.cos,function(v){return 1-Math.cos(v);},'dy/dx = cos x','∫₀ˣ sin x dx = 1 − cos x'],['y = ৩ (ধ্রুবক)',function(){return 3;},function(){return 0;},function(v){return 3*v;},'dy/dx = ০','∫₀ˣ ৩ dx = ৩x'],['v = ২t (বেগ-সময়)',function(v){return 2*v;},function(){return 2;},function(v){return v*v;},'ত্বরণ a = dv/dt = ২','সরণ s = ∫₀ᵗ ২t dt = t²']];
+  btnGroup('m19',Fn.map(function(f){return f[0];}),function(i){m=i;upd();});
+  $('x19').oninput=function(){px=this.value/100;upd();};
+  function upd(){var f=Fn[m];$('x19v').textContent=fx(px,2);$('o19').innerHTML='<b>'+f[0]+'</b>; x = '+fx(px,2)+' বিন্দুতে মান '+fx(f[1](px),3)+'<br>স্পর্শকের ঢাল = '+f[4]+' = <b>'+fx(f[2](px),3)+'</b><br>ছায়া করা ক্ষেত্রফল = '+f[5]+' = <b>'+fx(f[3](px),3)+'</b>'+(m===3?'<br>বেগ-সময় লেখচিত্রের ঢাল = ত্বরণ, নিচের ক্ষেত্রফল = সরণ।':'');}
+  loop(cv,function(t){bg(x,cv);var f=Fn[m],o=G(x,{L:50,R:520,T:20,B:220,x0:0,x1:4,y0:m===1?-1.2:0,y1:m===1?1.2:m===3?8:16,xt:[0,1,2,3,4],yt:m===1?[-1,0,1]:m===3?[0,2,4,6,8]:[0,4,8,12,16],xl:'x',yl:'y'});
+    x.fillStyle='rgba(52,211,153,.22)';x.beginPath();x.moveTo(o.X(0),o.Y(0));for(var i=0;i<=80;i++){var v=px*i/80;x.lineTo(o.X(v),o.Y(f[1](v)));}x.lineTo(o.X(px),o.Y(0));x.closePath();x.fill();
+    curve(x,o,f[1],0,4,'#60a5fa',3);var y0=f[1](px),sl=f[2](px),d=0.8;x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();x.moveTo(o.X(px-d),o.Y(y0-sl*d));x.lineTo(o.X(px+d),o.Y(y0+sl*d));x.stroke();dot(x,o.X(px),o.Y(y0),'#f472b6',6+Math.sin(t*5));
+    T(x,'ঢাল = '+fx(sl,2),o.X(px)+10,o.Y(y0)-12,AMB,12,'left','800');T(x,'ক্ষেত্রফল = '+fx(f[3](px),2),o.X(px/2),o.Y(0)-8,GR,11,'center','700');});
+  upd();
+})();
+
+/* ---------- ল্যাব ২০: গ্রেডিয়েন্ট ---------- */
+(function(){
+  var cv=$('c20'),x=cv.getContext('2d'),m=0,S=90,ox=270,oy=140,img=null,ball=null,sel=null;
+  var Fd=[['⛰️ পাহাড় φ = 4e^−(x²+y²)',function(a,b){return 4*Math.exp(-(a*a+b*b));},function(a,b){var e=4*Math.exp(-(a*a+b*b));return [-2*a*e,-2*b*e];},'∇φ = −২φ(xî + yĵ)'],['🥣 বাটি φ = x² + y²',function(a,b){return a*a+b*b;},function(a,b){return [2*a,2*b];},'∇φ = ২xî + ২yĵ'],['📐 ঢালু তল φ = 2x + y',function(a,b){return 2*a+b;},function(){return [2,1];},'∇φ = ২î + ĵ (সব জায়গায় একই)'],['🐴 স্যাডল φ = x² − y²',function(a,b){return a*a-b*b;},function(a,b){return [2*a,-2*b];},'∇φ = ২xî − ২yĵ']];
+  btnGroup('m20',Fd.map(function(f){return f[0];}),function(i){m=i;img=null;ball=null;sel=null;$('o20').innerHTML='ক্ষেত্র: <b>'+Fd[i][0]+'</b>; '+Fd[i][3]+'। ক্যানভাসে ক্লিক করো।';});
+  $('o20').innerHTML='ক্ষেত্র: <b>'+Fd[0][0]+'</b>; '+Fd[0][3]+'। ক্যানভাসে ক্লিক করো।';
+  function W(X,Y){return [(X-ox)/S,(oy-Y)/S];}
+  function build(){var f=Fd[m][1],id=x.createImageData(540,280),mn=1e9,mx=-1e9,v=[];for(var Y=0;Y<280;Y+=2)for(var X=0;X<540;X+=2){var p=W(X,Y),q=f(p[0],p[1]);v.push(q);if(q<mn)mn=q;if(q>mx)mx=q;}var k=0;
+    for(Y=0;Y<280;Y+=2)for(X=0;X<540;X+=2){var u=(v[k++]-mn)/(mx-mn||1),band=Math.abs(((u*10)%1)-0.5)<0.04;var r=Math.round(20+200*u),g=Math.round(40+60*(1-Math.abs(u-0.5)*2)),b=Math.round(120*(1-u)+40);if(band){r=g=b=200;}for(var dy=0;dy<2;dy++)for(var dx=0;dx<2;dx++){var i=((Y+dy)*540+X+dx)*4;id.data[i]=r;id.data[i+1]=g;id.data[i+2]=b;id.data[i+3]=255;}}
+    var c=document.createElement('canvas');c.width=540;c.height=280;c.getContext('2d').putImageData(id,0,0);img=c;}
+  cv.addEventListener('click',function(e){var p=cxy(cv,e),w=W(p[0],p[1]),g=Fd[m][2](w[0],w[1]);sel=w;ball=[w[0],w[1]];var M=Math.hypot(g[0],g[1]);
+    $('o20').innerHTML='বিন্দু ('+fx(w[0],2)+', '+fx(w[1],2)+'): φ = '+fx(Fd[m][1](w[0],w[1]),3)+'<br>'+Fd[m][3]+' = <b>'+fx(g[0],3)+'î '+(g[1]<0?'− ':'+ ')+fx(Math.abs(g[1]),3)+'ĵ</b>, মান '+fx(M,3)+' (সবচেয়ে দ্রুত বৃদ্ধির হার)<br>হলুদ তীর ∇φ সমোচ্চ রেখার লম্ব; গোলাপি বল −∇φ দিকে (ঢাল বেয়ে নিচে) গড়ায়, যেমন তড়িৎক্ষেত্র E⃗ = −∇V।';});
+  loop(cv,function(t,dt){if(!img)build();x.drawImage(img,0,0);var gfn=Fd[m][2];
+    for(var X=30;X<540;X+=45)for(var Y=25;Y<280;Y+=45){var w=W(X,Y),g=gfn(w[0],w[1]),M=Math.hypot(g[0],g[1]);if(M<1e-6)continue;var L=Math.min(18,6+M*4);arw(x,X,Y,X+g[0]/M*L,Y-g[1]/M*L,'rgba(255,255,255,.55)',1.2);}
+    if(sel){var g2=gfn(sel[0],sel[1]),M2=Math.hypot(g2[0],g2[1]),P=[ox+sel[0]*S,oy-sel[1]*S];if(M2>1e-6)arw(x,P[0],P[1],P[0]+g2[0]/M2*50,P[1]-g2[1]/M2*50,AMB,3.5);dot(x,P[0],P[1],AMB,4);}
+    if(ball){var g3=gfn(ball[0],ball[1]);ball[0]-=g3[0]*dt*0.15;ball[1]-=g3[1]*dt*0.15;if(Math.abs(ball[0])>3.2||Math.abs(ball[1])>1.7)ball=null;else dot(x,ox+ball[0]*S,oy-ball[1]*S,'#f472b6',7);}
+    T(x,'সাদা দাগ = সমোচ্চ রেখা',10,272,'#e2e8f0',10);});
+})();
+
+/* ---------- ল্যাব ২১: ডাইভারজেন্স ও কার্ল ---------- */
+(function(){
+  var cv=$('c21'),x=cv.getContext('2d'),m=0,S=80,ox=270,oy=140,P=[],Wh=[];
+  var Fd=[['💧 উৎস (x, y)',function(a,b){return [a,b];},2,0],['🕳️ নিমজ্জক (−x, −y)',function(a,b){return [-a,-b];},-2,0],['🌀 ঘূর্ণি (−y, x)',function(a,b){return [-b,a];},0,2],['➡️ সুষম (১, ০)',function(){return [1,0];},0,0],['🏞️ শিয়ার (y, ০)',function(a,b){return [b,0];},0,-1],['✳️ ধারা (x, −y)',function(a,b){return [a,-b];},0,0]];
+  function seed(){P=[];for(var i=0;i<160;i++)P.push([Math.random()*6.8-3.4,Math.random()*3.6-1.8,Math.random()*3]);}
+  btnGroup('m21',Fd.map(function(f){return f[0];}),function(i){m=i;seed();Wh=[];info();});
+  function info(){var f=Fd[m];$('o21').innerHTML='ক্ষেত্র V⃗ = '+f[0].replace(/^\S+\s/,'')+': ∇·V⃗ = <b>'+bn(f[2]).replace('-','−')+'</b>, ∇ × V⃗ = <b>'+(f[3]?bn(f[3]).replace('-','−')+'k̂':'0⃗')+'</b><br>'+(f[2]>0?'ডাইভারজেন্স ধনাত্মক: প্রতিটি বিন্দু থেকে প্রবাহ বেরিয়ে আসে, কণাগুলো ছড়িয়ে পড়ে (উৎস)।':f[2]<0?'ডাইভারজেন্স ঋণাত্মক: প্রবাহ ঢুকে যায়, কণা জমা হয় (নিমজ্জক)।':'ডাইভারজেন্স শূন্য (সলিনয়ডাল): যতটুকু ঢোকে ততটুকুই বের হয়।')+' '+(f[3]?'কার্ল অশূন্য: চাকা ঘোরে।'+(m===4?' লক্ষ করো: প্রবাহ সোজা হলেও স্তরগুলোর বেগ আলাদা বলে চাকা ঘোরে!':''):'কার্ল শূন্য (অঘূর্ণনশীল): চাকা ঘোরে না।')+'<br>👆 ক্যানভাসে ক্লিক করে চাকা বসাও।';}
+  cv.addEventListener('click',function(e){var p=cxy(cv,e);Wh.push([(p[0]-ox)/S,(oy-p[1])/S,0]);if(Wh.length>5)Wh.shift();});
+  loop(cv,function(t,dt){bg(x,cv);var f=Fd[m][1];
+    for(var X=20;X<540;X+=40)for(var Y=20;Y<280;Y+=40){var w=[(X-ox)/S,(oy-Y)/S],v=f(w[0],w[1]),M=Math.hypot(v[0],v[1]);if(M<1e-6)continue;var L=Math.min(16,5+M*5);arw(x,X,Y,X+v[0]/M*L,Y-v[1]/M*L,'rgba(148,163,184,.45)',1.2);}
+    P.forEach(function(p){var v=f(p[0],p[1]);p[0]+=v[0]*dt*0.35;p[1]+=v[1]*dt*0.35;p[2]+=dt;if(Math.abs(p[0])>3.5||Math.abs(p[1])>1.85||p[2]>4||(m===1&&Math.hypot(p[0],p[1])<0.05)){p[0]=Math.random()*6.8-3.4;p[1]=Math.random()*3.6-1.8;p[2]=0;if(m===0){var a=Math.random()*6.28;p[0]=Math.cos(a)*0.1;p[1]=Math.sin(a)*0.1;}}dot(x,ox+p[0]*S,oy-p[1]*S,'#93c5fd',2.2);});
+    Wh.forEach(function(w){w[2]+=Fd[m][3]/2*dt;var X=ox+w[0]*S,Y=oy-w[1]*S;var v=f(w[0],w[1]);w[0]+=v[0]*dt*0.0;x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();x.arc(X,Y,14,0,7);x.stroke();for(var i=0;i<4;i++){var a=w[2]+i*Math.PI/2;lnB(x,[[X,Y],[X+Math.cos(a)*14,Y-Math.sin(a)*14]],AMB,2);}});
+    T(x,'∇·V = '+bn(Fd[m][2]).replace('-','−')+'   |   ∇×V = '+(Fd[m][3]?bn(Fd[m][3]).replace('-','−')+'k̂':'0'),270,272,AMB,12,'center','800');});
+  seed();info();
+})();
+
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['নিচের কোনটি ভেক্টর রাশি?','ওজন',['ভর','কাজ','দ্রুতি'],'ওজন = mg, দিক নিচের দিকে।'],
+ ['নিচের কোনটি স্কেলার রাশি?','তড়িৎপ্রবাহ',['বেগ','টর্ক','তড়িৎক্ষেত্র'],'দিক থাকলেও ভেক্টর নিয়মে যোগ হয় না।'],
+ ['কৌণিক বেগ কোন ধরনের ভেক্টর?','অক্ষীয় ভেক্টর',['পোলার ভেক্টর','শূন্য ভেক্টর','অবস্থান ভেক্টর'],'দিক ঘূর্ণন অক্ষ বরাবর।'],
+ ['একক ভেক্টরের মান কত?','১',['০','অসীম','দিকের ওপর নির্ভর করে'],'শুধু দিক বোঝায়।'],
+ ['একটি বস্তু বৃত্তপথে একবার ঘুরে শুরুর বিন্দুতে ফিরলে সরণ কী?','শূন্য ভেক্টর',['একক ভেক্টর','পরিধির সমান','ব্যাসের সমান'],'শুরু = শেষ।'],
+ ['মান সমান কিন্তু দিক বিপরীত এমন ভেক্টরকে কী বলে?','বিপরীত ভেক্টর',['সমান ভেক্টর','একক ভেক্টর','সমরেখ ভেক্টর মাত্র'],'A⃗ ও −A⃗।'],
+ ['দুটি ভেক্টরের লব্ধি সর্বোচ্চ হয় যখন মধ্যবর্তী কোণ—','০°',['৯০°','১৮০°','৬০°'],'R = P + Q।'],
+ ['৩ N ও ৪ N বল পরস্পর লম্ব হলে লব্ধি কত?','৫ N',['৭ N','১ N','১২ N'],'√(৯ + ১৬)।'],
+ ['৫ N ও ৮ N বলের লব্ধি নিচের কোনটি হতে পারে না?','২ N',['৩ N','১৩ N','১০ N'],'৩ ≤ R ≤ ১৩।'],
+ ['সমান মানের দুটি বল (P) ১২০° কোণে ক্রিয়া করলে লব্ধি কত?','P',['2P','0','√3 P'],'R = 2P cos ৬০° = P।'],
+ ['লব্ধির দিকের সূত্র কোনটি?','tan θ = Q sin α ÷ (P + Q cos α)',['tan θ = P sin α ÷ Q','tan θ = Q cos α ÷ (P + Q sin α)','tan θ = (P + Q)/PQ'],'P-এর সাথে কোণ।'],
+ ['বহুভুজ সূত্রে ভেক্টরগুলো একটি বন্ধ বহুভুজ তৈরি করলে লব্ধি কত?','শূন্য',['সবচেয়ে বড় ভেক্টরের সমান','সবগুলোর যোগফল','অসীম'],'সাম্যাবস্থা।'],
+ ['|A⃗ − B⃗|-এর সূত্র কোনটি?','√(A² + B² − 2AB cos θ)',['√(A² + B² + 2AB cos θ)','A − B','√(A² − B²)'],'B⃗ উল্টে যোগ।'],
+ ['ভেক্টর যোগের ক্ষেত্রে কোনটি সত্য?','A⃗ + B⃗ = B⃗ + A⃗',['A⃗ + B⃗ = A⃗ − B⃗','A⃗ + B⃗ = A + B সবসময়','A⃗ + B⃗ = AB'],'বিনিময় ধর্ম।'],
+ ['A⃗ − B⃗ ও B⃗ − A⃗-এর সম্পর্ক কী?','A⃗ − B⃗ = −(B⃗ − A⃗)',['সমান','লম্ব','একক ভেক্টর'],'বিয়োগ বিনিময় মানে না।'],
+ ['১০ N বল x-অক্ষের সাথে ৬০° কোণে থাকলে x-উপাংশ কত?','৫ N',['৮.৬৬ N','১০ N','০'],'১০ cos ৬০°।'],
+ ['আনত তলে বস্তুকে নিচে নামায় ওজনের কোন উপাংশ?','mg sin θ',['mg cos θ','mg tan θ','mg'],'তল বরাবর।'],
+ ['লন রোলার ঠেলার চেয়ে টানা সহজ কারণ—','টানলে বলের খাড়া উপাংশ কার্যকর ওজন কমায়',['টানলে বল বেশি লাগে','ঠেললে ঘর্ষণ কমে','দুটোই সমান'],'W − F sin θ।'],
+ ['বৃষ্টি খাড়া পড়লে দৌড়ানো মানুষের ছাতা কোন দিকে হেলাতে হয়?','সামনের দিকে',['পেছনের দিকে','সোজা','পাশে'],'আপেক্ষিক বেগ সামনে থেকে আসে।'],
+ ['বৃষ্টি ৬ m/s-এ খাড়া, মানুষ ৬ m/s-এ হাঁটলে ছাতার কোণ খাড়ার সাথে কত?','৪৫°',['৩০°','৬০°','০°'],'tan θ = ১।'],
+ ['নদী সবচেয়ে কম সময়ে পার হতে নৌকা চালাতে হয়—','স্রোতের লম্ব বরাবর মুখ করে',['উজানে কোণ করে','ভাটিতে কোণ করে','স্রোতের দিকে'],'t = d/v।'],
+ ['নৌকার বেগ v, স্রোতের বেগ u; ঠিক বিপরীত বিন্দুতে পৌঁছাতে উজানে কোণ θ (লম্বের সাথে) হবে—','sin θ = u/v',['tan θ = u/v','cos θ = u/v','sin θ = v/u'],'পাড় বরাবর লব্ধি বেগ শূন্য।'],
+ ['A⃗ = 2î + 3ĵ + 6k̂ হলে |A| কত?','৭',['১১','৫','৪৯'],'√(৪ + ৯ + ৩৬)।'],
+ ['দিক কোসাইনগুলোর বর্গের যোগফল কত?','১',['০','৩','২'],'cos²α + cos²β + cos²γ = ১।'],
+ ['î · î কত?','১',['০','k̂','−১'],'একই দিকের একক ভেক্টর।'],
+ ['î · ĵ কত?','০',['১','k̂','−k̂'],'লম্ব।'],
+ ['î × ĵ = ?','k̂',['−k̂','০','î'],'চক্রাকার ক্রম।'],
+ ['k̂ × ĵ = ?','−î',['î','০','ĵ'],'উল্টো ক্রমে ঋণাত্মক।'],
+ ['দুটি ভেক্টর লম্ব হওয়ার শর্ত কী?','A⃗ · B⃗ = ০',['A⃗ × B⃗ = ০','A = B','A⃗ + B⃗ = ০'],'cos ৯০° = ০।'],
+ ['দুটি ভেক্টর সমান্তরাল হওয়ার শর্ত কী?','A⃗ × B⃗ = ০',['A⃗ · B⃗ = ০','A⃗ · B⃗ = AB sin θ','A + B = ০'],'sin ০° = ০।'],
+ ['A⃗ = 2î + ĵ ও B⃗ = î − 2ĵ হলে A⃗ · B⃗ কত?','০',['৪','−৪','৫'],'২ − ২ = ০; লম্ব।'],
+ ['A⃗ × B⃗-এর মান জ্যামিতিকভাবে কী?','A ও B দিয়ে গঠিত সামান্তরিকের ক্ষেত্রফল',['ত্রিভুজের পরিসীমা','A-এর ওপর B-এর অভিক্ষেপ','মধ্যবর্তী কোণ'],'AB sin θ।'],
+ ['A⃗ × B⃗ ও B⃗ × A⃗-এর সম্পর্ক কী?','A⃗ × B⃗ = −B⃗ × A⃗',['সমান','লম্ব','কোনো সম্পর্ক নেই'],'বিনিময় মানে না।'],
+ ['কাজ কোন গুণনের উদাহরণ?','ডট গুণন (F⃗ · s⃗)',['ক্রস গুণন','স্কেলার ত্রিগুণন','সাধারণ গুণ'],'স্কেলার ফল।'],
+ ['টর্ক কোন গুণনের উদাহরণ?','ক্রস গুণন (r⃗ × F⃗)',['ডট গুণন','যোগ','বিয়োগ'],'ভেক্টর ফল।'],
+ ['F⃗ = q(v⃗ × B⃗) সম্পর্কে চৌম্বক বল কার লম্ব?','v⃗ ও B⃗ উভয়ের',['শুধু v⃗-এর','শুধু B⃗-এর','কারোরই নয়'],'ক্রস গুণফলের ধর্ম।'],
+ ['বৃত্তপথে কেন্দ্রমুখী বলের কাজ কত?','শূন্য',['সর্বোচ্চ','ঋণাত্মক','mv²'],'বল সরণের লম্ব।'],
+ ['A⃗ · (B⃗ × C⃗) = ০ হলে A⃗, B⃗, C⃗—','সমতলীয়',['পরস্পর লম্ব','সমান','একক'],'আয়তন শূন্য।'],
+ ['d(x³)/dx = ?','3x²',['x²','x⁴/4','3x'],'n xⁿ⁻¹।'],
+ ['∫x dx = ?','x²/2 + C',['x² + C','1 + C','2x + C'],'xⁿ⁺¹/(n + 1)।'],
+ ['বেগ-সময় লেখচিত্রের নিচের ক্ষেত্রফল কী নির্দেশ করে?','সরণ',['ত্বরণ','বল','ভরবেগ'],'∫v dt।'],
+ ['অবস্থান-সময় লেখচিত্রের ঢাল কী দেয়?','বেগ',['ত্বরণ','সরণ','বল'],'dx/dt।'],
+ ['∇ (ডেল) অপারেটর কী?','ভেক্টর অপারেটর',['স্কেলার রাশি','একক ভেক্টর','ধ্রুবক'],'î∂/∂x + ĵ∂/∂y + k̂∂/∂z।'],
+ ['স্কেলার ক্ষেত্রের গ্রেডিয়েন্ট কী?','একটি ভেক্টর',['একটি স্কেলার','শূন্য','একক ভেক্টর মাত্র'],'সবচেয়ে দ্রুত বৃদ্ধির দিক।'],
+ ['φ = x² + y² হলে (১, ২) বিন্দুতে ∇φ কত?','2î + 4ĵ',['î + 2ĵ','5','2î + 2ĵ'],'(2x, 2y)।'],
+ ['তড়িৎক্ষেত্র ও বিভবের সম্পর্ক কোনটি?','E⃗ = −∇V',['E⃗ = ∇V','E⃗ = ∇ × V','E = ∇·V'],'বিভব কমার দিকে ক্ষেত্র।'],
+ ['V⃗ = xî + yĵ + zk̂ হলে ∇·V⃗ কত?','৩',['০','১','x + y + z'],'১ + ১ + ১।'],
+ ['কোনো ভেক্টর ক্ষেত্রের ডাইভারজেন্স শূন্য হলে তাকে কী বলে?','সলিনয়ডাল',['অঘূর্ণনশীল','সংরক্ষণশীল','সুষম'],'যেমন চৌম্বকক্ষেত্র।'],
+ ['কার্ল শূন্য হলে ক্ষেত্রটি কী?','অঘূর্ণনশীল (সংরক্ষণশীল)',['সলিনয়ডাল','উৎস','নিমজ্জক'],'যেমন স্থির তড়িৎক্ষেত্র।'],
+ ['V⃗ = −yî + xĵ ক্ষেত্রের কার্ল কত?','2k̂',['0','k̂','−2k̂'],'ঘূর্ণি ক্ষেত্র।'],
+ ['∇ × (∇φ) কত?','শূন্য',['∇²φ','φ','১'],'গ্রেডিয়েন্টের কার্ল সবসময় শূন্য।'],
+ ['ক্ষেত্রফল ভেক্টরের দিক কোন দিকে?','তলের লম্ব বরাবর',['তলের সমান্তরালে','যেকোনো দিকে','তলের কর্ণ বরাবর'],'ফ্লাক্স হিসাবে লাগে।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['স্কেলার ও ভেক্টর রাশির পার্থক্য লেখো।','স্কেলার রাশিকে শুধু মান দিয়ে সম্পূর্ণ প্রকাশ করা যায় (ভর, কাজ, তাপমাত্রা) এবং সাধারণ বীজগণিতে যোগ-বিয়োগ হয়। ভেক্টর রাশিতে মান ও দিক দুটোই লাগে (সরণ, বল, বেগ), এবং যোগ-বিয়োগ হয় ভেক্টর বীজগণিতের নিয়মে (ত্রিভুজ বা সামান্তরিক সূত্রে)। ভেক্টরের মান বা দিক যেকোনো একটি বদলালেই ভেক্টর বদলে যায়।'],
+ ['তড়িৎপ্রবাহের দিক থাকা সত্ত্বেও এটি স্কেলার কেন?','ভেক্টর হতে হলে শুধু দিক থাকলেই চলে না, যোগও ভেক্টর নিয়মে হতে হয়। কোনো সংযোগ বিন্দুতে দুটি তারের প্রবাহ যেকোনো কোণেই মিলুক, মোট প্রবাহ সাধারণ যোগফল (I₁ + I₂); সামান্তরিক সূত্র খাটে না। তাই তড়িৎপ্রবাহ স্কেলার।'],
+ ['সামান্তরিক সূত্র বিবৃত করো ও লব্ধির মানের রাশিমালা লেখো।','কোনো বিন্দুতে একই সময়ে ক্রিয়াশীল দুটি ভেক্টরকে মান ও দিকে একটি সামান্তরিকের দুটি সন্নিহিত বাহু দিয়ে প্রকাশ করলে ওই বিন্দু দিয়ে যাওয়া কর্ণটি মান ও দিকে লব্ধি প্রকাশ করে। P ও Q-এর মধ্যে কোণ α হলে R = √(P² + Q² + 2PQ cos α), এবং P-এর সাথে লব্ধির কোণ θ হলে tan θ = Q sin α/(P + Q cos α)।'],
+ ['দুটি ভেক্টরের লব্ধি কখন সর্বোচ্চ ও কখন সর্বনিম্ন হয়?','R = √(P² + Q² + 2PQ cos α)-এ cos α = ১ (α = ০°, একই দিকে) হলে R সর্বোচ্চ = P + Q; cos α = −১ (α = ১৮০°, বিপরীত দিকে) হলে R সর্বনিম্ন = |P − Q|। তাই লব্ধি সবসময় এই দুই সীমার মধ্যে থাকে।'],
+ ['ভেক্টরের আয়ত উপাংশ কী?','কোনো ভেক্টরকে পরস্পর লম্ব দুটি (বা তিনটি) দিকে বিভাজন করলে যে উপাংশ পাওয়া যায় তাদের আয়ত উপাংশ বলে। x-অক্ষের সাথে θ কোণে R হলে Rx = R cos θ, Ry = R sin θ, এবং R = √(Rx² + Ry²), tan θ = Ry/Rx। ত্রিমাত্রায় A⃗ = Axî + Ayĵ + Azk̂।'],
+ ['লন রোলার ঠেলার চেয়ে টানা সহজ কেন?','হাতলের সাথে θ কোণে F বল দিলে এর অনুভূমিক উপাংশ F cos θ রোলারকে এগিয়ে নেয়, খাড়া উপাংশ F sin θ। টানলে খাড়া উপাংশ ওপরের দিকে, তাই কার্যকর ওজন W − F sin θ কমে যায়; ঠেললে খাড়া উপাংশ নিচে, কার্যকর ওজন W + F sin θ বাড়ে। ঘর্ষণ কার্যকর ওজনের সমানুপাতিক, তাই টানলে ঘর্ষণ কম, কাজ সহজ।'],
+ ['বৃষ্টিতে হাঁটার সময় ছাতা সামনে হেলাতে হয় কেন?','মানুষের সাপেক্ষে বৃষ্টির আপেক্ষিক বেগ = বৃষ্টির বেগ − মানুষের বেগ। বৃষ্টি খাড়া পড়লেও মানুষ সামনে চললে আপেক্ষিক বেগে পেছনমুখী একটি অনুভূমিক উপাংশ যোগ হয়, ফলে বৃষ্টি সামনে থেকে তির্যকভাবে আসে মনে হয়। তাই ছাতা খাড়ার সাথে tan θ = v(মানুষ)/v(বৃষ্টি) কোণে সামনে হেলাতে হয়।'],
+ ['নদী সবচেয়ে কম সময়ে ও সবচেয়ে কম পথে পার হওয়ার শর্ত লেখো।','প্রস্থ d, নৌকার বেগ v, স্রোত u। কম সময়ের জন্য নৌকার মুখ স্রোতের লম্ব বরাবর রাখতে হয়; তখন t = d/v এবং ভাটিতে সরে যায় ud/v। কম পথে (ঠিক বিপরীত বিন্দুতে) যেতে উজানে এমন কোণে চালাতে হয় যাতে sin θ = u/v; তখন সময় t = d/√(v² − u²)। এটি সম্ভব শুধু v > u হলে।'],
+ ['ডট গুণন ও ক্রস গুণনের পার্থক্য লেখো।','ডট গুণন A⃗·B⃗ = AB cos θ, ফল স্কেলার, বিনিময় মানে, লম্ব ভেক্টরে শূন্য; উদাহরণ কাজ, ক্ষমতা। ক্রস গুণন A⃗×B⃗ = AB sin θ n̂, ফল ভেক্টর (দুটির তলের লম্ব, ডানহাতি নিয়মে), বিনিময় মানে না (A⃗×B⃗ = −B⃗×A⃗), সমান্তরাল ভেক্টরে শূন্য; উদাহরণ টর্ক, কৌণিক ভরবেগ।'],
+ ['দুটি ভেক্টরের মধ্যবর্তী কোণ কীভাবে বের করবে?','ডট গুণফলের সংজ্ঞা থেকে cos θ = A⃗·B⃗/(AB)। উপাংশ দেওয়া থাকলে A⃗·B⃗ = AxBx + AyBy + AzBz এবং A = √(Ax² + Ay² + Az²), B = √(Bx² + By² + Bz²) বের করে θ = cos⁻¹(A⃗·B⃗/AB)।'],
+ ['প্রমাণ করো: A⃗ × B⃗-এর মান A ও B দিয়ে গঠিত সামান্তরিকের ক্ষেত্রফলের সমান।','সামান্তরিকের ভূমি A, এবং B-এর শীর্ষ থেকে ভূমির ওপর লম্বের দৈর্ঘ্য (উচ্চতা) = B sin θ। ক্ষেত্রফল = ভূমি × উচ্চতা = A × B sin θ = |A⃗ × B⃗|। এজন্য দুটি বাহু ভেক্টর দিয়ে ত্রিভুজের ক্ষেত্রফল = ½|A⃗ × B⃗|।'],
+ ['î × ĵ = k̂ হলে ĵ × î কত এবং কেন?','ĵ × î = −k̂, কারণ ক্রস গুণন বিনিময় মানে না; ক্রম উল্টালে ডানহাতি নিয়মে ঘোরার দিক উল্টে যায়, তাই গুণফলের দিকও উল্টে যায়। চক্রাকার ক্রম î → ĵ → k̂ → î মেনে গুণ করলে ধনাত্মক, উল্টো ক্রমে ঋণাত্মক।'],
+ ['গ্রেডিয়েন্টের ভৌত তাৎপর্য কী?','কোনো স্কেলার ক্ষেত্রের (যেমন তাপমাত্রা বা উচ্চতা) গ্রেডিয়েন্ট একটি ভেক্টর, যার দিক হলো যেদিকে ওই রাশি সবচেয়ে দ্রুত বাড়ে এবং মান সেই সর্বোচ্চ বৃদ্ধির হার। এটি সমোচ্চ (সমবিভব) তলের লম্ব। তড়িৎক্ষেত্র বিভবের ঋণাত্মক গ্রেডিয়েন্ট: E⃗ = −∇V।'],
+ ['ডাইভারজেন্সের ভৌত তাৎপর্য কী?','কোনো বিন্দুর চারপাশের ছোট আয়তন থেকে একক আয়তনে ভেক্টর ক্ষেত্রের নিট বহির্গমনের হার হলো ডাইভারজেন্স। ধনাত্মক হলে বিন্দুটি উৎস (প্রবাহ বেরিয়ে আসে), ঋণাত্মক হলে নিমজ্জক, শূন্য হলে যতটুকু ঢোকে ততটুকু বের হয় (সলিনয়ডাল ক্ষেত্র, যেমন চৌম্বকক্ষেত্র ∇·B⃗ = ০)।'],
+ ['কার্লের ভৌত তাৎপর্য কী?','কার্ল কোনো ভেক্টর ক্ষেত্রের ঘূর্ণনের প্রবণতা মাপে। প্রবাহে ছোট একটি চাকা রাখলে তা যদি ঘোরে তবে সেখানে কার্ল অশূন্য; চাকার অক্ষ কার্লের দিক নির্দেশ করে। কার্ল শূন্য হলে ক্ষেত্রটি অঘূর্ণনশীল বা সংরক্ষণশীল, যেমন স্থির তড়িৎক্ষেত্র ও মহাকর্ষ ক্ষেত্র।'],
+ ['অবস্থান ভেক্টর ও সরণ ভেক্টর কী?','মূলবিন্দু থেকে কোনো বিন্দু P(x, y, z) পর্যন্ত আঁকা ভেক্টর r⃗ = xî + yĵ + zk̂ হলো P-এর অবস্থান ভেক্টর। কণা P₁ থেকে P₂-তে গেলে সরণ ভেক্টর Δr⃗ = r⃗₂ − r⃗₁ = (x₂ − x₁)î + (y₂ − y₁)ĵ + (z₂ − z₁)k̂; এটি পথের ওপর নির্ভর করে না।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
