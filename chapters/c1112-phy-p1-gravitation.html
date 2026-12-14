@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m5v+9QYcWPqz8XcUj7PDJ806QTjWw5aHRRscRRopvMU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মহাকর্ষ ও অভিকর্ষ - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="🪐 একাদশ-দ্বাদশ শ্রেণি পদার্থবিজ্ঞান ১ম পত্র অধ্যায় ৬ (মহাকর্ষ ও অভিকর্ষ) — পড়ন্ত বস্তু, নিউটনের মহাকর্ষ সূত্র, ক্যাভেন্ডিশ, কেপলারের সূত্র, g-এর পরিবর্তন, ভারকেন্দ্র, প্রাবল্য ও বিভব, মুক্তিবেগ, কৃত্রিম ও ভূ-স্থির উপগ্রহ, ওজনহীনতার বাংলা নোট, সূত্রাবলি, ২১টি ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css?v=2">
+<link rel="stylesheet" href="../css/motion.css?v=2">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js?v=3" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=13"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+<link rel="stylesheet" href="../css/sl-themes.css?v=3">
+<script src="../js/sl-themes.js?v=2"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#physics">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚛️ পদার্থবিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ৬</div>
+  <h1 class="title">🪐 মহাকর্ষ ও অভিকর্ষ</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> পড়ন্ত বস্তুর সূত্র; নিউটনের মহাকর্ষ সূত্র ও G; কেপলারের তিন সূত্র ও এর গাণিতিক প্রতিপাদন; অভিকর্ষ ও g; উচ্চতা, গভীরতা, অক্ষাংশ ও আহ্নিক গতিতে g-এর পরিবর্তন; ভারকেন্দ্র; মহাকর্ষীয় ক্ষেত্র, প্রাবল্য ও বিভব; পৃথিবী ও সূর্যের ভর; মুক্তিবেগ; কৃত্রিম উপগ্রহ, কক্ষীয় বেগ, ভূ-স্থির উপগ্রহ ও ওজনহীনতা; ব্যবহারিক: আনত তলে মার্বেল গড়িয়ে পড়ন্ত বস্তুর সূত্র যাচাই।</div>
+    <p>যে বল আপেলকে মাটিতে নামায়, সেই একই বল চাঁদকে পৃথিবীর চারদিকে আর পৃথিবীকে সূর্যের চারদিকে ঘোরায়: নিউটনের এই উপলব্ধিই প্রথম দেখাল যে আকাশ ও পৃথিবী একই নিয়মে চলে। এ অধ্যায়ে সেই সর্বজনীন বল, গ্রহের গতি আর কৃত্রিম উপগ্রহের বিজ্ঞান।</p>
+
+    <h3>৬.১–৬.২ পড়ন্ত বস্তু ⭐⭐</h3>
+    <ul>
+      <li>বায়ুর বাধা ছাড়া স্থির অবস্থা থেকে পড়ন্ত বস্তুর জন্য গ্যালিলিওর তিন সূত্র: (১) একই উচ্চতা থেকে সব বস্তু সমান সময়ে সমান পথ অতিক্রম করে; (২) প্রাপ্ত বেগ সময়ের সমানুপাতিক, v ∝ t; (৩) অতিক্রান্ত দূরত্ব সময়ের বর্গের সমানুপাতিক, h ∝ t²।</li>
+      <li>পড়ন্ত বস্তু খুব দ্রুত পড়ে বলে আনত তলে মার্বেল গড়িয়ে (ত্বরণ কম) h ∝ t² সহজে যাচাই করা যায়: s₁/t₁² = s₂/t₂² = ধ্রুবক।</li>
+    </ul>
+
+    <h3>৬.৩–৬.৪ মহাকর্ষ ও নিউটনের মহাকর্ষ সূত্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>মহাকর্ষ:</b> মহাবিশ্বের যেকোনো দুটি বস্তুর মধ্যে পারস্পরিক আকর্ষণ। <b>অভিকর্ষ:</b> পৃথিবী ও অন্য কোনো বস্তুর মধ্যকার মহাকর্ষ।</li>
+      <li><b>নিউটনের সূত্র:</b> যেকোনো দুটি বস্তুকণা পরস্পরকে এমন বলে আকর্ষণ করে যা তাদের ভরের গুণফলের সমানুপাতিক ও দূরত্বের বর্গের ব্যস্তানুপাতিক, এবং বল তাদের সংযোগ রেখা বরাবর ক্রিয়া করে: <b>F = Gm₁m₂/r²</b>।</li>
+      <li><b>মহাকর্ষীয় ধ্রুবক</b> G = ৬.৬৭ × ১০⁻¹¹ N m² kg⁻²; এটি সর্বজনীন, মাধ্যম বা বস্তুর প্রকৃতির ওপর নির্ভর করে না। ক্যাভেন্ডিশ (১৭৯৮) মোচড় নিক্তিতে প্রথম G মাপেন।</li>
+      <li>মহাকর্ষ বল সবসময় আকর্ষণধর্মী, কেন্দ্রীয় ও সংরক্ষণশীল; দুই বস্তুর ওপর বল সমান ও বিপরীত (তৃতীয় সূত্র)। দৈনন্দিন বস্তুর মধ্যে এটি খুব দুর্বল, কিন্তু গ্রহ-নক্ষত্রের ভর বিশাল বলে মহাবিশ্বের প্রধান বল।</li>
+    </ul>
+
+    <h3>৬.৫–৬.৬ কেপলারের সূত্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>প্রথম সূত্র (কক্ষপথের সূত্র):</b> প্রতিটি গ্রহ সূর্যকে একটি উপবৃত্তের একটি ফোকাসে রেখে উপবৃত্তাকার পথে ঘোরে।</li>
+      <li><b>দ্বিতীয় সূত্র (ক্ষেত্রফলের সূত্র):</b> সূর্য ও গ্রহের সংযোগ রেখা সমান সময়ে সমান ক্ষেত্রফল অতিক্রম করে। তাই গ্রহ সূর্যের কাছে (অনুসূর) দ্রুত, দূরে (অপসূর) ধীরে চলে; এটি কৌণিক ভরবেগের সংরক্ষণের ফল।</li>
+      <li><b>তৃতীয় সূত্র (পর্যায়কালের সূত্র):</b> পর্যায়কালের বর্গ সূর্য থেকে গড় দূরত্বের ঘনের সমানুপাতিক: <b>T² ∝ r³</b>।</li>
+      <li>নিউটনের সূত্র থেকে প্রতিপাদন: বৃত্তপথে GMm/r² = mω²r = m(2π/T)²r ⇒ <b>T² = (4π²/GM) r³</b>। ধ্রুবকটি শুধু সূর্যের ভরের ওপর নির্ভর করে, গ্রহের ভরের ওপর নয়।</li>
+    </ul>
+
+    <h3>৬.৭–৬.৮ অভিকর্ষজ ত্বরণ g ও এর পরিবর্তন ⭐⭐⭐</h3>
+    <ul>
+      <li>পৃথিবীপৃষ্ঠে mg = GMm/R² ⇒ <b>g = GM/R²</b> ≈ ৯.৮ m s⁻²। এটি বস্তুর ভরের ওপর নির্ভর করে না।</li>
+      <li><b>উচ্চতায়:</b> g<sub>h</sub> = g R²/(R + h)²; h ≪ R হলে g<sub>h</sub> ≈ g(১ − 2h/R)। ওপরে গেলে g কমে।</li>
+      <li><b>গভীরতায়:</b> ভেতরের গোলকটুকুই টানে: g<sub>d</sub> = g(১ − d/R)। কেন্দ্রে g = ০। (সুষম ঘনত্ব ধরে।)</li>
+      <li><b>অক্ষাংশ ও আহ্নিক গতি:</b> পৃথিবী ঘোরায় কেন্দ্রমুখী ত্বরণের জন্য একাংশ লাগে: g<sub>λ</sub> = g − ω²R cos²λ। বিষুবরেখায় g সবচেয়ে কম, মেরুতে সবচেয়ে বেশি। পৃথিবী ~১৭ গুণ দ্রুত ঘুরলে বিষুবরেখায় বস্তু ওজনহীন হতো।</li>
+      <li><b>আকৃতি:</b> পৃথিবী মেরুতে একটু চাপা, তাই মেরুতে R কম ও g বেশি।</li>
+      <li><b>অন্য গ্রহে:</b> g = GM/R²; চাঁদে g প্রায় ১/৬, তাই সেখানে ওজনও ১/৬ (ভর একই)।</li>
+    </ul>
+
+    <h3>৬.৯ অভিকর্ষ কেন্দ্র বা ভারকেন্দ্র ⭐⭐</h3>
+    <ul>
+      <li>বস্তুর যে বিন্দু দিয়ে তার সম্পূর্ণ ওজন ক্রিয়া করে, বস্তু যে অবস্থাতেই রাখা হোক, সেটি <b>ভারকেন্দ্র</b>। সুষম g-তে এটি ভরকেন্দ্রের সাথে মিলে যায়।</li>
+      <li>সুষম দণ্ডের মাঝে, সুষম চাকতির কেন্দ্রে, ত্রিভুজাকার পাতের মধ্যমাগুলোর ছেদবিন্দুতে। দুটি ভর m₁ ও m₂ হলে ভারকেন্দ্র x = (m₁x₁ + m₂x₂)/(m₁ + m₂)।</li>
+      <li>ভারকেন্দ্র যত নিচু ও ভিত্তি যত চওড়া, বস্তু তত স্থিতিশীল; ভারকেন্দ্রের খাড়া রেখা ভিত্তির বাইরে গেলে বস্তু উল্টে যায়।</li>
+    </ul>
+
+    <h3>৬.১০–৬.১১ মহাকর্ষীয় ক্ষেত্র, প্রাবল্য, বিভব ও প্রয়োগ ⭐⭐⭐</h3>
+    <ul>
+      <li><b>মহাকর্ষীয় প্রাবল্য</b> E = F/m = GM/r² (N kg⁻¹), দিক ভরের কেন্দ্রমুখী। পৃথিবীপৃষ্ঠে এটিই g।</li>
+      <li><b>মহাকর্ষীয় বিভব</b> V = −GM/r (J kg⁻¹): একক ভরকে অসীম থেকে ঐ বিন্দুতে আনতে কৃত কাজ; সবসময় ঋণাত্মক (আকর্ষণ)। বিভবশক্তি U = −GMm/r; E = −dV/dr।</li>
+      <li>দুটি বস্তুর মাঝে <b>নিরপেক্ষ বিন্দু</b> যেখানে দুই প্রাবল্য সমান ও বিপরীত: পৃথিবী-চাঁদের ক্ষেত্রে পৃথিবী থেকে প্রায় ০.৯ গুণ দূরত্বে।</li>
+      <li><b>পৃথিবীর ভর:</b> M = gR²/G ≈ ৬ × ১০²⁴ kg; গড় ঘনত্ব ρ = 3g/(4πGR) ≈ ৫৫০০ kg m⁻³। <b>সূর্যের ভর:</b> পৃথিবীর কক্ষপথ থেকে M = 4π²r³/(GT²) ≈ ২ × ১০³⁰ kg।</li>
+    </ul>
+
+    <h3>৬.১২ মুক্তিবেগ ⭐⭐⭐</h3>
+    <ul>
+      <li>যে ন্যূনতম বেগে নিক্ষেপ করলে বস্তু আর ফিরে আসে না (অসীমে চলে যায়): ½mv² = GMm/R ⇒ <b>v<sub>e</sub> = √(2GM/R) = √(2gR)</b> ≈ ১১.২ km/s (পৃথিবী)। এটি বস্তুর ভর বা নিক্ষেপের দিকের ওপর নির্ভর করে না।</li>
+      <li>চাঁদে মুক্তিবেগ মাত্র ~২.৪ km/s, যা গ্যাস অণুর গড় বেগের কাছাকাছি; তাই চাঁদে বায়ুমণ্ডল নেই। কোনো বস্তুর v<sub>e</sub> আলোর বেগের চেয়ে বেশি হলে তা কৃষ্ণগহ্বর।</li>
+    </ul>
+
+    <h3>৬.১৩ কৃত্রিম উপগ্রহ ⭐⭐⭐</h3>
+    <ul>
+      <li>বৃত্তাকার কক্ষপথে মহাকর্ষই কেন্দ্রমুখী বল: GMm/r² = mv²/r ⇒ <b>কক্ষীয় বেগ v<sub>o</sub> = √(GM/r)</b>; পৃষ্ঠের কাছে v<sub>o</sub> = √(gR) ≈ ৭.৯ km/s। v<sub>e</sub> = √2 × v<sub>o</sub>।</li>
+      <li>পর্যায়কাল <b>T = 2πr/v<sub>o</sub> = 2π√(r³/GM)</b>; পৃষ্ঠের কাছে ~৮৪ মিনিট।</li>
+      <li><b>ভূ-স্থির উপগ্রহ:</b> বিষুবরেখার ওপরে পৃথিবীর ঘূর্ণনের দিকে T = ২৪ ঘণ্টা; উচ্চতা ≈ ৩৬,০০০ km (r ≈ ৪২,২০০ km)। পৃথিবী থেকে স্থির দেখায়, তাই টিভি সম্প্রচার ও যোগাযোগে ব্যবহার হয় (যেমন বঙ্গবন্ধু স্যাটেলাইট-১)।</li>
+      <li><b>উপগ্রহের শক্তি:</b> গতিশক্তি GMm/2r, বিভবশক্তি −GMm/r, মোট শক্তি −GMm/2r (ঋণাত্মক: আবদ্ধ)। বন্ধন শক্তি GMm/2r।</li>
+      <li><b>ওজনহীনতা:</b> কক্ষপথে উপগ্রহ ও নভোচারী দুজনেই একই ত্বরণে মুক্তভাবে "পড়ছে", তাই মেঝে নভোচারীকে কোনো প্রতিক্রিয়া বল দেয় না; মহাকর্ষ আছে, কিন্তু আপাত ওজন শূন্য।</li>
+    </ul>
+        <h3>📐 গুরুত্বপূর্ণ সূত্রাবলি (এক নজরে)</h3>
+    <div class="key">
+      <b>১.</b> পড়ন্ত বস্তু: v ∝ t, h ∝ t²; h₁/t₁² = h₂/t₂² = g/2<br>
+      <b>২.</b> মহাকর্ষ সূত্র: F = Gm₁m₂/r²; G = 6.67 × 10⁻¹¹ N m² kg⁻²<br>
+      <b>৩.</b> কেপলারের তৃতীয় সূত্র: T² = (4π²/GM)r³; T₁²/T₂² = r₁³/r₂³<br>
+      <b>৪.</b> g = GM/R²; পৃথিবীর ভর M = gR²/G; গড় ঘনত্ব ρ = 3g/(4πGR); সূর্যের ভর M = 4π²r³/(GT²)<br>
+      <b>৫.</b> উচ্চতায় g<sub>h</sub> = gR²/(R + h)² ≈ g(1 − 2h/R); গভীরতায় g<sub>d</sub> = g(1 − d/R); কেন্দ্রে g = 0<br>
+      <b>৬.</b> অক্ষাংশে g<sub>λ</sub> = g − ω²R cos²λ; বিষুবরেখায় ওজনহীনতার শর্ত ω = √(g/R) (দিন ≈ ১.৪ ঘণ্টা)<br>
+      <b>৭.</b> ভারকেন্দ্র x = (m₁x₁ + m₂x₂)/(m₁ + m₂)<br>
+      <b>৮.</b> প্রাবল্য E = GM/r²; বিভব V = −GM/r; বিভবশক্তি U = −GMm/r; E = −dV/dr<br>
+      <b>৯.</b> নিরপেক্ষ বিন্দু (দূরত্ব d-এর মধ্যে, বড় ভর M₁ থেকে): x = d√M₁/(√M₁ + √M₂)<br>
+      <b>১০.</b> মুক্তিবেগ v<sub>e</sub> = √(2GM/R) = √(2gR) ≈ 11.2 km s⁻¹<br>
+      <b>১১.</b> কক্ষীয় বেগ v<sub>o</sub> = √(GM/r) = R√(g/r); পৃষ্ঠের কাছে √(gR) ≈ 7.9 km s⁻¹; v<sub>e</sub> = √2 v<sub>o</sub><br>
+      <b>১২.</b> পর্যায়কাল T = 2π√(r³/GM); ভূ-স্থির কক্ষপথ r = (GMT²/4π²)<sup>1/3</sup> ≈ 42,200 km (উচ্চতা ≈ 35,800 km)<br>
+      <b>১৩.</b> উপগ্রহের শক্তি: KE = GMm/2r, PE = −GMm/r, মোট E = −GMm/2r; বন্ধন শক্তি = GMm/2r<br>
+      <b>১৪.</b> চাঁদ-আপেল: a<sub>চাঁদ</sub> = g(R/r)² = 4π²r/T²
+    </div>
+
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🪶 ল্যাব ১: পড়ন্ত বস্তুর তিন সূত্র</h2>
+    <p>তিনটি ভিন্ন ভরের বল একই উচ্চতা থেকে বায়ুশূন্য নলে ছাড়ো। প্রতি সেকেন্ডের অবস্থান ও বেগ দেখে তিন সূত্র মিলিয়ে নাও।</p>
+    <div class="pr"><button class="btn" id="g1">▶ ছাড়ো</button></div>
+    <canvas class="cv" id="c1" width="540" height="280"></canvas>
+    <div class="pcard" id="o1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🌍 ল্যাব ২: নিউটনের মহাকর্ষ সূত্র</h2>
+    <p>দুটি বস্তুর ভর ও দূরত্ব বদলাও: বল কেমন বদলায়? দূরত্ব দ্বিগুণ করলে বল কত হয়, ডানের লেখচিত্রে দেখো।</p>
+    <div class="ctl2"><label>m₁: <span id="a2v"></span> × ১০²⁴ kg<br><input type="range" id="a2" min="1" max="100" value="60"></label><label>m₂: <span id="b2v"></span> × ১০²² kg<br><input type="range" id="b2" min="1" max="100" value="7"></label><label>দূরত্ব r: <span id="r2v"></span> × ১০⁸ m<br><input type="range" id="r2" min="1" max="8" step="0.1" value="3.8"></label></div>
+    <canvas class="cv" id="c2" width="540" height="240"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🔬 ল্যাব ৩: ক্যাভেন্ডিশের মোচড় নিক্তি</h2>
+    <p>বড় সিসার গোলক কাছে আনলে ছোট গোলকগুলো আকৃষ্ট হয়ে দণ্ড সামান্য ঘোরে; আয়নায় প্রতিফলিত আলোর দাগ সেই ঘূর্ণন বড় করে দেখায়। গোলক কাছে আনো ও G হিসাব করো।</p>
+    <div class="ctl2"><label>বড় গোলকের ভর M: <span id="m3v"></span> kg<br><input type="range" id="m3" min="50" max="200" step="10" value="160"></label><label>গোলকের কেন্দ্রের দূরত্ব d: <span id="d3v"></span> cm<br><input type="range" id="d3" min="8" max="30" value="10"></label></div>
+    <div class="pr"><button class="btn" id="g3">🔄 বড় গোলক কাছে আনো/সরাও</button></div>
+    <canvas class="cv" id="c3" width="540" height="260"></canvas>
+    <div class="pcard" id="o3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🥚 ল্যাব ৪: কেপলারের প্রথম সূত্র: উপবৃত্তাকার কক্ষপথ</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#ellipse-pins" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>দুটি পিন (ফোকাস) ও একটি সুতা দিয়ে উপবৃত্ত আঁকা হচ্ছে। উৎকেন্দ্রিকতা বদলাও: সূর্য একটি ফোকাসে থাকে, অনুসূর ও অপসূর দূরত্ব দেখো।</p>
+    <div class="ctl2"><label>উৎকেন্দ্রিকতা e: <span id="e4v"></span><br><input type="range" id="e4" min="0" max="90" value="50"></label></div>
+    <canvas class="cv" id="c4" width="540" height="270"></canvas>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>🍕 ল্যাব ৫: কেপলারের দ্বিতীয় সূত্র: সমান সময়ে সমান ক্ষেত্রফল</h2>
+    <p>গ্রহ ঘুরছে আর প্রতি সমান সময়ের ব্যবধানে সূর্য-গ্রহ রেখা যে ক্ষেত্রফল ছেঁটে দেয় তা রং হচ্ছে। সূর্যের কাছে গ্রহ কেন দ্রুত?</p>
+    <div class="ctl2"><label>উৎকেন্দ্রিকতা: <span id="e5v"></span><br><input type="range" id="e5" min="10" max="80" value="55"></label></div>
+    <canvas class="cv" id="c5" width="540" height="280"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>📈 ল্যাব ৬: কেপলারের তৃতীয় সূত্র: T² ∝ r³</h2>
+    <p>সৌরজগতের গ্রহগুলোর আসল তথ্য দিয়ে T² বনাম r³ লেখচিত্র। একটি গ্রহে ক্লিক করো, বা নিজে একটি কাল্পনিক গ্রহের দূরত্ব দিয়ে পর্যায়কাল বের করো।</p>
+    <div class="ctl2"><label>কাল্পনিক গ্রহের দূরত্ব: <span id="a6v"></span> AU<br><input type="range" id="a6" min="2" max="400" value="250"></label></div>
+    <canvas class="cv" id="c6" width="540" height="280"></canvas>
+    <div class="pcard" id="o6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>⚖️ ল্যাব ৭: পৃথিবী ও সূর্যকে "ওজন" করা</h2>
+    <p>g ও R জানলে পৃথিবীর ভর ও ঘনত্ব, আর পৃথিবীর কক্ষপথ জানলে সূর্যের ভর বের করা যায়। মান বদলে হিসাব দেখো।</p>
+    <div class="pr sm" id="m7"></div>
+    <div class="ctl2"><label>g বা কক্ষপথের ব্যাসার্ধ: <span id="x7v"></span><br><input type="range" id="x7" min="50" max="150" value="100"></label><label>R বা পর্যায়কাল: <span id="y7v"></span><br><input type="range" id="y7" min="50" max="150" value="100"></label></div>
+    <canvas class="cv" id="c7" width="540" height="220"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>🏔️ ল্যাব ৮: উচ্চতা ও গভীরতায় g</h2>
+    <p>একজন ভ্রমণকারী খনির গভীর থেকে পাহাড় পেরিয়ে মহাকাশে যাচ্ছে। অবস্থান বদলাও: g কেমন বদলায়, পুরো লেখচিত্রে দেখো।</p>
+    <div class="ctl2"><label>অবস্থান (কেন্দ্র থেকে, R এককে): <span id="r8v"></span><br><input type="range" id="r8" min="0" max="400" value="100"></label></div>
+    <canvas class="cv" id="c8" width="540" height="270"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🌐 ল্যাব ৯: অক্ষাংশ ও পৃথিবীর ঘূর্ণনে g</h2>
+    <p>অক্ষাংশ বদলাও, আর পৃথিবীকে দ্রুত ঘোরাও: বিষুবরেখায় একটি বস্তুর কার্যকর g কেমন বদলায়? কোন দিন-দৈর্ঘ্যে বিষুবরেখার মানুষ ভেসে যাবে?</p>
+    <div class="ctl2"><label>অক্ষাংশ λ: <span id="l9v"></span>°<br><input type="range" id="l9" min="0" max="90" value="23"></label><label>দিনের দৈর্ঘ্য: <span id="d9v"></span> ঘণ্টা<br><input type="range" id="d9" min="1" max="24" step="0.1" value="24"></label></div>
+    <canvas class="cv" id="c9" width="540" height="260"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🚀 ল্যাব ১০: বিভিন্ন গ্রহে তোমার ওজন ও লাফ</h2>
+    <p>একটি গ্রহ বেছে নাও: তোমার ভর একই থাকে, কিন্তু ওজন ও লাফের উচ্চতা কত হয়?</p>
+    <div class="pr sm" id="m10"></div>
+    <div class="ctl2"><label>তোমার ভর: <span id="w10v"></span> kg<br><input type="range" id="w10" min="20" max="100" value="50"></label></div>
+    <div class="pr"><button class="btn" id="g10">🦘 লাফ দাও</button></div>
+    <canvas class="cv" id="c10" width="540" height="260"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>🎯 ল্যাব ১১: ভারকেন্দ্র: কোথায় ধরলে ভারসাম্য?</h2>
+    <p>একটি দণ্ডের দুই প্রান্তে ভর বসাও। আঙুল (আলম্ব) সরাও: কোথায় দণ্ড ভারসাম্যে থাকে? সেটাই ভারকেন্দ্র।</p>
+    <div class="ctl2"><label>বামের ভর: <span id="a11v"></span> kg<br><input type="range" id="a11" min="0" max="10" value="2"></label><label>ডানের ভর: <span id="b11v"></span> kg<br><input type="range" id="b11" min="0" max="10" value="6"></label><label>আলম্বের অবস্থান: <span id="p11v"></span> cm<br><input type="range" id="p11" min="0" max="100" value="50"></label></div>
+    <canvas class="cv" id="c11" width="540" height="240"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🌓 ল্যাব ১২: পৃথিবী-চাঁদের মহাকর্ষ ক্ষেত্র ও নিরপেক্ষ বিন্দু</h2>
+    <p>পৃথিবী ও চাঁদের মাঝে একটি মহাকাশযান সরাও: কোথায় দুই আকর্ষণ সমান হয়ে নিট বল শূন্য?</p>
+    <div class="ctl2"><label>যানের অবস্থান (পৃথিবী থেকে, % দূরত্ব): <span id="x12v"></span><br><input type="range" id="x12" min="5" max="98" value="50"></label></div>
+    <div class="pr"><button class="btn alt" id="s12">🎯 নিরপেক্ষ বিন্দুতে বসাও</button></div>
+    <canvas class="cv" id="c12" width="540" height="240"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>🕳️ ল্যাব ১৩: মহাকর্ষীয় বিভব কূপ</h2>
+    <p>পৃথিবীর চারপাশের বিভব V = −GM/r একটি কূপের মতো। কূপ থেকে বের হতে কত শক্তি লাগে? বিভিন্ন উচ্চতায় বস্তুর মোট শক্তি দেখো।</p>
+    <div class="ctl2"><label>বস্তুর দূরত্ব: <span id="r13v"></span> R<br><input type="range" id="r13" min="100" max="800" value="200"></label><label>বেগ: <span id="v13v"></span> km/s<br><input type="range" id="v13" min="0" max="12" step="0.1" value="4"></label></div>
+    <canvas class="cv" id="c13" width="540" height="260"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🚀 ল্যাব ১৪: মুক্তিবেগ: ফিরে আসবে নাকি পালাবে?</h2>
+    <p>একটি গ্রহ বেছে নিক্ষেপ বেগ ঠিক করো ও খাড়া ওপরে ছোড়ো। কত বেগে বস্তু আর কখনো ফিরে আসে না?</p>
+    <div class="pr sm" id="m14"></div>
+    <div class="ctl2"><label>নিক্ষেপ বেগ (মুক্তিবেগের %): <span id="v14v"></span><br><input type="range" id="v14" min="20" max="140" value="80"></label></div>
+    <div class="pr"><button class="btn" id="g14">🚀 উৎক্ষেপণ</button></div>
+    <canvas class="cv" id="c14" width="540" height="280"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>💣 ল্যাব ১৫: নিউটনের কামান: পতন থেকে কক্ষপথ</h2>
+    <p>উঁচু পাহাড় থেকে কামান অনুভূমিকভাবে গোলা ছোড়ে। বেগ বাড়াতে থাকো: গোলা দূরে পড়ে, তারপর একসময় পৃথিবীকে ঘিরে ঘুরতেই থাকে!</p>
+    <div class="ctl2"><label>বেগ: <span id="v15v"></span> km/s<br><input type="range" id="v15" min="2" max="12" step="0.1" value="6"></label></div>
+    <div class="pr"><button class="btn" id="g15">💥 ছোড়ো</button><button class="btn alt" id="x15">🧹 পথ মুছো</button></div>
+    <canvas class="cv" id="c15" width="540" height="300"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🛰️ ল্যাব ১৬: কক্ষীয় বেগ ও পর্যায়কাল</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#satellite-launch" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>উপগ্রহের উচ্চতা বদলাও: উঁচুতে গেলে কক্ষীয় বেগ কমে, পর্যায়কাল বাড়ে। ISS, GPS ও চাঁদের সাথে তুলনা করো।</p>
+    <div class="ctl2"><label>উচ্চতা: <span id="h16v"></span> km<br><input type="range" id="h16" min="200" max="400000" step="100" value="400"></label></div>
+    <div class="pr sm" id="m16"></div>
+    <canvas class="cv" id="c16" width="540" height="270"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>📡 ল্যাব ১৭: ভূ-স্থির উপগ্রহ</h2>
+    <p>উপগ্রহের উচ্চতা বদলাও ও পৃথিবীর ঘূর্ণনের সাথে মেলাও: কোন উচ্চতায় এটি ঢাকার আকাশে একই জায়গায় স্থির থাকে?</p>
+    <div class="ctl2"><label>উচ্চতা: <span id="h17v"></span> km<br><input type="range" id="h17" min="10000" max="60000" step="100" value="20000"></label></div>
+    <div class="pr"><button class="btn alt" id="s17">🎯 ভূ-স্থির উচ্চতা বসাও</button></div>
+    <canvas class="cv" id="c17" width="540" height="270"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>🧑‍🚀 ল্যাব ১৮: মহাকাশ স্টেশনে ওজনহীনতা</h2>
+    <p>মহাকাশ স্টেশনে মহাকর্ষ প্রায় ৯০% থাকে, তবু নভোচারী ভাসে কেন? স্টেশনের ভেতরে ও বাইরে থেকে দেখো, আর পৃথিবীতে পড়ন্ত লিফটের সাথে তুলনা করো।</p>
+    <div class="pr sm" id="m18"></div>
+    <canvas class="cv" id="c18" width="540" height="270"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🍎 ল্যাব ১৯: নিউটনের চাঁদ-আপেল পরীক্ষা</h2>
+    <p>নিউটন হিসাব করেছিলেন: চাঁদ যদি আপেলের মতোই পৃথিবীর দিকে "পড়ে", তবে তার ত্বরণ g(R/r)² হবে। চাঁদের কক্ষপথ থেকে মাপা v²/r-এর সাথে মেলাও।</p>
+    <div class="pr"><button class="btn" id="g19">🔍 ধাপে ধাপে দেখাও</button></div>
+    <canvas class="cv" id="c19" width="540" height="270"></canvas>
+    <div class="pcard" id="o19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>🔋 ল্যাব ২০: উপগ্রহের শক্তি ও উচ্চতর কক্ষপথে যাওয়া</h2>
+    <p>উপগ্রহকে নিচের কক্ষপথ থেকে ওপরের কক্ষপথে তুলতে হবে। গতিশক্তি, বিভবশক্তি ও মোট শক্তি কেমন বদলায়? আশ্চর্য: উঁচুতে গেলে বেগ কমে কিন্তু মোট শক্তি বাড়ে!</p>
+    <div class="ctl2"><label>প্রথম কক্ষপথ: <span id="a20v"></span> R<br><input type="range" id="a20" min="105" max="400" value="110"></label><label>দ্বিতীয় কক্ষপথ: <span id="b20v"></span> R<br><input type="range" id="b20" min="105" max="800" value="300"></label></div>
+    <canvas class="cv" id="c20" width="540" height="260"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>🔮 ল্যাব ২১: ব্যবহারিক: আনত তলে মার্বেল গড়িয়ে পড়ন্ত বস্তুর সূত্র যাচাই</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#marble-incline" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>আনত তলে ভিন্ন ভিন্ন দূরত্ব থেকে মার্বেল ছাড়ো আর স্টপওয়াচে সময় মাপো। h/t² প্রায় ধ্রুবক হলে h ∝ t² প্রমাণিত।</p>
+    <div class="ctl2"><label>ছাড়ার দূরত্ব s: <span id="s21v"></span> cm<br><input type="range" id="s21" min="20" max="200" step="10" value="50"></label></div>
+    <div class="pr"><button class="btn" id="g21">🔮 ছাড়ো ও সময় মাপো</button><button class="btn alt" id="x21">🗑️ টেবিল মুছো</button></div>
+    <canvas class="cv" id="c21" width="540" height="260"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; মহাকর্ষ ও অভিকর্ষ (পদার্থবিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ৬)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+function lnB(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function arw(x,X0,Y0,X1,Y1,col,w){lnB(x,[[X0,Y0],[X1,Y1]],col,w||2);var a=Math.atan2(Y1-Y0,X1-X0);x.fillStyle=col;x.beginPath();x.moveTo(X1,Y1);x.lineTo(X1-9*Math.cos(a-0.4),Y1-9*Math.sin(a-0.4));x.lineTo(X1-9*Math.cos(a+0.4),Y1-9*Math.sin(a+0.4));x.closePath();x.fill();}
+/* মাত্রার ঘাত লেখা: [M,L,T] → "[MLT⁻²]" */
+function dimS(d){var s='',n=['M','L','T','I','θ'];d.forEach(function(v,i){if(v)s+=n[i]+(v===1?'':sup(v));});return '['+(s||'১ (মাত্রাহীন)')+']';}
+function sci(v,d){if(v===0)return '০';var e=Math.floor(Math.log10(Math.abs(v))+1e-9),m=v/Math.pow(10,e);if(Math.abs(m)>=9.9995){m/=10;e++;}return fx(m,d===undefined?2:d)+' × ১০'+sup(e);}
+/* ---------- অধ্যায় ২ সহায়ক ---------- */
+var D2R=Math.PI/180;
+/* ক্যানভাসের ফন্টে ভেক্টর-তীর (U+20D7) নেই, তাই ক্যানভাস লেখা থেকে বাদ */
+var T0=T;T=function(x,s,X,Y,c,z,a,w){return T0(x,String(s).replace(/⃗/g,''),X,Y,c,z,a,w);};
+function vArw(x,X,Y,dx,dy,col,lab,w){arw(x,X,Y,X+dx,Y+dy,col,w||3);if(lab){var L=Math.hypot(dx,dy)||1;T(x,lab,X+dx/2-dy/L*14,Y+dy/2+dx/L*14+4,col,13,'center','800');}}
+function grid(x,cv,s,ox,oy){x.strokeStyle='rgba(51,65,85,.55)';x.lineWidth=1;for(var X=ox%s;X<cv.width;X+=s){x.beginPath();x.moveTo(X,0);x.lineTo(X,cv.height);x.stroke();}for(var Y=oy%s;Y<cv.height;Y+=s){x.beginPath();x.moveTo(0,Y);x.lineTo(cv.width,Y);x.stroke();}
+  x.strokeStyle='#64748b';x.lineWidth=1.5;x.beginPath();x.moveTo(0,oy);x.lineTo(cv.width,oy);x.moveTo(ox,0);x.lineTo(ox,cv.height);x.stroke();}
+function drag(cv,onDown,onMove,onUp){var on=false;cv.style.touchAction='none';cv.addEventListener('pointerdown',function(e){var p=cxy(cv,e);if(onDown(p)!==false){on=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}}});cv.addEventListener('pointermove',function(e){if(on)onMove(cxy(cv,e));});['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){if(on){on=false;if(onUp)onUp();}});});}
+function f1(v){return fx(v,Math.abs(v-Math.round(v))<1e-9?0:2);}
+function vS(a){return f1(a[0])+'î '+(a[1]<0?'− ':'+ ')+f1(Math.abs(a[1]))+'ĵ '+(a[2]<0?'− ':'+ ')+f1(Math.abs(a[2]))+'k̂';}
+function ang(v){return (Math.atan2(v,1));}
+
+function P3(cx,cy,s,yaw,pit){return function(p){var X=p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw),Yd=p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw);return [cx+s*X,cy-s*(p[2]*Math.cos(pit)-Yd*Math.sin(pit))];};}
+function axes3(x,pr,L){[[[L,0,0],'x','#f87171'],[[0,L,0],'y','#34d399'],[[0,0,L],'z','#60a5fa']].forEach(function(a){var o=pr([0,0,0]),e=pr(a[0]),n=pr([-a[0][0]*0.6,-a[0][1]*0.6,-a[0][2]*0.6]);x.strokeStyle='rgba(148,163,184,.3)';x.lineWidth=1;x.beginPath();x.moveTo(n[0],n[1]);x.lineTo(o[0],o[1]);x.stroke();arw(x,o[0],o[1],e[0],e[1],a[2],1.5);T(x,a[1],e[0]+8,e[1]+4,a[2],13,'left','800');});}
+
+
+/* ---------- অধ্যায় ৬ সহায়ক ---------- */
+var GG=6.674e-11,ME=5.97e24,RE=6.371e6;
+function planet(x,X,Y,r,c1,c2){var g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();}
+function earth(x,X,Y,r){planet(x,X,Y,r,'#86efac','#1d4ed8');}
+function sun(x,X,Y,r,t){var g=x.createRadialGradient(X,Y,2,X,Y,r*1.8);g.addColorStop(0,'rgba(253,224,71,1)');g.addColorStop(0.5,'rgba(251,146,60,.5)');g.addColorStop(1,'rgba(251,146,60,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,r*1.8*(1+0.03*Math.sin((t||0)*3)),0,7);x.fill();dot(x,X,Y,'#fde047',r);}
+function stars(x,cv,t){for(var i=0;i<50;i++){var a=0.3+0.4*Math.abs(Math.sin(i*7+(t||0)*0.5));x.fillStyle='rgba(226,232,240,'+a+')';x.fillRect((i*97)%cv.width,(i*53)%cv.height,1.5,1.5);}}
+
+/* ---------- ল্যাব ১: পড়ন্ত বস্তুর সূত্র ---------- */
+(function(){
+  var cv=$('c1'),x=cv.getContext('2d'),tr=-1;
+  $('g1').onclick=function(){tr=0;};
+  $('o1').innerHTML='"ছাড়ো" চাপো। প্রতি ০.৫ s পরপর অবস্থান দাগ পড়বে।';
+  loop(cv,function(t,dt){bg(x,cv);if(tr>=0)tr=Math.min(tr+dt*0.6,2);var tc=Math.max(0,tr),top=30,sc=55;x.strokeStyle='rgba(147,197,253,.4)';x.strokeRect(80,top-10,260,240);T(x,'বায়ুশূন্য নল',210,top-14,'#93c5fd',11,'center');
+    [[130,'১ kg',6],[210,'৫ kg',10],[290,'২০ kg',15]].forEach(function(b){for(var k=0.5;k<=tc+1e-6;k+=0.5)dot(x,b[0],top+4.9*k*k*sc/9.8*2,'rgba(148,163,184,.45)',b[2]*0.6);dot(x,b[0],top+4.9*tc*tc*sc/9.8*2,'#f59e0b',b[2]);T(x,b[1],b[0],top+4.9*tc*tc*sc/9.8*2-b[2]-4,INK,10,'center','700');});
+    var rows=[0.5,1,1.5,2].filter(function(k){return k<=tc+1e-6;});T(x,'t (s)   h (m)   v (m/s)   h/t²',440,40,AMB,11,'center','800');rows.forEach(function(k,i){T(x,fx(k,1)+'      '+fx(4.9*k*k,2)+'     '+fx(9.8*k,1)+'      '+fx(4.9,1),440,64+i*22,INK,11,'center');});
+    if(tc>=2&&!$('o1').dataset.done){$('o1').dataset.done=1;$('o1').innerHTML='(১) তিনটি বল ভিন্ন ভরের হলেও সবসময় একই উচ্চতায়, একসাথে পড়ছে।<br>(২) v ∝ t: ১ s-এ ৯.৮, ২ s-এ ১৯.৬ m/s।<br>(৩) h ∝ t²: h/t² = ৪.৯ m/s² = g/২ সব সারিতে ধ্রুবক।';}});
+})();
+
+/* ---------- ল্যাব ২: মহাকর্ষ সূত্র ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d'),m1=60,m2=7,r=3.8;
+  function F(rr){return GG*m1*1e24*m2*1e22/Math.pow(rr*1e8,2);}
+  function rd(){m1=+$('a2').value;m2=+$('b2').value;r=+$('r2').value;$('a2v').textContent=bn(m1/10);$('b2v').textContent=bn(m2);$('r2v').textContent=fx(r,1);
+    $('o2').innerHTML='F = Gm₁m₂/r² = ৬.৬৭ × ১০⁻¹¹ × '+fx(m1/10,1)+' × ১০²⁴ × '+bn(m2)+' × ১০²² / ('+fx(r,1)+' × ১০⁸)² = <b>'+big(F(r))+' N</b><br>দূরত্ব দ্বিগুণ করলে বল <b>১/৪</b>, একটি ভর দ্বিগুণ করলে বল দ্বিগুণ। (m₁ = ৬ × ১০²⁴, m₂ = ৭ × ১০²², r = ৩.৮ × ১০⁸ হলে এটি পৃথিবী-চাঁদ: ≈ ২ × ১০²⁰ N)';}
+  ['a2','b2','r2'].forEach(function(i){$(i).oninput=rd;});
+  m1=60;$('a2').value=60;
+  loop(cv,function(t){bg(x,cv);stars(x,cv,t);var L=40,R=40+r*38;earth(x,L+20,120,10+m1/6);planet(x,R+20,120,4+m2/6,'#e5e7eb','#64748b');var f=Math.min(60,Math.log10(F(r))*2-30);vArw(x,L+40+m1/6,120,Math.max(8,f),0,AMB,'F',2.5);vArw(x,R+16-m2/6,120,-Math.max(8,f),0,AMB,'F',2.5);
+    var o=G(x,{L:360,R:525,T:30,B:200,x0:1,x1:8,y0:0,y1:1,xt:[1,2,4,6,8],yt:[],xl:'r',yl:'F'});curve(x,o,function(v){return 1/(v*v);},1,8,'#60a5fa',2.5);dot(x,o.X(r),o.Y(1/(r*r)),'#f472b6',5);T(x,'F ∝ 1/r²',440,224,DIM,11,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৩: ক্যাভেন্ডিশ ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d'),M=160,d=0.1,near=false,ang=0,m=0.73,L=1.8,k=8.7e-8;
+  function th(){return near?2*GG*M*m/(d*d)*(L/2)/k:0;}
+  function rd(){M=+$('m3').value;d=$('d3').value/100;$('m3v').textContent=bn(M);$('d3v').textContent=bn(Math.round(d*100));upd();}
+  $('m3').oninput=rd;$('d3').oninput=rd;$('g3').onclick=function(){near=!near;upd();};
+  function upd(){var F=GG*M*m/(d*d),tq=2*F*L/2,a=th();$('o3').innerHTML='ছোট গোলক m = ০.৭৩ kg, দণ্ডের দৈর্ঘ্য L = ১.৮ m, মোচড় ধ্রুবক κ = ৮.৭ × ১০⁻⁸ N m/rad<br>'+(near?'আকর্ষণ বল F = GMm/d² = <b>'+big(F)+' N</b> (একটি মশার ওজনের চেয়েও কম!); টর্ক FL = '+big(tq)+' N m ⇒ মোচড় কোণ θ = FL/κ = <b>'+fx(a*1000,2)+' mrad</b><br>উল্টো হিসাবে G = κθd²/(MmL) = <b>'+big(k*a*d*d/(M*m*L))+'</b> N m² kg⁻²':'বড় গোলক দূরে: দণ্ড সাম্যাবস্থায়। কাছে আনো।')+'<br>আয়নায় প্রতিফলিত আলো দূরের স্কেলে পড়ে, তাই অতি ক্ষুদ্র ঘূর্ণনও কয়েক cm সরণ হয়ে দেখা যায়।';}
+  loop(cv,function(t,dt){ang+=(th()-ang)*Math.min(1,dt*0.8);bg(x,cv);var cx=170,cy=130,R=90,a=ang*60;lnB(x,[[cx,20],[cx,cy]],'#94a3b8',1);x.save();x.translate(cx,cy);x.rotate(a);lnB(x,[[-R,0],[R,0]],'#cbd5e1',3);dot(x,-R,0,'#e5e7eb',8);dot(x,R,0,'#e5e7eb',8);x.fillStyle='#93c5fd';x.fillRect(-6,-6,12,12);x.restore();
+    var off=near?26:70;dot(x,cx-R+6,cy+off,'#64748b',22);dot(x,cx+R-6,cy-off,'#64748b',22);
+    var beam=a*2;x.strokeStyle='rgba(248,113,113,.8)';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(500,cy+Math.tan(beam)*330);x.stroke();x.fillStyle='#f8fafc';x.fillRect(500,40,10,180);dot(x,500,cy+Math.tan(beam)*330,'#f87171',5);T(x,'স্কেল',505,34,DIM,10,'center');T(x,'লেজার',300,cy-8,'#fca5a5',10,'center');});
+  rd();
+})();
+
+/* ---------- ল্যাব ৪: প্রথম সূত্র ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d'),e=0.5;
+  $('e4').oninput=function(){e=this.value/100;upd();};
+  function upd(){$('e4v').textContent=fx(e,2);var a=1,rp=a*(1-e),ra=a*(1+e);$('o4').innerHTML='অর্ধ-পরাক্ষ a = ১ একক ধরলে: অনুসূর দূরত্ব a(১ − e) = <b>'+fx(rp,2)+'</b>, অপসূর দূরত্ব a(১ + e) = <b>'+fx(ra,2)+'</b>। দুই পিন থেকে সুতার মোট দৈর্ঘ্য সবসময় 2a।<br>'+(e<0.02?'e = ০: বৃত্ত (দুই ফোকাস এক জায়গায়)।':'পৃথিবীর কক্ষপথের e ≈ ০.০১৭ (প্রায় বৃত্ত), বুধের ০.২১, হ্যালির ধূমকেতুর ০.৯৭।');}
+  loop(cv,function(t){bg(x,cv);stars(x,cv,t);var a=180,b=a*Math.sqrt(1-e*e),c=a*e,cx=270,cy=135,ang=(t*0.6)%(2*Math.PI);
+    x.strokeStyle='rgba(148,163,184,.5)';x.lineWidth=1.5;x.beginPath();x.ellipse(cx,cy,a,b,0,0,7);x.stroke();
+    x.strokeStyle=AMB;x.lineWidth=2.5;x.beginPath();x.ellipse(cx,cy,a,b,0,0,ang);x.stroke();var P=[cx+a*Math.cos(ang),cy+b*Math.sin(ang)];
+    lnB(x,[[cx-c,cy],P,[cx+c,cy]],'rgba(244,114,182,.8)',1.5);sun(x,cx-c,cy,10,t);dot(x,cx+c,cy,'#94a3b8',4);T(x,'✏️',P[0],P[1],INK,16,'center');
+    T(x,'অনুসূর',cx-a-4,cy+18,'#86efac',10,'center');T(x,'অপসূর',cx+a+4,cy+18,'#fca5a5',10,'center');T(x,'সূর্য (ফোকাস)',cx-c,cy+28,AMB,10,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৫: দ্বিতীয় সূত্র ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),e=0.55,M=0,tr=0,sect=[];
+  $('e5').oninput=function(){e=this.value/100;M=0;sect=[];upd();};
+  function E(Mm){var Ee=Mm;for(var i=0;i<20;i++)Ee=Mm+e*Math.sin(Ee);return Ee;}
+  function pos(Mm){var Ee=E(Mm),a=170,b=a*Math.sqrt(1-e*e);return [a*(Math.cos(Ee)-e),b*Math.sin(Ee)];}
+  function upd(){$('e5v').textContent=fx(e,2);$('o5').innerHTML='প্রতিটি রঙিন খণ্ড সমান সময়ের (পর্যায়কালের ১/১২) এবং সবগুলোর ক্ষেত্রফল সমান। অনুসূরে খণ্ড চওড়া ও ছোট দৈর্ঘ্যের, অপসূরে সরু ও লম্বা।<br>বেগের অনুপাত v<sub>অনুসূর</sub>/v<sub>অপসূর</sub> = (১ + e)/(১ − e) = <b>'+fx((1+e)/(1-e),2)+'</b>। কারণ: মহাকর্ষ কেন্দ্রীয় বল, টর্ক নেই, তাই কৌণিক ভরবেগ mvr ধ্রুব।';}
+  loop(cv,function(t,dt){M+=dt*0.5;bg(x,cv);stars(x,cv,t);var cx=300,cy=140,C=['rgba(96,165,250,.45)','rgba(52,211,153,.45)'];
+    for(var k=0;k<12;k++){var m0=k*2*Math.PI/12,m1=(k+1)*2*Math.PI/12,cur=M%(2*Math.PI);if(m0>cur)break;var end=Math.min(m1,cur);x.fillStyle=C[k%2];x.beginPath();x.moveTo(cx,cy);for(var s=0;s<=20;s++){var p=pos(m0+(end-m0)*s/20);x.lineTo(cx+p[0],cy+p[1]);}x.closePath();x.fill();}
+    if(M>2*Math.PI)M-=2*Math.PI;x.strokeStyle='rgba(148,163,184,.5)';x.lineWidth=1;x.beginPath();for(var s=0;s<=80;s++){var p=pos(s/80*2*Math.PI);s?x.lineTo(cx+p[0],cy+p[1]):x.moveTo(cx+p[0],cy+p[1]);}x.stroke();
+    sun(x,cx,cy,9,t);var p=pos(M);planet(x,cx+p[0],cy+p[1],7,'#bfdbfe','#2563eb');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৬: তৃতীয় সূত্র ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d'),sel=-1,A=250;
+  var P=[['বুধ',0.387,0.241],['শুক্র',0.723,0.615],['পৃথিবী',1,1],['মঙ্গল',1.524,1.881],['বৃহস্পতি',5.203,11.86],['শনি',9.537,29.46],['ইউরেনাস',19.19,84.01],['নেপচুন',30.07,164.8]];
+  $('a6').oninput=function(){A=+this.value;upd();};
+  cv.addEventListener('click',function(e){var p=cxy(cv,e),b=-1,bd=30;P.forEach(function(q,i){var X=60+Math.log10(Math.pow(q[1],3))/Math.log10(30*30*30)*0+lx(q[1]),Y=ly(q[2]);var d=Math.hypot(p[0]-X,p[1]-Y);if(d<bd){bd=d;b=i;}});sel=b;upd();});
+  function lx(a){return 60+(Math.log10(a*a*a)+2)/(Math.log10(Math.pow(40,3))+2)*440;}function ly(T){return 250-(Math.log10(T*T)+2)/(Math.log10(Math.pow(400,2))+2)*220;}
+  function upd(){var a=A/10;$('a6v').textContent=fx(a,1);var T=Math.pow(a,1.5),h=sel>=0?'<b>'+P[sel][0]+'</b>: r = '+fx(P[sel][1],3)+' AU, T = '+fx(P[sel][2],3)+' বছর ⇒ T²/r³ = '+fx(P[sel][2]*P[sel][2]/Math.pow(P[sel][1],3),3)+'<br>':'';$('o6').innerHTML=h+'সব গ্রহের জন্য T²/r³ ≈ ১ (বছর²/AU³): তাই লগ-লগ লেখচিত্রে সবাই একই সরলরেখায়।<br>কাল্পনিক গ্রহ '+fx(a,1)+' AU দূরে থাকলে পর্যায়কাল T = r<sup>৩/২</sup> = <b>'+fx(T,2)+' বছর</b>।';}
+  loop(cv,function(t){bg(x,cv);x.strokeStyle='#334155';x.strokeRect(60,30,440,220);T(x,'log r³ →',500,268,DIM,10,'right');T(x,'log T²',64,24,DIM,10);x.strokeStyle='rgba(255,209,102,.5)';x.lineWidth=2;x.beginPath();x.moveTo(lx(0.2),ly(Math.pow(0.2,1.5)));x.lineTo(lx(40),ly(Math.pow(40,1.5)));x.stroke();
+    P.forEach(function(q,i){var X=lx(q[1]),Y=ly(q[2]);dot(x,X,Y,i===sel?'#f472b6':'#60a5fa',i===sel?7+Math.sin(t*5):5);T(x,q[0],X+8,Y+12,i===sel?'#f9a8d4':DIM,10);});var a=A/10;dot(x,lx(a),ly(Math.pow(a,1.5)),'#34d399',6);T(x,'কাল্পনিক',lx(a)-8,ly(Math.pow(a,1.5))-8,GR,10,'right');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৭: পৃথিবী ও সূর্যের ভর ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),m=0,X=100,Y=100;
+  btnGroup('m7',['🌍 পৃথিবীর ভর ও ঘনত্ব','☀️ সূর্যের ভর'],function(i){m=i;upd();});
+  function rd(){X=+$('x7').value;Y=+$('y7').value;upd();}
+  $('x7').oninput=rd;$('y7').oninput=rd;
+  function upd(){if(m===0){var g=9.8*X/100,R=RE*Y/100,M=g*R*R/GG,rho=3*g/(4*Math.PI*GG*R);$('x7v').textContent='g = '+fx(g,2)+' m/s²';$('y7v').textContent='R = '+fx(R/1e3,0)+' km';
+      $('o7').innerHTML='M = gR²/G = '+fx(g,2)+' × ('+big(R)+')² / ৬.৬৭ × ১০⁻¹¹ = <b>'+big(M)+' kg</b><br>গড় ঘনত্ব ρ = 3g/(4πGR) = <b>'+fx(rho,0)+' kg/m³</b> (পাথরের ঘনত্ব ~২৭০০; তাই ভেতরে ঘন লোহার কেন্দ্র আছে)';}
+    else{var r=1.496e11*X/100,Tt=3.156e7*Y/100,Ms=4*Math.PI*Math.PI*r*r*r/(GG*Tt*Tt);$('x7v').textContent='r = '+fx(r/1.496e11,2)+' AU';$('y7v').textContent='T = '+fx(Tt/86400,0)+' দিন';
+      $('o7').innerHTML='GMm/r² = m(2π/T)²r ⇒ M = 4π²r³/(GT²) = <b>'+big(Ms)+' kg</b> (প্রকৃত ≈ ১.৯৯ × ১০³⁰ kg)<br>পৃথিবীর ভর এখানে লাগে না: কক্ষপথের মাপ দিয়েই কেন্দ্রের বস্তুর ভর বের হয়।';}}
+  loop(cv,function(t){bg(x,cv);stars(x,cv,t);if(m===0){earth(x,130,110,70*Y/100);vArw(x,130,110-70*Y/100-40,0,30*X/100,'#f87171','g',2.5);T(x,'🍎',130,110-70*Y/100-46,INK,18,'center');}else{sun(x,130,110,24,t);var a=t*0.8;x.strokeStyle='rgba(148,163,184,.4)';x.beginPath();x.arc(130,110,90*X/100,0,7);x.stroke();earth(x,130+Math.cos(a)*90*X/100,110+Math.sin(a)*90*X/100,6);}
+    T(x,m===0?'⚖️ পৃথিবীকে "ওজন"':'⚖️ সূর্যকে "ওজন"',400,60,AMB,16,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৮: উচ্চতা ও গভীরতায় g ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),r=1;
+  function g(rr){return rr<1?9.8*rr:9.8/(rr*rr);}
+  $('r8').oninput=function(){r=this.value/100;upd();};
+  function upd(){$('r8v').textContent=fx(r,2);var s=r<1?'গভীরতা d = '+fx((1-r)*6371,0)+' km ⇒ g = g₀(১ − d/R) = ':r>1?'উচ্চতা h = '+fx((r-1)*6371,0)+' km ⇒ g = g₀R²/(R + h)² = ':'পৃষ্ঠে g = ';$('o8').innerHTML=s+'<b>'+fx(g(r),3)+' m/s²</b>'+(r===0?' (কেন্দ্রে চারদিকের ভর সমানভাবে টানে, তাই শূন্য)':'')+'<br>ভেতরে g রৈখিকভাবে বাড়ে, পৃষ্ঠে সর্বোচ্চ, বাইরে ব্যস্ত বর্গ হারে কমে। (সুষম ঘনত্ব ধরে)';}
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:60,R:520,T:30,B:220,x0:0,x1:4,y0:0,y1:10,xt:[0,1,2,3,4],yt:[0,5,9.8],xl:'r/R',yl:'g (m/s²)'});x.fillStyle='rgba(59,130,246,.12)';x.fillRect(o.X(0),o.T,o.X(1)-o.X(0),o.B-o.T);T(x,'পৃথিবীর ভেতরে',o.X(0.5),o.B-8,'#93c5fd',10,'center');
+    curve(x,o,g,0,4,AMB,3);dot(x,o.X(r),o.Y(g(r)),'#f472b6',6);T(x,r<1?'⛏️':r>1.05?'🛰️':'🧍',o.X(r),o.Y(g(r))-12,INK,18,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৯: অক্ষাংশ ও ঘূর্ণন ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),lam=23,day=24,rot=0;
+  function rd(){lam=+$('l9').value;day=+$('d9').value;$('l9v').textContent=bn(lam);$('d9v').textContent=fx(day,1);var w=2*Math.PI/(day*3600),c=w*w*RE*Math.pow(Math.cos(lam*D2R),2),ge=9.83-w*w*RE;
+    $('o9').innerHTML='ω = 2π/দিন = '+big(w)+' rad/s; কমে যাওয়া অংশ ω²R cos²λ = <b>'+fx(c,4)+' m/s²</b> ⇒ কার্যকর g = <b>'+fx(9.83-c,3)+' m/s²</b><br>বিষুবরেখায় g = '+fx(ge,3)+(ge<=0?' ⇒ <b>ওজনহীন! মানুষ ভেসে যেত</b>':'')+'। ওজনহীনতার শর্ত ω = √(g/R): দিন ≈ <b>১.৪১ ঘণ্টা</b> হলে (এখনকার চেয়ে ~১৭ গুণ দ্রুত)।';}
+  $('l9').oninput=rd;$('d9').oninput=rd;
+  loop(cv,function(t,dt){rot+=dt*24/day*0.6;bg(x,cv);stars(x,cv,t);var cx=170,cy=135,R=100;earth(x,cx,cy,R);x.strokeStyle='rgba(255,255,255,.35)';for(var k=-2;k<=2;k++){x.beginPath();x.ellipse(cx,cy+k*35,Math.sqrt(R*R-k*k*1225),8,0,0,7);x.stroke();}x.beginPath();x.moveTo(cx,cy-R-20);x.lineTo(cx,cy+R+20);x.stroke();
+    var a=lam*D2R,px=cx+R*Math.cos(a)*Math.cos(rot),py=cy-R*Math.sin(a);if(Math.sin(rot)>-0.2)T(x,'🧍',px,py,INK,16,'center');
+    var w=2*Math.PI/(day*3600),ge=9.83-w*w*RE*Math.pow(Math.cos(a),2);T(x,'কার্যকর g',420,60,DIM,12,'center');T(x,fx(ge,3)+' m/s²',420,90,ge>0?AMB:'#f87171',20,'center','800');var bw=Math.max(0,ge)/9.83*160;x.fillStyle='#1e293b';x.fillRect(340,110,160,12);x.fillStyle=ge>0?GR:'#f87171';x.fillRect(340,110,bw,12);});
+  rd();
+})();
+
+/* ---------- ল্যাব ১০: বিভিন্ন গ্রহে ওজন ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d'),p=2,m=50,tr=-1;
+  var P=[['☿ বুধ',3.7,'#a8a29e'],['♀ শুক্র',8.87,'#fcd34d'],['🌍 পৃথিবী',9.8,'#3b82f6'],['🌙 চাঁদ',1.62,'#d1d5db'],['♂ মঙ্গল',3.71,'#f97316'],['♃ বৃহস্পতি',24.8,'#fdba74'],['☀️ সূর্যপৃষ্ঠ',274,'#fde047']];
+  btnGroup('m10',P.map(function(q){return q[0];}),function(i){p=i;tr=-1;upd();},2);
+  $('w10').oninput=function(){m=+this.value;upd();};$('g10').onclick=function(){tr=0;};
+  function upd(){$('w10v').textContent=bn(m);var g=P[p][1],h=0.5*9.8/g*1;$('o10').innerHTML='ভর = '+bn(m)+' kg (সব জায়গায় একই); ওজন = mg = '+bn(m)+' × '+fx(g,2)+' = <b>'+fx(m*g,0)+' N</b> (পৃথিবীর '+fx(g/9.8,2)+' গুণ)<br>পৃথিবীতে ০.৫ m লাফালে এখানে একই বেগে লাফের উচ্চতা = ০.৫ × ৯.৮/g = <b>'+fx(h,2)+' m</b>।';}
+  loop(cv,function(t,dt){bg(x,cv);var g=P[p][1],v0=Math.sqrt(2*9.8*0.5);if(tr>=0)tr+=dt*0.5;var tc=Math.max(0,tr),T_=2*v0/g,y=tc<T_?v0*tc-0.5*g*tc*tc:0;if(tc>T_+0.5)tr=-1;
+    x.fillStyle=P[p][2];x.fillRect(0,220,540,40);var sc=Math.min(80,150/Math.max(0.5*9.8/g,0.5));T(x,'🧍',150,218-y*sc,INK,38,'center');T(x,'উচ্চতা: '+fx(y,2)+' m',150,40,INK,12,'center');
+    x.fillStyle='#111827';x.fillRect(330,120,160,60);x.strokeStyle=AMB;x.strokeRect(330,120,160,60);T(x,fx(m*g,0)+' N',410,160,AMB,24,'center','800');T(x,'ওজন (স্প্রিং নিক্তি)',410,112,DIM,11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১১: ভারকেন্দ্র ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),ma=2,mb=6,p=50,ang=0,w=0;
+  function cg(){var mr=1;return (ma*0+mb*100+mr*50)/(ma+mb+mr);}
+  function rd(){ma=+$('a11').value;mb=+$('b11').value;p=+$('p11').value;$('a11v').textContent=bn(ma);$('b11v').textContent=bn(mb);$('p11v').textContent=bn(p);upd();}
+  ['a11','b11','p11'].forEach(function(i){$(i).oninput=rd;});
+  function upd(){var c=cg();$('o11').innerHTML='দণ্ড ১ m লম্বা, নিজের ভর ১ kg (মাঝে)। ভারকেন্দ্র x = Σmx/Σm = ('+bn(ma)+' × ০ + ১ × ৫০ + '+bn(mb)+' × ১০০)/'+bn(ma+mb+1)+' = <b>'+fx(c,1)+' cm</b><br>'+(Math.abs(p-c)<1.5?'✅ আলম্ব ঠিক ভারকেন্দ্রের নিচে: দণ্ড ভারসাম্যে।':'আলম্ব ভারকেন্দ্রের '+(p<c?'বামে':'ডানে')+': দণ্ড '+(p<c?'ডানে':'বামে')+' হেলে পড়বে।');}
+  loop(cv,function(t,dt){var c=cg(),tq=(c-p)*(ma+mb+1)*0.02;w+=(tq-w*1.5-ang*0)*dt;ang+=w*dt;ang=Math.max(-0.35,Math.min(0.35,ang));if(Math.abs(p-c)<1.5){ang*=0.9;w*=0.8;}bg(x,cv);var px=70+p*4,py=150;
+    x.fillStyle='#64748b';x.beginPath();x.moveTo(px,py);x.lineTo(px-16,py+50);x.lineTo(px+16,py+50);x.fill();x.save();x.translate(px,py);x.rotate(ang);x.fillStyle='#a16207';x.fillRect(-p*4,-8,400,8);
+    if(ma)H0(x,-p*4,ma,'#60a5fa');if(mb)H0(x,400-p*4,mb,'#f472b6');function H0(x,X,m,c){x.fillStyle=c;x.fillRect(X-10-m,-8-14-m*2,20+2*m,14+m*2);T(x,bn(m),X,-8-6-m,'#0b1424',10,'center','800');}
+    dot(x,(c-p)*4,-4,'#34d399',5);x.restore();T(x,'সবুজ বিন্দু = ভারকেন্দ্র',270,30,GR,11,'center','700');});
+  rd();
+})();
+
+
+/* ---------- ল্যাব ১২: নিরপেক্ষ বিন্দু ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),f=0.5,Mm=7.35e22,D=3.84e8;
+  $('x12').oninput=function(){f=this.value/100;upd();};
+  $('s12').onclick=function(){f=Math.sqrt(ME)/(Math.sqrt(ME)+Math.sqrt(Mm));$('x12').value=Math.round(f*100);upd();};
+  function upd(){$('x12v').textContent=fx(f*100,1);var r1=f*D,r2=(1-f)*D,E1=GG*ME/(r1*r1),E2=GG*Mm/(r2*r2),n=Math.sqrt(ME)/(Math.sqrt(ME)+Math.sqrt(Mm));
+    $('o12').innerHTML='পৃথিবীর টান '+fx(E1*1000,3)+' mN/kg, চাঁদের টান '+fx(E2*1000,3)+' mN/kg ⇒ নিট '+(Math.abs(E1-E2)<E1*0.03?'<b>≈ শূন্য: নিরপেক্ষ বিন্দু!</b>':E1>E2?'পৃথিবীর দিকে':'চাঁদের দিকে')+'<br>নিরপেক্ষ বিন্দু: GM<sub>E</sub>/x² = GM<sub>M</sub>/(d − x)² ⇒ x = d√M<sub>E</sub>/(√M<sub>E</sub> + √M<sub>M</sub>) = <b>'+fx(n*100,1)+'%</b> দূরত্বে (≈ '+fx(n*D/1e3,0)+' km)।';}
+  loop(cv,function(t){bg(x,cv);stars(x,cv,t);var L=40,R=500,Y=120;earth(x,L,Y,26);planet(x,R,Y,8,'#e5e7eb','#64748b');var X=L+(R-L)*f,r1=f*D,r2=(1-f)*D,E1=GG*ME/(r1*r1),E2=GG*Mm/(r2*r2),s=60/Math.max(E1,E2);
+    T(x,'🚀',X,Y+8,INK,22,'center');vArw(x,X,Y-22,-E1*s,0,'#60a5fa','',2.5);vArw(x,X,Y-30,E2*s,0,'#d1d5db','',2.5);var n=Math.sqrt(ME)/(Math.sqrt(ME)+Math.sqrt(Mm));x.strokeStyle='rgba(52,211,153,.5)';x.setLineDash([4,4]);x.beginPath();x.moveTo(L+(R-L)*n,40);x.lineTo(L+(R-L)*n,200);x.stroke();x.setLineDash([]);T(x,'নিরপেক্ষ বিন্দু',L+(R-L)*n,214,GR,10,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৩: বিভব কূপ ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),r=2,v=4;
+  function rd(){r=this&&this.id==='r13'?this.value/100:+$('r13').value/100;v=+$('v13').value;$('r13v').textContent=fx(r,2);$('v13v').textContent=fx(v,1);var V=-GG*ME/(r*RE),K=0.5*v*v*1e6,E=K+V;
+    $('o13').innerHTML='এখানে বিভব V = −GM/r = <b>'+fx(V/1e6,2)+' MJ/kg</b>; প্রতি kg গতিশক্তি ½v² = '+fx(K/1e6,2)+' MJ ⇒ মোট শক্তি = <b>'+fx(E/1e6,2)+' MJ/kg</b><br>'+(E<0?'মোট শক্তি ঋণাত্মক: বস্তু কূপে আবদ্ধ, অসীমে যেতে পারবে না; সর্বোচ্চ যাবে r = GM/|E| = '+fx(GG*ME/(-E)/RE,2)+' R পর্যন্ত।':'মোট শক্তি ধনাত্মক বা শূন্য: বস্তু কূপ থেকে বেরিয়ে অসীমে চলে যাবে (মুক্তি)।');}
+  $('r13').oninput=rd;$('v13').oninput=rd;
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:60,R:520,T:30,B:230,x0:1,x1:8,y0:-65,y1:10,xt:[1,2,4,6,8],yt:[-60,-40,-20,0],xl:'r/R',yl:'MJ/kg'});x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.Y(0));x.lineTo(o.R,o.Y(0));x.stroke();
+    curve(x,o,function(q){return -GG*ME/(q*RE)/1e6;},1,8,'#60a5fa',3);var V=-GG*ME/(r*RE)/1e6,E=V+0.5*v*v;x.strokeStyle=E<0?AMB:GR;x.setLineDash([5,4]);x.lineWidth=2;x.beginPath();x.moveTo(o.X(1),o.Y(E));x.lineTo(o.R,o.Y(E));x.stroke();x.setLineDash([]);
+    dot(x,o.X(r),o.Y(V)-8,'#f472b6',8);vArw(x,o.X(r)+14,o.Y(V),0,o.Y(E)-o.Y(V),AMB,'KE',2);T(x,'মোট শক্তির রেখা',o.R-4,o.Y(E)-6,E<0?AMB:GR,10,'right');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৪: মুক্তিবেগ ---------- */
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d'),p=0,f=0.8,run=false,r=1,v=0,trail=[];
+  var P=[['🌍 পৃথিবী',11.2,'#3b82f6'],['🌙 চাঁদ',2.38,'#d1d5db'],['♂ মঙ্গল',5.03,'#f97316'],['♃ বৃহস্পতি',59.5,'#fdba74']];
+  btnGroup('m14',P.map(function(q){return q[0];}),function(i){p=i;run=false;upd();});
+  $('v14').oninput=function(){f=this.value/100;run=false;upd();};$('g14').onclick=function(){run=true;r=1;v=f;trail=[];};
+  function upd(){$('v14v').textContent=bn(Math.round(f*100))+'%';var ve=P[p][1];$('o14').innerHTML='মুক্তিবেগ v<sub>e</sub> = √(2GM/R) = <b>'+fx(ve,2)+' km/s</b>; নিক্ষেপ বেগ = '+fx(ve*f,2)+' km/s<br>'+(f<1?'v < v<sub>e</sub>: বস্তু সর্বোচ্চ r<sub>max</sub> = R/(১ − v²/v<sub>e</sub>²) = <b>'+fx(1/(1-f*f),2)+' R</b> পর্যন্ত উঠে আবার ফিরে আসবে।':'v ≥ v<sub>e</sub>: বস্তু আর ফিরবে না, অসীমে চলে যাবে।')+'<br>মুক্তিবেগ বস্তুর ভরের ওপর নির্ভর করে না।';}
+  loop(cv,function(t,dt){if(run){for(var k=0;k<10;k++){var d=dt/10*0.6;v+=-0.5/(r*r)*d;r+=v*d;if(r<1){r=1;run=false;break;}}trail.push(r);if(trail.length>400)trail.shift();}bg(x,cv);stars(x,cv,t);var B=260,Rp=50,cx=270;planet(x,cx,B+Rp-20,Rp,'#e2e8f0',P[p][2]);
+    var sc=40,y=B-20-(r-1)*sc;if(y<-20)T(x,'↑ পালিয়ে গেছে!',cx,30,GR,14,'center','800');else T(x,'🚀',cx,y,INK,22,'center');
+    var o=G(x,{L:370,R:525,T:40,B:200,x0:0,x1:400,y0:1,y1:6,xt:[],yt:[1,3,5],xl:'সময়',yl:'r/R'});x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();trail.forEach(function(q,i){var Y=o.Y(Math.min(6,q));i?x.lineTo(o.X(i),Y):x.moveTo(o.X(i),Y);});x.stroke();});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৫: নিউটনের কামান ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),v=6,paths=[],cur=null;
+  $('v15').oninput=function(){v=+this.value;$('v15v').textContent=fx(v,1);upd();};
+  $('g15').onclick=function(){cur={p:[0,1.08],u:[v/7.6*0.962,0],pts:[],done:false};paths.push(cur);if(paths.length>6)paths.shift();};$('x15').onclick=function(){paths=[];cur=null;};
+  function upd(){var vo=7.6,ve=10.75;$('o15').innerHTML='পাহাড়ের উচ্চতায় (r = ১.০৮R) বৃত্তাকার কক্ষীয় বেগ ≈ <b>'+fx(vo,1)+' km/s</b>, মুক্তিবেগ ≈ '+fx(ve,1)+' km/s<br>'+(v<vo-0.1?'v কম: গোলা বাঁকা পথে পৃথিবীতে পড়ে; যত দ্রুত, তত দূরে।':v<vo+0.1?'≈ কক্ষীয় বেগ: গোলা পড়তেই থাকে কিন্তু পৃথিবীর বক্রতার কারণে মাটি ছুঁতে পারে না: বৃত্তাকার কক্ষপথ!':v<ve?'কক্ষীয় বেগের বেশি কিন্তু মুক্তিবেগের কম: উপবৃত্তাকার কক্ষপথ।':'মুক্তিবেগের বেশি: গোলা চিরতরে চলে যায়।')+'<br>নিউটনের কল্পনা: উপগ্রহ আসলে অনবরত পৃথিবীর দিকে "পড়ছে"।';}
+  loop(cv,function(t,dt){bg(x,cv);stars(x,cv,t);var cx=270,cy=165,R=90,k=1/(7.6*7.6*1.08);earth(x,cx,cy,R);x.fillStyle='#57534e';x.beginPath();x.moveTo(cx-14,cy-R+2);x.lineTo(cx,cy-R*1.08);x.lineTo(cx+14,cy-R+2);x.fill();
+    paths.forEach(function(q){if(!q.done){for(var s=0;s<30;s++){var d=0.004,rr=Math.hypot(q.p[0],q.p[1]),a=-1/(rr*rr*rr);q.u[0]+=a*q.p[0]*d;q.u[1]+=a*q.p[1]*d;q.p[0]+=q.u[0]*d;q.p[1]+=q.u[1]*d;if(Math.hypot(q.p[0],q.p[1])<1||q.pts.length>3000||Math.hypot(q.p[0],q.p[1])>4){q.done=true;break;}}q.pts.push([q.p[0],q.p[1]]);}
+      x.strokeStyle='rgba(255,209,102,.7)';x.lineWidth=1.8;x.beginPath();q.pts.forEach(function(pt,i){var X=cx+pt[0]*R,Y=cy-pt[1]*R;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();var l=q.pts[q.pts.length-1];if(l)dot(x,cx+l[0]*R,cy-l[1]*R,'#f87171',3);});
+    T(x,'💣',cx,cy-R*1.08-4,INK,14,'center');});
+  $('v15v').textContent=fx(v,1);upd();
+})();
+
+/* ---------- ল্যাব ১৬: কক্ষীয় বেগ ও পর্যায়কাল ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),h=400,ang=0;
+  btnGroup('m16',['🛰️ ISS (৪০০ km)','📍 GPS (২০,২০০ km)','📡 ভূ-স্থির (৩৫,৮০০ km)','🌙 চাঁদ (৩,৮৪,০০০ km)'],function(i){h=[400,20200,35786,378000][i];$('h16').value=h;upd();},0);
+  $('h16').oninput=function(){h=+this.value;upd();};
+  function vals(){var r=RE+h*1000,v=Math.sqrt(GG*ME/r),Tt=2*Math.PI*r/v;return [r,v,Tt];}
+  function upd(){$('h16v').textContent=big(h);var q=vals(),Tt=q[2];$('o16').innerHTML='r = R + h = '+big(Math.round(q[0]/1000))+' km<br>কক্ষীয় বেগ v = √(GM/r) = <b>'+fx(q[1]/1000,2)+' km/s</b>; পর্যায়কাল T = 2πr/v = <b>'+(Tt<86400*2?fx(Tt/60,1)+' মিনিট ('+fx(Tt/3600,2)+' ঘণ্টা)':fx(Tt/86400,1)+' দিন')+'</b><br>উঁচুতে মহাকর্ষ দুর্বল, তাই কম বেগেই কক্ষপথে থাকা যায়; কিন্তু পথ লম্বা, তাই সময় বেশি লাগে।';}
+  loop(cv,function(t,dt){var q=vals();ang+=dt*2*Math.PI/Math.max(2,q[2]/600);bg(x,cv);stars(x,cv,t);var cx=200,cy=135,R=30,sc=Math.log10(q[0]/RE)/Math.log10(61)*95+R+8;earth(x,cx,cy,R);x.strokeStyle='rgba(148,163,184,.4)';x.beginPath();x.arc(cx,cy,sc,0,7);x.stroke();T(x,'🛰️',cx+Math.cos(ang)*sc,cy-Math.sin(ang)*sc+6,INK,16,'center');
+    T(x,'v = '+fx(q[1]/1000,2)+' km/s',430,80,AMB,16,'center','800');T(x,'T = '+(q[2]<172800?fx(q[2]/3600,2)+' ঘণ্টা':fx(q[2]/86400,1)+' দিন'),430,110,INK,14,'center','700');T(x,'(দূরত্ব লগ স্কেলে)',200,262,DIM,9,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৭: ভূ-স্থির উপগ্রহ ---------- */
+(function(){
+  var cv=$('c17'),x=cv.getContext('2d'),h=20000,ae=0,as=0;
+  $('h17').oninput=function(){h=+this.value;upd();};$('s17').onclick=function(){h=35786;$('h17').value=h;upd();};
+  function T_(){var r=RE+h*1000;return 2*Math.PI*Math.sqrt(r*r*r/(GG*ME));}
+  function upd(){$('h17v').textContent=big(h);var Tt=T_()/3600;$('o17').innerHTML='পর্যায়কাল T = 2π√(r³/GM) = <b>'+fx(Tt,2)+' ঘণ্টা</b> (পৃথিবীর এক আবর্তন ২৩.৯৩ ঘণ্টা)<br>'+(Math.abs(Tt-23.93)<0.1?'✅ ভূ-স্থির! উপগ্রহ ঢাকার আকাশে সবসময় একই জায়গায়; তাই ডিশ অ্যান্টেনা একদিকে স্থির রাখলেই চলে। শর্ত: বিষুবরেখার ওপরে, পৃথিবীর ঘূর্ণনের দিকে, T = ২৪ ঘণ্টা।':Tt<23.93?'উপগ্রহ পৃথিবীর চেয়ে দ্রুত ঘোরে: আকাশে পশ্চিম থেকে পূর্বে সরে যায়।':'উপগ্রহ পিছিয়ে পড়ে: আকাশে পূর্ব থেকে পশ্চিমে সরে।');}
+  loop(cv,function(t,dt){var Tt=T_()/3600;ae+=dt*0.8;as+=dt*0.8*23.93/Tt;bg(x,cv);stars(x,cv,t);var cx=200,cy=135,R=55,O=R+(h/60000)*80+15;earth(x,cx,cy,R);var dx=cx+Math.cos(ae)*R,dy=cy-Math.sin(ae)*R;T(x,'📍',dx,dy,INK,14,'center');
+    x.strokeStyle='rgba(148,163,184,.4)';x.beginPath();x.arc(cx,cy,O,0,7);x.stroke();var sx=cx+Math.cos(as)*O,sy=cy-Math.sin(as)*O;T(x,'🛰️',sx,sy+6,INK,18,'center');x.strokeStyle='rgba(52,211,153,.6)';x.setLineDash([3,4]);x.beginPath();x.moveTo(dx,dy);x.lineTo(sx,sy);x.stroke();x.setLineDash([]);
+    var d=((as-ae)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;T(x,'ঢাকার সাপেক্ষে কোণ: '+fx(d/D2R,0)+'°',430,90,Math.abs(d)<0.05?GR:AMB,14,'center','800');T(x,'T = '+fx(Tt,2)+' h',430,120,INK,13,'center','700');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৮: ওজনহীনতা ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),m=0;
+  var M=[['🛰️ বাইরে থেকে','স্টেশন ও নভোচারী দুজনই একই ত্বরণ g′ ≈ ৮.৭ m/s² নিয়ে পৃথিবীর দিকে পড়ছে আর পাশে এগোচ্ছে; তাই কক্ষপথে ঘোরে।'],['🧑‍🚀 ভেতর থেকে','ভেতরে সবকিছু একসাথে পড়ছে, তাই মেঝে নভোচারীকে ঠেলে না (R = ০): আপাত ওজন শূন্য, সে ভাসে।'],['🛗 পৃথিবীতে পড়ন্ত লিফট','দড়ি ছেঁড়া লিফটেও একই ঘটনা: লিফট ও মানুষ একসাথে g ত্বরণে পড়ে, মেঝের প্রতিক্রিয়া শূন্য।']];
+  btnGroup('m18',M.map(function(q){return q[0];}),function(i){m=i;$('o18').innerHTML=M[i][1]+'<br>৪০০ km উচ্চতায় g′ = g R²/(R + h)² ≈ ৮.৭ m/s², অর্থাৎ মহাকর্ষ পৃথিবীর ~৮৯%। ওজনহীনতা মানে মহাকর্ষ নেই তা নয়, মানে "মুক্ত পতন"।';});
+  $('o18').innerHTML=M[0][1];
+  loop(cv,function(t){bg(x,cv);stars(x,cv,t);if(m===0){var cx=270,cy=300,R=200;earth(x,cx,cy,R);var a=Math.PI/2+Math.sin(t*0.4)*0.6,O=R+40,X=cx+Math.cos(a)*O,Y=cy-Math.sin(a)*O;x.fillStyle='#cbd5e1';x.fillRect(X-24,Y-8,48,16);x.fillStyle='#60a5fa';x.fillRect(X-44,Y-4,18,8);x.fillRect(X+26,Y-4,18,8);vArw(x,X,Y,(cx-X)*0.2,(cy-Y)*0.2,'#f87171','g′',2.5);vArw(x,X,Y,-Math.sin(a)*50,-Math.cos(a)*50,'#34d399','v',2.5);}
+    else if(m===1){x.fillStyle='#1e293b';x.fillRect(120,40,300,200);x.strokeStyle='#64748b';x.strokeRect(120,40,300,200);T(x,'🧑‍🚀',270+Math.sin(t*0.7)*40,140+Math.sin(t*0.9)*30,INK,46,'center');T(x,'🍎',200+Math.cos(t)*20,90+Math.sin(t*1.3)*15,INK,20,'center');T(x,'💧',350,100+Math.sin(t*2)*10,INK,18,'center');T(x,'মেঝের প্রতিক্রিয়া R = ০',270,232,AMB,12,'center','800');}
+    else{var y=((t*60)%160);x.fillStyle='#334155';x.fillRect(220,20,100,240);x.fillStyle='#475569';x.fillRect(225,30+y,90,70);T(x,'🧍',270,85+y-Math.sin(t*3)*3,INK,34,'center');vArw(x,340,60+y,0,40,'#f87171','g',2);T(x,'✂️ দড়ি ছেঁড়া',270,16,DIM,11,'center');}});
+})();
+
+/* ---------- ল্যাব ১৯: চাঁদ-আপেল পরীক্ষা ---------- */
+(function(){
+  var cv=$('c19'),x=cv.getContext('2d'),st=0,t0=0,tt=0;
+  var S=['১) পৃথিবীপৃষ্ঠে আপেলের ত্বরণ g = ৯.৮ m/s² (দূরত্ব R = ৬.৩৭ × ১০⁶ m)','২) চাঁদের দূরত্ব r = ৩.৮৪ × ১০⁸ m ≈ ৬০R ⇒ বিপরীত বর্গ সূত্রে a = g/৬০² = <b>২.৭২ × ১০⁻³ m/s²</b>','৩) চাঁদের পর্যায়কাল T = ২৭.৩ দিন = ২.৩৬ × ১০⁶ s ⇒ কেন্দ্রমুখী ত্বরণ 4π²r/T² = <b>২.৭২ × ১০⁻³ m/s²</b>','৪) দুই মান মিলে গেল! অর্থাৎ আপেলকে যে বল টানে, সেই একই বল দূরত্বের বর্গের ব্যস্তানুপাতে দুর্বল হয়ে চাঁদকে কক্ষপথে রাখে: সর্বজনীন মহাকর্ষ।'];
+  $('g19').onclick=function(){st=Math.min(3,st+1);t0=tt;upd();};
+  function upd(){$('o19').innerHTML=S.slice(0,st+1).join('<br>');$('g19').textContent=st<3?'🔍 পরের ধাপ':'✅ শেষ';}
+  loop(cv,function(t){tt=t;bg(x,cv);stars(x,cv,t);var cx=80,cy=150;earth(x,cx,cy,40);var a=t*0.3,mx=cx+Math.cos(a)*380*0.9,my=cy-Math.sin(a)*110;x.strokeStyle='rgba(148,163,184,.3)';x.beginPath();x.ellipse(cx,cy,342,110,0,0,7);x.stroke();planet(x,mx,my,10,'#e5e7eb','#64748b');
+    var ay=((t*1.2)%1);T(x,'🍎',cx+10,cy-60+ay*18,INK,16,'center');if(st>=1)vArw(x,mx,my,(cx-mx)*0.12,(cy-my)*0.12,AMB,'a',2.5);if(st>=2)vArw(x,mx,my,-Math.sin(a)*40,-Math.cos(a)*40*0.3,'#34d399','v',2);T(x,'R',cx,cy+56,DIM,11,'center');T(x,'r ≈ ৬০R',300,250,DIM,11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ২০: উপগ্রহের শক্তি ---------- */
+(function(){
+  var cv=$('c20'),x=cv.getContext('2d'),r1=1.1,r2=3,m=1000;
+  function rd(){r1=$('a20').value/100;r2=$('b20').value/100;$('a20v').textContent=fx(r1,2);$('b20v').textContent=fx(r2,2);var e=function(r){var k=GG*ME*m/(r*RE);return [k/2,-k,-k/2];},A=e(r1),B=e(r2);
+    $('o20').innerHTML='কক্ষপথ ১: KE '+big(Math.round(A[0]/1e6))+' MJ, PE '+big(Math.round(A[1]/1e6))+' MJ, মোট <b>'+big(Math.round(A[2]/1e6))+' MJ</b><br>কক্ষপথ ২: KE '+big(Math.round(B[0]/1e6))+' MJ, PE '+big(Math.round(B[1]/1e6))+' MJ, মোট <b>'+big(Math.round(B[2]/1e6))+' MJ</b><br>ওপরে তুলতে লাগবে ΔE = '+big(Math.round((B[2]-A[2])/1e6))+' MJ। লক্ষ করো: KE = −মোট শক্তি, PE = ২ × মোট শক্তি।';}
+  $('a20').oninput=rd;$('b20').oninput=rd;
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:60,R:520,T:30,B:230,x0:1,x1:8,y0:-60,y1:30,xt:[1,2,4,6,8],yt:[-60,-30,0,30],xl:'r/R',yl:'GJ'}),k=function(r){return GG*ME*m/(r*RE)/1e9;};x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.Y(0));x.lineTo(o.R,o.Y(0));x.stroke();
+    curve(x,o,function(r){return k(r)/2;},1,8,'#60a5fa',2.5);curve(x,o,function(r){return -k(r);},1,8,'#34d399',2.5);curve(x,o,function(r){return -k(r)/2;},1,8,AMB,3);[r1,r2].forEach(function(r,i){x.strokeStyle='rgba(244,114,182,.6)';x.setLineDash([3,3]);x.beginPath();x.moveTo(o.X(r),o.T);x.lineTo(o.X(r),o.B);x.stroke();x.setLineDash([]);T(x,bn(i+1),o.X(r)+4,o.T+12,'#f9a8d4',12,'left','800');});
+    T(x,'KE',500,o.Y(k(7)/2)-6,'#93c5fd',11);T(x,'PE',500,o.Y(-k(7))+14,'#86efac',11);T(x,'মোট',500,o.Y(-k(7)/2)-6,AMB,11);});
+  rd();
+})();
+
+/* ---------- ল্যাব ২১: আনত তলে মার্বেল (ব্যবহারিক) ---------- */
+(function(){
+  var cv=$('c21'),x=cv.getContext('2d'),s=50,a=0.6+Math.random()*0.3,rows=[],tr=-1,meas=0;
+  $('s21').oninput=function(){s=+this.value;$('s21v').textContent=bn(s);tr=-1;};
+  $('g21').onclick=function(){tr=0;meas=Math.sqrt(2*s/100/a)+(Math.random()-0.5)*0.08;};$('x21').onclick=function(){rows=[];upd();};
+  function upd(){if(!rows.length){$('o21').innerHTML='দূরত্ব বেছে "ছাড়ো" চাপো। অন্তত ৩টি ভিন্ন দূরত্বে পরীক্ষা করো।';return;}var h='<table><tr><th>s (cm)</th><th>t (s)</th><th>t² (s²)</th><th>s/t² (cm/s²)</th></tr>'+rows.map(function(r){return '<tr><td>'+bn(r[0])+'</td><td>'+fx(r[1],2)+'</td><td>'+fx(r[1]*r[1],3)+'</td><td>'+fx(r[0]/(r[1]*r[1]),1)+'</td></tr>';}).join('')+'</table>';
+    var av=rows.reduce(function(p,r){return p+r[0]/(r[1]*r[1]);},0)/rows.length;$('o21').innerHTML=h+'গড় s/t² = <b>'+fx(av,1)+' cm/s²</b>'+(rows.length>=3?' ⇒ সব সারিতে প্রায় সমান: <b>s ∝ t²</b>, পড়ন্ত বস্তুর তৃতীয় সূত্র যাচাই হলো। (s/t² = a/২; ঢাল খাড়া করলে মান বাড়ে, ৯০°-এ হতো g/২)':'');}
+  loop(cv,function(t,dt){bg(x,cv);H0();function H0(){x.fillStyle='#3b2f2a';x.fillRect(0,230,540,30);}var th=0.18,X0=40,Y0=60,L=470,cs=L/200,ex=X0+L*Math.cos(th),ey=Y0+L*Math.sin(th);lnB(x,[[X0,Y0],[ex,ey]],'#a16207',10);x.fillStyle='#78350f';x.fillRect(X0-8,Y0,10,170);
+    var sx=X0+(200-s)*cs*Math.cos(th),sy=Y0+(200-s)*cs*Math.sin(th);lnB(x,[[sx,sy-14],[sx,sy+14]],'#f8fafc',2);T(x,bn(s)+' cm',sx,sy-18,INK,11,'center');
+    var p=0;if(tr>=0){tr+=dt*0.6;var tc=Math.min(tr,meas);p=Math.min(s,0.5*a*100*tc*tc*(s/(0.5*a*100*meas*meas)));if(tr>=meas&&tr-dt*0.6<meas){rows.push([s,meas]);upd();}}
+    var d=200-s+p;dot(x,X0+d*cs*Math.cos(th),Y0+d*cs*Math.sin(th)-9,'#60a5fa',8);x.fillStyle='#111827';x.fillRect(400,120,120,50);x.strokeStyle='#22c55e';x.strokeRect(400,120,120,50);T(x,fx(tr<0?0:Math.min(tr,meas),2)+' s',460,153,'#22c55e',20,'center','800');});
+  upd();
+})();
+
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['মহাকর্ষীয় ধ্রুবক G-এর মান কত?','৬.৬৭ × ১০⁻¹¹ N m² kg⁻²',['৯.৮ m s⁻²','৬.৬৭ × ১০¹¹ N m² kg⁻²','৬.০২ × ১০²³'],'সর্বজনীন ধ্রুবক।'],
+ ['G প্রথম কে মাপেন?','ক্যাভেন্ডিশ',['নিউটন','কেপলার','গ্যালিলিও'],'মোচড় নিক্তি, ১৭৯৮।'],
+ ['দুটি বস্তুর দূরত্ব দ্বিগুণ করলে মহাকর্ষ বল কত হবে?','এক-চতুর্থাংশ',['অর্ধেক','দ্বিগুণ','চারগুণ'],'F ∝ 1/r²।'],
+ ['G ও g-এর মধ্যে কোনটি সর্বজনীন ধ্রুবক?','G',['g','দুটোই','কোনোটিই নয়'],'g স্থানভেদে বদলায়।'],
+ ['g ও G-এর সম্পর্ক কোনটি?','g = GM/R²',['g = GM/R','G = gM/R²','g = GMR²'],'mg = GMm/R²।'],
+ ['কেপলারের প্রথম সূত্র অনুযায়ী গ্রহের কক্ষপথ কেমন?','উপবৃত্তাকার, সূর্য একটি ফোকাসে',['বৃত্তাকার, সূর্য কেন্দ্রে','পরাবৃত্তাকার','সরলরৈখিক'],'কক্ষপথের সূত্র।'],
+ ['কেপলারের দ্বিতীয় সূত্র কোন সংরক্ষণ নীতির ফল?','কৌণিক ভরবেগ',['রৈখিক ভরবেগ','শক্তি','ভর'],'কেন্দ্রীয় বল, টর্ক নেই।'],
+ ['গ্রহ সূর্যের সবচেয়ে কাছে থাকলে বেগ কেমন?','সর্বোচ্চ',['সর্বনিম্ন','শূন্য','গড় বেগের সমান'],'সমান ক্ষেত্রফল।'],
+ ['কেপলারের তৃতীয় সূত্র কোনটি?','T² ∝ r³',['T ∝ r²','T³ ∝ r²','T ∝ r'],'পর্যায়কালের সূত্র।'],
+ ['কোনো গ্রহের দূরত্ব ৪ AU হলে পর্যায়কাল কত বছর?','৮',['৪','১৬','২'],'T = r^(3/2)।'],
+ ['T² = (4π²/GM)r³ সূত্রে M কার ভর?','কেন্দ্রীয় বস্তুর (সূর্যের)',['গ্রহের','দুটোর যোগফল','চাঁদের'],'গ্রহের ভর কাটাকাটি।'],
+ ['পৃথিবীপৃষ্ঠ থেকে R উচ্চতায় g-এর মান কত?','g/4',['g/2','2g','g'],'R²/(2R)²।'],
+ ['খুব কম উচ্চতা h-এ g-এর সূত্র কোনটি?','g(1 − 2h/R)',['g(1 − h/R)','g(1 + 2h/R)','g(1 − h/2R)'],'দ্বিপদ সন্নিকর্ষ।'],
+ ['পৃথিবীর কেন্দ্রে g-এর মান কত?','শূন্য',['৯.৮ m/s²','অসীম','৪.৯ m/s²'],'g(1 − d/R), d = R।'],
+ ['পৃথিবীপৃষ্ঠ থেকে R/2 গভীরতায় g কত?','g/2',['g/4','2g','0'],'g(1 − ½)।'],
+ ['বিষুবরেখায় g মেরুর তুলনায় কেমন?','কম',['বেশি','সমান','শূন্য'],'ঘূর্ণন ও আকৃতি দুটোর কারণে।'],
+ ['অক্ষাংশে g-এর সূত্র কোনটি?','g − ω²R cos²λ',['g + ω²R cos²λ','g − ω²R sin²λ','g cos λ'],'কেন্দ্রমুখী ত্বরণের অংশ।'],
+ ['পৃথিবীর ঘূর্ণন থেমে গেলে কোথায় g বদলাবে না?','মেরুতে',['বিষুবরেখায়','সবখানে বদলাবে','৪৫° অক্ষাংশে'],'cos ৯০° = ০।'],
+ ['চাঁদে g পৃথিবীর প্রায় কত অংশ?','১/৬',['১/২','১/১০','সমান'],'≈ ১.৬২ m/s²।'],
+ ['চাঁদে গেলে তোমার কী বদলাবে?','ওজন, ভর নয়',['ভর, ওজন নয়','দুটোই','কোনোটিই নয়'],'W = mg।'],
+ ['ভারকেন্দ্র কী?','যে বিন্দু দিয়ে বস্তুর সম্পূর্ণ ওজন ক্রিয়া করে',['বস্তুর জ্যামিতিক কেন্দ্র সবসময়','যেখানে ভর শূন্য','বস্তুর সবচেয়ে ভারী বিন্দু'],'সংজ্ঞা।'],
+ ['ত্রিভুজাকার পাতের ভারকেন্দ্র কোথায়?','মধ্যমাগুলোর ছেদবিন্দুতে',['লম্বগুলোর ছেদবিন্দুতে','একটি শীর্ষে','ভূমির মধ্যবিন্দুতে'],'মধ্যমা।'],
+ ['মহাকর্ষীয় প্রাবল্যের একক কোনটি?','N kg⁻¹',['J kg⁻¹','N m','kg m⁻²'],'= m s⁻²।'],
+ ['মহাকর্ষীয় বিভবের মান সবসময় কেমন?','ঋণাত্মক',['ধনাত্মক','শূন্য','অসীম'],'V = −GM/r।'],
+ ['মহাকর্ষীয় বিভবের একক কী?','J kg⁻¹',['N kg⁻¹','J','N'],'কাজ/ভর।'],
+ ['প্রাবল্য ও বিভবের সম্পর্ক কী?','E = −dV/dr',['E = dV/dr','E = V/r²','E = Vr'],'—'],
+ ['পৃথিবী-চাঁদের নিরপেক্ষ বিন্দু কোথায়?','পৃথিবী থেকে প্রায় ০.৯ গুণ দূরত্বে',['ঠিক মাঝখানে','চাঁদের পৃষ্ঠে','পৃথিবীর পৃষ্ঠে'],'√(81) = 9 অনুপাত।'],
+ ['পৃথিবীর ভর নির্ণয়ের সূত্র কোনটি?','M = gR²/G',['M = gR/G','M = GR²/g','M = g/GR²'],'—'],
+ ['পৃথিবীর গড় ঘনত্ব প্রায় কত?','৫৫০০ kg/m³',['১০০০ kg/m³','২৭০০ kg/m³','১১,০০০ kg/m³'],'3g/(4πGR)।'],
+ ['পৃথিবীতে মুক্তিবেগ কত?','১১.২ km/s',['৭.৯ km/s','৩ × ১০⁸ m/s','২.৪ km/s'],'√(2gR)।'],
+ ['মুক্তিবেগের সূত্র কোনটি?','√(2GM/R)',['√(GM/R)','2GM/R','√(GM/2R)'],'½mv² = GMm/R।'],
+ ['মুক্তিবেগ কিসের ওপর নির্ভর করে না?','নিক্ষিপ্ত বস্তুর ভর',['গ্রহের ভর','গ্রহের ব্যাসার্ধ','g-এর মান'],'m কাটাকাটি।'],
+ ['চাঁদে বায়ুমণ্ডল নেই কারণ—','মুক্তিবেগ কম, গ্যাস অণু পালিয়ে যায়',['চাঁদ ঠান্ডা','চাঁদে আলো নেই','চাঁদ ঘোরে না'],'~২.৪ km/s।'],
+ ['মুক্তিবেগ ও কক্ষীয় বেগের সম্পর্ক কী?','v_e = √2 v_o',['v_e = 2v_o','v_e = v_o','v_o = √2 v_e'],'পৃষ্ঠের কাছে।'],
+ ['পৃথিবীপৃষ্ঠের কাছে কক্ষীয় বেগ কত?','৭.৯ km/s',['১১.২ km/s','৩০ km/s','১ km/s'],'√(gR)।'],
+ ['উপগ্রহ যত ওপরে, কক্ষীয় বেগ তত—','কম',['বেশি','সমান','শূন্য'],'v = √(GM/r)।'],
+ ['উপগ্রহের পর্যায়কালের সূত্র কোনটি?','T = 2π√(r³/GM)',['T = 2π√(r/GM)','T = 2πr²/GM','T = √(GM/r³)'],'—'],
+ ['ভূ-স্থির উপগ্রহের পর্যায়কাল কত?','২৪ ঘণ্টা',['১২ ঘণ্টা','৮৪ মিনিট','২৭ দিন'],'পৃথিবীর আবর্তনের সমান।'],
+ ['ভূ-স্থির উপগ্রহের উচ্চতা প্রায় কত?','৩৬,০০০ km',['৪০০ km','৩,৮৪,০০০ km','৬৪০০ km'],'r ≈ ৪২,২০০ km।'],
+ ['ভূ-স্থির উপগ্রহ কোন তলে ঘোরে?','বিষুবীয় তলে',['মেরু তলে','যেকোনো তলে','কর্কটক্রান্তি বরাবর'],'পৃথিবীর ঘূর্ণনের দিকে।'],
+ ['বঙ্গবন্ধু স্যাটেলাইট-১ কোন ধরনের?','ভূ-স্থির যোগাযোগ উপগ্রহ',['নিম্ন কক্ষপথের','মেরু কক্ষপথের','চাঁদের উপগ্রহ'],'টিভি ও যোগাযোগ।'],
+ ['উপগ্রহের মোট শক্তি কত?','−GMm/2r',['GMm/2r','−GMm/r','শূন্য'],'আবদ্ধ।'],
+ ['উপগ্রহের গতিশক্তি ও মোট শক্তির সম্পর্ক কী?','KE = −মোট শক্তি',['KE = মোট শক্তি','KE = 2 × মোট','KE = 0'],'GMm/2r।'],
+ ['মহাকাশ স্টেশনে নভোচারী ভাসে কারণ—','স্টেশন ও নভোচারী একসাথে মুক্তভাবে পড়ছে',['সেখানে মহাকর্ষ নেই','বায়ু নেই','চুম্বক বল আছে'],'আপাত ওজন শূন্য।'],
+ ['৪০০ km উচ্চতায় g পৃথিবীপৃষ্ঠের প্রায় কত শতাংশ?','৮৯%',['০%','৫০%','১০%'],'R²/(R + h)²।'],
+ ['নিউটনের চাঁদ-আপেল পরীক্ষায় চাঁদের ত্বরণ প্রায় কত?','২.৭ × ১০⁻³ m/s²',['৯.৮ m/s²','১.৬ m/s²','০'],'g/৩৬০০।'],
+ ['পড়ন্ত বস্তুর দ্বিতীয় সূত্র কোনটি?','v ∝ t',['h ∝ t','v ∝ t²','h ∝ v'],'—'],
+ ['আনত তলে মার্বেল দিয়ে পড়ন্ত বস্তুর সূত্র যাচাই সহজ কেন?','ত্বরণ কম, সময় মাপা সহজ',['ঘর্ষণ বেশি','মার্বেল ভারী','g বেড়ে যায়'],'a = g sin θ।'],
+ ['মার্বেল ১ s-এ ৩০ cm গেলে ২ s-এ কত যাবে?','১২০ cm',['৬০ cm','৯০ cm','২৪০ cm'],'s ∝ t²।'],
+ ['কোনো গ্রহের ভর দ্বিগুণ ও ব্যাসার্ধ দ্বিগুণ হলে g কত হবে?','অর্ধেক',['দ্বিগুণ','একই','চারগুণ'],'2M/(2R)²।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['নিউটনের মহাকর্ষ সূত্র বিবৃত করো ও G-এর সংজ্ঞা দাও।','মহাবিশ্বের যেকোনো দুটি বস্তুকণা পরস্পরকে আকর্ষণ করে; এ বল তাদের ভরের গুণফলের সমানুপাতিক ও দূরত্বের বর্গের ব্যস্তানুপাতিক এবং সংযোগ রেখা বরাবর ক্রিয়া করে: F = Gm₁m₂/r²। একক ভরের দুটি কণা একক দূরত্বে থাকলে যে বলে আকর্ষণ করে তার মানই G = ৬.৬৭ × ১০⁻¹¹ N m² kg⁻²।'],
+ ['G-কে সর্বজনীন ধ্রুবক বলা হয় কেন, অথচ g ধ্রুবক নয় কেন?','G-এর মান বস্তুর ভর, প্রকৃতি, মাধ্যম, তাপমাত্রা বা স্থানের ওপর নির্ভর করে না, মহাবিশ্বের সর্বত্র এক। কিন্তু g = GM/R² নির্ভর করে গ্রহের ভর ও ব্যাসার্ধ, উচ্চতা, গভীরতা, অক্ষাংশ ও ঘূর্ণনের ওপর, তাই স্থানভেদে বদলায়।'],
+ ['কেপলারের তিনটি সূত্র লেখো।','(১) প্রতিটি গ্রহ সূর্যকে একটি ফোকাসে রেখে উপবৃত্তাকার পথে ঘোরে। (২) সূর্য ও গ্রহের সংযোগ রেখা সমান সময়ে সমান ক্ষেত্রফল অতিক্রম করে। (৩) গ্রহের পর্যায়কালের বর্গ সূর্য থেকে তার গড় দূরত্বের ঘনের সমানুপাতিক, T² ∝ r³।'],
+ ['নিউটনের মহাকর্ষ সূত্র থেকে কেপলারের তৃতীয় সূত্র প্রতিপাদন করো।','বৃত্তাকার কক্ষপথে মহাকর্ষ কেন্দ্রমুখী বল জোগায়: GMm/r² = mω²r = m(2π/T)²r। সাজালে T² = (4π²/GM)r³। এখানে 4π²/GM ধ্রুবক (সব গ্রহের জন্য একই), তাই T² ∝ r³।'],
+ ['উচ্চতার সাথে g-এর পরিবর্তনের রাশিমালা প্রতিপাদন করো।','পৃষ্ঠে g = GM/R², h উচ্চতায় g<sub>h</sub> = GM/(R + h)²। ভাগ করে g<sub>h</sub>/g = R²/(R + h)² = (১ + h/R)⁻²। h ≪ R হলে দ্বিপদ উপপাদ্যে g<sub>h</sub> ≈ g(১ − 2h/R)।'],
+ ['গভীরতার সাথে g কীভাবে বদলায়?','d গভীরতায় বস্তুর ওপরের খোলসের মোট আকর্ষণ শূন্য, শুধু (R − d) ব্যাসার্ধের ভেতরের গোলক টানে। সুষম ঘনত্ব ρ ধরলে g = (4/3)πGρr, যা r-এর সমানুপাতিক; তাই g<sub>d</sub> = g(১ − d/R)। কেন্দ্রে g = ০।'],
+ ['পৃথিবীর আহ্নিক গতির জন্য g কীভাবে বদলায়?','λ অক্ষাংশে বস্তু R cos λ ব্যাসার্ধের বৃত্তে ঘোরে; এর জন্য প্রয়োজনীয় কেন্দ্রমুখী ত্বরণ ω²R cos λ অভিকর্ষ থেকে নেওয়া হয়। এর লম্বাংশ বাদ দিয়ে কার্যকর g<sub>λ</sub> = g − ω²R cos²λ। বিষুবরেখায় (λ = ০) হ্রাস সর্বোচ্চ, মেরুতে (λ = ৯০°) শূন্য।'],
+ ['মহাকর্ষীয় প্রাবল্য ও বিভব কী?','কোনো বিন্দুতে একক ভরের ওপর মহাকর্ষ বলই প্রাবল্য, E = GM/r² (N kg⁻¹), দিক ভরের কেন্দ্রমুখী। একক ভরকে অসীম থেকে ঐ বিন্দুতে আনতে মহাকর্ষ বল যে কাজ করে তার ঋণাত্মক মান বিভব, V = −GM/r (J kg⁻¹)। E = −dV/dr।'],
+ ['পৃথিবীর ভর ও গড় ঘনত্ব কীভাবে বের করা যায়?','পৃষ্ঠে mg = GMm/R² থেকে M = gR²/G = ৯.৮ × (৬.৩৭ × ১০⁶)²/৬.৬৭ × ১০⁻¹¹ ≈ ৬ × ১০²⁴ kg। আয়তন (4/3)πR³ দিয়ে ভাগ করে ঘনত্ব ρ = 3g/(4πGR) ≈ ৫৫০০ kg m⁻³।'],
+ ['মুক্তিবেগ কী? এর রাশিমালা প্রতিপাদন করো।','যে ন্যূনতম বেগে পৃষ্ঠ থেকে নিক্ষেপ করলে বস্তু আর ফিরে আসে না তা মুক্তিবেগ। অসীমে পৌঁছাতে গতিশক্তি অন্তত মহাকর্ষীয় বিভবশক্তির মানের সমান হতে হবে: ½mv² = GMm/R ⇒ v<sub>e</sub> = √(2GM/R) = √(2gR) ≈ ১১.২ km/s।'],
+ ['কক্ষীয় বেগ ও পর্যায়কালের রাশিমালা লেখো।','r ব্যাসার্ধের বৃত্তাকার কক্ষপথে GMm/r² = mv²/r ⇒ v<sub>o</sub> = √(GM/r); পৃষ্ঠের কাছে √(gR) ≈ ৭.৯ km/s। পর্যায়কাল T = 2πr/v<sub>o</sub> = 2π√(r³/GM)।'],
+ ['ভূ-স্থির উপগ্রহ কী? এর শর্তগুলো কী?','যে উপগ্রহ পৃথিবী থেকে আকাশের একই জায়গায় স্থির দেখায়। শর্ত: (১) পর্যায়কাল পৃথিবীর আবর্তনের সমান, ২৪ ঘণ্টা; (২) বিষুবরেখার তলে ঘোরে; (৩) পৃথিবীর ঘূর্ণনের দিকে (পশ্চিম থেকে পূর্বে)। T = ২৪ h বসিয়ে r ≈ ৪২,২০০ km, উচ্চতা ≈ ৩৬,০০০ km। এটি যোগাযোগ ও সম্প্রচারে ব্যবহৃত হয়।'],
+ ['মহাকাশযানে নভোচারী ওজনহীনতা অনুভব করে কেন?','কক্ষপথে মহাকাশযান ও নভোচারী দুজনেই পৃথিবীর দিকে একই ত্বরণে মুক্তভাবে পড়ছে (একই সময়ে পাশে এগোচ্ছে বলে মাটিতে পৌঁছায় না)। তাই মেঝে নভোচারীর ওপর কোনো প্রতিক্রিয়া বল দেয় না, আপাত ওজন শূন্য। মহাকর্ষ সেখানে প্রায় ৯০% থাকে।'],
+ ['উপগ্রহের মোট শক্তি ঋণাত্মক কেন এবং এর অর্থ কী?','গতিশক্তি GMm/2r ও বিভবশক্তি −GMm/r যোগ করে মোট শক্তি −GMm/2r। ঋণাত্মক মোট শক্তি মানে উপগ্রহ পৃথিবীর সাথে আবদ্ধ; একে অসীমে মুক্ত করতে অন্তত GMm/2r শক্তি (বন্ধন শক্তি) দিতে হবে।'],
+ ['নিউটন কীভাবে দেখান যে আপেল ও চাঁদ একই বলে আকৃষ্ট?','চাঁদের দূরত্ব পৃথিবীর ব্যাসার্ধের প্রায় ৬০ গুণ। বিপরীত বর্গ সূত্র সত্য হলে চাঁদের ত্বরণ হবে g/৬০² ≈ ২.৭ × ১০⁻³ m/s²। আবার চাঁদের কক্ষপথ ও পর্যায়কাল (২৭.৩ দিন) থেকে কেন্দ্রমুখী ত্বরণ 4π²r/T² ≈ ২.৭ × ১০⁻³ m/s²। দুটি মিলে যাওয়ায় প্রমাণ হয় একই মহাকর্ষ বল দুটির কারণ।'],
+ ['আনত তলে মার্বেল দিয়ে পড়ন্ত বস্তুর সূত্র কীভাবে যাচাই করা হয়?','মসৃণ খাঁজকাটা আনত তলে বিভিন্ন দূরত্ব s থেকে স্থির অবস্থায় মার্বেল ছেড়ে নিচে পৌঁছাতে সময় t স্টপওয়াচে মাপা হয় (প্রতিটি ৩ বার, গড়)। প্রতিটির জন্য s/t² হিসাব করলে প্রায় সমান পাওয়া যায়, অর্থাৎ s ∝ t²। আনত তলে ত্বরণ কম বলে সময় মাপা সহজ হয়।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
