@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6q2mziIr7O3rz7kfE1ZxUBZrf1iRCehAYQZ3riOgruE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভৌতজগৎ ও পরিমাপ - ShikboLab</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="📏 একাদশ-দ্বাদশ শ্রেণি পদার্থবিজ্ঞান ১ম পত্র অধ্যায় ১ (ভৌতজগৎ ও পরিমাপ) — পদার্থবিজ্ঞানের পরিসর, অনুকল্প-সূত্র-তত্ত্ব, স্থান-কাল-ভর, মৌলিক ও লব্ধ রাশি, মাত্রা ও মাত্রা সমীকরণ, পরিমাপের ত্রুটি, তাৎপর্যপূর্ণ অঙ্ক, ভার্নিয়ার, স্ক্রু গজ, স্ফেরোমিটার ও নিক্তির বাংলা নোট, ২১টি ইন্টারঅ্যাকটিভ ল্যাব ও কুইজ।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.tabs{flex-wrap:wrap}
+.say{background:#fff4dc;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.warn{background:#fdeceb;border-left:5px solid #e76f51;border-radius:8px;padding:10px 14px;margin:12px 0}
+.fb{font-weight:700;margin-top:8px;min-height:24px}
+.pcard{background:#eaf7f5;border-radius:12px;padding:12px 14px;margin:8px 0}
+.pr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pr .btn{flex:1 1 110px}
+.pr.sm .btn{flex:0 0 auto;padding:6px 10px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.on{background:var(--navy)!important;color:#fff!important;box-shadow:0 0 0 3px #e9a23b,0 8px 18px -8px rgba(31,58,95,.7)!important}
+.ans{display:none;background:#eaf7f5;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ans.open{display:block}
+.ctl2{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;align-items:flex-end}.ctl2 label{font-weight:700;color:var(--navy)}
+.ctl2 input,.ctl2 select{font-family:inherit;font-size:17px;padding:6px 10px;border-radius:8px;border:2px solid #cfd9e1;width:140px;max-width:100%}
+.ctl2 input[type=range]{width:200px;padding:0;border:0}.ctl2 input[type=checkbox]{width:auto}
+.cv{display:block;width:100%;max-width:540px;height:auto;margin:10px auto;border-radius:12px;background:#0f1b2b}
+.big2{font-size:22px;font-weight:800;color:var(--navy);margin-top:6px;word-break:break-word}
+table.t{width:100%;border-collapse:collapse;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}table.t th{background:#eaf2f8}
+td.ok{background:#dff5ee}
+.srt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #cfd9e1;border-radius:10px;padding:8px 10px;margin:6px 0}
+.srt span{flex:1 1 220px;font-weight:600}.srt .btn{flex:0 0 auto;padding:6px 12px}
+.srt.ok{border-color:#2a9d8f;background:#dff5ee}.srt.no{border-color:#e76f51;background:#fdeceb}
+.fm{font-family:system-ui,'Segoe UI',Arial,sans-serif}
+</style>
+<link rel="stylesheet" href="../css/theme.css?v=2">
+<link rel="stylesheet" href="../css/motion.css">
+<script src="../js/motion.js" defer></script>
+<script src="../js/theme.js?v=2" defer></script>
+<script src="../js/prices.js"></script>
+<script src="../js/demo-saas.js?v=13"></script>
+<script src="../js/lab-boost.js?v=1" data-hidpi="0"></script>
+<link rel="stylesheet" href="../css/sl-themes.css?v=3">
+<script src="../js/sl-themes.js?v=2"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../index.html">Shikbo<span>Lab</span></a>
+  <a class="back" href="../index.html#physics">&larr; সব অধ্যায়</a>
+</header>
+<div class="wrap">
+  <div class="crumb">⚛️ পদার্থবিজ্ঞান ১ম পত্র &rsaquo; একাদশ-দ্বাদশ শ্রেণি &rsaquo; অধ্যায় ১</div>
+  <h1 class="title">📏 ভৌতজগৎ ও পরিমাপ</h1>
+  <nav class="tabs"><a href="#note">📝 নোট</a><a href="#lab1">🧪 ল্যাব ১</a><a href="#lab2">🧪 ল্যাব ২</a><a href="#lab3">🧪 ল্যাব ৩</a><a href="#lab4">🧪 ল্যাব ৪</a><a href="#lab5">🧪 ল্যাব ৫</a><a href="#lab6">🧪 ল্যাব ৬</a><a href="#lab7">🧪 ল্যাব ৭</a><a href="#lab8">🧪 ল্যাব ৮</a><a href="#lab9">🧪 ল্যাব ৯</a><a href="#lab10">🧪 ল্যাব ১০</a><a href="#lab11">🧪 ল্যাব ১১</a><a href="#lab12">🧪 ল্যাব ১২</a><a href="#lab13">🧪 ল্যাব ১৩</a><a href="#lab14">🧪 ল্যাব ১৪</a><a href="#lab15">🧪 ল্যাব ১৫</a><a href="#lab16">🧪 ল্যাব ১৬</a><a href="#lab17">🧪 ল্যাব ১৭</a><a href="#lab18">🧪 ল্যাব ১৮</a><a href="#lab19">🧪 ল্যাব ১৯</a><a href="#lab20">🧪 ল্যাব ২০</a><a href="#lab21">🧪 ল্যাব ২১</a><a href="#quiz">❓ কুইজ</a><a href="#qa">✍️ প্রশ্নোত্তর</a></nav>
+
+  <section class="panel" id="note">
+    <h2>📝 সহজ নোট</h2>
+    <div class="key">🎯 <b>এই অধ্যায়ে শিখবে:</b> ভৌতজগতের প্রকৃতি; পদার্থবিজ্ঞানের পরিসর ও শাখা; ধারণা, অনুকল্প, স্বীকার্য, সূত্র, নীতি ও তত্ত্ব; পদার্থবিজ্ঞানের সাথে অন্যান্য বিজ্ঞানের সম্পর্ক; স্থান, কাল ও ভর; পরিমাপের মূলনীতি; মৌলিক ও লব্ধ রাশি ও একক; মাত্রা ও মাত্রা সমীকরণ; রাশি লেখার নিয়ম; পর্যবেক্ষণ ও পরীক্ষণের বিকাশ; পরিমাপের ত্রুটি ও শুদ্ধতর মান; তাৎপর্যপূর্ণ অঙ্ক; ভার্নিয়ার, স্ক্রু গজ, স্ফেরোমিটার ও নিক্তি।</div>
+    <p>যে জগৎকে আমরা ইন্দ্রিয় বা যন্ত্র দিয়ে অনুভব ও পরিমাপ করতে পারি, অর্থাৎ পদার্থ, শক্তি, স্থান ও কালের জগৎ, তাকে <b>ভৌতজগৎ</b> বলে। এর বিপরীতে চিন্তা, অনুভূতি ও কল্পনার জগৎ হলো <b>মনোজগৎ</b>। <b>পদার্থবিজ্ঞান</b> হলো বিজ্ঞানের সেই মৌলিক শাখা যা পদার্থ ও শক্তি এবং এদের পারস্পরিক রূপান্তর নিয়ে আলোচনা করে। পর্যবেক্ষণ, পরিমাপ ও পরীক্ষণের মাধ্যমে প্রকৃতির নিয়মগুলোকে গাণিতিক ভাষায় প্রকাশ করাই এর কাজ।</p>
+
+    <h3>১.১–১.২ ভৌতজগতের প্রকৃতি ও পদার্থবিজ্ঞানের পরিসর ⭐⭐</h3>
+    <ul>
+      <li>ভৌতজগৎ আকারে বিশাল: ক্ষুদ্রতম দৈর্ঘ্য প্রোটনের ব্যাসার্ধ (~১০⁻¹⁵ m) থেকে দৃশ্যমান মহাবিশ্বের প্রান্ত (~১০²⁶ m) পর্যন্ত প্রায় ৪১টি দশ-গুণ (order of magnitude) জুড়ে বিস্তৃত।</li>
+      <li>ভৌতজগৎ নিয়মে বাঁধা: একই অবস্থায় একই ঘটনা বারবার ঘটে; তাই একে সূত্র দিয়ে বর্ণনা ও ভবিষ্যদ্বাণী করা যায়। প্রকৃতির নিয়ম সর্বজনীন: পৃথিবীতে যে মহাকর্ষ সূত্র, দূর গ্যালাক্সিতেও তা-ই।</li>
+      <li><b>প্রধান শাখা:</b> বলবিজ্ঞান, তাপ ও তাপগতিবিজ্ঞান, শব্দবিজ্ঞান (তরঙ্গ), আলোকবিজ্ঞান, তড়িৎ ও চৌম্বকত্ব (তাড়িতচৌম্বক বিজ্ঞান), আধুনিক পদার্থবিজ্ঞান (আপেক্ষিকতা, কোয়ান্টাম, পরমাণু, নিউক্লিয়াস), কঠিন অবস্থার পদার্থবিজ্ঞান ও ইলেকট্রনিক্স।</li>
+      <li><b>বিস্ময়কর অবদান:</b> নিউটনের গতি ও মহাকর্ষ সূত্র (কৃত্রিম উপগ্রহ, মহাকাশযান), ফ্যারাডের তড়িৎচৌম্বক আবেশ (জেনারেটর, ট্রান্সফর্মার), ম্যাক্সওয়েলের তড়িৎচৌম্বক তরঙ্গ (রেডিও, মোবাইল), আইনস্টাইনের E = mc² (নিউক্লীয় শক্তি), কোয়ান্টাম তত্ত্ব (ট্রানজিস্টর, লেজার, কম্পিউটার), এক্স-রে, MRI ও CT স্ক্যান (চিকিৎসা)।</li>
+    </ul>
+
+    <h3>১.৩ পদার্থবিজ্ঞানের কতিপয় বিষয় ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ধারণা (Concept):</b> কোনো বস্তু বা ঘটনা সম্পর্কে মনে তৈরি হওয়া মৌলিক চিত্র, যেমন ভর, বল, শক্তি, সময়।</li>
+      <li><b>অনুকল্প (Hypothesis):</b> কোনো পর্যবেক্ষণের সম্ভাব্য ব্যাখ্যা হিসেবে প্রস্তাবিত, এখনো যাচাই না হওয়া বক্তব্য; পরীক্ষায় টিকলে গৃহীত, না টিকলে বাতিল। যেমন অ্যাভোগাড্রোর অনুকল্প।</li>
+      <li><b>স্বীকার্য (Postulate):</b> যুক্তি দিয়ে প্রমাণ না করে সত্য বলে মেনে নেওয়া মৌলিক বক্তব্য, যার ফলাফল পরীক্ষায় মেলে। যেমন আইনস্টাইনের বিশেষ আপেক্ষিকতার দুটি স্বীকার্য, বোরের পরমাণু মডেলের স্বীকার্য।</li>
+      <li><b>সূত্র (Law):</b> বারবার পরীক্ষায় প্রমাণিত, প্রকৃতির কোনো নিয়মের সংক্ষিপ্ত (প্রায়ই গাণিতিক) প্রকাশ। যেমন নিউটনের গতিসূত্র, ওহমের সূত্র, বয়েলের সূত্র।</li>
+      <li><b>নীতি (Principle):</b> অনেক ক্ষেত্রে প্রযোজ্য একটি সাধারণ মৌলিক নিয়ম, যার ওপর ভিত্তি করে বহু ঘটনা ব্যাখ্যা করা যায়। যেমন শক্তির সংরক্ষণ নীতি, আর্কিমিডিসের নীতি, অনিশ্চয়তা নীতি।</li>
+      <li><b>তত্ত্ব (Theory):</b> অনেক পরীক্ষিত সূত্র ও অনুকল্পকে একসাথে যুক্ত করে তৈরি বিস্তৃত ব্যাখ্যা-কাঠামো, যা নতুন ঘটনারও ভবিষ্যদ্বাণী করে। যেমন গ্যাসের গতিতত্ত্ব, আপেক্ষিকতা তত্ত্ব, কোয়ান্টাম তত্ত্ব।</li>
+      <li><b>মডেল:</b> কোনো জটিল ব্যবস্থাকে সহজভাবে বোঝার জন্য তৈরি কাল্পনিক বা বাস্তব প্রতিরূপ, যেমন রাদারফোর্ডের পরমাণু মডেল।</li>
+    </ul>
+
+    <h3>১.৪ পদার্থবিজ্ঞান ও অন্যান্য জ্ঞান ⭐⭐</h3>
+    <ul>
+      <li><b>রসায়ন:</b> পরমাণুর গঠন, রাসায়নিক বন্ধন ও পর্যায় সারণি কোয়ান্টাম পদার্থবিজ্ঞানের ওপর দাঁড়িয়ে; এক্স-রে অপবর্তনে কেলাসের গঠন জানা যায়।</li>
+      <li><b>জীববিজ্ঞান:</b> অণুবীক্ষণ যন্ত্র, DNA-র দ্বিসূত্রক গঠন আবিষ্কারে এক্স-রে অপবর্তন, স্নায়ুতে তড়িৎ সংকেত, রক্তপ্রবাহে প্রবাহী বলবিদ্যা।</li>
+      <li><b>চিকিৎসা:</b> এক্স-রে, আল্ট্রাসনোগ্রাফি, CT, MRI, ECG, রেডিওথেরাপি, লেজার সার্জারি।</li>
+      <li><b>গণিত:</b> পদার্থবিজ্ঞানের ভাষা; ক্যালকুলাস ও ভেক্টর ছাড়া গতি বা তড়িৎক্ষেত্র বর্ণনা করা যায় না। <b>জ্যোতির্বিজ্ঞান, ভূতত্ত্ব, প্রকৌশল, কম্পিউটার বিজ্ঞান, আবহাওয়াবিদ্যা</b> সবই পদার্থবিজ্ঞানের সূত্র প্রয়োগ করে। <b>সংগীত</b>: বাদ্যযন্ত্রের সুর কম্পাঙ্ক ও অনুনাদ।</li>
+    </ul>
+
+    <h3>১.৫ স্থান, কাল ও ভর ⭐⭐⭐</h3>
+    <ul>
+      <li><b>চিরায়ত (নিউটনীয়) ধারণা:</b> স্থান ও কাল পরম ও পরস্পর স্বাধীন; সব পর্যবেক্ষকের কাছে দৈর্ঘ্য, সময় ও ভর একই, বস্তুর গতির ওপর নির্ভর করে না।</li>
+      <li><b>আধুনিক (আইনস্টাইনীয়) ধারণা:</b> স্থান ও কাল মিলে চার মাত্রার <b>স্থান-কাল (space-time)</b>; আলোর বেগের কাছাকাছি গতিতে দৈর্ঘ্য সংকোচন, কাল দীর্ঘায়ন ও ভর বৃদ্ধি ঘটে। ভর ও শক্তি সমতুল্য: E = mc²। ভারী বস্তু স্থান-কালকে বাঁকিয়ে দেয়; এই বক্রতাই মহাকর্ষ।</li>
+      <li><b>জড়ীয় ভর</b> (F = ma থেকে, বস্তুর গতি পরিবর্তনে বাধা) ও <b>মহাকর্ষীয় ভর</b> (F = GMm/r² থেকে, মহাকর্ষ বলে সাড়া) পরীক্ষায় সমান পাওয়া যায়; এই সমতা আপেক্ষিকতার সমতুল্যতা নীতির ভিত্তি।</li>
+    </ul>
+
+    <h3>১.৬–১.৭ পরিমাপের মূলনীতি, মৌলিক ও লব্ধ রাশি ⭐⭐⭐</h3>
+    <ul>
+      <li><b>পরিমাপ</b> মানে কোনো রাশিকে তার একই জাতীয় একটি নির্দিষ্ট আদর্শ পরিমাণের (<b>একক</b>) সাথে তুলনা করে দেখা সেটি এককের কত গুণ। পরিমাপের ফল = সংখ্যা × একক (যেমন ৫ m)। ভালো একককে সুনির্দিষ্ট, সহজলভ্য, অপরিবর্তনীয় ও সহজে পুনরুৎপাদনযোগ্য হতে হয়।</li>
+      <li><b>মৌলিক রাশি:</b> যে রাশি স্বাধীন, অন্য রাশির ওপর নির্ভর করে না। SI-তে ৭টি: দৈর্ঘ্য (মিটার, m), ভর (কিলোগ্রাম, kg), সময় (সেকেন্ড, s), তাপমাত্রা (কেলভিন, K), তড়িৎপ্রবাহ (অ্যাম্পিয়ার, A), দীপন তীব্রতা (ক্যান্ডেলা, cd), পদার্থের পরিমাণ (মোল, mol)।</li>
+      <li><b>লব্ধ রাশি:</b> মৌলিক রাশি থেকে গুণ-ভাগে পাওয়া রাশি: বেগ (m s⁻¹), ত্বরণ (m s⁻²), বল (নিউটন = kg m s⁻²), কাজ (জুল = N m), ক্ষমতা (ওয়াট = J s⁻¹), চাপ (প্যাসকেল = N m⁻²), আধান (কুলম্ব = A s)।</li>
+      <li>আধুনিক SI-তে সব মৌলিক একক প্রকৃতির ধ্রুবক দিয়ে সংজ্ঞায়িত: সেকেন্ড সিজিয়াম-১৩৩ পরমাণুর বিকিরণের ৯১৯২৬৩১৭৭০ স্পন্দনের সময়; মিটার হলো আলো শূন্যস্থানে ১/২৯৯৭৯২৪৫৮ সেকেন্ডে যতটা যায়; কিলোগ্রাম প্ল্যাংক ধ্রুবক h দিয়ে নির্ধারিত।</li>
+      <li><b>উপসর্গ:</b> টেরা T (১০¹²), গিগা G (১০⁹), মেগা M (১০⁶), কিলো k (১০³), সেন্টি c (১০⁻²), মিলি m (১০⁻³), মাইক্রো μ (১০⁻⁶), ন্যানো n (১০⁻⁹), পিকো p (১০⁻¹²), ফেমটো f (১০⁻¹⁵)।</li>
+      <li>দৈর্ঘ্যের বিশেষ একক: ১ অ্যাংস্ট্রম Å = ১০⁻¹⁰ m, ১ ফার্মি = ১০⁻¹⁵ m, ১ আলোকবর্ষ ≈ ৯.৪৬ × ১০¹⁵ m, ১ জ্যোতির্বিজ্ঞানীয় একক AU ≈ ১.৫ × ১০¹¹ m, ১ পারসেক ≈ ৩.২৬ আলোকবর্ষ।</li>
+    </ul>
+
+    <h3>১.৮ মাত্রা ও মাত্রা সমীকরণ ⭐⭐⭐</h3>
+    <ul>
+      <li>কোনো লব্ধ রাশিতে কোন মৌলিক রাশি কত ঘাতে আছে তাকে ওই রাশির <b>মাত্রা</b> বলে। ভর [M], দৈর্ঘ্য [L], সময় [T], তাপমাত্রা [θ], প্রবাহ [I]।</li>
+      <li>যেমন বেগ = [LT⁻¹], ত্বরণ = [LT⁻²], বল = [MLT⁻²], কাজ ও শক্তি = [ML²T⁻²], ক্ষমতা = [ML²T⁻³], চাপ = [ML⁻¹T⁻²], ভরবেগ = [MLT⁻¹], মহাকর্ষ ধ্রুবক G = [M⁻¹L³T⁻²], প্ল্যাংক ধ্রুবক h = [ML²T⁻¹]।</li>
+      <li><b>মাত্রার সমতার নীতি:</b> কোনো সঠিক সমীকরণের প্রতিটি পদের মাত্রা একই হবে। এ দিয়ে (ক) সমীকরণ শুদ্ধ কিনা যাচাই, (খ) এক পদ্ধতির একক অন্য পদ্ধতিতে রূপান্তর, (গ) নতুন সম্পর্ক অনুমান (যেমন সরল দোলকের T ∝ √(l/g)) করা যায়।</li>
+      <li><b>সীমাবদ্ধতা:</b> মাত্রাহীন ধ্রুবক (২π, ½) পাওয়া যায় না; যোগ-বিয়োগ বা sin, log যুক্ত সম্পর্ক বের করা যায় না; মাত্রা মিললেও সমীকরণ নির্ভুল হবে এমন নিশ্চয়তা নেই।</li>
+      <li>কোণ, আপেক্ষিক গুরুত্ব, প্রতিসরাঙ্ক, বিকৃতি মাত্রাহীন রাশি।</li>
+    </ul>
+
+    <h3>১.৯ রাশির সংকেত, একক ও মান লেখার পদ্ধতি ⭐</h3>
+    <ul>
+      <li>রাশির সংকেত বাঁকা হরফে (m, v, F), এককের সংকেত সোজা হরফে (m, kg, N)। ব্যক্তির নামে একক ছোট হাতের অক্ষরে লেখা হয় (newton), কিন্তু সংকেত বড় হাতের (N)।</li>
+      <li>এককের সংকেতে বহুবচন বা দাঁড়ি হয় না (৫ kg, “৫ kgs” নয়); সংখ্যা ও এককের মাঝে একটি ফাঁকা রাখা হয়; গুণফল একক ফাঁকা বা বিন্দু দিয়ে লেখা হয় (N m বা N·m)।</li>
+      <li>খুব বড় বা ছোট সংখ্যা <b>বৈজ্ঞানিক প্রতীকে</b> লেখা হয়: a × ১০ⁿ, যেখানে ১ ≤ a &lt; ১০। যেমন ০.০০০৩৪ m = ৩.৪ × ১০⁻⁴ m।</li>
+    </ul>
+
+    <h3>১.১০ পর্যবেক্ষণ ও পরীক্ষণের ক্রমবিকাশ ⭐⭐</h3>
+    <ul>
+      <li>প্রাচীন গ্রিসে থেলিস, পিথাগোরাস, ডেমোক্রিটাস (পরমাণু ধারণা), আর্কিমিডিস (প্লবতার নীতি, লিভার); অ্যারিস্টটলের ধারণা দীর্ঘদিন প্রভাব রাখে কিন্তু পরীক্ষাভিত্তিক ছিল না।</li>
+      <li>মধ্যযুগে মুসলিম বিজ্ঞানী <b>ইবনে আল-হাইথাম</b> আলোকবিজ্ঞানে পরীক্ষাভিত্তিক পদ্ধতি চালু করেন; আল-বিরুনী, আল-খোয়ারিজমী গণিত ও জ্যোতির্বিদ্যায় অবদান রাখেন।</li>
+      <li>রেনেসাঁ: কোপার্নিকাস (সূর্যকেন্দ্রিক মডেল), কেপলার (গ্রহের গতিসূত্র), <b>গ্যালিলিও</b> (পরীক্ষণ ও গণিতের সমন্বয়, পড়ন্ত বস্তু, দুরবিন) আধুনিক বিজ্ঞানের ভিত্তি গড়েন; <b>নিউটন</b> গতি ও মহাকর্ষ সূত্র দিয়ে চিরায়ত বলবিজ্ঞান সম্পূর্ণ করেন।</li>
+      <li>উনিশ শতক: ফ্যারাডে, ম্যাক্সওয়েল (তড়িৎচৌম্বকত্ব), জুল, কেলভিন (তাপগতিবিদ্যা)। বিশ শতক: প্ল্যাংক (কোয়ান্টাম), আইনস্টাইন (আপেক্ষিকতা), রাদারফোর্ড, বোর, শ্রোডিঙ্গার, হাইজেনবার্গ; বাঙালি বিজ্ঞানী <b>জগদীশচন্দ্র বসু</b> (মাইক্রোওয়েভ, বেতার), <b>সত্যেন্দ্রনাথ বসু</b> (বোস-আইনস্টাইন পরিসংখ্যান, বোসন কণা)।</li>
+      <li><b>বৈজ্ঞানিক পদ্ধতি:</b> পর্যবেক্ষণ → প্রশ্ন → অনুকল্প → পরীক্ষণ → উপাত্ত বিশ্লেষণ → সিদ্ধান্ত → (বারবার যাচাই) সূত্র ও তত্ত্ব। পরীক্ষার ফল অনুকল্পের বিরুদ্ধে গেলে অনুকল্প বদলাতে হয়।</li>
+    </ul>
+
+    <h3>১.১১ পরিমাপের ত্রুটি ⭐⭐⭐</h3>
+    <ul>
+      <li>পরিমাপে প্রাপ্ত মান ও প্রকৃত মানের পার্থক্যকে <b>ত্রুটি</b> বলে। কোনো পরিমাপই সম্পূর্ণ নির্ভুল নয়।</li>
+      <li><b>নিয়মিত (সিস্টেমেটিক) ত্রুটি:</b> একই দিকে ও একই পরিমাণে বারবার ঘটে। কারণ: যান্ত্রিক (শূন্য ত্রুটি, পিছট ত্রুটি), ব্যক্তিগত (দৃষ্টিভ্রম বা প্যারালাক্স), পরিবেশগত (তাপমাত্রা, চাপ)। সংশোধন করে বাদ দেওয়া যায়।</li>
+      <li><b>এলোমেলো (র‍্যান্ডম) ত্রুটি:</b> অনিয়মিতভাবে কখনো বেশি, কখনো কম আসে; কারণ অজানা বা নিয়ন্ত্রণের বাইরে। বহুবার পাঠ নিয়ে গড় করলে কমে।</li>
+      <li><b>যথার্থতা (accuracy):</b> পরিমাপ প্রকৃত মানের কত কাছে। <b>সূক্ষ্মতা (precision):</b> বারবার পরিমাপে মানগুলো পরস্পরের কত কাছে। নিয়মিত ত্রুটি যথার্থতা কমায়, এলোমেলো ত্রুটি সূক্ষ্মতা কমায়।</li>
+      <li><b>পরম ত্রুটি</b> Δa = |পরিমাপিত − প্রকৃত|; <b>আপেক্ষিক ত্রুটি</b> = Δa/a; <b>শতকরা ত্রুটি</b> = (Δa/a) × ১০০%।</li>
+    </ul>
+
+    <h3>১.১২–১.১৩ শুদ্ধতর মান ও তাৎপর্যপূর্ণ অঙ্ক ⭐⭐⭐</h3>
+    <ul>
+      <li>একাধিক পাঠের গড় হলো সবচেয়ে সম্ভাব্য মান; প্রতিটি পাঠের গড় থেকে বিচ্যুতির গড় হলো গড় পরম ত্রুটি। ফল লেখা হয়: a ± Δa।</li>
+      <li><b>ত্রুটির বিস্তার:</b> যোগ-বিয়োগে পরম ত্রুটি যোগ হয় (Δz = Δa + Δb); গুণ-ভাগে আপেক্ষিক ত্রুটি যোগ হয় (Δz/z = Δa/a + Δb/b); ঘাতে আপেক্ষিক ত্রুটি ঘাত দিয়ে গুণ হয় (z = aⁿ হলে Δz/z = n·Δa/a)। তাই সূত্রে যে রাশির ঘাত বেশি, সেটি সবচেয়ে সাবধানে মাপতে হয়।</li>
+      <li><b>তাৎপর্যপূর্ণ অঙ্ক:</b> পরিমাপে নিশ্চিত অঙ্কগুলো এবং প্রথম অনিশ্চিত অঙ্কটি। নিয়ম: সব অশূন্য অঙ্ক তাৎপর্যপূর্ণ; দুই অশূন্য অঙ্কের মাঝের শূন্য তাৎপর্যপূর্ণ (২০০৫ → ৪টি); দশমিকের আগের শুরুর শূন্য নয় (০.০০৪৫ → ২টি); দশমিকের পরের শেষের শূন্য তাৎপর্যপূর্ণ (২.৫০ → ৩টি)।</li>
+      <li>গুণ-ভাগের ফলে সবচেয়ে কম তাৎপর্যপূর্ণ অঙ্কের রাশির সমান অঙ্ক রাখতে হয়; যোগ-বিয়োগের ফলে সবচেয়ে কম দশমিক স্থানের সমান দশমিক স্থান রাখতে হয়।</li>
+    </ul>
+
+    <h3>১.১৪ পরিমাপের কয়েকটি যন্ত্র ⭐⭐⭐</h3>
+    <ul>
+      <li><b>ভার্নিয়ার স্কেল (স্লাইড ক্যালিপার্স):</b> প্রধান স্কেলের n−১ ঘর = ভার্নিয়ারের n ঘর। ভার্নিয়ার ধ্রুবক VC = প্রধান স্কেলের ক্ষুদ্রতম ঘর ÷ ভার্নিয়ারের মোট ঘর (সাধারণত ১ mm/১০ = ০.১ mm)। পাঠ = M + V × VC, যেখানে M প্রধান স্কেল পাঠ ও V ভার্নিয়ারের যে দাগ প্রধান স্কেলের কোনো দাগের সাথে মিলেছে।</li>
+      <li><b>স্ক্রু গজ:</b> বৃত্তাকার স্কেল একবার ঘোরালে রৈখিক স্কেলে যতটা সরে তা <b>পিচ</b>। লঘিষ্ঠ গণন LC = পিচ ÷ বৃত্তাকার স্কেলের মোট ভাগ (যেমন ১ mm/১০০ = ০.০১ mm)। পাঠ = রৈখিক পাঠ + বৃত্তাকার পাঠ × LC। তার বা পাতের পুরুত্ব মাপতে লাগে।</li>
+      <li><b>শূন্য ত্রুটি:</b> চোয়াল দুটি লাগানো অবস্থায় শূন্য না মিললে। ধনাত্মক হলে পাঠ থেকে বিয়োগ, ঋণাত্মক হলে যোগ করতে হয়। <b>পিছট ত্রুটি:</b> স্ক্রু ঘোরানোর দিক বদলালে প্যাঁচের ঢিলার জন্য কিছুক্ষণ সরে না; এড়াতে সবসময় একদিকে ঘোরাতে হয়।</li>
+      <li><b>স্ফেরোমিটার:</b> তিন পায়ার ওপর দাঁড়ানো স্ক্রু যন্ত্র; গোলীয় তলের বক্রতার ব্যাসার্ধ R = d²/(৬h) + h/২, যেখানে d পায়াগুলোর মধ্যবর্তী গড় দূরত্ব ও h মাঝের স্ক্রুর উঠানামা।</li>
+      <li><b>নিক্তি (রাসায়নিক তুলা):</b> সমবাহু তুলা, যাতে দন্ডটি ছুরিধারের ওপর ঘোরে। <b>দোলন পদ্ধতিতে</b> কাঁটাকে স্থির হতে না দিয়ে দোলার সময়ই বাঁ পাশে ৪টি (বিজোড়) ও ডান পাশে ৩টি দিক-পরিবর্তন বিন্দু পড়া হয়; দুই পাশের গড়ের গড় হলো স্থিতিবিন্দু।</li>
+    </ul>
+
+    <div class="key">📌 <b>দ্রুত রিভিশন:</b> ৭টি মৌলিক SI একক · বল [MLT⁻²], শক্তি [ML²T⁻²] · একই সমীকরণের সব পদের মাত্রা সমান · নিয়মিত ত্রুটি যথার্থতা, এলোমেলো ত্রুটি সূক্ষ্মতা কমায় · গুণ-ভাগে আপেক্ষিক ত্রুটি যোগ · VC = ১ ঘর/n, LC = পিচ/ভাগ · R = d²/৬h + h/২ · স্থিতিবিন্দু = দুই পাশের গড়ের গড়।</div>
+  </section>
+
+  <section class="panel" id="lab1">
+    <h2>🔭 ল্যাব ১: পদার্থবিজ্ঞানের কোন শাখা?</h2>
+    <p>প্রতিটি ঘটনা বা যন্ত্র কোন শাখার আলোচ্য বিষয়, বেছে নাও।</p>
+    <canvas class="cv" id="c1" width="540" height="150"></canvas>
+    <div id="s1"></div><div class="pr"><button class="btn alt" id="r1">🔄 নতুন সেট</button></div><div class="score" id="sc1"></div>
+  </section>
+
+  <section class="panel" id="lab2">
+    <h2>🌌 ল্যাব ২: ভৌতজগতের আকারের মাপকাঠি</h2>
+    <p>স্লাইডার সরিয়ে প্রোটন থেকে মহাবিশ্ব পর্যন্ত যাও: প্রতি ধাপে দৈর্ঘ্য ১০ গুণ বাড়ে।</p>
+    <div class="ctl2"><label>দৈর্ঘ্য: ১০<sup id="e2v"></sup> m<br><input type="range" id="e2" min="-15" max="26" value="0"></label></div>
+    <canvas class="cv" id="c2" width="540" height="220"></canvas>
+    <div class="pcard" id="o2"></div>
+  </section>
+
+  <section class="panel" id="lab3">
+    <h2>🧠 ল্যাব ৩: অনুকল্প, সূত্র, নীতি নাকি তত্ত্ব?</h2>
+    <p>প্রতিটি বক্তব্য কোন শ্রেণির, বেছে নাও।</p>
+    <canvas class="cv" id="c3" width="540" height="150"></canvas>
+    <div id="s3"></div><div class="pr"><button class="btn alt" id="r3">🔄 নতুন সেট</button></div><div class="score" id="sc3"></div>
+  </section>
+
+  <section class="panel" id="lab4">
+    <h2>🔬 ল্যাব ৪: বৈজ্ঞানিক পদ্ধতির ধাপ</h2>
+    <p>গ্যালিলিওর পড়ন্ত বস্তুর উদাহরণে বৈজ্ঞানিক পদ্ধতি ধাপে ধাপে দেখো।</p>
+    <canvas class="cv" id="c4" width="540" height="230"></canvas>
+    <div class="pr"><button class="btn alt" id="p4">⏮ আগে</button><button class="btn" id="a4">▶ চালাও</button><button class="btn alt" id="n4">⏭ পরে</button></div>
+    <div class="pcard" id="o4"></div>
+  </section>
+
+  <section class="panel" id="lab5">
+    <h2>⏳ ল্যাব ৫: আপেক্ষিকতা: চলমান ঘড়ি ধীরে চলে</h2>
+    <p>মহাকাশযানের বেগ বাড়াও: পৃথিবীর ঘড়ির তুলনায় যানের ঘড়ি ও যানের দৈর্ঘ্য কেমন বদলায় দেখো।</p>
+    <div class="ctl2"><label>বেগ: <span id="v5v"></span> c<br><input type="range" id="v5" min="0" max="99" value="0"></label></div>
+    <canvas class="cv" id="c5" width="540" height="220"></canvas>
+    <div class="pcard" id="o5"></div>
+  </section>
+
+  <section class="panel" id="lab6">
+    <h2>🧱 ল্যাব ৬: মৌলিক ও লব্ধ রাশি</h2>
+    <p>প্রতিটি রাশি মৌলিক নাকি লব্ধ, বেছে নাও।</p>
+    <canvas class="cv" id="c6" width="540" height="150"></canvas>
+    <div id="s6"></div><div class="pr"><button class="btn alt" id="r6">🔄 নতুন সেট</button></div><div class="score" id="sc6"></div>
+  </section>
+
+  <section class="panel" id="lab7">
+    <h2>🔣 ল্যাব ৭: মাত্রা নির্মাতা</h2>
+    <p>রাশি বেছে নাও: এর সংজ্ঞা থেকে মাত্রা সমীকরণ কীভাবে তৈরি হয় এবং M, L, T কত ঘাতে আছে দেখো।</p>
+    <div class="pr sm" id="m7"></div>
+    <canvas class="cv" id="c7" width="540" height="220"></canvas>
+    <div class="pcard" id="o7"></div>
+  </section>
+
+  <section class="panel" id="lab8">
+    <h2>⚖️ ল্যাব ৮: মাত্রা দিয়ে সমীকরণ যাচাই</h2>
+    <p>সমীকরণ বেছে নাও: প্রতিটি পদের মাত্রা মিলছে কিনা দেখো।</p>
+    <div class="pr sm" id="m8"></div>
+    <canvas class="cv" id="c8" width="540" height="220"></canvas>
+    <div class="pcard" id="o8"></div>
+  </section>
+
+  <section class="panel" id="lab9">
+    <h2>🕰️ ল্যাব ৯: মাত্রা বিশ্লেষণে দোলকের পর্যায়কাল</h2>
+    <p>ধরে নাও T ∝ mᵃ lᵇ gᶜ। ঘাতগুলো বদলে দেখো কোন মানে দুই পাশের মাত্রা মেলে; তারপর দোলকের দৈর্ঘ্য বদলে যাচাই করো।</p>
+    <div class="ctl2"><label>a (ভরের ঘাত): <span id="a9v"></span><br><input type="range" id="a9" min="-2" max="2" step="0.5" value="1"></label><label>b (দৈর্ঘ্যের ঘাত): <span id="b9v"></span><br><input type="range" id="b9" min="-2" max="2" step="0.5" value="1"></label><label>c (g-এর ঘাত): <span id="g9v"></span><br><input type="range" id="g9" min="-2" max="2" step="0.5" value="0"></label><label>দোলকের দৈর্ঘ্য: <span id="l9v"></span> m<br><input type="range" id="l9" min="20" max="200" value="100"></label></div>
+    <canvas class="cv" id="c9" width="540" height="230"></canvas>
+    <div class="pcard" id="o9"></div>
+  </section>
+
+  <section class="panel" id="lab10">
+    <h2>🔢 ল্যাব ১০: উপসর্গ ও এককের রূপান্তর</h2>
+    <p>মান ও উপসর্গ বেছে নাও: মিটারে এবং বৈজ্ঞানিক প্রতীকে কত হয় দেখো।</p>
+    <div class="ctl2"><label>সংখ্যা: <span id="n10v"></span><br><input type="range" id="n10" min="1" max="999" value="25"></label></div>
+    <div class="pr sm" id="m10"></div>
+    <canvas class="cv" id="c10" width="540" height="200"></canvas>
+    <div class="pcard" id="o10"></div>
+  </section>
+
+  <section class="panel" id="lab11">
+    <h2>📐 ল্যাব ১১: ভার্নিয়ার স্কেল পড়া</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#vernier-scale-hsc" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>বস্তুর দৈর্ঘ্য বদলাও: ভার্নিয়ার স্কেল সরে যায়। কোন দাগ প্রধান স্কেলের দাগের সাথে মিলেছে (হলুদ) দেখে পাঠ নাও।</p>
+    <div class="ctl2"><label>বস্তুর প্রকৃত দৈর্ঘ্য: <span id="d11v"></span> mm<br><input type="range" id="d11" min="50" max="400" value="236"></label></div>
+    <canvas class="cv" id="c11" width="540" height="220"></canvas>
+    <div class="pcard" id="o11"></div>
+  </section>
+
+  <section class="panel" id="lab12">
+    <h2>🔩 ল্যাব ১২: স্ক্রু গজ দিয়ে তারের ব্যাস</h2>
+    <p>থিম্বল ঘোরাও: পিচ, লঘিষ্ঠ গণন, রৈখিক ও বৃত্তাকার পাঠ থেকে তারের ব্যাস বের করো।</p>
+    <div class="ctl2"><label>থিম্বল ঘোরানো: <span id="r12v"></span> ভাগ<br><input type="range" id="r12" min="0" max="400" value="152"></label></div>
+    <canvas class="cv" id="c12" width="540" height="220"></canvas>
+    <div class="pcard" id="o12"></div>
+  </section>
+
+  <section class="panel" id="lab13">
+    <h2>0️⃣ ল্যাব ১৩: শূন্য ত্রুটি সংশোধন</h2>
+    <p>চোয়াল বন্ধ অবস্থায় শূন্য না মিললে কী হয়? শূন্য ত্রুটির ধরন বেছে নাও ও সংশোধিত পাঠ দেখো।</p>
+    <div class="pr sm" id="m13"></div>
+    <canvas class="cv" id="c13" width="540" height="200"></canvas>
+    <div class="pcard" id="o13"></div>
+  </section>
+
+  <section class="panel" id="lab14">
+    <h2>🔘 ল্যাব ১৪: ব্যবহারিক: স্ফেরোমিটারের সাহায্যে গোলীয় তলের বক্রতার ব্যাসার্ধ নির্ণয়</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#spherometer" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>লেন্সের বক্রতা ও পায়ার দূরত্ব বদলাও: মাঝের স্ক্রু কতটা ওঠানামা (h) করে এবং R = d²/৬h + h/২ কত হয় দেখো।</p>
+    <div class="ctl2"><label>লেন্সের প্রকৃত R: <span id="R14v"></span> cm<br><input type="range" id="R14" min="10" max="100" value="40"></label><label>পায়ার দূরত্ব d: <span id="d14v"></span> cm<br><input type="range" id="d14" min="30" max="60" value="45"></label></div>
+    <canvas class="cv" id="c14" width="540" height="230"></canvas>
+    <div class="pcard" id="o14"></div>
+  </section>
+
+  <section class="panel" id="lab15">
+    <h2>⚖️ ল্যাব ১৫: ব্যবহারিক: দোলন পদ্ধতিতে নিক্তির সাহায্যে বস্তুর ভর নির্ণয়</h2>
+    <p class="hands-adv" style="margin:4px 0 10px"><a href="../advanced/physics.html#balance-swing" style="display:inline-block;padding:6px 12px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none">🧪 নিজের হাতে ধাপে ধাপে করো: অ্যাডভান্সড ল্যাবে →</a></p>
+    <p>কাঁটা দুলতে দাও: বাঁয়ে ৪টি ও ডানে ৩টি দিক-পরিবর্তন বিন্দু স্বয়ংক্রিয়ভাবে পড়া হবে। পাল্লার অবস্থা বদলে P, Q, R বের করো।</p>
+    <div class="pr sm" id="m15"></div>
+    <div class="pr"><button class="btn" id="go15">🔔 কাঁটা দোলাও</button></div>
+    <canvas class="cv" id="c15" width="540" height="230"></canvas>
+    <div class="pcard" id="o15"></div>
+  </section>
+
+  <section class="panel" id="lab16">
+    <h2>🎯 ল্যাব ১৬: যথার্থতা বনাম সূক্ষ্মতা</h2>
+    <p>নিয়মিত ও এলোমেলো ত্রুটি বদলে ১০টি পরিমাপ নাও: নিশানার কেন্দ্র হলো প্রকৃত মান।</p>
+    <div class="ctl2"><label>নিয়মিত ত্রুটি: <span id="s16v"></span><br><input type="range" id="s16" min="0" max="80" value="0"></label><label>এলোমেলো ত্রুটি: <span id="n16v"></span><br><input type="range" id="n16" min="2" max="60" value="10"></label></div>
+    <div class="pr"><button class="btn" id="go16">🎯 ১০টি পরিমাপ নাও</button></div>
+    <canvas class="cv" id="c16" width="540" height="230"></canvas>
+    <div class="pcard" id="o16"></div>
+  </section>
+
+  <section class="panel" id="lab17">
+    <h2>📊 ল্যাব ১৭: বেশি পাঠ নিলে গড় শুদ্ধতর হয়</h2>
+    <p>একটি সময় স্টপওয়াচে বারবার মাপো। পাঠের সংখ্যা বাড়ালে গড় ও গড় পরম ত্রুটি কেমন বদলায় দেখো।</p>
+    <div class="pr"><button class="btn" id="go17">⏱ ১টি পাঠ</button><button class="btn" id="g17b">⏱ ১০টি পাঠ</button><button class="btn alt" id="r17">🔄 মুছে ফেলো</button></div>
+    <canvas class="cv" id="c17" width="540" height="230"></canvas>
+    <div class="pcard" id="o17"></div>
+  </section>
+
+  <section class="panel" id="lab18">
+    <h2>➗ ল্যাব ১৮: ত্রুটির বিস্তার</h2>
+    <p>গোলকের ব্যাসার্ধ মাপায় ত্রুটি দাও: আয়তনে (V ∝ r³) ত্রুটি কত গুণ হয় দেখো। ঘাত বদলেও দেখো।</p>
+    <div class="ctl2"><label>r মাপার শতকরা ত্রুটি: <span id="e18v"></span>%<br><input type="range" id="e18" min="1" max="10" value="2"></label><label>ঘাত n (z = rⁿ): <span id="p18v"></span><br><input type="range" id="p18" min="1" max="4" value="3"></label></div>
+    <canvas class="cv" id="c18" width="540" height="220"></canvas>
+    <div class="pcard" id="o18"></div>
+  </section>
+
+  <section class="panel" id="lab19">
+    <h2>🔢 ল্যাব ১৯: তাৎপর্যপূর্ণ অঙ্ক গোনো</h2>
+    <p>প্রতিটি সংখ্যায় কয়টি তাৎপর্যপূর্ণ অঙ্ক আছে, বেছে নাও। তাৎপর্যপূর্ণ অঙ্কগুলো সবুজ হয়ে দেখাবে।</p>
+    <canvas class="cv" id="c19" width="540" height="150"></canvas>
+    <div id="s19"></div><div class="pr"><button class="btn alt" id="r19">🔄 নতুন সেট</button></div><div class="score" id="sc19"></div>
+  </section>
+
+  <section class="panel" id="lab20">
+    <h2>👁️ ল্যাব ২০: দৃষ্টিভ্রম (প্যারালাক্স) ত্রুটি</h2>
+    <p>চোখের অবস্থান ওপর-নিচ করো: স্কেলের ওপর কাঁটার পাঠ কেমন বদলায় দেখো। সঠিক পাঠ কোথা থেকে?</p>
+    <div class="ctl2"><label>চোখের উচ্চতা: <span id="y20v"></span><br><input type="range" id="y20" min="-100" max="100" value="60"></label></div>
+    <canvas class="cv" id="c20" width="540" height="230"></canvas>
+    <div class="pcard" id="o20"></div>
+  </section>
+
+  <section class="panel" id="lab21">
+    <h2>📜 ল্যাব ২১: পদার্থবিজ্ঞানের ইতিহাসের সময়রেখা</h2>
+    <p>সময়রেখার যেকোনো বিন্দুতে ক্লিক করো: কোন বিজ্ঞানী কী অবদান রেখেছেন দেখো।</p>
+    <canvas class="cv" id="c21" width="540" height="200"></canvas>
+    <div class="pcard" id="o21"></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <h2>❓ কুইজ: নিজেকে যাচাই করো (<span id="qn"></span>টি MCQ)</h2>
+    <div id="quizbox"></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section class="panel" id="qa">
+    <h2>✍️ সংক্ষিপ্ত প্রশ্ন ও উত্তর</h2>
+    <div class="warn">ℹ️ আগে নিজে লিখে চেষ্টা করো, তারপর উত্তর খোলো। উত্তরগুলো নিজের ভাষায় লেখা মডেল উত্তর, শিক্ষকের সাথে মিলিয়ে নিও।</div>
+    <div id="qabox"></div>
+  </section>
+</div>
+<footer class="site">&copy; ShikboLab &mdash; ভৌতজগৎ ও পরিমাপ (পদার্থবিজ্ঞান ১ম পত্র, একাদশ-দ্বাদশ শ্রেণি, অধ্যায় ১)</footer>
+
+<script>
+function $(i){return document.getElementById(i);}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+function en(s){return String(s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function num(id,def){var e=$(id);if(!e)return def;var v=parseFloat(en(e.value).replace(/,/g,''));return isNaN(v)?def:v;}
+function fx(v,d){return bn((+v).toFixed(d)).replace('-','−');}
+function sup(n){return String(n).replace(/[0-9+\-−]/g,function(c){return {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','−':'⁻'}[c];});}
+function big(v){if(!isFinite(v))return '∞';if(Math.abs(v)<1e15&&v===Math.round(v))return bn(Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','));var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);return fx(m,2)+'×১০'+sup(e);}
+function btnGroup(boxId,items,onPick,sel){var box=$(boxId);box.innerHTML=items.map(function(it,i){return '<button class="btn'+(i===(sel||0)?' on':'')+'" data-i="'+i+'">'+it+'</button>';}).join('');
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});onPick(+b.dataset.i);};}
+function setOpts(id,arr,sel){$(id).innerHTML=arr.map(function(a,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+a+'</option>';}).join('');}
+var FONT="'Hind Siliguri',sans-serif";
+function mcq(boxId,arr,scoreId){
+  var box=$(boxId),items=arr.map(function(r){return {q:r[0],o:[r[1]].concat(r[2]),e:r[3]};}),done=0,ok=0;box.innerHTML='';
+  items.forEach(function(it,qi){var d=document.createElement('div');d.className='q';var h='<p>'+bn(qi+1)+'. '+it.q+'</p>';
+    shuffle(it.o.map(function(t,k){return k;})).forEach(function(k){h+='<button class="opt" data-q="'+qi+'" data-o="'+k+'">'+it.o[k]+'</button>';});
+    h+='<div class="exp">💡 '+it.e+'</div>';d.innerHTML=h;box.appendChild(d);});
+  box.onclick=function(ev){var b=ev.target.closest('.opt');if(!b||b.parentNode.getAttribute('data-done'))return;var p=b.parentNode;p.setAttribute('data-done','1');
+    p.querySelectorAll('.opt').forEach(function(x){if(+x.getAttribute('data-o')===0)x.classList.add('ok');});
+    if(+b.getAttribute('data-o')===0)ok++;else b.classList.add('no');p.querySelector('.exp').style.display='block';done++;
+    if(scoreId&&done===items.length)$(scoreId).textContent='🎉 তোমার স্কোর: '+bn(ok)+' / '+bn(items.length);};
+  return items.length;}
+var BG='#0b1424',INK='#e6edf5',DIM='#9fb3c8',AMB='#ffd166';
+function bg(x,c){x.fillStyle=BG;x.fillRect(0,0,c.width,c.height);}
+function T(x,s,X,Y,col,sz,al,wt){x.fillStyle=col||INK;x.font=(wt||'600')+' '+(sz||14)+'px '+FONT;x.textAlign=al||'left';x.fillText(s,X,Y);x.textAlign='left';}
+function loop(cv,fn){var t0=performance.now(),last=t0;(function f(now){if(!cv.isConnected)return;var dt=Math.min(0.1,(now-last)/1000);last=now;fn((now-t0)/1000,dt);requestAnimationFrame(f);})(t0);}
+function rgba(c,al){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,al)).toFixed(2)+')';}
+function lerp(a,b,k){return a+(b-a)*k;}
+function sm(a,b,v){var k=Math.max(0,Math.min(1,(v-a)/(b-a)));return k*k*(3-2*k);}
+function hex(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+4,col,Math.max(9,r*0.55),'center','700');}
+function pent(x,cx,cy,r,col,lab){x.strokeStyle=col;x.lineWidth=2.5;x.fillStyle=rgba([255,255,255],0.06);x.beginPath();for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fill();x.stroke();if(lab)T(x,lab,cx,cy+5,col,Math.max(9,r*0.55),'center','700');}
+/* লেখচিত্র */
+function G(x,o){o.X=function(v){return o.L+(v-o.x0)/(o.x1-o.x0)*(o.R-o.L);};o.Y=function(v){return o.B-(v-o.y0)/(o.y1-o.y0)*(o.B-o.T);};
+  x.strokeStyle='#263548';x.lineWidth=1;x.font='11px '+FONT;
+  (o.xt||[]).forEach(function(v){var X=o.X(v);x.beginPath();x.moveTo(X,o.T);x.lineTo(X,o.B);x.stroke();T(x,o.xf?o.xf(v):fx(v,v%1?1:0),X,o.B+14,DIM,10,'center');});
+  (o.yt||[]).forEach(function(v){var Y=o.Y(v);x.beginPath();x.moveTo(o.L,Y);x.lineTo(o.R,Y);x.stroke();T(x,o.yf?o.yf(v):fx(v,v%1?1:0),o.L-4,Y+4,DIM,10,'right');});
+  x.strokeStyle='#64748b';x.beginPath();x.moveTo(o.L,o.T);x.lineTo(o.L,o.B);x.lineTo(o.R,o.B);x.stroke();if(o.xl)T(x,o.xl,o.R,o.B+28,DIM,11,'right');if(o.yl)T(x,o.yl,o.L+4,o.T-6,DIM,11);return o;}
+function curve(x,o,fn,a,b,col,w,dash){x.strokeStyle=col;x.lineWidth=w||2.5;x.setLineDash(dash||[]);x.beginPath();var st=false;for(var i=0;i<=240;i++){var v=a+(b-a)*i/240,y=fn(v);if(!isFinite(y)){st=false;continue;}var X=o.X(v),Y=Math.max(o.T-4,Math.min(o.B+4,o.Y(y)));st?x.lineTo(X,Y):x.moveTo(X,Y);st=true;}x.stroke();x.setLineDash([]);}
+function dot(x,X,Y,c,r){x.fillStyle=c;x.beginPath();x.arc(X,Y,r||6,0,7);x.fill();}
+/* বাছাই খেলা: প্রতিটি সারিতে কয়েকটি বোতাম */
+function sortGame(box,out,items,labels,take,optsFn){var Q=[],ok=0,dn=0;
+  function build(){Q=shuffle(items).slice(0,take);ok=0;dn=0;$(out).textContent='';
+    $(box).innerHTML=Q.map(function(q,i){var ops=optsFn?optsFn(q):Object.keys(labels);return '<div class="srt" data-i="'+i+'"><span>'+q[0]+'</span>'+ops.map(function(k){return '<button class="btn" data-a="'+k+'">'+labels[k]+'</button>';}).join('')+'</div>';}).join('');}
+  $(box).onclick=function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.srt');if(r.dataset.done)return;r.dataset.done='1';var q=Q[+r.dataset.i],good=b.dataset.a===q[1];if(good)ok++;dn++;
+    r.classList.add(good?'ok':'no');r.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.a===q[1])x.classList.add('on');});if(!good)r.querySelector('span').innerHTML+=' → <b>'+labels[q[1]]+'</b>';if(q[2])r.querySelector('span').innerHTML+='<br><small>💡 '+q[2]+'</small>';
+    $(out).textContent=dn===Q.length?'🎉 স্কোর: '+bn(ok)+' / '+bn(Q.length)+(ok===Q.length?' : দারুণ!':' : ভুলগুলো নোটে আবার দেখে নাও।'):'এ পর্যন্ত '+bn(ok)+' / '+bn(dn)+' ঠিক';};
+  build();return build;}
+
+
+function cxy(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+function stepper(pre,N,dur){var o={s:0,u:0,play:false};
+  function setPlay(p){o.play=p;$('a'+pre).textContent=p?'⏸️ থামাও':'▶️ চালাও';}
+  $('p'+pre).onclick=function(){o.s=Math.max(0,o.s-1);o.u=0;setPlay(false);};
+  $('n'+pre).onclick=function(){if(o.s<N-1){o.s++;o.u=0;}setPlay(false);};
+  $('a'+pre).onclick=function(){if(!o.play&&o.s===N-1&&o.u>=1){o.s=0;o.u=0;}setPlay(!o.play);};
+  o.tick=function(dt){var d=dur||3;if(o.u<1)o.u=Math.min(1,o.u+dt/d);else if(o.play){if(o.s<N-1){o.s++;o.u=0;}else setPlay(false);}};
+  o.reset=function(n){N=n;o.s=0;o.u=0;setPlay(false);};return o;}
+var GR='#34d399';
+function ell(x,X,Y,rx,ry,fill,stroke,lw){x.beginPath();x.ellipse(X,Y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,Math.PI*2);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||2;x.stroke();}}
+function lnB(x,P,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(P[0][0],P[0][1]);for(var i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1]);x.stroke();x.lineCap='butt';}
+function arw(x,X0,Y0,X1,Y1,col,w){lnB(x,[[X0,Y0],[X1,Y1]],col,w||2);var a=Math.atan2(Y1-Y0,X1-X0);x.fillStyle=col;x.beginPath();x.moveTo(X1,Y1);x.lineTo(X1-9*Math.cos(a-0.4),Y1-9*Math.sin(a-0.4));x.lineTo(X1-9*Math.cos(a+0.4),Y1-9*Math.sin(a+0.4));x.closePath();x.fill();}
+/* মাত্রার ঘাত লেখা: [M,L,T] → "[MLT⁻²]" */
+function dimS(d){var s='',n=['M','L','T','I','θ'];d.forEach(function(v,i){if(v)s+=n[i]+(v===1?'':sup(v));});return '['+(s||'১ (মাত্রাহীন)')+']';}
+function sci(v,d){if(v===0)return '০';var e=Math.floor(Math.log10(Math.abs(v))+1e-9),m=v/Math.pow(10,e);if(Math.abs(m)>=9.9995){m/=10;e++;}return fx(m,d===undefined?2:d)+' × ১০'+sup(e);}
+
+/* ---------- ল্যাব ১: শাখা ---------- */
+(function(){
+  var cv=$('c1'),x=cv.getContext('2d');
+  var B=[['⚙️','বলবিদ্যা','#60a5fa'],['🔥','তাপ','#f97316'],['🔊','শব্দ','#a78bfa'],['💡','আলো','#facc15'],['⚡','তড়িৎ-চুম্বক','#34d399'],['⚛️','আধুনিক','#f472b6']];
+  loop(cv,function(t){bg(x,cv);var cx=270,cy=78;
+    B.forEach(function(b,i){var a=-Math.PI/2+i*Math.PI*2/6+t*0.25,X=cx+Math.cos(a)*190,Y=cy+Math.sin(a)*52;
+      x.strokeStyle=rgba([148,163,184],0.35);x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(X,Y);x.stroke();
+      x.fillStyle=b[2];x.globalAlpha=0.18;x.beginPath();x.arc(X,Y,22,0,7);x.fill();x.globalAlpha=1;T(x,b[0],X,Y+2,INK,15,'center');T(x,b[1],X,Y+18,b[2],10,'center','700');});
+    var p=1+0.06*Math.sin(t*3);x.fillStyle='#1e293b';x.beginPath();x.arc(cx,cy,30*p,0,7);x.fill();x.strokeStyle=AMB;x.lineWidth=2;x.stroke();T(x,'পদার্থ-',cx,cy-2,AMB,11,'center','800');T(x,'বিজ্ঞান',cx,cy+12,AMB,11,'center','800');});
+  var L={m:'বলবিদ্যা',h:'তাপ',s:'শব্দ',o:'আলো',e:'তড়িৎ-চুম্বক',a:'আধুনিক/পরমাণু'};
+  var go=sortGame('s1','sc1',[['রকেটের উৎক্ষেপণ ও কক্ষপথ','m'],['টুথপেস্টের টিউব চাপলে পেস্ট বের হওয়া (চাপ)','m'],['প্রেশার কুকারে রান্না','h'],['রেফ্রিজারেটর ও তাপ ইঞ্জিন','h'],['আলট্রাসনোগ্রাফি ও প্রতিধ্বনি','s'],['বাদ্যযন্ত্রের সুর','s'],['রংধনু ও প্রিজমে বর্ণালি','o'],['চশমা, মাইক্রোস্কোপ ও টেলিস্কোপ','o'],['বৈদ্যুতিক মোটর ও জেনারেটর','e'],['মোবাইল ফোনের তরঙ্গ','e'],['এক্স-রে ও তেজস্ক্রিয়তা','a'],['নিউক্লীয় বিদ্যুৎকেন্দ্র','a'],['লেজার ও সেমিকন্ডাক্টর','a'],['থার্মোমিটারে তাপমাত্রা','h']],L,6);
+  $('r1').onclick=go;
+})();
+
+/* ---------- ল্যাব ২: আকারের মাপকাঠি ---------- */
+(function(){
+  var cv=$('c2'),x=cv.getContext('2d');
+  var O=[[-15,'প্রোটন','⚛️','নিউক্লিয়াসের কণা'],[-10,'পরমাণু','🔵','হাইড্রোজেন পরমাণু ≈ ১০⁻¹⁰ m'],[-8,'DNA-এর প্যাঁচ','🧬','DNA হেলিক্সের প্রস্থ ≈ ২ nm'],[-6,'ব্যাকটেরিয়া','🦠','কয়েক মাইক্রোমিটার'],[-4,'চুলের প্রস্থ','➰','≈ ০.১ mm'],[-2,'পিঁপড়া','🐜','কয়েক mm'],[0,'মানুষ','🧍','≈ ১–২ m'],[2,'ফুটবল মাঠ','🏟️','≈ ১০০ m'],[4,'শহর','🏙️','কয়েক km'],[7,'পৃথিবী','🌍','ব্যাস ≈ ১.২৭ × ১০⁷ m'],[9,'সূর্য','☀️','ব্যাস ≈ ১.৪ × ১০⁹ m'],[11,'পৃথিবী-সূর্য দূরত্ব','🪐','১ AU ≈ ১.৫ × ১০¹¹ m'],[13,'সৌরজগৎ','🌌','নেপচুনের কক্ষপথ ≈ ৯ × ১০¹² m'],[16,'আলোকবর্ষ','✨','≈ ৯.৪৬ × ১০¹⁵ m'],[21,'আকাশগঙ্গা ছায়াপথ','🌀','≈ ১০²¹ m'],[26,'দৃশ্যমান মহাবিশ্ব','🔭','≈ ৮.৮ × ১০²⁶ m']];
+  var e=0,ve=0;function near(v){var b=O[0];O.forEach(function(o){if(Math.abs(o[0]-v)<Math.abs(b[0]-v))b=o;});return b;}
+  $('e2').oninput=function(){e=+this.value;upd();};
+  function upd(){$('e2v').textContent=bn(e).replace('-','−');var o=near(e);$('o2').innerHTML='🔎 ১০'+sup(e)+' m কাছাকাছি: <b>'+o[2]+' '+o[1]+'</b>: '+o[3]+'। প্রোটন থেকে মহাবিশ্ব পর্যন্ত প্রায় <b>৪১টি দশের ঘাতের</b> ব্যবধান, তাই পদার্থবিজ্ঞানে বৈজ্ঞানিক প্রতীক (a × ১০ⁿ) অপরিহার্য।';}
+  loop(cv,function(t,dt){ve+= (e-ve)*Math.min(1,dt*6);bg(x,cv);
+    var L=30,R=510,Y=175,X=function(v){return L+(v+15)/41*(R-L);};
+    x.strokeStyle='#475569';x.lineWidth=2;x.beginPath();x.moveTo(L,Y);x.lineTo(R,Y);x.stroke();
+    for(var k=-15;k<=26;k++){var X0=X(k);x.beginPath();x.moveTo(X0,Y-(k%5?3:7));x.lineTo(X0,Y+(k%5?3:7));x.stroke();if(k%5===0)T(x,'১০'+sup(k),X0,Y+22,DIM,10,'center');}
+    O.forEach(function(o){T(x,o[2],X(o[0]),Y-14,INK,Math.abs(o[0]-ve)<1.5?18:11,'center');});
+    var cx=X(ve);x.fillStyle=AMB;x.beginPath();x.moveTo(cx,Y-4);x.lineTo(cx-7,Y-28-4);x.lineTo(cx+7,Y-28-4);x.fill();
+    var o=near(ve),z=1+0.05*Math.sin(t*2);T(x,o[2],270,90*z,INK,Math.round(56*z),'center');T(x,o[1],270,128,AMB,15,'center','800');T(x,'১০'+sup(Math.round(ve))+' m',470,60,'#93c5fd',18,'center','800');T(x,'প্রতি ঘর = ×১০',70,60,DIM,11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৩: অনুকল্প, সূত্র, নীতি, তত্ত্ব ---------- */
+(function(){
+  var cv=$('c3'),x=cv.getContext('2d');
+  var S=[['💭','ধারণা/অনুকল্প','যাচাইয়ের আগের সম্ভাব্য ব্যাখ্যা','#93c5fd'],['📌','স্বীকার্য','প্রমাণ ছাড়াই মেনে নেওয়া মৌলিক ধরে নেওয়া কথা','#c4b5fd'],['📏','সূত্র','পরীক্ষায় বারবার প্রমাণিত, প্রায়ই গাণিতিক সম্পর্ক','#34d399'],['🧭','নীতি','বহু ক্ষেত্রে খাটে এমন সাধারণ নিয়ম','#fbbf24'],['🏛️','তত্ত্ব','অনেক সূত্র ও ঘটনাকে একসাথে ব্যাখ্যা করে এমন কাঠামো','#f472b6']];
+  loop(cv,function(t){bg(x,cv);S.forEach(function(s,i){var X=60+i*105,h=24+i*16,Y=135-h,on=Math.floor(t/1.6)%5===i;
+    x.fillStyle=rgba([255,255,255],on?0.16:0.06);x.fillRect(X-42,Y,84,h);x.strokeStyle=s[3];x.lineWidth=on?2.5:1;x.strokeRect(X-42,Y,84,h);T(x,s[0],X,Y-8,INK,18,'center');T(x,s[1],X,Y+16,s[3],10,'center','700');
+    if(on)T(x,s[2],270,20,INK,12,'center','600');});
+    T(x,'← কম নিশ্চিত · বেশি পরীক্ষিত ও বিস্তৃত →',270,146,DIM,10,'center');});
+  var L={h:'অনুকল্প',p:'স্বীকার্য',l:'সূত্র',r:'নীতি',t:'তত্ত্ব'};
+  var go=sortGame('s3','sc3',[['F = ma (বল = ভর × ত্বরণ)','l','নিউটনের ২য় সূত্র'],['শূন্য মাধ্যমে আলোর বেগ সকল জড় প্রসঙ্গ কাঠামোয় সমান','p','আইনস্টাইনের আপেক্ষিকতার স্বীকার্য'],['শক্তির সৃষ্টি বা বিনাশ নেই, শুধু রূপান্তর হয়','r','শক্তির সংরক্ষণ নীতি'],['আলো তরঙ্গ ও কণা দুই রূপেই আচরণ করে, এভাবে বহু ঘটনা ব্যাখ্যা হয়','t','কোয়ান্টাম তত্ত্ব'],['হয়তো ভারী বস্তু দ্রুত পড়ে: পরীক্ষা করে দেখা দরকার','h','যাচাইয়ের আগের অনুমান'],['PV = nRT','l','আদর্শ গ্যাস সূত্র'],['আর্কিমিডিসের প্লবতা: নিমজ্জিত বস্তু অপসারিত তরলের ওজনের সমান ঊর্ধ্বমুখী বল পায়','r','আর্কিমিডিসের নীতি'],['মহাকর্ষকে স্থান-কালের বক্রতা হিসেবে ব্যাখ্যা','t','সাধারণ আপেক্ষিকতা তত্ত্ব'],['গ্যাসের অণুগুলোর মধ্যে আকর্ষণ নেই ধরে নেওয়া','p','গতিতত্ত্বের স্বীকার্য'],['V = IR','l','ওহমের সূত্র'],['হয়তো চাঁদের প্রভাবেই জোয়ার-ভাটা হয়','h','প্রথমে অনুকল্প, পরে নিউটন প্রমাণ করেন']],L,6);
+  $('r3').onclick=go;
+})();
+
+/* ---------- ল্যাব ৪: বৈজ্ঞানিক পদ্ধতি ---------- */
+(function(){
+  var cv=$('c4'),x=cv.getContext('2d');
+  var ST=[['👀 পর্যবেক্ষণ','পালক ধীরে আর পাথর দ্রুত পড়ে, এটা সবাই দেখে।'],['❓ প্রশ্ন ও অনুকল্প','অ্যারিস্টটল বলতেন ভারী বস্তু দ্রুত পড়ে। গ্যালিলিওর অনুকল্প: বাতাসের বাধা না থাকলে সব বস্তু একসাথে পড়ে।'],['🧪 পরীক্ষণ','ভিন্ন ভরের দুটি গোলক একই উচ্চতা থেকে ছাড়া হলো (হেলানো তলেও মাপা হলো)।'],['📊 উপাত্ত বিশ্লেষণ','দুটি একই সময়ে মাটিতে পৌঁছায়; দূরত্ব ∝ সময়² (s ∝ t²)।'],['✅ সিদ্ধান্ত ও সূত্র','অনুকল্প সত্য: পতনের ত্বরণ ভরের ওপর নির্ভর করে না। বায়ুশূন্য নলে পালক ও মুদ্রাও একসাথে পড়ে।']];
+  var sp=stepper('4',5,3);
+  loop(cv,function(t,dt){sp.tick(dt);bg(x,cv);var s=sp.s,u=sp.u;
+    ST.forEach(function(q,i){var X=14+i*106;x.fillStyle=i===s?'rgba(255,209,102,.2)':i<s?'rgba(52,211,153,.12)':'rgba(255,255,255,.05)';x.fillRect(X,10,98,26);T(x,q[0],X+49,28,i===s?AMB:i<s?GR:DIM,10,'center','700');if(i<4)T(x,'→',X+102,28,DIM,11,'center');});
+    var tw=$('o4');tw.innerHTML='<b>'+ST[s][0]+'</b>: '+ST[s][1];
+    var top=60,g=150;
+    if(s===0){var yf=top+g*Math.min(1,u*0.5)+Math.sin(t*5)*4,ys=top+g*Math.min(1,u*u*1.6);T(x,'🪶',180+Math.sin(t*3)*14,Math.min(top+g,yf),INK,26,'center');T(x,'🪨',360,Math.min(top+g,ys),INK,26,'center');}
+    else if(s===1){T(x,'🧔 অ্যারিস্টটল',140,100,'#fca5a5',14,'center','700');T(x,'"ভারী = দ্রুত"',140,125,DIM,12,'center');T(x,'🧑‍🔬 গ্যালিলিও',400,100,'#86efac',14,'center','700');T(x,'"বাধা না থাকলে সমান"',400,125,DIM,12,'center');T(x,'⚖️',270,150+Math.sin(t*4)*6,AMB,30,'center');}
+    else if(s===2||s===4){var k=Math.min(1,u*u*1.3),Y=top+k*(g-10);x.fillStyle='#64748b';x.fillRect(120,top-12,300,6);
+      if(s===4){x.strokeStyle='rgba(148,163,184,.5)';x.strokeRect(220,top-6,100,g+10);T(x,'বায়ুশূন্য নল',270,top+g+22,DIM,10,'center');T(x,'🪶',250,Y+10,INK,20,'center');T(x,'🪙',292,Y+10,INK,20,'center');}
+      else{dot(x,220,Y,'#60a5fa',8);dot(x,320,Y,'#f97316',16);T(x,'১ kg',220,Y-14,DIM,10,'center');T(x,'১০ kg',320,Y-22,DIM,10,'center');}
+      x.fillStyle='#3b2f2a';x.fillRect(100,top+g+2,340,6);}
+    else{var o=G(x,{L:70,R:330,T:60,B:200,x0:0,x1:4,y0:0,y1:16,xt:[0,1,2,3,4],yt:[0,4,8,12,16],xl:'t (s)',yl:'s (ঘর)'});curve(x,o,function(v){return v*v;},0,4*u,'#60a5fa',3);[1,2,3,4].forEach(function(k){if(k<=4*u+0.01)dot(x,o.X(k),o.Y(k*k),AMB,5);});
+      T(x,'সময়  ১ : ২ : ৩ : ৪',360,100,INK,13);T(x,'দূরত্ব ১ : ৪ : ৯ : ১৬',360,124,AMB,13,'left','700');T(x,'⇒ s ∝ t²',360,152,GR,15,'left','800');}});
+})();
+
+/* ---------- ল্যাব ৫: আপেক্ষিকতা ---------- */
+(function(){
+  var cv=$('c5'),x=cv.getContext('2d'),v=0,te=0,ts=0;
+  $('v5').oninput=function(){v=this.value/100;upd();};
+  function g(){return 1/Math.sqrt(1-v*v);}
+  function upd(){$('v5v').textContent=fx(v,2);var G0=g();$('o5').innerHTML='γ = ১/√(১ − v²/c²) = <b>'+fx(G0,3)+'</b>। পৃথিবীর ঘড়িতে ১০ বছর গেলে যানের ঘড়িতে যায় <b>'+fx(10/G0,2)+' বছর</b> (কাল দীর্ঘায়ন)। ১০০ m লম্বা যানকে পৃথিবী থেকে মাপলে <b>'+fx(100/G0,1)+' m</b> দেখায় (দৈর্ঘ্য সংকোচন)। '+(v<0.1?'কম বেগে পার্থক্য প্রায় শূন্য, তাই দৈনন্দিন জীবনে নিউটনের বলবিদ্যাই যথেষ্ট।':'বেগ c-এর কাছে গেলে পার্থক্য বিশাল।');}
+  function clock(X,Y,r,a,lab,col){x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.arc(X,Y,r,0,7);x.stroke();for(var i=0;i<12;i++){var b=i*Math.PI/6;x.beginPath();x.moveTo(X+Math.cos(b)*(r-6),Y+Math.sin(b)*(r-6));x.lineTo(X+Math.cos(b)*r,Y+Math.sin(b)*r);x.stroke();}
+    lnB(x,[[X,Y],[X+Math.sin(a)*(r-8),Y-Math.cos(a)*(r-8)]],AMB,3);T(x,lab,X,Y+r+18,col,12,'center','700');}
+  loop(cv,function(t,dt){te+=dt;ts+=dt/g();bg(x,cv);
+    for(var i=0;i<40;i++){var sx=((i*97+t*300*v*(1+i%3))%560)-10;T(x,'·',540-sx,20+(i*37)%180,DIM,14);}
+    clock(80,80,42,te*Math.PI/3,'🌍 পৃথিবীর ঘড়ি','#93c5fd');clock(460,80,42,ts*Math.PI/3,'🚀 যানের ঘড়ি','#fca5a5');
+    var L=200/g(),X=270-L/2,Y=170;x.fillStyle='#cbd5e1';x.beginPath();x.moveTo(X,Y-14);x.lineTo(X+L-18,Y-14);x.lineTo(X+L,Y);x.lineTo(X+L-18,Y+14);x.lineTo(X,Y+14);x.closePath();x.fill();x.fillStyle='#f97316';x.beginPath();x.moveTo(X,Y-8);x.lineTo(X-14-10*Math.random()*v*3,Y);x.lineTo(X,Y+8);x.fill();
+    T(x,'দৈর্ঘ্য '+fx(100/g(),1)+' m',270,Y+34,INK,12,'center','700');T(x,'γ = '+fx(g(),2),270,60,AMB,18,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৬: মৌলিক ও লব্ধ রাশি ---------- */
+(function(){
+  var cv=$('c6'),x=cv.getContext('2d');
+  var F=[['দৈর্ঘ্য','m'],['ভর','kg'],['সময়','s'],['তাপমাত্রা','K'],['তড়িৎপ্রবাহ','A'],['দীপন তীব্রতা','cd'],['পদার্থের পরিমাণ','mol']];
+  loop(cv,function(t){bg(x,cv);T(x,'SI-এর ৭টি মৌলিক রাশি',270,20,AMB,13,'center','800');F.forEach(function(f,i){var X=42+i*76,Y=70+Math.sin(t*2+i)*5;x.fillStyle='rgba(96,165,250,.15)';x.beginPath();x.arc(X,Y,30,0,7);x.fill();x.strokeStyle='#60a5fa';x.lineWidth=1.5;x.stroke();T(x,f[1],X,Y+6,INK,16,'center','800');T(x,f[0],X,Y+46,DIM,10,'center');});
+    T(x,'বাকি সব রাশি এদের গুণ-ভাগ থেকে তৈরি = লব্ধ রাশি (যেমন বেগ = m/s)',270,140,GR,11,'center','700');});
+  var L={f:'মৌলিক',d:'লব্ধ'};
+  var go=sortGame('s6','sc6',[['দৈর্ঘ্য','f'],['ভর','f'],['সময়','f'],['তাপমাত্রা','f'],['তড়িৎপ্রবাহ','f'],['দীপন তীব্রতা','f'],['পদার্থের পরিমাণ','f'],['বেগ','d','সরণ ÷ সময়'],['বল','d','ভর × ত্বরণ'],['চাপ','d','বল ÷ ক্ষেত্রফল'],['ঘনত্ব','d','ভর ÷ আয়তন'],['কাজ','d','বল × সরণ'],['আধান','d','প্রবাহ × সময় (A·s)'],['ক্ষেত্রফল','d','দৈর্ঘ্য × দৈর্ঘ্য'],['ক্ষমতা','d','কাজ ÷ সময়']],L,8);
+  $('r6').onclick=go;
+})();
+
+/* ---------- ল্যাব ৭: মাত্রা নির্মাতা ---------- */
+(function(){
+  var cv=$('c7'),x=cv.getContext('2d'),cur=0,t0=0,tt=0;
+  var Q=[['বেগ','সরণ ÷ সময়',[0,1,-1],'m s⁻¹'],['ত্বরণ','বেগ ÷ সময়',[0,1,-2],'m s⁻²'],['বল','ভর × ত্বরণ',[1,1,-2],'N = kg m s⁻²'],['কাজ/শক্তি','বল × সরণ',[1,2,-2],'J = kg m² s⁻²'],['ক্ষমতা','কাজ ÷ সময়',[1,2,-3],'W = J s⁻¹'],['চাপ','বল ÷ ক্ষেত্রফল',[1,-1,-2],'Pa = N m⁻²'],['ঘনত্ব','ভর ÷ আয়তন',[1,-3,0],'kg m⁻³'],['ভরবেগ','ভর × বেগ',[1,1,-1],'kg m s⁻¹'],['মহাকর্ষ ধ্রুবক G','F r² ÷ (m₁m₂)',[-1,3,-2],'N m² kg⁻²'],['কম্পাঙ্ক','১ ÷ সময়',[0,0,-1],'Hz = s⁻¹'],['পৃষ্ঠটান','বল ÷ দৈর্ঘ্য',[1,0,-2],'N m⁻¹'],['প্ল্যাঙ্ক ধ্রুবক h','শক্তি ÷ কম্পাঙ্ক',[1,2,-1],'J s'],['বিকৃতি','দৈর্ঘ্যের পরিবর্তন ÷ দৈর্ঘ্য',[0,0,0],'একক নেই']];
+  btnGroup('m7',Q.map(function(q){return q[0];}),function(i){cur=i;t0=tt;upd();});
+  function upd(){var q=Q[cur];$('o7').innerHTML='<b>'+q[0]+'</b> = '+q[1]+' ⇒ মাত্রা সমীকরণ: <b>['+q[0]+'] = '+dimS(q[2])+'</b>; SI একক: '+q[3]+'।'+(q[2].every(function(v){return !v;})?' দুটি একই রাশির অনুপাত হওয়ায় এটি মাত্রাহীন।':'');}
+  loop(cv,function(t){tt=t;bg(x,cv);var q=Q[cur],u=Math.min(1,(t-t0)/1.2);
+    T(x,'['+q[0]+'] = ['+q[1]+']',270,36,INK,16,'center','800');
+    var N=['M','L','T'],C=['#f472b6','#60a5fa','#34d399'];
+    N.forEach(function(n,i){var X=120+i*150,v=q[2][i]*u,Y0=150;T(x,n,X,Y0+44,C[i],22,'center','800');x.strokeStyle='#334155';x.beginPath();x.moveTo(X-40,Y0);x.lineTo(X+40,Y0);x.stroke();
+      var h=v*26;x.fillStyle=rgba(i===0?[244,114,182]:i===1?[96,165,250]:[52,211,153],0.8);x.fillRect(X-22,h>0?Y0-h:Y0,44,Math.abs(h));T(x,(q[2][i]>0?'+':'')+bn(q[2][i]).replace('-','−'),X+34,Y0-h+(h>=0?-4:14),INK,14,'center','800');});
+    T(x,dimS(q[2]),270,80,AMB,22,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ৮: মাত্রা দিয়ে সমীকরণ যাচাই ---------- */
+(function(){
+  var cv=$('c8'),x=cv.getContext('2d'),cur=0,t0=0,tt=0;
+  var E=[['v = u + at',[['v',[0,1,-1]],['u',[0,1,-1]],['at',[0,1,-1]]]],['s = ut + ½at²',[['s',[0,1,0]],['ut',[0,1,0]],['½at²',[0,1,0]]]],['v² = u² + 2as',[['v²',[0,2,-2]],['u²',[0,2,-2]],['2as',[0,2,-2]]]],['s = ut + at',[['s',[0,1,0]],['ut',[0,1,0]],['at',[0,1,-1]]]],['T = 2π√(l/g)',[['T',[0,0,1]],['√(l/g)',[0,0,1]]]],['E = mc²',[['E',[1,2,-2]],['mc²',[1,2,-2]]]],['F = mv/r',[['F',[1,1,-2]],['mv/r',[1,0,-1]]]],['F = mv²/r',[['F',[1,1,-2]],['mv²/r',[1,1,-2]]]],['P = Fv',[['P',[1,2,-3]],['Fv',[1,2,-3]]]],['v = √(P/ρ) (শব্দবেগ)',[['v',[0,1,-1]],['√(P/ρ)',[0,1,-1]]]]];
+  btnGroup('m8',E.map(function(e){return e[0];}),function(i){cur=i;t0=tt;upd();});
+  function ok(e){var a=JSON.stringify(e[1][0][1]);return e[1].every(function(p){return JSON.stringify(p[1])===a;});}
+  function upd(){var e=E[cur];$('o8').innerHTML=ok(e)?'✅ সব পদের মাত্রা <b>'+dimS(e[1][0][1])+'</b>: সমীকরণটি মাত্রাগতভাবে সঠিক। (তবে ½, 2π-এর মতো মাত্রাহীন ধ্রুবক মাত্রা দিয়ে যাচাই করা যায় না।)':'❌ পদগুলোর মাত্রা মেলে না, তাই সমীকরণটি অবশ্যই ভুল। (মাত্রার সমতা নীতি: যোগ-বিয়োগ বা সমান চিহ্নের দুই পাশের প্রতিটি পদের মাত্রা এক হতেই হবে।)';}
+  loop(cv,function(t){tt=t;bg(x,cv);var e=E[cur],n=e[1].length,u=Math.min(1,(t-t0)/1.5),good=ok(e);
+    T(x,e[0],270,34,INK,18,'center','800');
+    e[1].forEach(function(p,i){var X=270+(i-(n-1)/2)*160,k=Math.max(0,Math.min(1,u*n-i)),Y=100+(1-k)*-40;x.globalAlpha=k;
+      var same=JSON.stringify(p[1])===JSON.stringify(e[1][0][1]);x.fillStyle=same?'rgba(52,211,153,.14)':'rgba(248,113,113,.18)';x.fillRect(X-66,Y-24,132,70);x.strokeStyle=same?GR:'#f87171';x.lineWidth=2;x.strokeRect(X-66,Y-24,132,70);
+      T(x,p[0],X,Y,INK,15,'center','800');T(x,dimS(p[1]),X,Y+30,same?GR:'#fca5a5',15,'center','800');x.globalAlpha=1;if(i<n-1)T(x,i===0?'=':'+',X+80,Y+18,DIM,20,'center','800');});
+    if(u>=1){var p=1+0.08*Math.sin(t*4);T(x,good?'✅ মাত্রায় সঠিক':'❌ মাত্রায় ভুল',270,200,good?GR:'#f87171',Math.round(18*p),'center','800');}});
+  upd();
+})();
+
+/* ---------- ল্যাব ৯: দোলকের পর্যায়কাল (মাত্রা বিশ্লেষণ) ---------- */
+(function(){
+  var cv=$('c9'),x=cv.getContext('2d'),a=1,b=1,c=0,l=1;
+  function rd(){a=+$('a9').value;b=+$('b9').value;c=+$('g9').value;l=$('l9').value/100;
+    $('a9v').textContent=fx(a,1);$('b9v').textContent=fx(b,1);$('g9v').textContent=fx(c,1);$('l9v').textContent=fx(l,2);upd();}
+  ['a9','b9','g9','l9'].forEach(function(id){$(id).oninput=rd;});
+  function dims(){return [a,b+c,-2*c];}
+  function good(){var d=dims();return d[0]===0&&d[1]===0&&d[2]===1;}
+  function upd(){var d=dims(),Tp=2*Math.PI*Math.sqrt(l/9.8);
+    $('o9').innerHTML='ডান পাশ: [M]<sup>a</sup>[L]<sup>b</sup>[LT⁻²]<sup>c</sup> = M<sup>'+fx(d[0],1)+'</sup> L<sup>'+fx(d[1],1)+'</sup> T<sup>'+fx(d[2],1)+'</sup>; বাম পাশ T = M⁰L⁰T¹। '+
+      (good()?'✅ মিলেছে! M: a = ০, L: b + c = ০, T: −২c = ১ ⇒ c = −½, b = ½। সুতরাং <b>T ∝ √(l/g)</b>; পরীক্ষায় ধ্রুবক 2π পাওয়া যায়, তাই l = '+fx(l,2)+' m হলে T = 2π√(l/g) = <b>'+fx(Tp,2)+' s</b>। ভর নেই, তাই দোলকের পর্যায়কাল ববের ভরের ওপর নির্ভর করে না।':'❌ এখনো মেলেনি। প্রতিটি মৌলিক মাত্রার ঘাত দুই পাশে সমান করো।');}
+  loop(cv,function(t){bg(x,cv);var ok=good(),Tp=2*Math.PI*Math.sqrt(l/9.8),th=0.35*Math.cos(2*Math.PI*t/Tp),Lp=40+l*75,X0=130,Y0=24;
+    x.fillStyle='#64748b';x.fillRect(X0-40,Y0-6,80,6);var bx=X0+Math.sin(th)*Lp,by=Y0+Math.cos(th)*Lp;lnB(x,[[X0,Y0],[bx,by]],'#cbd5e1',2);dot(x,bx,by,ok?'#34d399':'#f97316',12);
+    T(x,'l = '+fx(l,2)+' m',X0,224,DIM,11,'center');
+    var d=dims(),N=['M','L','T'],tg=[0,0,1];N.forEach(function(n,i){var X=300+i*75,okk=d[i]===tg[i];x.fillStyle=okk?'rgba(52,211,153,.18)':'rgba(248,113,113,.18)';x.fillRect(X-30,60,60,80);x.strokeStyle=okk?GR:'#f87171';x.strokeRect(X-30,60,60,80);T(x,n,X,84,INK,18,'center','800');T(x,fx(d[i],1),X,110,okk?GR:'#fca5a5',16,'center','800');T(x,'চাই '+bn(tg[i]),X,132,DIM,10,'center');});
+    T(x,ok?'T = '+fx(Tp,2)+' s':'মাত্রা মেলাও…',375,180,ok?AMB:DIM,18,'center','800');T(x,'T ∝ m^a · l^b · g^c',375,40,INK,13,'center','700');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১০: উপসর্গ ---------- */
+(function(){
+  var cv=$('c10'),x=cv.getContext('2d'),n=25,p=6,t0=0,tt=0;
+  var P=[['পিকো','p',-12],['ন্যানো','n',-9],['মাইক্রো','μ',-6],['মিলি','m',-3],['সেন্টি','c',-2],['(কিছু না)','',0],['কিলো','k',3],['মেগা','M',6],['গিগা','G',9],['টেরা','T',12]];
+  btnGroup('m10',P.map(function(q){return q[0]+(q[1]?' ('+q[1]+')':'');}),function(i){p=i;t0=tt;upd();},6);
+  $('n10').oninput=function(){n=+this.value;upd();};
+  function sciS(v){var e=Math.floor(Math.log10(v)+1e-9),m=v/Math.pow(10,e);return fx(m,m%1?2:0).replace(/\.?০+$/,'')+' × ১০'+sup(e);}
+  function upd(){$('n10v').textContent=bn(n);var q=P[p],v=n*Math.pow(10,q[2]);$('o10').innerHTML=bn(n)+' '+q[1]+'m = '+bn(n)+' × ১০'+sup(q[2])+' m = <b>'+sciS(v)+' m</b>। বৈজ্ঞানিক প্রতীকে প্রথম অংশ ১ থেকে ১০-এর মধ্যে রাখতে হয়। উপসর্গ ও এককের মাঝে ফাঁকা থাকে না (km, μs), আর সংখ্যা ও এককের মাঝে একটি ফাঁকা থাকে (৫ km)।';}
+  loop(cv,function(t){tt=t;bg(x,cv);var q=P[p],u=Math.min(1,(t-t0)/1);
+    P.forEach(function(r,i){var X=30+i*53,Y=150,on=i===p;x.fillStyle=on?'rgba(255,209,102,.25)':'rgba(255,255,255,.05)';x.fillRect(X-24,Y-20,48,40);T(x,r[1]||'—',X,Y,on?AMB:INK,15,'center','800');T(x,'১০'+sup(r[2]),X,Y+15,DIM,10,'center');});
+    var X0=30+6*53,X1=30+p*53;x.strokeStyle=AMB;x.lineWidth=2;x.beginPath();x.moveTo(X0,118);x.quadraticCurveTo((X0+X1)/2,80,X0+(X1-X0)*u,118);x.stroke();
+    T(x,bn(n)+' '+q[1]+'m',140,56,INK,24,'center','800');T(x,'=',270,56,DIM,24,'center');T(x,sciS(n*Math.pow(10,q[2]))+' m',400,56,AMB,20,'center','800');
+    T(x,p===5?'মূল একক':'দশমিক বিন্দু '+bn(Math.abs(q[2]))+' ঘর '+(q[2]>0?'ডানে':'বামে')+' সরে',270,100,DIM,11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১১: ভার্নিয়ার ---------- */
+(function(){
+  var cv=$('c11'),x=cv.getContext('2d'),d=236,vd=236;
+  $('d11').oninput=function(){d=+this.value;upd();};
+  function upd(){var L=d/10,M=Math.floor(d/10),V=d%10;$('d11v').textContent=fx(L,1);
+    $('o11').innerHTML='ভার্নিয়ার ধ্রুবক (লঘিষ্ঠ গণন) = ১ প্রধান স্কেল ভাগ − ১ ভার্নিয়ার ভাগ = ১ mm − ০.৯ mm = <b>০.১ mm</b>।<br>প্রধান স্কেল পাঠ M = <b>'+bn(M)+' mm</b> (ভার্নিয়ারের শূন্য দাগের ঠিক আগের দাগ), মিলে যাওয়া ভার্নিয়ার দাগ V = <b>'+bn(V)+'</b>।<br>দৈর্ঘ্য = M + V × LC = '+bn(M)+' + '+bn(V)+' × ০.১ = <b>'+fx(M+V*0.1,1)+' mm</b>';}
+  loop(cv,function(t,dt){vd+=(d-vd)*Math.min(1,dt*8);bg(x,cv);var L=vd/10,s=14,X0=40,base=Math.floor(L)-8;
+    // প্রধান স্কেল (জুম করা): শূন্যের জায়গা = base
+    var x0=X0-(base)*s; x.fillStyle='#cbd5e1';x.fillRect(0,70,540,40);x.fillStyle='#0b1424';
+    for(var k=Math.max(0,base);k<=base+38;k++){var X=x0+k*s;if(X<0||X>540)continue;x.fillRect(X,110-(k%10?12:k%5?16:22),1.5,k%10?12:k%5?16:22);if(k%10===0)T(x,bn(k/10),X,84,'#0b1424',12,'center','800');}
+    T(x,'প্রধান স্কেল (cm)',10,64,DIM,11);
+    var vx=x0+L*s;x.fillStyle='#94a3b8';x.fillRect(vx-6,110,10*0.9*s+12,40);var V=Math.round((L-Math.floor(L))*10)%10;
+    for(var j=0;j<=10;j++){var X2=vx+j*0.9*s,co=j===V||(V===0&&(j===0||j===10));x.fillStyle=co?AMB:'#0b1424';x.fillRect(X2,110,co?2.5:1.5,j%5?12:18);if(j%5===0)T(x,bn(j),X2,144,'#0b1424',11,'center','800');}
+    T(x,'ভার্নিয়ার স্কেল',vx+60,166,DIM,11,'center');
+    var mx=x0+Math.floor(L)*s;x.strokeStyle='rgba(255,209,102,.6)';x.setLineDash([4,4]);x.beginPath();x.moveTo(mx,60);x.lineTo(mx,112);x.stroke();x.setLineDash([]);
+    // বস্তু ও চোয়াল
+    x.fillStyle='#64748b';x.fillRect(20,175,14,40);var w=Math.min(480,L*12);x.fillStyle='#f59e0b';x.fillRect(34,185,w,20);x.fillStyle='#64748b';x.fillRect(34+w,175,14,40);T(x,'বস্তু',34+w/2,200,'#0b1424',11,'center','800');
+    T(x,'পাঠ = '+fx(Math.floor(d/10)+(d%10)*0.1,1)+' mm',420,40,AMB,16,'center','800');});
+  upd();
+})();
+
+
+/* ---------- ল্যাব ১২: স্ক্রু গজ ---------- */
+(function(){
+  var cv=$('c12'),x=cv.getContext('2d'),r=152,vr=152;
+  $('r12').oninput=function(){r=+this.value;upd();};
+  function upd(){var L=Math.floor(r/100),C=r%100;$('r12v').textContent=bn(r);
+    $('o12').innerHTML='পিচ = থিম্বল একবার পুরো ঘোরালে যতটুকু সরে = <b>১ mm</b>; বৃত্তাকার স্কেলে ১০০ ভাগ, তাই লঘিষ্ঠ গণন = পিচ ÷ ভাগ সংখ্যা = <b>০.০১ mm</b>।<br>রৈখিক স্কেল পাঠ L = <b>'+bn(L)+' mm</b>, বৃত্তাকার স্কেল পাঠ C = <b>'+bn(C)+'</b> ভাগ।<br>ব্যাস d = L + C × LC = '+bn(L)+' + '+bn(C)+' × ০.০১ = <b>'+fx(L+C*0.01,2)+' mm</b>। প্রস্থচ্ছেদের ক্ষেত্রফল πd²/৪ = <b>'+fx(Math.PI*Math.pow(L+C*0.01,2)/4,3)+' mm²</b>।';}
+  loop(cv,function(t,dt){vr+=(r-vr)*Math.min(1,dt*8);bg(x,cv);var mm=vr/100,s=40,X0=150;
+    // U-ফ্রেম
+    x.fillStyle='#475569';x.fillRect(40,60,20,120);x.fillRect(40,170,110,14);x.fillStyle='#94a3b8';x.fillRect(60,108,X0-60+mm*s-60,24);
+    // তার
+    var dpx=Math.max(4,mm*s);x.fillStyle='#b45309';x.fillRect(60,120-dpx/2,4,dpx);
+    x.fillStyle='#cbd5e1';x.fillRect(60+4,112,-4+0,16);
+    // স্লিভ
+    x.fillStyle='#e2e8f0';x.fillRect(X0,104,260,32);x.fillStyle='#0b1424';x.fillRect(X0,119,260,1.5);
+    for(var k=0;k<=6;k++){var X=X0+k*s;x.fillRect(X,104,1.5,15);T(x,bn(k),X,100,DIM,11,'center','700');}
+    // থিম্বল
+    var tx=X0+mm*s;x.fillStyle='#64748b';x.fillRect(tx,92,150,56);x.fillStyle='#94a3b8';x.fillRect(tx,92,10,56);
+    var C=vr%100;for(var j=-6;j<=6;j++){var div=Math.round(C)+j,y=120-(j-(C-Math.round(C)))*7;if(y<94||y>146)continue;var dd=((div%100)+100)%100;x.fillStyle=dd===Math.round(C)%100?AMB:'#e2e8f0';x.fillRect(tx,y,dd%5?8:14,1.5);if(dd%10===0)T(x,bn(dd),tx+28,y+4,'#e2e8f0',10,'center','700');}
+    x.fillStyle='#334155';x.fillRect(tx+150,100,40,40);T(x,'র‍্যাচেট',tx+170,160,DIM,10,'center');
+    T(x,'রৈখিক স্কেল (mm)',X0+60,84,DIM,11,'center');T(x,'পাঠ = '+fx(Math.floor(r/100)+(r%100)*0.01,2)+' mm',400,40,AMB,16,'center','800');T(x,'তার',62,200,'#fdba74',11,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৩: শূন্য ত্রুটি ---------- */
+(function(){
+  var cv=$('c13'),x=cv.getContext('2d'),m=0;
+  var Mz=[['শূন্য ত্রুটি নেই',0,0],['ধনাত্মক শূন্য ত্রুটি',0.3,3],['ঋণাত্মক শূন্য ত্রুটি',-0.4,6]];
+  btnGroup('m13',Mz.map(function(q){return q[0];}),function(i){m=i;upd();});
+  function upd(){var e=Mz[m][1],obs=23.6+e;
+    $('o13').innerHTML=(m===0?'চোয়াল বন্ধ করলে ভার্নিয়ারের শূন্য দাগ প্রধান স্কেলের শূন্যের সাথে মিলে যায়, তাই ত্রুটি নেই।':m===1?'চোয়াল বন্ধ অবস্থায় ভার্নিয়ারের শূন্য প্রধান স্কেলের শূন্যের <b>ডানে</b>; ৩ নম্বর দাগ মিলেছে ⇒ শূন্য ত্রুটি e = +৩ × ০.১ = <b>+০.৩ mm</b>। যন্ত্র সবসময় বেশি দেখায়।':'চোয়াল বন্ধ অবস্থায় ভার্নিয়ারের শূন্য প্রধান স্কেলের শূন্যের <b>বামে</b>; ৬ নম্বর দাগ মিলেছে ⇒ e = −(১০ − ৬) × ০.১ = <b>−০.৪ mm</b>। যন্ত্র সবসময় কম দেখায়।')+
+      '<br>একটি বস্তু মেপে পাওয়া পাঠ = '+fx(obs,1)+' mm ⇒ সংশোধিত পাঠ = পাঠ − (শূন্য ত্রুটি) = '+fx(obs,1)+' − ('+fx(e,1)+') = <b>'+fx(23.6,1)+' mm</b>';}
+  loop(cv,function(t){bg(x,cv);var e=Mz[m][1],s=26,X0=120;
+    x.fillStyle='#cbd5e1';x.fillRect(20,60,500,40);for(var k=-3;k<=15;k++){var X=X0+k*s;x.fillStyle='#0b1424';x.fillRect(X,100-(k%5?12:20),1.5,k%5?12:20);if(k===0||k===10)T(x,bn(k/10),X,76,'#0b1424',12,'center','800');}
+    var vx=X0+e*s+Math.sin(t*2)*0;x.fillStyle='#94a3b8';x.fillRect(vx-6,100,9*s+12,40);var V=Mz[m][2];
+    for(var j=0;j<=10;j++){var X2=vx+j*0.9*s,co=(m===0&&(j===0||j===10))||(m>0&&j===V);x.fillStyle=co?AMB:'#0b1424';x.fillRect(X2,100,co?2.5:1.5,j%5?12:18);if(j%5===0)T(x,bn(j),X2,134,'#0b1424',11,'center','800');}
+    x.strokeStyle='rgba(255,209,102,.7)';x.setLineDash([4,4]);x.beginPath();x.moveTo(X0,50);x.lineTo(X0,150);x.stroke();x.setLineDash([]);T(x,'প্রধান স্কেলের ০',X0,44,AMB,10,'center','700');
+    T(x,'চোয়াল বন্ধ',440,170,DIM,12,'center');T(x,'e = '+(e>0?'+':'')+fx(e,1)+' mm',440,190,m===0?GR:'#fca5a5',15,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৪: স্ফেরোমিটার ---------- */
+(function(){
+  var cv=$('c14'),x=cv.getContext('2d'),R=40,d=4.5,vh=0;
+  function rd(){R=+$('R14').value;d=$('d14').value/10;$('R14v').textContent=bn(R);$('d14v').textContent=fx(d,1);upd();}
+  $('R14').oninput=rd;$('d14').oninput=rd;
+  function H(){return R-Math.sqrt(R*R-d*d/3);}
+  function upd(){var h=H(),hm=h*10,M=Math.floor(hm),N=Math.round((hm-M)*100);if(N===100){M++;N=0;}var hr=(M+N*0.01)/10,Rc=d*d/(6*hr)+hr/2;
+    $('o14').innerHTML='পিচ = ১ mm, বৃত্তাকার স্কেলে ১০০ ভাগ ⇒ লঘিষ্ঠ গণন LC = <b>০.০১ mm</b>। কাচপাত থেকে লেন্সে স্ক্রু তুলতে পূর্ণ ঘূর্ণন M = <b>'+bn(M)+'</b>, অতিরিক্ত ভাগ N = <b>'+bn(N)+'</b>।<br>h = M × পিচ + N × LC = '+bn(M)+' × ১ + '+bn(N)+' × ০.০১ = <b>'+fx(M+N*0.01,2)+' mm</b> = '+fx(hr,3)+' cm<br>R = d²/৬h + h/২ = ('+fx(d,1)+')² ÷ (৬ × '+fx(hr,3)+') + '+fx(hr,3)+' ÷ ২ = <b>'+fx(Rc,1)+' cm</b> (প্রকৃত '+bn(R)+' cm)। বক্রতা যত কম (R বড়), h তত ছোট, তাই চ্যাপ্টা তলে মাপা কঠিন।';}
+  loop(cv,function(t,dt){var h=H();vh+=(h-vh)*Math.min(1,dt*5);bg(x,cv);
+    // পাশ থেকে: লেন্স (খাড়া দিকে অতিরঞ্জিত), তিন পায়ের দুটি দেখা যায়
+    var cx=170,base=200,half=140,capH=10+150*Math.sqrt(vh/0.6),lx=Math.min(120,d/Math.sqrt(3)*30),edge=base-14;
+    function yS(X){var k=(X-cx)/half;return edge-capH*(1-k*k);}
+    x.fillStyle='#334155';x.fillRect(20,base,300,8);T(x,'কাচপাত',40,base+24,DIM,10);
+    x.fillStyle='rgba(147,197,253,.25)';x.strokeStyle='#93c5fd';x.lineWidth=2;x.beginPath();x.moveTo(cx-half,base);for(var X=cx-half;X<=cx+half;X+=4)x.lineTo(X,yS(X));x.lineTo(cx+half,base);x.closePath();x.fill();x.stroke();
+    var fy=yS(cx-lx),tipY=yS(cx);x.strokeStyle='#cbd5e1';x.lineWidth=3;[-lx,lx].forEach(function(o){x.beginPath();x.moveTo(cx+o,fy);x.lineTo(cx+o,fy-50);x.stroke();});x.fillStyle='#64748b';x.fillRect(cx-lx-8,fy-60,2*lx+16,12);
+    x.strokeStyle=AMB;x.lineWidth=3;x.beginPath();x.moveTo(cx,fy-80);x.lineTo(cx,tipY);x.stroke();x.fillStyle='#94a3b8';x.fillRect(cx-40,fy-86,80,8);
+    x.strokeStyle='rgba(203,213,225,.5)';x.setLineDash([4,4]);x.beginPath();x.moveTo(cx-lx,fy);x.lineTo(cx+lx+20,fy);x.stroke();x.setLineDash([]);
+    x.strokeStyle=GR;x.lineWidth=1.5;x.beginPath();x.moveTo(cx+lx+16,fy);x.lineTo(cx+lx+16,tipY);x.stroke();T(x,'h',cx+lx+22,(fy+tipY)/2+4,GR,13,'left','800');
+    T(x,'পাশ থেকে (খাড়া দিক অতিরঞ্জিত)',170,22,DIM,10,'center');
+    // ওপর থেকে: তিন পা সমবাহু ত্রিভুজে
+    var ox=430,oy=118,q=d/Math.sqrt(3)*14;for(var i=0;i<3;i++){var a=-Math.PI/2+i*2*Math.PI/3;dot(x,ox+Math.cos(a)*q,oy+Math.sin(a)*q,'#cbd5e1',5);}x.strokeStyle='rgba(203,213,225,.5)';x.beginPath();for(i=0;i<=3;i++){a=-Math.PI/2+i*2*Math.PI/3;i?x.lineTo(ox+Math.cos(a)*q,oy+Math.sin(a)*q):x.moveTo(ox+Math.cos(a)*q,oy+Math.sin(a)*q);}x.stroke();dot(x,ox,oy,AMB,5);
+    T(x,'d = '+fx(d,1)+' cm',ox,190,INK,12,'center','700');T(x,'ওপর থেকে: তিন পা',ox,22,DIM,10,'center');
+    var hm=vh*10;T(x,'h = '+fx(hm,2)+' mm',ox,218,AMB,16,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৫: নিক্তির দোলন পদ্ধতি ---------- */
+(function(){
+  var cv=$('c15'),x=cv.getContext('2d'),st=0,W1=25.37,Dm=2+Math.round(Math.random()*60)/10,s=0.5,P0=9.4+Math.random()*1.2;
+  var rest=[P0,P0+s*Dm,P0+s*Dm-10*s],TP=[[],[],[]],run=-1,rt=0,pos=P0,A=5;
+  var SN=['খালি পাল্লা (P)','বামে বস্তু, ডানে W₁ = '+fx(W1,2)+' g (Q)','বামে বস্তু, ডানে W₁ + ১০ mg (R)'];
+  btnGroup('m15',SN,function(i){st=i;run=-1;upd();});
+  $('go15').onclick=function(){TP[st]=[];run=st;rt=0;upd();};
+  function avg(a){return a.reduce(function(p,q){return p+q;},0)/a.length;}
+  function rp(a){var L=a.filter(function(_,i){return i%2===0;}),R=a.filter(function(_,i){return i%2===1;});return (avg(L)+avg(R))/2;}
+  function upd(){var h='';['P','Q','R'].forEach(function(n,i){var a=TP[i];if(a.length===7){var L=a.filter(function(_,k){return k%2===0;}),R=a.filter(function(_,k){return k%2===1;});h+='<b>'+n+'</b>: বাম ('+L.map(function(v){return fx(v,1);}).join(', ')+') গড় '+fx(avg(L),2)+'; ডান ('+R.map(function(v){return fx(v,1);}).join(', ')+') গড় '+fx(avg(R),2)+' ⇒ '+n+' = <b>'+fx(rp(a),2)+'</b><br>';}else h+='<b>'+n+'</b>: '+(run===i?'⏳ পাঠ নেওয়া চলছে ('+bn(a.length)+'/৭)…':'এখনো পাঠ নেওয়া হয়নি')+'<br>';});
+    if(TP.every(function(a){return a.length===7;})){var P=rp(TP[0]),Q=rp(TP[1]),R=rp(TP[2]),W=W1+10*(Q-P)/((Q-R)*1000);h+='W = W₁ + ১০(Q − P) ÷ {(Q − R) × ১০০০} = '+fx(W1,2)+' + ১০ × '+fx(Q-P,2)+' ÷ ('+fx(Q-R,2)+' × ১০০০) = <b>'+fx(W,4)+' g</b> ✅';}
+    else h+='💡 তিন অবস্থার প্রতিটিতে "কাঁটা দোলাও" চাপো; কাঁটা থামার অপেক্ষা না করে দোলনের দিক-পরিবর্তন বিন্দু থেকেই স্থিতিবিন্দু বের হয়।';$('o15').innerHTML=h;}
+  loop(cv,function(t,dt){bg(x,cv);var r0=rest[st];
+    if(run===st){rt+=dt;var k=Math.floor(rt);pos=r0-A*Math.exp(-0.06*rt)*Math.cos(Math.PI*rt);while(TP[st].length<=Math.min(6,k)&&TP[st].length<7){var kk=TP[st].length;TP[st].push(Math.round((r0-A*Math.exp(-0.06*kk)*(kk%2?-1:1))*10)/10);upd();}if(TP[st].length>=7&&rt>7.2)run=-1;}
+    else pos+=(r0-pos)*Math.min(1,dt*0.8);
+    // নিক্তি
+    var cx=200,py=60,ang=(pos-10)*0.035;x.fillStyle='#475569';x.fillRect(cx-6,py,12,150);x.fillRect(cx-60,206,120,10);
+    x.save();x.translate(cx,py);x.rotate(-ang);x.fillStyle='#cbd5e1';x.fillRect(-130,-4,260,8);x.strokeStyle='#cbd5e1';x.lineWidth=1.5;[-120,120].forEach(function(o){x.beginPath();x.moveTo(o,0);x.lineTo(o-24,70);x.moveTo(o,0);x.lineTo(o+24,70);x.stroke();});x.restore();
+    var lx=cx-120*Math.cos(ang),ly=py+120*Math.sin(ang),rx=cx+120*Math.cos(ang),ry=py-120*Math.sin(ang);x.fillStyle='#94a3b8';x.fillRect(lx-30,ly+70,60,5);x.fillRect(rx-30,ry+70,60,5);
+    if(st>0){x.fillStyle='#f472b6';x.beginPath();x.arc(lx,ly+60,10,0,7);x.fill();x.fillStyle='#fbbf24';x.fillRect(rx-14,ry+54,28,16);if(st===2)x.fillRect(rx+16,ry+64,6,6);}
+    // কাঁটা ও স্কেল
+    x.save();x.translate(cx,py);x.rotate(-ang);x.strokeStyle=AMB;x.lineWidth=2.5;x.beginPath();x.moveTo(0,0);x.lineTo(0,140);x.stroke();x.restore();
+    for(var i=0;i<=20;i++){var a=(i-10)*0.035,X=cx-Math.sin(a)*140,Y=py+Math.cos(a)*140;x.fillStyle=INK;x.fillRect(X-0.5,Y-(i%5?3:6),1.5,i%5?6:10);if(i%5===0)T(x,bn(i),X,Y+18,DIM,9,'center');}
+    T(x,'স্কেল: বামের দাগ = ০',cx,226,DIM,9,'center');
+    // পাঠ টেবিল
+    T(x,SN[st],420,48,AMB,11,'center','700');TP[st].forEach(function(v,k){var c=k%2===0;T(x,(c?'বাম ':'ডান ')+fx(v,1),c?380:470,72+Math.floor(k/2)*22,c?'#93c5fd':'#fca5a5',13,'center','700');});
+    if(TP[st].length===7)T(x,'স্থিতিবিন্দু = '+fx(rp(TP[st]),2),420,170,GR,15,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৬: যথার্থতা বনাম সূক্ষ্মতা ---------- */
+(function(){
+  var cv=$('c16'),x=cv.getContext('2d'),sy=0,nz=10,P=[],ang=Math.random()*6.28,born=0,tt=0;
+  function rd(){sy=+$('s16').value;nz=+$('n16').value;$('s16v').textContent=bn(sy);$('n16v').textContent=bn(nz);}
+  $('s16').oninput=rd;$('n16').oninput=rd;
+  function g(){return Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());}
+  $('go16').onclick=function(){P=[];born=tt;for(var i=0;i<10;i++)P.push([sy*Math.cos(ang)+nz*g()*0.6,sy*Math.sin(ang)+nz*g()*0.6]);upd();};
+  function upd(){if(!P.length){$('o16').innerHTML='স্লাইডার ঠিক করে "১০টি পরিমাপ নাও" চাপো।';return;}var mx=0,my=0;P.forEach(function(p){mx+=p[0]/10;my+=p[1]/10;});var off=Math.hypot(mx,my),sp=0;P.forEach(function(p){sp+=Math.hypot(p[0]-mx,p[1]-my)/10;});
+    var acc=off<12,pre=sp<12;$('o16').innerHTML='গড় বিন্দুর কেন্দ্র থেকে দূরত্ব = <b>'+fx(off,1)+'</b> (যথার্থতা: '+(acc?'✅ বেশি':'❌ কম')+'), গড় ছড়ানো = <b>'+fx(sp,1)+'</b> (সূক্ষ্মতা: '+(pre?'✅ বেশি':'❌ কম')+')।<br>'+(acc&&pre?'যথার্থ ও সূক্ষ্ম দুটোই: আদর্শ পরিমাপ।':!acc&&pre?'সূক্ষ্ম কিন্তু যথার্থ নয়: নিয়মিত (যান্ত্রিক/শূন্য) ত্রুটি আছে; বেশি পাঠ নিলেও সারবে না, যন্ত্র সংশোধন করতে হবে।':acc&&!pre?'যথার্থ কিন্তু সূক্ষ্ম নয়: এলোমেলো ত্রুটি বেশি; অনেক পাঠের গড় নিলে কমবে।':'দুটোই কম: যন্ত্র সংশোধন ও বেশি পাঠ দুটোই দরকার।');}
+  loop(cv,function(t){tt=t;bg(x,cv);var cx=150,cy=118;[95,75,55,35,15].forEach(function(r,i){x.fillStyle=i%2?'#1e3a5f':'#0f2744';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();});dot(x,cx,cy,'#f87171',4);T(x,'প্রকৃত মান',cx,cy+112,DIM,10,'center');
+    P.forEach(function(p,i){var k=Math.max(0,Math.min(1,(t-born)*4-i*0.5));if(k<=0)return;dot(x,cx+p[0],cy+p[1],AMB,5*k);});
+    if(P.length&&t-born>3){var mx=0,my=0;P.forEach(function(p){mx+=p[0]/10;my+=p[1]/10;});x.strokeStyle=GR;x.lineWidth=2;x.beginPath();x.moveTo(cx+mx-7,cy+my);x.lineTo(cx+mx+7,cy+my);x.moveTo(cx+mx,cy+my-7);x.lineTo(cx+mx,cy+my+7);x.stroke();T(x,'গড়',cx+mx+10,cy+my-6,GR,10);}
+    var Q=[['যথার্থ+সূক্ষ্ম',0,6],['সূক্ষ্ম, যথার্থ নয়',40,6],['যথার্থ, সূক্ষ্ম নয়',0,30],['কোনোটিই নয়',40,30]];
+    Q.forEach(function(q,i){var X=330+(i%2)*110,Y=60+Math.floor(i/2)*95;x.fillStyle='#0f2744';x.beginPath();x.arc(X,Y,32,0,7);x.fill();x.strokeStyle='#1e3a5f';x.beginPath();x.arc(X,Y,16,0,7);x.stroke();dot(x,X,Y,'#f87171',2.5);for(var j=0;j<6;j++){var a=j*1.1+i,r=q[2]*0.5*((j*37)%10)/10;dot(x,X+q[1]*0.45+Math.cos(a)*r,Y-q[1]*0.2+Math.sin(a)*r,AMB,2.5);}T(x,q[0],X,Y+46,DIM,9,'center');});});
+  rd();upd();
+})();
+
+/* ---------- ল্যাব ১৭: বেশি পাঠ, শুদ্ধ গড় ---------- */
+(function(){
+  var cv=$('c17'),x=cv.getContext('2d'),R=[],TR=2.00;
+  function g(){return Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());}
+  function add(n){for(var i=0;i<n&&R.length<60;i++)R.push(Math.round((TR+0.07*g())*100)/100);upd();}
+  $('go17').onclick=function(){add(1);};$('g17b').onclick=function(){add(10);};$('r17').onclick=function(){R=[];upd();};
+  function st(){var n=R.length,m=R.reduce(function(a,b){return a+b;},0)/n,d=R.reduce(function(a,b){return a+Math.abs(b-m);},0)/n;return [n,m,d];}
+  function upd(){if(!R.length){$('o17').innerHTML='প্রকৃত সময় ২.০০ s, কিন্তু হাতের প্রতিক্রিয়ার কারণে প্রতিবার পাঠ একটু আলাদা হয়। পাঠ নাও।';return;}var s=st();
+    $('o17').innerHTML='পাঠ সংখ্যা n = <b>'+bn(s[0])+'</b>; গড় x̄ = Σx/n = <b>'+fx(s[1],3)+' s</b><br>গড় পরম ত্রুটি Δx̄ = Σ|x − x̄| ÷ n = <b>'+fx(s[2],3)+' s</b>; আপেক্ষিক ত্রুটি = Δx̄/x̄ = '+fx(s[2]/s[1],4)+'; শতকরা ত্রুটি = <b>'+fx(s[2]/s[1]*100,2)+'%</b><br>ফলাফল: t = ('+fx(s[1],2)+' ± '+fx(s[2],2)+') s। গড় প্রকৃত মান থেকে মাত্র '+fx(Math.abs(s[1]-TR),3)+' s দূরে'+(s[0]>=20?': বেশি পাঠে গড় প্রকৃত মানের খুব কাছে।':'; আরও পাঠ নিয়ে দেখো।');}
+  loop(cv,function(t){bg(x,cv);var o=G(x,{L:50,R:520,T:30,B:190,x0:0,x1:60,y0:1.8,y1:2.2,xt:[0,10,20,30,40,50,60],yt:[1.8,1.9,2,2.1,2.2],yf:function(v){return fx(v,1);},xl:'পাঠ নং',yl:'t (s)'});
+    x.strokeStyle='rgba(248,113,113,.7)';x.setLineDash([5,4]);x.beginPath();x.moveTo(o.L,o.Y(TR));x.lineTo(o.R,o.Y(TR));x.stroke();x.setLineDash([]);
+    var sum=0;x.strokeStyle=GR;x.lineWidth=2.5;x.beginPath();R.forEach(function(v,i){sum+=v;var m=sum/(i+1);i?x.lineTo(o.X(i+1),o.Y(m)):x.moveTo(o.X(i+1),o.Y(m));});x.stroke();
+    R.forEach(function(v,i){dot(x,o.X(i+1),o.Y(Math.max(1.8,Math.min(2.2,v))),i===R.length-1?AMB:'#93c5fd',i===R.length-1?5+Math.sin(t*6):3);});
+    T(x,'— চলমান গড়',400,48,GR,11,'left','700');T(x,'--- প্রকৃত মান',400,64,'#fca5a5',11);
+    var sw=R.length?R[R.length-1]:0;T(x,'⏱ '+fx(sw,2)+' s',120,48,AMB,15,'center','800');});
+  upd();
+})();
+
+/* ---------- ল্যাব ১৮: ত্রুটির বিস্তার ---------- */
+(function(){
+  var cv=$('c18'),x=cv.getContext('2d'),e=2,n=3;
+  function rd(){e=+$('e18').value;n=+$('p18').value;$('e18v').textContent=bn(e);$('p18v').textContent=bn(n);upd();}
+  $('e18').oninput=rd;$('p18').oninput=rd;
+  function upd(){var lo=Math.pow(1-e/100,n),hi=Math.pow(1+e/100,n);$('o18').innerHTML='z = rⁿ হলে শতকরা ত্রুটি: Δz/z × ১০০ = n × (Δr/r × ১০০) = '+bn(n)+' × '+bn(e)+'% = <b>'+bn(n*e)+'%</b>।<br>যাচাই: r '+bn(e)+'% বাড়লে z = (১.'+(e<10?'০':'')+bn(e)+')'+sup(n)+' = '+fx(hi,4)+' গুণ ('+fx((hi-1)*100,2)+'% বেশি), যা প্রায় '+bn(n*e)+'%।'+(n===3?' তাই গোলকের আয়তন মাপতে ব্যাসার্ধ খুব সাবধানে মাপতে হয়।':'')+'<br>সাধারণ নিয়ম: z = aᵖbᑫ/cʳ হলে Δz/z = pΔa/a + qΔb/b + rΔc/c (ত্রুটি সবসময় যোগ হয়)।';}
+  loop(cv,function(t){bg(x,cv);var k=Math.sin(t*2)*e/100,r=60*(1+k),cx=120,cy=115;
+    x.fillStyle='rgba(96,165,250,.25)';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle='#60a5fa';x.lineWidth=2;x.stroke();lnB(x,[[cx,cy],[cx+r,cy]],AMB,2);T(x,'r',cx+r/2,cy-6,AMB,13,'center','800');
+    T(x,'r: ±'+bn(e)+'%',cx,30,'#93c5fd',13,'center','700');
+    var L=260,Wd=250;[['r-এ ত্রুটি',e,'#60a5fa'],['z = r'+sup(n)+'-এ ত্রুটি',n*e,'#f97316']].forEach(function(b,i){var Y=80+i*70;T(x,b[0],L,Y-8,INK,12,'left','700');x.fillStyle='#1e293b';x.fillRect(L,Y,Wd,22);x.fillStyle=b[2];x.fillRect(L,Y,Wd*b[1]/40*(0.9+0.1*Math.sin(t*3)),22);T(x,bn(b[1])+'%',L+Wd+8,Y+16,b[2],14,'left','800');});
+    T(x,'× '+bn(n),L+Wd/2,140,AMB,16,'center','800');});
+  rd();
+})();
+
+/* ---------- ল্যাব ১৯: তাৎপর্যপূর্ণ অঙ্ক ---------- */
+(function(){
+  var cv=$('c19'),x=cv.getContext('2d');
+  function mask(s){var m=s.split('×')[0].trim(),ch=m.split(''),dec=m.indexOf('.')>=0,res=ch.map(function(){return 0;}),first=-1,last=-1;
+    ch.forEach(function(c,i){if(/[1-9]/.test(c)){if(first<0)first=i;last=i;}});
+    ch.forEach(function(c,i){if(!/[0-9]/.test(c))return;if(first<0)return;if(i<first)return;if(i<=last)res[i]=1;else if(dec)res[i]=1;});
+    return [ch,res,m.length<s.length?s.slice(m.length):''];}
+  var EX=['0.00450','2300','1.020','6.022 × 10²³','100.0','40.05','0.000208','12.30'];
+  var NOTE=['শুরুর শূন্য গোনা হয় না','দশমিক ছাড়া শেষের শূন্য গোনা হয় না','দশমিকের পরে শেষের শূন্য গোনা হয়','×১০ⁿ অংশ গোনা হয় না','দশমিক থাকলে শেষের শূন্যও তাৎপর্যপূর্ণ','দুই অশূন্য অঙ্কের মাঝের শূন্য গোনা হয়','শুরুর শূন্য শুধু দশমিকের অবস্থান বোঝায়','শেষের শূন্যটি সূক্ষ্মতা বোঝায়'];
+  loop(cv,function(t){bg(x,cv);var i=Math.floor(t/3)%EX.length,u=(t%3)/3,mk=mask(EX[i]),n=mk[1].reduce(function(a,b){return a+b;},0),W=34,X0=270-(mk[0].length*W)/2;
+    mk[0].forEach(function(c,j){var on=mk[1][j]&&u>0.3;x.fillStyle=on?'rgba(52,211,153,.2)':'rgba(255,255,255,.04)';if(c!=='.')x.fillRect(X0+j*W+2,40,W-4,48);T(x,c,X0+j*W+W/2,76,on?GR:c==='.'?INK:'#64748b',30,'center','800');});
+    if(mk[2])T(x,mk[2],X0+mk[0].length*W+6,76,'#64748b',22,'left','700');
+    T(x,u>0.3?'তাৎপর্যপূর্ণ অঙ্ক: '+bn(n)+'টি':'…',270,116,AMB,16,'center','800');T(x,NOTE[i],270,140,DIM,11,'center');});
+  var L={'1':'১','2':'২','3':'৩','4':'৪','5':'৫'};
+  var go=sortGame('s19','sc19',[['0.00450','3','শুরুর শূন্য বাদ, শেষের শূন্য (দশমিকের পরে) গোনা হয়'],['2300','2','দশমিক নেই, তাই শেষের শূন্য গোনা হয় না'],['1.020','4'],['6.022 × 10²³','4'],['0.5','1'],['100.0','4'],['3.00','3'],['40.05','4'],['0.0102','3'],['12.30','4'],['5.0 × 10⁻³','2'],['0.000208','3'],['1.2345','5'],['7','1'],['25.0','3']],L,6);
+  $('r19').onclick=go;
+})();
+
+/* ---------- ল্যাব ২০: প্যারালাক্স ত্রুটি ---------- */
+(function(){
+  var cv=$('c20'),x=cv.getContext('2d'),ey=60,ve=60;
+  $('y20').oninput=function(){ey=+this.value;upd();};
+  var EX=70,PX=330,SX=410,PY=118;function val(Y){return 50+(PY-Y)/8;}
+  function hit(e){var eyY=PY-e*0.9;return PY+(PY-eyY)*(SX-PX)/(PX-EX);}
+  function upd(){$('y20v').textContent=ey===0?'কাঁটার সমতলে':ey>0?'ওপরে '+bn(ey):'নিচে '+bn(-ey);var r=val(hit(ey));$('o20').innerHTML='দেখা পাঠ = <b>'+fx(r,1)+'</b>, প্রকৃত পাঠ = <b>৫০.০</b> ⇒ প্যারালাক্স ত্রুটি = '+fx(r-50,1)+'।<br>'+(Math.abs(ey)<5?'✅ চোখ কাঁটার সমতলে, স্কেলের সাথে লম্বভাবে দেখছ, তাই সঠিক পাঠ।':'❌ চোখ '+(ey>0?'ওপরে':'নিচে')+' থাকায় দৃষ্টিরেখা তির্যক; কাঁটা আর স্কেলের মাঝের ফাঁকের কারণে ভুল দাগ পড়ছ। এজন্য মিটারে আয়না-স্কেল থাকে: কাঁটা ও তার প্রতিবিম্ব এক রেখায় মিললে চোখ ঠিক জায়গায়।');}
+  loop(cv,function(t,dt){ve+=(ey-ve)*Math.min(1,dt*8);bg(x,cv);var eyY=PY-ve*0.9,hy=hit(ve);
+    x.fillStyle='#e2e8f0';x.fillRect(SX,30,26,190);for(var v=40;v<=60;v++){var Y=PY-(v-50)*8;x.fillStyle='#0b1424';x.fillRect(SX,Y,v%5?8:14,1.5);if(v%5===0)T(x,bn(v),SX+16,Y+4,'#0b1424',10,'left','800');}
+    x.fillStyle=AMB;x.beginPath();x.moveTo(PX+20,PY);x.lineTo(PX-60,PY-4);x.lineTo(PX-60,PY+4);x.fill();dot(x,PX-60,PY,'#94a3b8',6);T(x,'কাঁটা',PX-30,PY-12,AMB,11,'center','700');
+    x.strokeStyle=Math.abs(ve)<5?GR:'#f87171';x.setLineDash([6,4]);x.lineWidth=1.8;x.beginPath();x.moveTo(EX,eyY);x.lineTo(SX,hy);x.stroke();x.setLineDash([]);
+    T(x,'👁️',EX,eyY+8,INK,26,'center');dot(x,SX,hy,Math.abs(ve)<5?GR:'#f87171',4);
+    T(x,'দেখা পাঠ '+fx(val(hy),1),270,214,Math.abs(ve)<5?GR:'#fca5a5',15,'center','800');T(x,'ফাঁক',(PX+SX)/2+10,PY+26,DIM,10,'center');});
+  upd();
+})();
+
+/* ---------- ল্যাব ২১: সময়রেখা ---------- */
+(function(){
+  var cv=$('c21'),x=cv.getContext('2d'),sel=-1;
+  var E=[[-250,'আর্কিমিডিস','প্লবতার নীতি ও লিভারের সূত্র'],[1021,'ইবনে আল-হাইথাম','আলোকবিজ্ঞানের বই "কিতাব আল-মানাজির"; আলো চোখে আসে বলেই দেখি'],[1543,'কোপার্নিকাস','সূর্যকেন্দ্রিক সৌরজগৎ'],[1609,'গ্যালিলিও ও কেপলার','দুরবিনে আকাশ পর্যবেক্ষণ, পড়ন্ত বস্তু; গ্রহগতির সূত্র'],[1687,'নিউটন','গতির তিন সূত্র ও মহাকর্ষ সূত্র (প্রিন্সিপিয়া)'],[1831,'ফ্যারাডে','তড়িৎচুম্বকীয় আবেশ: জেনারেটরের ভিত্তি'],[1865,'ম্যাক্সওয়েল','তড়িৎচুম্বক তরঙ্গের তত্ত্ব; আলোও তড়িৎচুম্বক তরঙ্গ'],[1895,'রন্টজেন','এক্স-রে আবিষ্কার'],[1900,'প্ল্যাঙ্ক','কোয়ান্টাম তত্ত্বের সূচনা'],[1905,'আইনস্টাইন','বিশেষ আপেক্ষিকতা, E = mc², ফটোতড়িৎ ক্রিয়া'],[1911,'রাদারফোর্ড','পরমাণুর নিউক্লিয়াস'],[1924,'সত্যেন্দ্রনাথ বসু','বসু-আইনস্টাইন পরিসংখ্যান; "বোসন" কণা তাঁর নামে'],[1928,'সি. ভি. রমন','রমন প্রভাব (আলোর বিক্ষেপণ)'],[1938,'হান ও মাইটনার','নিউক্লীয় ফিশন'],[1964,'হিগস ও অন্যান্যরা','হিগস বোসন অনুমান (২০১২-তে শনাক্ত)'],[2015,'LIGO','মহাকর্ষ তরঙ্গ শনাক্ত']];
+  function X(y){return y<1500?30+(y+300)/1800*100:130+(y-1500)/530*390;}
+  cv.onclick=function(e){var p=cxy(cv,e),b=-1,bd=1e9;E.forEach(function(q,i){var d=Math.abs(X(q[0])-p[0]);if(d<bd){bd=d;b=i;}});sel=b;var q=E[b];$('o21').innerHTML='<b>'+(q[0]<0?'খ্রিস্টপূর্ব '+bn(-q[0]):bn(q[0]))+' — '+q[1]+'</b>: '+q[2];};
+  loop(cv,function(t){bg(x,cv);var Y=110;x.strokeStyle='#475569';x.lineWidth=3;x.beginPath();x.moveTo(20,Y);x.lineTo(525,Y);x.stroke();
+    x.strokeStyle='#334155';x.setLineDash([3,3]);x.beginPath();x.moveTo(130,Y-40);x.lineTo(130,Y+40);x.stroke();x.setLineDash([]);T(x,'(স্কেল বদল)',130,Y+54,DIM,9,'center');
+    E.forEach(function(q,i){var Xi=X(q[0]),up=i%2===0,on=i===sel,r=on?7+Math.sin(t*6):5;x.strokeStyle=on?AMB:'#64748b';x.lineWidth=1;x.beginPath();x.moveTo(Xi,Y);x.lineTo(Xi,up?Y-30-(i%4)*8:Y+30+(i%4)*8);x.stroke();dot(x,Xi,Y,on?AMB:'#93c5fd',r);
+      T(x,q[0]<0?'খ্রি.পূ.':bn(q[0]),Xi,up?Y-36-(i%4)*8:Y+44+(i%4)*8,on?AMB:DIM,9,'center',on?'800':'600');});
+    T(x,'👆 বিন্দুতে ক্লিক করো',270,190,DIM,11,'center');if(sel>=0)T(x,E[sel][1],270,24,AMB,15,'center','800');});
+  $('o21').innerHTML='যেকোনো বিন্দুতে ক্লিক করো।';
+})();
+
+
+/* ---------- কুইজ ---------- */
+$('qn').textContent=bn(mcq('quizbox',[
+ ['পদার্থবিজ্ঞান মূলত কী নিয়ে আলোচনা করে?','পদার্থ ও শক্তি এবং এদের পারস্পরিক সম্পর্ক',['শুধু জীবের গঠন','শুধু রাসায়নিক বিক্রিয়া','মানুষের মনের জগৎ'],'পদার্থ ও শক্তির বিজ্ঞান।'],
+ ['প্রমাণ ছাড়াই যে মৌলিক কথা মেনে নিয়ে তত্ত্ব গড়া হয় তাকে কী বলে?','স্বীকার্য',['সূত্র','নীতি','উপপাদ্য'],'যেমন আলোর বেগের ধ্রুবতা।'],
+ ['পরীক্ষার আগে কোনো ঘটনার সম্ভাব্য ব্যাখ্যাকে কী বলে?','অনুকল্প',['সূত্র','তত্ত্ব','নীতি'],'hypothesis।'],
+ ['আলোর বেগ সকল জড় প্রসঙ্গ কাঠামোয় সমান: এটি কার স্বীকার্য?','আইনস্টাইন',['নিউটন','গ্যালিলিও','ম্যাক্সওয়েল'],'বিশেষ আপেক্ষিকতা, ১৯০৫।'],
+ ['আলোর বেগের কাছাকাছি চললে চলমান ঘড়ি কেমন চলে?','ধীরে',['দ্রুত','একই রকম','থেমে যায়'],'কাল দীর্ঘায়ন।'],
+ ['v = ০.৬c হলে γ-এর মান কত?','১.২৫',['১.৬৭','০.৮','২'],'১/√(১ − ০.৩৬) = ১/০.৮।'],
+ ['SI-তে মৌলিক রাশি কয়টি?','৭টি',['৫টি','৩টি','৯টি'],'দৈর্ঘ্য, ভর, সময়, তাপমাত্রা, প্রবাহ, দীপন তীব্রতা, পদার্থের পরিমাণ।'],
+ ['নিচের কোনটি মৌলিক রাশি?','তড়িৎপ্রবাহ',['আধান','বল','চাপ'],'আধান = প্রবাহ × সময়, তাই লব্ধ।'],
+ ['দীপন তীব্রতার SI একক কী?','ক্যান্ডেলা',['লুমেন','লাক্স','ওয়াট'],'cd।'],
+ ['পদার্থের পরিমাণের একক কী?','মোল',['কিলোগ্রাম','লিটার','নিউটন'],'mol।'],
+ ['বলের মাত্রা কোনটি?','[MLT⁻²]',['[MLT⁻¹]','[ML²T⁻²]','[ML⁻¹T⁻²]'],'ভর × ত্বরণ।'],
+ ['কাজ ও শক্তির মাত্রা কোনটি?','[ML²T⁻²]',['[MLT⁻²]','[ML²T⁻³]','[ML⁻¹T⁻²]'],'বল × সরণ।'],
+ ['ক্ষমতার মাত্রা কোনটি?','[ML²T⁻³]',['[ML²T⁻²]','[MLT⁻³]','[ML²T⁻¹]'],'কাজ ÷ সময়।'],
+ ['চাপের মাত্রা কোনটি?','[ML⁻¹T⁻²]',['[MLT⁻²]','[ML⁻²T⁻²]','[ML²T⁻²]'],'বল ÷ ক্ষেত্রফল।'],
+ ['মহাকর্ষ ধ্রুবক G-এর মাত্রা কোনটি?','[M⁻¹L³T⁻²]',['[ML³T⁻²]','[M⁻¹L²T⁻²]','[M⁻²L³T⁻²]'],'G = Fr²/m₁m₂।'],
+ ['প্ল্যাঙ্ক ধ্রুবকের মাত্রা কার মাত্রার সমান?','কৌণিক ভরবেগ',['শক্তি','ক্ষমতা','বল'],'[ML²T⁻¹]।'],
+ ['পৃষ্ঠটানের মাত্রা কোনটি?','[MT⁻²]',['[MLT⁻²]','[ML⁻¹T⁻²]','[ML²T⁻²]'],'বল ÷ দৈর্ঘ্য।'],
+ ['বিকৃতির মাত্রা কী?','মাত্রাহীন',['[L]','[LT⁻¹]','[ML⁻¹]'],'দৈর্ঘ্য ÷ দৈর্ঘ্য।'],
+ ['মাত্রা বিশ্লেষণে কোনটি করা যায় না?','মাত্রাহীন ধ্রুবকের মান বের করা',['সমীকরণ যাচাই','এককের রূপান্তর','নতুন সম্পর্ক অনুমান'],'যেমন 2π বের হয় না।'],
+ ['মাত্রা অনুযায়ী কোন সমীকরণটি ভুল?','s = ut + at',['v = u + at','v² = u² + 2as','s = ut + ½at²'],'at-এর মাত্রা [LT⁻¹], s-এর [L]।'],
+ ['সরল দোলকের পর্যায়কাল কোনটির ওপর নির্ভর করে না?','ববের ভর',['দৈর্ঘ্য','g-এর মান','উভয় দৈর্ঘ্য ও g'],'T = 2π√(l/g)।'],
+ ['১ nm = কত মিটার?','১০⁻⁹ m',['১০⁻⁶ m','১০⁻¹² m','১০⁻³ m'],'ন্যানো।'],
+ ['মেগা উপসর্গের মান কত?','১০⁶',['১০³','১০⁹','১০¹²'],'M।'],
+ ['৫ μs সময় কত সেকেন্ড?','৫ × ১০⁻⁶ s',['৫ × ১০⁻³ s','৫ × ১০⁻⁹ s','৫ × ১০⁶ s'],'মাইক্রো = ১০⁻⁶।'],
+ ['১ আলোকবর্ষ কিসের একক?','দূরত্বের',['সময়ের','বেগের','আলোর তীব্রতার'],'আলো এক বছরে যতদূর যায়।'],
+ ['সাধারণ ভার্নিয়ার স্কেলের লঘিষ্ঠ গণন কত?','০.১ mm',['১ mm','০.০১ mm','০.০০১ mm'],'১ − ০.৯ mm।'],
+ ['ভার্নিয়ার ধ্রুবকের সূত্র কোনটি?','১ প্রধান স্কেল ভাগ − ১ ভার্নিয়ার ভাগ',['১ প্রধান স্কেল ভাগ × ভার্নিয়ার ভাগ','প্রধান স্কেল ভাগ ÷ ভার্নিয়ার ভাগ','১ ভার্নিয়ার ভাগ − ১ প্রধান স্কেল ভাগ'],'অথবা s/n।'],
+ ['স্ক্রু গজের পিচ ১ mm এবং বৃত্তাকার স্কেলে ১০০ ভাগ হলে লঘিষ্ঠ গণন কত?','০.০১ mm',['০.১ mm','০.০০১ mm','১ mm'],'পিচ ÷ ভাগ।'],
+ ['রৈখিক পাঠ ২ mm ও বৃত্তাকার পাঠ ৪৫ (LC ০.০১ mm) হলে ব্যাস কত?','২.৪৫ mm',['২.০৪৫ mm','২৪.৫ mm','৪.৫২ mm'],'২ + ৪৫ × ০.০১।'],
+ ['ধনাত্মক শূন্য ত্রুটি থাকলে সংশোধিত পাঠ কীভাবে পাওয়া যায়?','পাঠ থেকে ত্রুটি বিয়োগ করে',['পাঠের সাথে ত্রুটি যোগ করে','পাঠকে ত্রুটি দিয়ে গুণ করে','কিছুই করতে হয় না'],'সংশোধিত = পাঠ − e।'],
+ ['স্ক্রু ঘোরানোর দিক উল্টালে যে ত্রুটি হয় তাকে কী বলে?','পিছট ত্রুটি',['শূন্য ত্রুটি','প্যারালাক্স ত্রুটি','এলোমেলো ত্রুটি'],'backlash; একই দিকে ঘোরাতে হয়।'],
+ ['স্ফেরোমিটারে বক্রতার ব্যাসার্ধের সূত্র কোনটি?','R = d²/৬h + h/২',['R = d²/২h + h/৬','R = d/৬h + h/২','R = ৬h/d² + ২/h'],'d = দুই পায়ের দূরত্ব।'],
+ ['স্ফেরোমিটারের পা কয়টি?','৩টি (সমবাহু ত্রিভুজে) ও মাঝে একটি স্ক্রু',['২টি','৪টি','১টি'],'তিন পা একটি তল নির্ধারণ করে।'],
+ ['নিক্তির দোলন পদ্ধতিতে সাধারণত কতগুলো দিক-পরিবর্তন বিন্দু নেওয়া হয়?','বিজোড় সংখ্যক (যেমন বামে ৪, ডানে ৩)',['শুধু ১টি','জোড় সংখ্যক','কোনোটি না'],'দুই পাশের গড়ের গড় = স্থিতিবিন্দু।'],
+ ['দোলন পদ্ধতিতে ভরের সূত্র কোনটি?','W = W₁ + ১০(Q − P) ÷ {(Q − R) × ১০০০} g',['W = W₁ − (Q − P)','W = W₁ × Q/P','W = P + Q + R'],'১০ mg-এর জন্য (Q − R) ঘর সরে।'],
+ ['যন্ত্রের দোষে সবসময় একই দিকে যে ত্রুটি হয় তাকে কী বলে?','নিয়মিত (যান্ত্রিক) ত্রুটি',['এলোমেলো ত্রুটি','ব্যক্তিগত ত্রুটি নয়','শূন্য গড় ত্রুটি'],'systematic।'],
+ ['এলোমেলো ত্রুটি কমানোর উপায় কী?','অনেকবার পাঠ নিয়ে গড় করা',['যন্ত্র ভেঙে ফেলা','একবারই পাঠ নেওয়া','শূন্য ত্রুটি যোগ করা'],'ধনাত্মক-ঋণাত্মক ত্রুটি কাটাকাটি হয়।'],
+ ['পাঠগুলো পরস্পরের কাছাকাছি কিন্তু প্রকৃত মান থেকে দূরে হলে পরিমাপটি কেমন?','সূক্ষ্ম কিন্তু যথার্থ নয়',['যথার্থ কিন্তু সূক্ষ্ম নয়','যথার্থ ও সূক্ষ্ম','কোনোটিই নয়'],'নিয়মিত ত্রুটির লক্ষণ।'],
+ ['গোলকের ব্যাসার্ধ মাপায় ১% ত্রুটি থাকলে আয়তনে ত্রুটি কত?','৩%',['১%','২%','৯%'],'V ∝ r³।'],
+ ['z = a²b হলে Δz/z কত?','২Δa/a + Δb/b',['Δa/a + Δb/b','২Δa/a − Δb/b','Δa/a × Δb/b'],'ত্রুটি যোগ হয়।'],
+ ['০.০০৪৫০ সংখ্যায় তাৎপর্যপূর্ণ অঙ্ক কয়টি?','৩',['৬','২','৫'],'৪, ৫, ০।'],
+ ['১০০.০ সংখ্যায় তাৎপর্যপূর্ণ অঙ্ক কয়টি?','৪',['১','৩','২'],'দশমিকের পরের শূন্যও গোনা হয়।'],
+ ['৬.০২২ × ১০²³-এ তাৎপর্যপূর্ণ অঙ্ক কয়টি?','৪',['২৩','২৭','৩'],'১০ⁿ গোনা হয় না।'],
+ ['৪.৩৬৭ কে তিন তাৎপর্যপূর্ণ অঙ্কে প্রকাশ করলে কী হবে?','৪.৩৭',['৪.৩৬','৪.৪০','৪.৩৭০'],'৭ ≥ ৫ তাই আগের অঙ্ক ১ বাড়ে।'],
+ ['প্যারালাক্স ত্রুটি এড়াতে চোখ কোথায় রাখতে হয়?','কাঁটা বা তরলতলের সমতলে, স্কেলের লম্বভাবে',['একটু ওপরে','একটু নিচে','যেকোনো জায়গায়'],'আয়না-স্কেল সাহায্য করে।'],
+ ['আলোকবিজ্ঞানের বই "কিতাব আল-মানাজির" কার লেখা?','ইবনে আল-হাইথাম',['আল-বিরুনি','ইবনে সিনা','আল-খোয়ারিজমি'],'আধুনিক আলোকবিজ্ঞানের পথিকৃৎ।'],
+ ['"বোসন" কণার নাম কার নামে?','সত্যেন্দ্রনাথ বসু',['জগদীশচন্দ্র বসু','সি. ভি. রমন','মেঘনাদ সাহা'],'বসু-আইনস্টাইন পরিসংখ্যান।'],
+ ['তড়িৎচুম্বকীয় আবেশ কে আবিষ্কার করেন?','ফ্যারাডে',['ম্যাক্সওয়েল','ওয়েরস্টেড','অ্যাম্পিয়ার'],'১৮৩১।'],
+ ['কোয়ান্টাম তত্ত্বের সূচনা কে করেন?','ম্যাক্স প্ল্যাঙ্ক',['বোর','আইনস্টাইন','হাইজেনবার্গ'],'১৯০০।'],
+ ['১ kg-এর সংজ্ঞা এখন কোন ধ্রুবকের ওপর নির্ভর করে?','প্ল্যাঙ্ক ধ্রুবক',['আলোর বেগ','মহাকর্ষ ধ্রুবক','অ্যাভোগাড্রো সংখ্যা'],'২০১৯ সালের নতুন SI।'],
+ ['১ মিটারের সংজ্ঞা কিসের ভিত্তিতে?','শূন্যস্থানে আলো নির্দিষ্ট ক্ষুদ্র সময়ে যতদূর যায়',['প্লাটিনাম-ইরিডিয়াম দণ্ড','পৃথিবীর পরিধি','মানুষের হাতের মাপ'],'১/২৯৯৭৯২৪৫৮ s।'],
+ ['১ সেকেন্ডের সংজ্ঞা কোন পরমাণুর বিকিরণ থেকে?','সিজিয়াম-১৩৩',['হাইড্রোজেন','কার্বন-১২','ইউরেনিয়াম'],'পারমাণবিক ঘড়ি।']
+],'score'));
+
+/* ---------- প্রশ্নোত্তর ---------- */
+var QA=[
+ ['ভৌতজগৎ ও মনোজগতের পার্থক্য কী?','যে জগৎকে ইন্দ্রিয় বা যন্ত্র দিয়ে অনুভব ও পরিমাপ করা যায় (পদার্থ, শক্তি, স্থান, কাল) তা ভৌতজগৎ। চিন্তা, আবেগ, কল্পনার জগৎ মনোজগৎ, যা সরাসরি যন্ত্রে মাপা যায় না। পদার্থবিজ্ঞান ভৌতজগৎ নিয়ে কাজ করে।'],
+ ['সূত্র ও তত্ত্বের মধ্যে পার্থক্য লেখো।','সূত্র হলো বারবার পরীক্ষায় প্রমাণিত নির্দিষ্ট সম্পর্ক, যা প্রায়ই গাণিতিকভাবে লেখা যায় (যেমন F = ma)। তত্ত্ব হলো স্বীকার্য ও সূত্রের ভিত্তিতে গড়া বড় কাঠামো, যা অনেক ঘটনা একসাথে ব্যাখ্যা করে ও নতুন ঘটনার পূর্বাভাস দেয় (যেমন আপেক্ষিকতা তত্ত্ব)।'],
+ ['মৌলিক রাশি ও লব্ধ রাশি কী? উদাহরণ দাও।','যে রাশি অন্য রাশির ওপর নির্ভর করে না এবং যা থেকে বাকি রাশি তৈরি হয় তা মৌলিক রাশি; SI-তে ৭টি: দৈর্ঘ্য (m), ভর (kg), সময় (s), তাপমাত্রা (K), তড়িৎপ্রবাহ (A), দীপন তীব্রতা (cd), পদার্থের পরিমাণ (mol)। মৌলিক রাশির গুণ বা ভাগে তৈরি রাশি লব্ধ রাশি, যেমন বেগ (m s⁻¹), বল (N), চাপ (Pa)।'],
+ ['মাত্রা ও মাত্রা সমীকরণ বলতে কী বোঝো?','কোনো ভৌত রাশিতে মৌলিক রাশিগুলো কোন কোন ঘাতে আছে তাকে ওই রাশির মাত্রা বলে। রাশিকে মৌলিক রাশির প্রতীক (M, L, T…) ও তাদের ঘাত দিয়ে লেখা সমীকরণকে মাত্রা সমীকরণ বলে, যেমন [F] = [MLT⁻²]।'],
+ ['মাত্রা বিশ্লেষণের ব্যবহার ও সীমাবদ্ধতা লেখো।','ব্যবহার: (১) সমীকরণ মাত্রাগতভাবে শুদ্ধ কিনা যাচাই, (২) এক পদ্ধতির একক থেকে অন্য পদ্ধতিতে রূপান্তর, (৩) রাশিগুলোর মধ্যে সম্ভাব্য সম্পর্ক বের করা (যেমন T ∝ √(l/g))। সীমাবদ্ধতা: মাত্রাহীন ধ্রুবক (2π, ½) বের হয় না; sin, log, eˣ যুক্ত সম্পর্ক বের হয় না; যোগ-বিয়োগযুক্ত সম্পর্ক বের হয় না; মাত্রায় ঠিক হলেও সমীকরণ সত্য নাও হতে পারে।'],
+ ['মাত্রা বিশ্লেষণে দেখাও সরল দোলকের পর্যায়কাল T ∝ √(l/g)।','ধরি T = k mᵃ lᵇ gᶜ। মাত্রা বসিয়ে: T¹ = Mᵃ Lᵇ (LT⁻²)ᶜ = Mᵃ L^(b+c) T^(−2c)। তুলনা করে a = ০, b + c = ০, −২c = ১ ⇒ c = −½, b = ½। তাই T = k√(l/g); পরীক্ষায় k = 2π।'],
+ ['ভার্নিয়ার ধ্রুবক কী? কীভাবে নির্ণয় করবে?','প্রধান স্কেলের ক্ষুদ্রতম এক ভাগ ও ভার্নিয়ার স্কেলের এক ভাগের দৈর্ঘ্যের পার্থক্যকে ভার্নিয়ার ধ্রুবক বলে। প্রধান স্কেলের n − ১ ভাগ = ভার্নিয়ারের n ভাগ হলে VC = s/n, যেখানে s = প্রধান স্কেলের এক ভাগ। সাধারণত ১ mm/১০ = ০.১ mm।'],
+ ['স্ক্রু গজের পিচ ও লঘিষ্ঠ গণন কী?','বৃত্তাকার স্কেল (থিম্বল) একবার পুরো ঘোরালে স্ক্রুটি রৈখিক স্কেল বরাবর যতটুকু সরে তা পিচ। পিচকে বৃত্তাকার স্কেলের মোট ভাগ সংখ্যা দিয়ে ভাগ করলে লঘিষ্ঠ গণন পাওয়া যায়; যেমন ১ mm ÷ ১০০ = ০.০১ mm।'],
+ ['শূন্য ত্রুটি ও পিছট ত্রুটি কী?','যন্ত্রের দুই প্রান্ত মিলিয়ে দিলেও পাঠ শূন্য না হলে তাকে শূন্য ত্রুটি বলে; প্রকৃত পাঠ = পর্যবেক্ষিত পাঠ − শূন্য ত্রুটি (চিহ্নসহ)। স্ক্রু ও নাটের মাঝে ফাঁক থাকায় ঘোরানোর দিক উল্টালে প্রথম কিছুটা ঘোরাতে স্ক্রু সরে না, একে পিছট ত্রুটি বলে; সবসময় একই দিকে ঘুরিয়ে এটি এড়ানো যায়।'],
+ ['স্ফেরোমিটারে কীভাবে গোলীয় তলের বক্রতার ব্যাসার্ধ বের করা হয়?','প্রথমে কাচপাতে রেখে মাঝের স্ক্রুর প্রান্ত কাচ স্পর্শ করলে আদি পাঠ নেওয়া হয়। তারপর গোলীয় তলে বসিয়ে স্ক্রু ঘুরিয়ে আবার স্পর্শ করানো হয়; পূর্ণ ঘূর্ণন M ও অতিরিক্ত ভাগ N থেকে h = M × পিচ + N × LC। দুই পায়ের গড় দূরত্ব d মেপে R = d²/৬h + h/২ সূত্রে ব্যাসার্ধ পাওয়া যায়।'],
+ ['নিক্তির দোলন পদ্ধতি কেন ব্যবহার করা হয়?','নিক্তির কাঁটা খুব আস্তে থামে, থামার অপেক্ষা করলে সময় নষ্ট হয় এবং বাতাসের প্রভাবে ভুল হয়। তাই দুলতে থাকা অবস্থাতেই বামে বিজোড়-জোড় হিসেবে কয়েকটি (যেমন ৪টি) ও ডানে কয়েকটি (৩টি) দিক-পরিবর্তন বিন্দু পড়ে দুই পাশের গড়ের গড় নিলে স্থিতিবিন্দু পাওয়া যায়। P, Q, R থেকে W = W₁ + ১০(Q − P)/{(Q − R) × ১০০০} g।'],
+ ['নিয়মিত ত্রুটি ও এলোমেলো ত্রুটির পার্থক্য কী?','নিয়মিত ত্রুটি একটি নির্দিষ্ট কারণে (যন্ত্রের দোষ, শূন্য ত্রুটি, ভুল পদ্ধতি) সবসময় একই দিকে হয়; বারবার মাপলেও কমে না, কারণ খুঁজে সংশোধন করতে হয়। এলোমেলো ত্রুটি অজানা ছোট ছোট কারণে কখনো বেশি কখনো কম হয়; অনেক পাঠের গড় নিলে কমে আসে।'],
+ ['যথার্থতা ও সূক্ষ্মতার পার্থক্য কী?','পরিমাপের মান প্রকৃত মানের কতটা কাছে তা যথার্থতা (accuracy)। বারবার পরিমাপে মানগুলো পরস্পরের কতটা কাছাকাছি তা সূক্ষ্মতা (precision)। নিয়মিত ত্রুটি যথার্থতা কমায়, এলোমেলো ত্রুটি সূক্ষ্মতা কমায়।'],
+ ['তাৎপর্যপূর্ণ অঙ্ক গোনার নিয়মগুলো লেখো।','(১) সব অশূন্য অঙ্ক তাৎপর্যপূর্ণ। (২) দুটি অশূন্য অঙ্কের মাঝের শূন্য তাৎপর্যপূর্ণ (৪০.০৫ → ৪টি)। (৩) শুরুর শূন্য তাৎপর্যপূর্ণ নয় (০.০০৪৫ → ২টি)। (৪) দশমিক থাকলে শেষের শূন্য তাৎপর্যপূর্ণ (৩.০০ → ৩টি)। (৫) দশমিক ছাড়া শেষের শূন্য সাধারণত তাৎপর্যপূর্ণ নয় (২৩০০ → ২টি)। (৬) বৈজ্ঞানিক প্রতীকে ১০ⁿ অংশ গোনা হয় না।'],
+ ['পরিমাপে ত্রুটির বিস্তার কীভাবে হিসাব করা হয়?','যোগ বা বিয়োগে পরম ত্রুটি যোগ হয়: z = a ± b হলে Δz = Δa + Δb। গুণ বা ভাগে আপেক্ষিক ত্রুটি যোগ হয়: z = ab বা a/b হলে Δz/z = Δa/a + Δb/b। ঘাতে আপেক্ষিক ত্রুটি ঘাত দিয়ে গুণ হয়: z = aⁿ হলে Δz/z = n Δa/a; যেমন গোলকের আয়তনে ব্যাসার্ধের ত্রুটির তিনগুণ।'],
+ ['পদার্থবিজ্ঞানের সাথে অন্যান্য বিজ্ঞানের সম্পর্ক উদাহরণসহ লেখো।','রসায়নে পরমাণুর গঠন ও বন্ধন কোয়ান্টাম পদার্থবিজ্ঞান থেকে বোঝা যায়। জীববিজ্ঞানে মাইক্রোস্কোপ, এক্স-রে ক্রিস্টালোগ্রাফি (DNA-এর গঠন) পদার্থবিজ্ঞানের দান। চিকিৎসায় এক্স-রে, MRI, আলট্রাসনোগ্রাফি, রেডিওথেরাপি। ভূবিজ্ঞানে ভূকম্পন তরঙ্গ, জ্যোতির্বিজ্ঞানে মহাকর্ষ ও বর্ণালি। প্রকৌশল ও প্রযুক্তি (বিদ্যুৎ, ইলেকট্রনিক্স, কম্পিউটার) পুরোপুরি পদার্থবিজ্ঞানের ওপর দাঁড়িয়ে।']
+];
+(function(){
+  var h='';QA.forEach(function(it,n){var id='qa'+n;h+='<div class="q"><p>'+it[0]+'</p><button class="btn alt" data-id="'+id+'">উত্তর দেখো</button><div class="ans" id="'+id+'">'+it[1]+'</div></div>';});
+  $('qabox').innerHTML=h;
+  $('qabox').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var a=$(b.getAttribute('data-id'));var o=a.classList.toggle('open');b.textContent=o?'উত্তর লুকাও':'উত্তর দেখো';};
+})();
+</script>
+</body>
+</html>
